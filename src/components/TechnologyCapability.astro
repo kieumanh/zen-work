@@ -1,0 +1,195 @@
+---
+import PageHero from './PageHero.astro';
+import ContactBand from './ContactBand.astro';
+import Icon from './Icon.astro';
+import { paths, type pillars } from '../data/site';
+import { technologySteps, technologyHandover, technologyExample } from '../data/technology';
+
+interface Props {
+  pillar: Extract<typeof pillars[number], { slug: 'cong-nghe' }>;
+}
+
+const { pillar } = Astro.props;
+---
+<div class="technology-page">
+  <PageHero title={pillar.title} introduction={pillar.summary} photo={pillar.photo} pattern={pillar.pattern}
+    eyebrow={pillar.tag} parent={{ title: 'Năng lực', href: paths.capabilities }}>
+    <div class="tech-hero-actions">
+      <a href="#pham-vi" class="button button--primary">Xem phạm vi công việc <Icon name="arrow" size={17}/></a>
+      <a href="#ban-giao" class="text-link">Kết quả bàn giao</a>
+    </div>
+  </PageHero>
+
+  <section class="container page-section tech-principle" aria-labelledby="tech-principle-title">
+    <div class="tech-principle-inner">
+      <span class="tech-icon"><Icon name="network" size={24}/></span>
+      <h2 id="tech-principle-title">{pillar.question}</h2>
+      <p>{pillar.problem}</p>
+    </div>
+  </section>
+
+  <section id="pham-vi" class="page-section tech-scope" aria-labelledby="tech-scope-title">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="tech-scope-title">Phạm vi công việc</h2>
+        <p>Ba chặng từ chọn công cụ đến lúc đội ngũ có thể tiếp quản.</p>
+      </div>
+      <ol class="tech-steps">
+        {pillar.work.map(([title, text], index) => {
+          const step = technologySteps[index];
+          return (
+            <li>
+              <div class="tech-step-heading">
+                <span class="tech-icon"><Icon name={step.icon} size={21}/></span>
+                <span class="step-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <p class="step-result"><Icon name="check" size={17}/><span>{step.result}</span></p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <section id="ban-giao" class="container page-section tech-outcomes" aria-labelledby="tech-outcome-title">
+    <div class="tech-handover">
+      <p class="eyebrow">Kết quả bàn giao</p>
+      <h2 id="tech-outcome-title">Đội ngũ nhận được gì?</h2>
+      <dl class="tech-handover-list">
+        {technologyHandover.map(([title, description]) => (
+          <div>
+            <dt><Icon name="check" size={20}/><span>{title}</span></dt>
+            <dd>{description}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <aside class="tech-example" aria-labelledby="tech-example-title">
+      <p class="eyebrow">Tình huống minh họa</p>
+      <h3 id="tech-example-title">AI hỗ trợ biên tập nội dung</h3>
+      <p>Một nhóm biên tập cần đọc nhanh nhiều tài liệu nội bộ trước khi viết.</p>
+      <ol>
+        {technologyExample.map(([title, description]) => (
+          <li><strong>{title}</strong><span>{description}</span></li>
+        ))}
+      </ol>
+      <a class="text-link" href={paths.services + '#' + pillar.service}>Xem dịch vụ liên quan <Icon name="arrow" size={16}/></a>
+    </aside>
+  </section>
+  <ContactBand title="Bạn đang chọn công cụ hay cần hỗ trợ triển khai?" text="Chia sẻ quy trình hiện tại và kết quả mong muốn để cùng xác định bước đầu tiên."/>
+</div>
+
+<style>
+  .technology-page {
+    --tech-ink: #1d3839;
+    --tech-muted: #465b58;
+    --tech-line: #ccdcd3;
+  }
+  .technology-page :global(.inner-hero-grid) { gap: clamp(1.55rem, 5vw, 4rem); }
+  .technology-page :global(.inner-hero-copy .lead) { max-width: 38ch; }
+  .technology-page :global(.inner-hero-grid .scene) {
+    border-radius: 3.1rem 1.15rem 3.1rem 1.15rem;
+    box-shadow: .5rem .57rem 0 #edcba5, .85rem .9rem 0 #e1caeb;
+  }
+  .tech-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.15rem; margin-top: 1.3rem; }
+  .tech-hero-actions .button { gap: .5rem; }
+  .tech-hero-actions > .text-link { padding-block: .45rem; }
+  .tech-principle-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(.85rem, 2.4vw, 2rem);
+    color: var(--tech-ink);
+    padding: clamp(1.15rem, 3.5vw, 2.65rem);
+    border: 1px solid var(--tech-line);
+    border-radius: 1.65rem;
+    background: linear-gradient(115deg, #e4f0ea, #fffaf1);
+  }
+  .tech-principle-inner h2 { margin: 0; font-size: clamp(1.46rem, 2.8vw, 2.25rem); }
+  .tech-principle-inner p { margin: 0; color: var(--tech-muted); }
+  .tech-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: .9rem;
+    background: #e2eee8;
+    color: #22544f;
+  }
+  .tech-scope {
+    background: linear-gradient(116deg, #f4e9f5, #fcf7ed 60%, #f4ecdf);
+    border-block: 1px solid #eadfeb;
+  }
+  .tech-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.8rem, 2.1vw, 1.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tech-steps li {
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    border: 1px solid #e7dbe7;
+    border-radius: 1.35rem;
+    background: #fffdfa;
+    padding: clamp(1rem, 2.8vw, 1.8rem);
+    box-shadow: 0 .42rem 1.25rem #4927410a;
+  }
+  .tech-step-heading { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-bottom: .9rem; }
+  .tech-steps li:nth-child(2) .tech-icon { background: #f0e4f5; color: #613b6b; }
+  .tech-steps li:nth-child(3) .tech-icon { background: #f9ebd8; color: #744726; }
+  .step-index { color: #684a66; font: 700 .95rem/1 var(--heading); font-variant-numeric: tabular-nums; }
+  .tech-steps h3 { color: #332940; margin: 0 0 .5rem; text-wrap: pretty; }
+  .tech-steps li > p { color: #4e4957; }
+  .tech-steps .step-result {
+    display: flex;
+    align-items: flex-start;
+    gap: .48rem;
+    margin: auto 0 0;
+    padding-top: .7rem;
+    width: 100%;
+    color: var(--tech-ink);
+    border-top: 1px solid #e7dbe7;
+    font-size: .88rem;
+    font-weight: 550;
+  }
+  .step-result svg { margin-top: .23rem; color: #326a61; }
+  .tech-outcomes { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: clamp(.85rem, 2.8vw, 2rem); }
+  .tech-handover, .tech-example { border-radius: 1.5rem; padding: clamp(1.2rem, 3.7vw, 2.65rem); }
+  .tech-handover { color: #fff9f0; background: linear-gradient(132deg, #183033, #254146 67%, #333450); }
+  .tech-handover .eyebrow { color: #b3e0cf; }
+  .tech-handover h2 { margin-bottom: 1rem; }
+  .tech-handover-list, .tech-handover-list dd { margin: 0; }
+  .tech-handover-list > div { padding: .8rem 0; border-top: 1px solid #d4ece33d; }
+  .tech-handover-list > div:last-child { padding-bottom: 0; }
+  .tech-handover-list dt { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+  .tech-handover-list dt svg { color: #b3e0cf; }
+  .tech-handover-list dd { color: #e3efe9; margin: .28rem 0 0 1.75rem; }
+  .tech-example { border: 1px solid #e9d5bf; background: #fff5e9; color: #3d3040; }
+  .tech-example h3 { margin-bottom: .45rem; font-size: clamp(1.25rem, 2.1vw, 1.65rem); }
+  .tech-example .eyebrow { color: #785235; }
+  .tech-example ol { display: grid; gap: .65rem; padding-left: 1.35rem; }
+  .tech-example li { padding-left: .15rem; }
+  .tech-example li::marker { color: #825332; font-weight: 700; }
+  .tech-example li span { display: block; color: #514652; }
+  @media (max-width: 54rem) {
+    .tech-principle-inner { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+    .tech-principle-inner p { grid-column: 2; }
+  }
+  @media (max-width: 43.75rem) {
+    .tech-steps, .tech-outcomes { grid-template-columns: minmax(0, 1fr); }
+    .tech-principle-inner p { grid-column: 1 / -1; }
+    .technology-page :global(.inner-hero-grid .scene) {
+      border-radius: 2.2rem .9rem 2.2rem .9rem;
+      box-shadow: .32rem .37rem 0 #edcba5, .59rem .65rem 0 #e1caeb;
+    }
+  }
+</style>

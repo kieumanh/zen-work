@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
+import TechnologyCapability from '../../../components/TechnologyCapability.astro';
 import ContactBand from '../../../components/ContactBand.astro';
 import { paths, pillars } from '../../../data/site';
 
@@ -10,6 +11,7 @@ export function getStaticPaths() {
 const { pillar } = Astro.props;
 ---
 <Base title={pillar.title} description={pillar.summary}>
+  {pillar.slug === 'cong-nghe' ? <TechnologyCapability pillar={pillar}/> : <>
   <PageHero title={pillar.title} introduction={pillar.summary} photo={pillar.photo} pattern={pillar.pattern} eyebrow={pillar.tag} parent={{ title: 'Năng lực', href: paths.capabilities }}/>
   <section class="container page-section editorial-split">
     <h2>{pillar.question}</h2>
@@ -32,4 +34,5 @@ const { pillar } = Astro.props;
     </div>
   </section>
   <ContactBand/>
+  </>}
 </Base>
