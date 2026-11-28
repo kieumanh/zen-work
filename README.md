@@ -14,7 +14,7 @@ npm run build
 npm test
 ```
 
-Astro xuất trang tĩnh vào `dist/`. `npm run preview` phục vụ bản đã build. Cloudflare Pages dùng thư mục gốc của repo, lệnh `npm run build`, đầu ra `dist` và nhánh production `main`.
+Astro xuất trang tĩnh vào `dist/`. `npm run preview` phục vụ bản đã build. Bản production lấy từ `main`, chạy `npm run build` và tải `dist/` lên dự án Cloudflare Pages bằng Direct Upload. Xem `docs/DEPLOYMENT.md`.
 
 ## Vị trí cập nhật
 
