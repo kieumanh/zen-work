@@ -1,14 +1,8 @@
 # Thay đổi Zenwork
 
-## 1.4.1 — 28/11/2026
+## 1.3.1 — 28/11/2026
 
-- Menu toàn màn hình trên điện thoại và máy tính bảng, với điều hướng bằng bàn phím và cuộn bên trong khi cần.
-
-## 1.4.0 — 28/11/2026
-
-- Tăng độ rõ của các khối nội dung, điều hướng và biểu mẫu trên màn hình hẹp.
-- Thêm bảy hồ sơ dự án có ngày hoặc giai đoạn vào hành trình Kiều Mạnh.
-- Gửi yêu cầu qua Resend với thư xác nhận và mã trao đổi.
+- Gửi yêu cầu liên hệ trực tiếp qua Resend, kèm thư xác nhận.
 
 ## 1.3.0 — 28/11/2026
 
