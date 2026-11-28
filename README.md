@@ -30,4 +30,4 @@ Astro xuất trang tĩnh vào `dist/`. `npm run preview` phục vụ bản đã 
 | Mốc phát triển website | `src/pages/vi/phien-ban.astro`, `CHANGELOG.md` |
 | Nguồn ảnh, triển khai, bàn giao | `docs/` |
 
-Trang nhận diện công khai nằm tại `/vi/nhan-dien-thuong-hieu/`. Xem `docs/DESIGN_SYSTEM.md` để cập nhật đồng bộ tài sản và timeline. Mẫu liên hệ soạn bản nháp trong trình duyệt và mở email từ thiết bị của khách hoặc cho phép sao chép để gửi qua kênh họ chọn.
+Trang nhận diện công khai nằm tại `/vi/nhan-dien-thuong-hieu/`. Xem `docs/DESIGN_SYSTEM.md` để cập nhật đồng bộ tài sản và timeline. Mẫu liên hệ gửi yêu cầu qua Pages Functions và Resend. Cấu hình các khóa ở Cloudflare Pages theo hướng dẫn triển khai.

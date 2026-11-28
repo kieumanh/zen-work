@@ -1,6 +1,6 @@
 const menuButton = document.querySelector<HTMLButtonElement>('#menu-toggle');
 const navigation = document.querySelector<HTMLElement>('#site-nav');
-const mobileNavigation = matchMedia('(max-width: 960px)');
+const mobileNavigation = matchMedia('(max-width: 1080px)');
 
 if (menuButton && navigation) {
   const closeMenu = (restoreFocus = false) => {

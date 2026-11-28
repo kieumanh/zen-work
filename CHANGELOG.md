@@ -1,5 +1,11 @@
 # Thay đổi Zenwork
 
+## 1.4.0 — 28/11/2026
+
+- Tăng độ rõ của các khối nội dung, điều hướng và biểu mẫu trên màn hình hẹp.
+- Thêm bảy hồ sơ dự án có ngày hoặc giai đoạn vào hành trình Kiều Mạnh.
+- Gửi yêu cầu qua Resend với thư xác nhận và mã trao đổi.
+
 ## 1.3.0 — 28/11/2026
 
 - Cẩm nang Living Zen 2.0.1 có bản đọc web với tám phần, 44 mục, mục lục và 20 hình gốc.

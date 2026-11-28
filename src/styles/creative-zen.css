@@ -112,7 +112,7 @@ body {
 .manager-photo figcaption { font-size: .82rem; color: var(--muted); }
 .article-aside { top: 7.1rem; }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   html { scroll-padding-top: 5.5rem; }
   .header-inner { flex-wrap: wrap; }
   .js .site-nav {
@@ -156,3 +156,79 @@ html[data-motion="paused"] .method-panels [role="tabpanel"] { animation: none; }
 .accordion details:hover, .accordion details[open] { border-color: #c49ac7; }
 .accordion details[open] > p { animation: panel-in 240ms var(--ease-out) both; }
 html[data-motion="paused"] .accordion details, html[data-motion="paused"] .accordion details[open] > p { animation: none; transition: none; }
+
+/* Reading hierarchy for the manifesto, capabilities, services and timelines. */
+.site-nav > a:not(.button) { font-size: .94rem; padding: .7rem .38rem; border-radius: .6rem; }
+.site-nav > a[aria-current]:not(.button) { background: #f2e8f4; }
+@media (min-width: 1081px) {
+  .site-nav { gap: clamp(.25rem, 1vw, .85rem); }
+}
+.manifesto { padding: clamp(1.15rem, 4.4vw, 3.7rem); background: linear-gradient(122deg, #2e1e3b, #51324d 72%, #633a32); }
+.manifesto .eyebrow { color: #ffe2aa; }
+.manifesto .flow-art { opacity: .15; }
+.manifesto blockquote { margin-inline: 0; max-width: 48rem; }
+.manifesto-lines { list-style: none; padding: 0; margin-block: .9rem 0; }
+.manifesto-lines li { display: grid; grid-template-columns: .48rem minmax(0, 1fr); align-items: baseline; gap: .75rem; border-bottom: 1px solid #ffecd128; padding-block: .58rem; font: 550 clamp(1rem, 1.65vw, 1.3rem)/1.58 var(--heading); }
+.manifesto-lines li::before { content: ""; height: .37rem; border-radius: 50%; background: #f4c479; }
+.manifesto blockquote .manifesto-end { display: block; max-width: none; border: 0; border-left: 3px solid #f4c479; border-radius: 0 .8rem .8rem 0; margin: 1.25rem 0 0; padding: .8rem 1rem; background: #251a2b55; color: #fff1cf; font: 500 clamp(1.06rem, 2.15vw, 1.48rem)/1.6 var(--display); }
+.capability-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; }
+.capability-grid > div { padding: clamp(1rem,2vw,1.5rem); border: 1px solid var(--border); border-radius: 1.2rem; background: var(--paper); }
+.capability-grid dt { display: flex; align-items: center; gap: .7rem; margin-bottom: .55rem; font: 700 1.13rem/1.35 var(--heading); }
+.capability-grid dd { margin: 0; color: var(--muted); }
+.capability-grid .pillar-icon { color: #67377a; background: #eee2f4; }
+.capability-grid > div:nth-child(even) .pillar-icon { color: #854b2b; background: #f9e9d3; }
+.service-item { gap: clamp(.85rem, 2.6vw, 2.1rem); border-color: #decbe1; }
+.service-title .pillar-icon { background: #eee2f4; color: #67377a; }
+.service-detail { min-width: 0; }
+.service-detail > div { padding: .75rem .85rem; border-radius: .8rem; background: #faf5fa; }
+.service-detail > div + div { border: 0; margin-top: .4rem; padding-top: .75rem; }
+.service-detail > div:nth-child(2) { background: #fcf1e4; }
+.service-detail dt, .method-facts dt { display: flex; align-items: center; gap: .45rem; }
+.service-detail dt svg, .method-facts dt svg { color: var(--plum); }
+.method-nav { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .5rem; }
+.method-nav a { display: flex; align-items: center; white-space: normal; min-height: 2.8rem; gap: .45rem; padding: .42rem .55rem; color: var(--plum); border-radius: .8rem; }
+.method-nav a span { display: grid; place-items: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%; background: #eee2f4; font-weight: 700; }
+.method-step:target .timeline-content { outline: 2px solid #a97db5; outline-offset: 3px; }
+.method-step .timeline-point { color: var(--plum); background: #f0e4f4; border-color: #d5bddc; }
+.method-facts { gap: .5rem; }
+.method-facts > div { padding: .7rem .85rem; background: #f7f1f8; border: 0; border-radius: .8rem; }
+.method-facts > div:nth-child(n+3) { background: #fcf2e7; }
+.manager-track { min-width: 0; }
+.manager-track > h3 { margin-block: 0 .75rem; }
+.journey-history { margin: 0 0 1.75rem; }
+.journey-history summary { padding: .75rem .9rem; border: 1px solid #deccde; border-radius: .85rem; color: var(--plum); background: var(--paper); font-weight: 700; }
+.journey-history ol { margin-block: .85rem 0; }
+.project-journey { display: grid; gap: .75rem; margin-bottom: 0; }
+.project-journey li { padding: .85rem .95rem; background: var(--paper); border: 1px solid #eadce7; border-radius: 1rem; }
+.project-journey li:last-child { padding-bottom: .85rem; }
+.project-journey li::before { top: 1.25rem; }
+.project-journey p { margin-bottom: .35rem; }
+.project-journey small { display: block; color: var(--muted); }
+.manager-journey .journey-date { color: #734263; font-size: .88rem; font-weight: 700; }
+.contact-layout { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
+.contact-form-wrap, .contact-form-wrap label, .contact-form-wrap :is(input, select, textarea) { min-inline-size: 0; }
+.contact-form-wrap :is(input,select,textarea) { box-sizing: border-box; max-inline-size: 100%; }
+.form-row { gap: .8rem; }
+@media (max-width: 61rem) {
+  .contact-layout, .manager-layout { grid-template-columns: minmax(0,1fr); }
+  .method-nav { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 47rem) {
+  .capability-grid, .contact-form-wrap .form-row { grid-template-columns: minmax(0,1fr); }
+  .method-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 47.01rem) and (max-width: 63rem) {
+  .capability-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+.contact-status { margin: .9rem 0 0; overflow-wrap: anywhere; }
+.contact-status:empty { display: none; }
+.contact-status[data-kind="success"], .contact-status[data-kind="error"] { padding: .72rem .85rem; border-radius: .75rem; background: #e7f2eb; color: #165a43; }
+.contact-status[data-kind="error"] { background: #fff0e5; color: #743823; }
+.contact-form-wrap button:disabled { opacity: .62; }
+@media (max-width: 1080px) and (pointer: coarse) {
+  .contact-layout, .manager-layout, .service-item { grid-template-columns: minmax(0,1fr); }
+  .method-nav { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 47rem) and (pointer: coarse) {
+  .method-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

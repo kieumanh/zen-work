@@ -12,22 +12,22 @@ import { method } from '../../data/method';
       <h2>Mỗi bước có đầu ra và cách kiểm chứng.</h2>
       <p>Đọc theo thứ tự hoặc chọn bước bạn đang thực hiện.</p>
     </div>
-    <nav class="anchor-nav" aria-label="Sáu bước của Zenwork">
-      {method.map((step, index) => <a href={'#' + step.key}>{index + 1}. {step.label}</a>)}
+    <nav class="anchor-nav method-nav" aria-label="Sáu bước của Zenwork">
+      {method.map((step, index) => <a href={'#' + step.key}><span>{index + 1}</span> {step.label}</a>)}
     </nav>
     <ol class="timeline method-timeline">
       {method.map((step, index) => (
-        <li id={step.key}>
+        <li id={step.key} class="method-step">
           <div class="timeline-point"><Icon name={step.icon} size={20}/></div>
           <article class="timeline-content">
             <p class="eyebrow">Bước {index + 1} · {step.english}</p>
             <h3>{step.label}</h3>
             <p class="method-question">{step.question}</p>
             <dl class="method-facts">
-              <div><dt>Đầu vào</dt><dd>{step.input}</dd></div>
-              <div><dt>Thực hiện</dt><dd>{step.action}</dd></div>
-              <div><dt>Đầu ra</dt><dd>{step.output}</dd></div>
-              <div><dt>Tiêu chí nghiệm thu</dt><dd>{step.acceptance}</dd></div>
+              <div><dt><Icon name="compass" size={17}/> Đầu vào</dt><dd>{step.input}</dd></div>
+              <div><dt><Icon name="waves" size={17}/> Thực hiện</dt><dd>{step.action}</dd></div>
+              <div><dt><Icon name="layers" size={17}/> Đầu ra</dt><dd>{step.output}</dd></div>
+              <div><dt><Icon name="check" size={17}/> Tiêu chí nghiệm thu</dt><dd>{step.acceptance}</dd></div>
             </dl>
           </article>
         </li>

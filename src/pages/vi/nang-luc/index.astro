@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import PillarCards from '../../../components/PillarCards.astro';
@@ -6,13 +7,13 @@ import ContactBand from '../../../components/ContactBand.astro';
 import { paths } from '../../../data/site';
 
 const capabilities = [
-  ['Strategy', 'Nghiên cứu, định vị, ưu tiên và lộ trình thực hiện.'],
-  ['Brand', 'Chuyển định vị thành hệ thống nhận diện, thông điệp và trải nghiệm.'],
-  ['Media', 'Tổ chức nội dung, lựa chọn kênh và thiết kế quy trình xuất bản.'],
-  ['Technology', 'Lựa chọn công cụ, tích hợp dữ liệu và xây dựng sản phẩm số phù hợp.'],
-  ['Intelligence', 'Thử nghiệm AI và tự động hóa có người kiểm tra đầu ra.'],
-  ['Labs', 'Đặt câu hỏi, thử trên phạm vi nhỏ và ghi lại điều quan sát được.'],
-];
+  ['Chiến lược', 'compass', 'Nghiên cứu, định vị, ưu tiên và lộ trình thực hiện.'],
+  ['Thương hiệu', 'spark', 'Chuyển định vị thành hệ thống nhận diện, thông điệp và trải nghiệm.'],
+  ['Truyền thông', 'message', 'Tổ chức nội dung, lựa chọn kênh và thiết kế quy trình xuất bản.'],
+  ['Công nghệ', 'network', 'Lựa chọn công cụ, tích hợp dữ liệu và xây dựng sản phẩm số phù hợp.'],
+  ['AI ứng dụng', 'layers', 'Thử nghiệm AI và tự động hóa có người kiểm tra đầu ra.'],
+  ['Thử nghiệm', 'check', 'Đặt câu hỏi, thử trên phạm vi nhỏ và ghi lại điều quan sát được.'],
+] as const;
 ---
 <Base title="Năng lực" description="Ba trụ cột Zenwork gồm hoạch định chiến lược, thiết kế giải pháp và ứng dụng công nghệ.">
   <PageHero title="Năng lực Zenwork" introduction="Chiến lược giúp chọn việc cần làm. Thiết kế biến lựa chọn thành cách làm. Công nghệ giúp triển khai và kiểm chứng." photo="horizon" pattern="orbit"/>
@@ -23,8 +24,10 @@ const capabilities = [
   <section class="page-section section-tint">
     <div class="container">
       <div class="section-heading"><h2>Các năng lực có thể kết hợp.</h2></div>
-      <dl class="value-grid">
-        {capabilities.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+      <dl class="capability-grid">
+        {capabilities.map(([name, icon, text]) => (
+          <div><dt><span class="pillar-icon"><Icon name={icon} size={22}/></span>{name}</dt><dd>{text}</dd></div>
+        ))}
       </dl>
       <div class="actions"><a class="text-link" href={paths.labs}>Tìm hiểu Labs</a><a class="text-link" href={paths.services}>Xem cách hợp tác</a></div>
     </div>
