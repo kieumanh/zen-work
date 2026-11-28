@@ -637,3 +637,32 @@ html[data-motion="paused"] .ambient { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Warm editorial surfaces keep the original Flow Arc mark and brand samples intact. */
+:root { --surface: #fffaf6; --action: #694188; --border: #e4d9e1; }
+body { background: radial-gradient(ellipse 65% 38rem at 90% 6rem, #ffdfb8 0, transparent 76%), radial-gradient(ellipse 55% 39rem at 4% 2rem, #ede0fb 0, transparent 80%), var(--surface); }
+.site-header { background: #fffaf8f5; border-color: #e7dce7; }
+.home-hero-copy h1 > span { color: #763e81; }
+.home-hero-copy h1 > span, .inner-hero-copy h1 { background: linear-gradient(110deg,#613b82 10%,#97436c 56%,#964c16); background-clip: text; color: transparent; }
+.home-hero .hero-landscape, .inner-hero-grid .scene { border-radius: 32% 4% 22% 5% / 28% 6% 24% 7%; box-shadow: .6rem .7rem 0 #f6cc97, 1.1rem 1.15rem 0 #e1cce9; }
+.home-hero .scene figcaption, .inner-hero .scene figcaption { margin-right: 12%; }
+.hero-landscape::after { background: linear-gradient(145deg, transparent 35%, #66357955 73%, #d986283d); }
+.section-tint { background: linear-gradient(125deg,#f1e9f9,#fff3e9 62%,#ffedc9); border-color: transparent; }
+.button { border-radius: 3rem; }
+.button--primary { background: linear-gradient(110deg,#624181,#913e65); }
+.button--primary:hover { background: #613671; }
+.pillar-card { border-radius: 2.4rem 1rem 2.4rem 1rem; box-shadow: 0 .6rem 1.6rem #5f30510b; }
+.contact-band, .manifesto { background: linear-gradient(118deg,#372444 0%,#633357 62%,#83411d); }
+.contact-band .flow-art { color: #ffce81; }
+.manager-section { background: linear-gradient(125deg,#f6edfa,#fff6e7); }
+.manager-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem,7vw,7rem); align-items: start; }
+.manager-intro img { inline-size: clamp(9rem,19vw,15rem); border-radius: 46% 46% 38% 20%; box-shadow: .55rem .5rem 0 #edc791; margin-bottom: 2rem; }
+.manager-intro p { max-width: 48ch; }
+.manager-journey { list-style: none; padding: 0 0 0 1.6rem; margin-left: .4rem; border-left: 2px solid #d7b8c5; }
+.manager-journey li { position: relative; padding-bottom: 1.6rem; }
+.manager-journey li:last-child { padding-bottom: 0; }
+.manager-journey li::before { content: ''; position: absolute; left: -2rem; top: .45rem; width: .66rem; height: .66rem; background: #c68330; border: 2px solid #78415f; border-radius: 50%; }
+.manager-journey span { color: #76414f; font-weight: 700; font-size: .85rem; }
+.manager-journey h4 { margin: .3rem 0; font-size: 1.15rem; }
+@media (max-width: 48rem) { .manager-layout { grid-template-columns: 1fr; } }
+@media (forced-colors: active) { .home-hero-copy h1 > span, .inner-hero-copy h1 { color: CanvasText; } }
