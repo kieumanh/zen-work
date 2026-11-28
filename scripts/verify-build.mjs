@@ -41,6 +41,9 @@ for (const [path, html] of documents) {
     assert(html.includes('meta name="description"'), 'Thiếu meta description tại ' + path);
     assert(html.includes('class="scene') && html.includes('class="flow-art'), 'Thiếu ảnh hoặc họa tiết tại ' + path);
   }
+  for (const [, attributes] of html.matchAll(/<script\b([^>]*)>/g)) {
+    assert(/\bsrc=/.test(attributes) || /\btype="application\/ld\+json"/.test(attributes), 'CSP sản xuất yêu cầu mã JavaScript ở tệp riêng tại ' + path);
+  }
   for (const [, attr, raw] of html.matchAll(/\b(href|src|srcset)="([^"]+)"/g)) {
     if (raw.startsWith('data:') || raw.startsWith('mailto:') || raw.startsWith('tel:')) continue;
     const value = attr === 'srcset' ? raw.split(/\s/)[0] : raw;
