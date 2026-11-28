@@ -1,5 +1,9 @@
 # Thay đổi Zenwork
 
+## 1.4.3 — 28/11/2026
+
+- Thay ba thẻ trên trang Năng lực bằng mô hình quỹ đạo tương tác. Ba hành tinh xoay quanh lõi Zenwork và có thể chọn để xem chi tiết.
+
 ## 1.4.2 — 28/11/2026
 
 - Làm rõ trang đang mở trong menu và cải thiện tuyên ngôn, thẻ giá trị, năng lực, dịch vụ, phương pháp cùng chân trang.

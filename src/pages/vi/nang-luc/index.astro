@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import PillarCards from '../../../components/PillarCards.astro';
+import PillarOrbit from '../../../components/PillarOrbit.astro';
 import ContactBand from '../../../components/ContactBand.astro';
 import Icon from '../../../components/Icon.astro';
 import { paths } from '../../../data/site';
@@ -17,9 +17,9 @@ const capabilities = [
 ---
 <Base title="Năng lực" description="Ba trụ cột Zenwork gồm hoạch định chiến lược, thiết kế giải pháp và ứng dụng công nghệ.">
   <PageHero title="Năng lực Zenwork" introduction="Chiến lược giúp chọn việc cần làm. Thiết kế biến lựa chọn thành cách làm. Công nghệ giúp triển khai và kiểm chứng." photo="horizon" pattern="orbit"/>
-  <section class="container page-section">
-    <div class="section-heading"><h2>Ba trụ cột.</h2><p>Mỗi trụ cột dẫn tới một đầu ra có thể dùng được trong công việc.</p></div>
-    <PillarCards/>
+  <section id="ba-tru-cot" class="container page-section">
+    <div class="section-heading"><h2>Ba trụ cột</h2><p>Chọn một hành tinh để khám phá cách Chiến lược, Thiết kế và Công nghệ cùng tạo giá trị.</p></div>
+    <PillarOrbit/>
   </section>
   <section class="page-section section-tint">
     <div class="container">
