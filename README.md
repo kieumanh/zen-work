@@ -1,6 +1,6 @@
 # Zenwork.io.vn
 
-Zenwork là studio hoạch định chiến lược, thiết kế giải pháp và triển khai công nghệ trong hệ sinh thái Hương Thiền Nature. Website tiếng Việt v1.0.0 dùng nhận diện Creative Zen và biểu tượng Flow Arc.
+Zenwork là studio hoạch định chiến lược, thiết kế giải pháp và triển khai công nghệ trong hệ sinh thái Hương Thiền Nature. Website tiếng Việt dùng nhận diện Creative Zen và biểu tượng Flow Arc.
 
 ## Chạy trong môi trường phát triển
 
@@ -22,7 +22,8 @@ Astro xuất trang tĩnh vào `dist/`. `npm run preview` phục vụ bản đã 
 | --- | --- |
 | Tên, thông điệp, liên hệ và điều hướng | `src/data/site.ts` |
 | Phương pháp và dịch vụ | `src/data/method.ts` |
-| Hồ sơ dự án, góc nhìn, Labs | `src/data/editorial.ts` |
+| Hồ sơ dự án | `src/data/projects.ts` |
+| Góc nhìn và Labs | `src/data/editorial.ts` |
 | Logo, màu, kiểu chữ, họa tiết | `src/data/brand.ts`, `src/styles/global.css`, `public/brand/` |
 | Mốc phát triển website | `src/pages/vi/phien-ban.astro`, `CHANGELOG.md` |
 | Nguồn ảnh, triển khai, bàn giao | `docs/` |

@@ -1,33 +1,3 @@
-export const projects = [
-  {
-    slug: 'huong-thien-nature', name: 'Hương Thiền Nature', field: 'Truyền thông & trải nghiệm số', photo: 'field', pattern: 'flow',
-    status: 'Website công khai', href: 'https://huongthiennature.com/vi/',
-    introduction: 'Một điểm đến để tìm hiểu lối sống tỉnh thức, thực hành và hoạt động của hệ sinh thái Hương Thiền Nature.',
-    context: 'Khi bài viết, các chương trình thực hành và thông tin dự án cùng phát triển, người mới cần một lối vào rõ ràng để tìm phần phù hợp với mình.',
-    solution: 'Sắp xếp nội dung theo nhu cầu khám phá, đọc và thực hành. Nội dung có thể được mở rộng theo từng nhóm chủ đề và theo dõi trên website của thương hiệu.',
-    role: 'Trong hệ sinh thái Hương Thiền Nature, Zenwork phụ trách định hướng truyền thông và công nghệ vận hành. Hồ sơ này giới thiệu trải nghiệm hiện có của kênh công khai.',
-    evidence: 'Có thể xem các mục nội dung, tản văn và thực hành trên website. Hồ sơ sẽ được bổ sung dữ liệu đo lường khi có kết quả công bố.',
-  },
-  {
-    slug: 'zen-studio', name: 'Zen Studio', field: 'Quy trình biên tập & xuất bản', photo: 'notebook', pattern: 'grid',
-    status: 'Cổng truy cập công khai', href: 'https://studio.huongthiennature.com/',
-    introduction: 'Không gian làm việc cho việc biên tập và xuất bản nội dung của Hương Thiền Nature.',
-    context: 'Một bài viết có thể qua nhiều lần sửa trước khi xuất bản. Người viết cần biết bản nào đang xử lý và bài nào đã sẵn sàng đưa lên website.',
-    solution: 'Đặt quy trình biên tập vào một công cụ riêng cho hệ sinh thái, với các bước chuẩn bị, xem trước và xuất bản.',
-    role: 'Zen Studio là một sản phẩm trong hệ sinh thái Hương Thiền Nature. Hồ sơ dùng quy trình biên tập làm ví dụ về cách đưa công nghệ vào một công việc cụ thể.',
-    evidence: 'Có thể kiểm tra cổng truy cập của sản phẩm. Dữ liệu làm việc và nội dung chưa xuất bản được quản lý trong khu vực của người dùng.',
-  },
-  {
-    slug: 'zenwork', name: 'Zenwork.io.vn', field: 'Nhận diện & website thương hiệu', photo: 'valley', pattern: 'layers',
-    status: 'Phiên bản 1.0.0', href: '/vi/nhan-dien-thuong-hieu/',
-    introduction: 'Bộ nhận diện Flow Arc và website giới thiệu phương pháp, dịch vụ cùng những ứng dụng đầu tiên của Zenwork.',
-    context: 'Zenwork cần giải thích bằng ngôn ngữ cụ thể vì sao một dự án nên bắt đầu bằng quan sát công việc và mục tiêu của con người.',
-    solution: 'Xây một website tĩnh với các trang năng lực, dịch vụ và phương pháp. Công bố hồ sơ nhận diện và lịch sử phiên bản ngay trên website để có thể đọc và cập nhật về sau.',
-    role: 'Zenwork là dự án thực hành nội bộ. Nhận diện, cấu trúc nội dung và lựa chọn kỹ thuật được thể hiện trong chính website này.',
-    evidence: 'Có thể đối chiếu logo, màu sắc, các chế độ chuyển động và mốc phát triển ngay trên trang nhận diện và số phiên bản.',
-  },
-] as const;
-
 export const articles = [
   {
     slug: 'dieu-dang-xay-trong-thoi-ai', title: 'Khi việc xây dựng trở nên dễ hơn, điều gì đáng xây?',

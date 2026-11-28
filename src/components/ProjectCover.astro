@@ -1,0 +1,30 @@
+---
+import FlowArt from './FlowArt.astro';
+
+interface Props {
+  cover: { key: string; alt: string; height: number };
+  pattern?: 'flow' | 'orbit' | 'grid' | 'layers';
+  eager?: boolean;
+}
+
+const { cover, pattern, eager = false } = Astro.props;
+---
+<figure class:list={['project-cover', 'project-cover--' + cover.key]}>
+  <img src={`/images/projects/${cover.key}-cover.webp`} alt={cover.alt}
+    width="1000" height={cover.height} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'}/>
+  {pattern && <FlowArt kind={pattern}/>}
+</figure>
+
+<style>
+  .project-cover {
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    border-radius: 1.35rem 1.35rem 1.35rem .45rem;
+    background: #f4eaf6;
+  }
+  .project-cover img { width: 100%; aspect-ratio: 1000 / 525; object-fit: contain; }
+  .project-cover--thien img { object-fit: cover; object-position: center 64%; }
+  .project-cover :global(.flow-art) { color: #fff5c9; opacity: .33; pointer-events: none; }
+  .project-cover:not(.project-cover--thien, .project-cover--huong) :global(.flow-art) { color: #a578ae; opacity: .26; }
+</style>

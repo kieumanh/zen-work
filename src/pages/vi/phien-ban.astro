@@ -6,7 +6,11 @@ import { site, paths } from '../../data/site';
 
 const releases = [
   {
-    version: 'v' + site.version, title: 'Sắc ấm và hành trình Kiều Mạnh', date: site.releaseDate, state: 'Phiên bản hiện tại', icon: 'waves',
+    version: 'v' + site.version, title: 'Hành trình xây dựng dự án', date: site.releaseDate, state: 'Phiên bản hiện tại', icon: 'layers',
+    notes: ['Thêm timeline năm dự án của Kiều Mạnh, kèm ảnh, mốc phát triển, hồ sơ nhận diện và website của từng dự án.'],
+  },
+  {
+    version: 'v1.1.0', title: 'Sắc ấm và hành trình Kiều Mạnh', date: '2026-11-28', state: 'Cập nhật giao diện', icon: 'waves',
     notes: ['Phối tím, cam và vàng kim trên các bề mặt giao diện.', 'Bổ sung chân dung và hành trình của người quản lý dự án.'],
   },
   {
@@ -28,7 +32,7 @@ const releases = [
   },
 ] as const;
 ---
-<Base title="Số phiên bản" description="Timeline các mốc phát triển của Zenwork.io.vn, từ bộ nhận diện Flow Arc và đặc tả đến website v1.0.0.">
+<Base title="Số phiên bản" description="Timeline các mốc phát triển của Zenwork.io.vn, từ bộ nhận diện Flow Arc và đặc tả đến các lần phát hành website.">
   <PageHero title="Số phiên bản" introduction="Các mốc hình thành nhận diện, thiết kế trải nghiệm và mở rộng nội dung của Zenwork.io.vn." photo="horizon" pattern="layers">
     <span class="state-tag">Website v{site.version}</span>
   </PageHero>

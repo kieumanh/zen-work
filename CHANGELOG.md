@@ -1,5 +1,13 @@
 # Thay đổi Zenwork
 
+## 1.2.0 — 28/11/2026
+
+- Timeline năm dự án của Kiều Mạnh với ảnh, tóm tắt, nhận diện và mốc xây dựng.
+
+## 1.1.0 — 28/11/2026
+
+- Phối lại giao diện với tím, cam và vàng kim. Thêm chân dung và hành trình Kiều Mạnh.
+
 ## 1.0.0 — 28/11/2026
 
 - Website tiếng Việt với Creative Zen, ba trụ cột và Zenwork Method.

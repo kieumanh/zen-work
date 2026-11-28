@@ -39,7 +39,8 @@ for (const [path, html] of documents) {
     assert.equal([...html.matchAll(/<h1(?:\s[^>]*)?>/g)].length, 1, 'Cần một H1 tại ' + path);
     assert(html.includes('rel="canonical" href="' + origin + path + '"'), 'Canonical sai tại ' + path);
     assert(html.includes('meta name="description"'), 'Thiếu meta description tại ' + path);
-    assert(html.includes('class="scene') && html.includes('class="flow-art'), 'Thiếu ảnh hoặc họa tiết tại ' + path);
+    const hasIllustration = html.includes('class="scene') || html.includes('class="project-cover');
+    assert(hasIllustration && html.includes('class="flow-art'), 'Thiếu ảnh hoặc họa tiết tại ' + path);
   }
   for (const [, attributes] of html.matchAll(/<script\b([^>]*)>/g)) {
     assert(/\bsrc=/.test(attributes) || /\btype="application\/ld\+json"/.test(attributes), 'CSP sản xuất yêu cầu mã JavaScript ở tệp riêng tại ' + path);

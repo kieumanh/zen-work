@@ -1,32 +1,98 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
+import ProjectCover from '../../../components/ProjectCover.astro';
+import Scene from '../../../components/Scene.astro';
 import ContactBand from '../../../components/ContactBand.astro';
-import { projects } from '../../../data/editorial';
+import { projects } from '../../../data/projects';
 import { paths } from '../../../data/site';
 
 export function getStaticPaths() {
   return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
+const profile = 'brand' in project ? project : undefined;
 ---
 <Base title={project.name} description={project.introduction}>
   <PageHero title={project.name} introduction={project.introduction} photo={project.photo} pattern={project.pattern} eyebrow={project.field} parent={{ title: 'Dự án', href: paths.projects }}>
     <p class="state-tag">{project.status}</p>
+    <Fragment slot="visual">
+      {profile ? <ProjectCover cover={profile.cover} pattern={project.pattern} eager/> : <Scene photo={project.photo} pattern={project.pattern} eager credit/>}
+    </Fragment>
   </PageHero>
   <section class="container page-section article-layout">
     <aside class="article-aside">
       <nav aria-label="Mục lục hồ sơ" class="anchor-nav anchor-nav--vertical">
-        <a href="#boi-canh">Bối cảnh</a><a href="#giai-phap">Giải pháp</a><a href="#vai-tro">Vai trò</a><a href="#bang-chung">Phần công khai</a>
+        {profile && <a href="#thoi-gian">Thời gian xây dựng</a>}
+        <a href="#boi-canh">Bối cảnh</a>
+        <a href="#giai-phap">Giải pháp</a>
+        <a href="#vai-tro">Vai trò</a>
+        {profile && <a href="#nhan-dien">Hồ sơ nhận diện</a>}
+        <a href="#bang-chung">Phần công khai</a>
       </nav>
     </aside>
     <div class="article-body rich-text">
+      {profile && (
+        <section id="thoi-gian">
+          <h2>Thời gian xây dựng</h2>
+          <p><strong><time datetime={profile.milestone.date}>{profile.milestone.label}</time></strong><br/>{profile.milestone.note}</p>
+          <p><a href={profile.milestone.source.href}>{profile.milestone.source.label} ↗</a></p>
+        </section>
+      )}
       <section id="boi-canh"><h2>Bối cảnh</h2><p>{project.context}</p></section>
       <section id="giai-phap"><h2>Giải pháp</h2><p>{project.solution}</p></section>
-      <section id="vai-tro"><h2>Vai trò trong hệ sinh thái</h2><p>{project.role}</p></section>
+      <section id="vai-tro"><h2>{profile ? 'Vai trò của Kiều Mạnh' : 'Vai trò trong hệ sinh thái'}</h2><p>{project.role}</p></section>
+      {profile && (
+        <section id="nhan-dien" class="project-brand">
+          <h2>Hồ sơ nhận diện thương hiệu</h2>
+          {profile.brand.reference ? <p>Trích từ cẩm nang nhận diện của dự án.</p> : <p>Tóm lược nhận diện đang dùng trên website và trong ảnh giới thiệu.</p>}
+          <div class="project-brand-top">
+            <div class="project-brand-logo">
+              <img src={'/images/projects/' + profile.brand.logo} width="100" height="100" alt={'Biểu trưng ' + profile.name} loading="lazy"/>
+            </div>
+            <div>
+              <h3>Biểu trưng và phong cách</h3>
+              <p>{profile.brand.concept}</p>
+            </div>
+          </div>
+          <h3>Màu sắc</h3>
+          <ul class="project-swatches">
+            {profile.brand.colors.map(([name, hex]) => (
+              <li>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill={hex} stroke="#6a5764" stroke-opacity=".4"/></svg>
+                <span>{name} <code>{hex}</code></span>
+              </li>
+            ))}
+          </ul>
+          <h3>Kiểu chữ</h3>
+          <p>{profile.brand.typography}</p>
+          {profile.brand.reference && <p><a href={profile.brand.reference.href}>{profile.brand.reference.label} ↗</a></p>}
+        </section>
+      )}
       <section id="bang-chung"><h2>Phần có thể xem công khai</h2><p>{project.evidence}</p></section>
-      <a class="button button--outline" href={project.href}>{project.slug === 'zenwork' ? 'Xem bộ nhận diện' : 'Mở ' + project.name}</a>
+      <div class="actions">
+        <a class="button button--primary" href={project.href}>{project.slug === 'zenwork' ? 'Xem bộ nhận diện' : 'Mở website dự án ↗'}</a>
+        {profile?.alternate && <a class="text-link" href={profile.alternate.href}>{profile.alternate.label} ↗</a>}
+        <a class="text-link" href={paths.projects + '#hanh-trinh-du-an'}>Về timeline dự án</a>
+      </div>
     </div>
   </section>
   <ContactBand/>
 </Base>
+
+<style>
+  .project-brand {
+    background: linear-gradient(130deg,#f7eef9,#fff8ed);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem 1.5rem 1.5rem .6rem;
+    padding: clamp(1rem, 3vw, 2.15rem);
+  }
+  .project-brand h3 { font-size: 1.13rem; }
+  .project-brand-top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-block: 1.2rem; }
+  .project-brand-top > div:last-child { flex: 1 1 14rem; }
+  .project-brand-logo { width: 7rem; aspect-ratio: 1; display: grid; place-items: center; border-radius: 1.1rem; background: #fff; border: 1px solid var(--border); }
+  .project-brand-logo img { width: 5rem; height: 5rem; object-fit: contain; }
+  .project-swatches { display: flex; flex-wrap: wrap; gap: .6rem 1rem; list-style: none; padding: 0; }
+  .project-swatches li { display: flex; align-items: center; gap: .45rem; margin-bottom: 0; }
+  .project-swatches code { color: var(--muted); font-size: .85em; }
+</style>

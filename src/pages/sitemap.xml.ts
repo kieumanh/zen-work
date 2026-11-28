@@ -1,5 +1,6 @@
 import { paths, pillars, site } from '../data/site';
-import { articles, projects } from '../data/editorial';
+import { articles } from '../data/editorial';
+import { projects } from '../data/projects';
 
 export function GET() {
   const entries = [
