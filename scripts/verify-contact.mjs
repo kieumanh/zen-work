@@ -6,7 +6,7 @@ const endpoint = origin + '/api/contact';
 const env = { TURNSTILE_SITE_KEY: 'site-test', TURNSTILE_SECRET_KEY: 'secret-test', SUPPORT_RESEND_API_KEY: 'resend-test' };
 const form = {
   name: 'Khách thử nghiệm', email: 'visitor@example.org', topic: 'Thiết kế giải pháp',
-  description: 'Cần tìm điểm nghẽn trong quy trình.', token: 'test-token', requestId: crypto.randomUUID(),
+  description: 'Cần <script>alert(1)</script> & tìm điểm nghẽn.', token: 'test-token', requestId: crypto.randomUUID(),
 };
 const post = (fields = form, source = origin) =>
   worker.fetch(new Request(endpoint, { method: 'POST', headers: { Origin: source, 'Content-Type': 'application/json' }, body: JSON.stringify(fields) }), env);
@@ -28,6 +28,11 @@ globalThis.fetch = async (url, request) => {
   assert.deepEqual(inquiry.to, ['support@zenwork.io.vn']);
   assert.equal(inquiry.reply_to, form.email);
   assert(inquiry.text.includes(form.description));
+  assert(inquiry.html.includes('&lt;script&gt;alert(1)&lt;/script&gt; &amp;'));
+  assert(!inquiry.html.includes('<script>'));
+  assert(inquiry.html.includes('Mã trao đổi'));
+  assert(receipt.html.includes('Cảm ơn bạn đã liên hệ'));
+  assert(!receipt.html.includes(form.description));
   assert.deepEqual(receipt.to, [form.email]);
   assert(!receipt.text.includes(form.description));
   sends.push(request.headers['Idempotency-Key']);
