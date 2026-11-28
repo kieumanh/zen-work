@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ContactBand from '../../../components/ContactBand.astro';
+import { projects } from '../../../data/editorial';
+import { paths } from '../../../data/site';
+
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<Base title={project.name} description={project.introduction}>
+  <PageHero title={project.name} introduction={project.introduction} photo={project.photo} pattern={project.pattern} eyebrow={project.field} parent={{ title: 'Dự án', href: paths.projects }}>
+    <p class="state-tag">{project.status}</p>
+  </PageHero>
+  <section class="container page-section article-layout">
+    <aside class="article-aside">
+      <nav aria-label="Mục lục hồ sơ" class="anchor-nav anchor-nav--vertical">
+        <a href="#boi-canh">Bối cảnh</a><a href="#giai-phap">Giải pháp</a><a href="#vai-tro">Vai trò</a><a href="#bang-chung">Phần công khai</a>
+      </nav>
+    </aside>
+    <div class="article-body rich-text">
+      <section id="boi-canh"><h2>Bối cảnh</h2><p>{project.context}</p></section>
+      <section id="giai-phap"><h2>Giải pháp</h2><p>{project.solution}</p></section>
+      <section id="vai-tro"><h2>Vai trò trong hệ sinh thái</h2><p>{project.role}</p></section>
+      <section id="bang-chung"><h2>Phần có thể xem công khai</h2><p>{project.evidence}</p></section>
+      <a class="button button--outline" href={project.href}>{project.slug === 'zenwork' ? 'Xem bộ nhận diện' : 'Mở ' + project.name}</a>
+    </div>
+  </section>
+  <ContactBand/>
+</Base>

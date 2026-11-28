@@ -1,0 +1,34 @@
+---
+import Scene from './Scene.astro';
+import { paths } from '../data/site';
+import type { PhotoKey } from '../data/media';
+
+interface Props {
+  title: string;
+  introduction: string;
+  photo: PhotoKey;
+  pattern?: 'flow' | 'orbit' | 'grid' | 'layers';
+  parent?: {title: string; href: string};
+  eyebrow?: string;
+}
+
+const { title, introduction, photo, pattern, parent, eyebrow } = Astro.props;
+---
+<section class="container inner-hero">
+  <nav class="breadcrumbs" aria-label="Đường dẫn">
+    <ol>
+      <li><a href={paths.home}>Trang chủ</a></li>
+      {parent && <li><a href={parent.href}>{parent.title}</a></li>}
+      <li aria-current="page">{title}</li>
+    </ol>
+  </nav>
+  <div class="inner-hero-grid">
+    <div class="inner-hero-copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      <p class="lead">{introduction}</p>
+      <slot/>
+    </div>
+    <Scene photo={photo} pattern={pattern} eager credit/>
+  </div>
+</section>

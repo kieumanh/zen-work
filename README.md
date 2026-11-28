@@ -1,2 +1,30 @@
-# zen-work
-Quản lý mã nguồn dự án zenwork.io.vn
+# Zenwork.io.vn
+
+Zenwork là studio hoạch định chiến lược, thiết kế giải pháp và triển khai công nghệ trong hệ sinh thái Hương Thiền Nature. Website tiếng Việt v1.0.0 dùng nhận diện Creative Zen và biểu tượng Flow Arc.
+
+## Chạy trong môi trường phát triển
+
+Dùng Node theo `.node-version` và cài từ lockfile.
+
+```sh
+npm ci
+npm run dev
+npm run check
+npm run build
+npm test
+```
+
+Astro xuất trang tĩnh vào `dist/`. `npm run preview` phục vụ bản đã build. Cloudflare Pages dùng thư mục gốc của repo, lệnh `npm run build`, đầu ra `dist` và nhánh production `main`.
+
+## Vị trí cập nhật
+
+| Nội dung | Nơi lưu |
+| --- | --- |
+| Tên, thông điệp, liên hệ và điều hướng | `src/data/site.ts` |
+| Phương pháp và dịch vụ | `src/data/method.ts` |
+| Hồ sơ dự án, góc nhìn, Labs | `src/data/editorial.ts` |
+| Logo, màu, kiểu chữ, họa tiết | `src/data/brand.ts`, `src/styles/global.css`, `public/brand/` |
+| Mốc phát triển website | `src/pages/vi/phien-ban.astro`, `CHANGELOG.md` |
+| Nguồn ảnh, triển khai, bàn giao | `docs/` |
+
+Trang nhận diện công khai nằm tại `/vi/nhan-dien-thuong-hieu/`. Xem `docs/DESIGN_SYSTEM.md` để cập nhật đồng bộ tài sản và timeline. Mẫu liên hệ soạn bản nháp trong trình duyệt và mở email từ thiết bị của khách hoặc cho phép sao chép để gửi qua kênh họ chọn.

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { experiments } from '../../data/editorial';
+import { paths } from '../../data/site';
+---
+<Base title="Labs" description="Các thử nghiệm của Zenwork về chuyển động thị giác, quy trình làm việc và cách dùng AI có nguồn đối chiếu.">
+  <PageHero title="Zenwork Labs" introduction="Một nơi để đặt câu hỏi, thử trên phạm vi nhỏ và ghi lại điều có thể quan sát trước khi đưa vào dự án." photo="fern" pattern="grid"/>
+  <section class="container page-section">
+    <div class="service-list">
+      {experiments.map(experiment => (
+        <article class="service-item">
+          <div class="service-title">
+            <span class="pillar-icon"><Icon name={experiment.icon}/></span>
+            <p class="eyebrow">{experiment.status}</p>
+            <h2>{experiment.title}</h2>
+          </div>
+          <dl class="service-detail">
+            <div><dt>Câu hỏi</dt><dd>{experiment.question}</dd></div>
+            <div><dt>Cách thử</dt><dd>{experiment.approach}</dd></div>
+            <div><dt>Điều quan sát</dt><dd>{experiment.evidence}</dd></div>
+          </dl>
+        </article>
+      ))}
+    </div>
+    <div class="actions"><a class="text-link" href={paths.brand + '#chuyen-dong'}>Xem cách Clear Flow chuyển động</a></div>
+  </section>
+</Base>

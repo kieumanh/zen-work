@@ -1,0 +1,22 @@
+---
+import Scene from './Scene.astro';
+import { projects } from '../data/editorial';
+import { paths } from '../data/site';
+
+interface Props { headingLevel?: 2 | 3; }
+const { headingLevel = 3 } = Astro.props;
+const CardHeading = headingLevel === 2 ? 'h2' : 'h3';
+---
+<div class="editorial-grid">
+  {projects.map(project => (
+    <article class="editorial-card">
+      <Scene photo={project.photo} pattern={project.pattern}/>
+      <div class="editorial-card-content">
+        <p class="eyebrow">{project.field}</p>
+        <CardHeading class="card-title"><a href={paths.projects + project.slug + '/'}>{project.name}</a></CardHeading>
+        <p>{project.introduction}</p>
+        <small class="state-tag">{project.status}</small>
+      </div>
+    </article>
+  ))}
+</div>

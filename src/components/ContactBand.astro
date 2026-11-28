@@ -1,0 +1,16 @@
+---
+import FlowArt from './FlowArt.astro';
+import { paths } from '../data/site';
+
+const { title = 'Mọi giải pháp tốt đều bắt đầu từ một cuộc trò chuyện đúng hướng.', text = 'Kể cho Zenwork về việc bạn muốn cải thiện và những gì đội ngũ đã thử.' } = Astro.props;
+---
+<section class="container contact-section">
+  <div class="contact-band">
+    <FlowArt kind="flow"/>
+    <div class="contact-band-body">
+      <h2>{title}</h2>
+      <p>{text}</p>
+      <a href={paths.contact} class="button button--light">Trao đổi dự án</a>
+    </div>
+  </div>
+</section>

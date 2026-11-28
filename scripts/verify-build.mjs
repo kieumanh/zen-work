@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+
+const dist = resolve('dist');
+const origin = 'https://zenwork.io.vn';
+const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
+const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
+assert.equal(new Set(listed).size, listed.length, 'Sitemap có đường dẫn trùng');
+assert(listed.includes('/vi/'), 'Sitemap cần có trang chủ');
+
+async function htmlFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = await Promise.all(entries.map(entry => {
+    const path = join(dir, entry.name);
+    return entry.isDirectory() ? htmlFiles(path) : entry.name.endsWith('.html') ? [path] : [];
+  }));
+  return files.flat();
+}
+
+const files = await htmlFiles(dist);
+const documents = new Map();
+for (const file of files) {
+  const path = '/' + file.slice(dist.length + 1).replace(/index\.html$/, '');
+  documents.set(path, await readFile(file, 'utf8'));
+}
+for (const path of listed) assert(documents.has(path), 'Sitemap trỏ đến trang chưa build: ' + path);
+assert(documents.has('/404.html'), 'Thiếu 404.html dùng cho Cloudflare Pages');
+assert.equal(listed.length, documents.size - 2, 'Sitemap cần chứa mọi trang nội dung');
+
+async function checkAsset(url, page) {
+  const info = await stat(join(dist, decodeURIComponent(url.pathname))).catch(() => null);
+  assert(info?.isFile() && info.size > 0, page + ' thiếu tài sản ' + url.pathname);
+}
+let references = 0;
+for (const [path, html] of documents) {
+  assert(/<html[^>]+lang="vi"/.test(html), 'Thiếu lang vi tại ' + path);
+  if (path.startsWith('/vi/')) {
+    assert.equal([...html.matchAll(/<h1(?:\s[^>]*)?>/g)].length, 1, 'Cần một H1 tại ' + path);
+    assert(html.includes('rel="canonical" href="' + origin + path + '"'), 'Canonical sai tại ' + path);
+    assert(html.includes('meta name="description"'), 'Thiếu meta description tại ' + path);
+    assert(html.includes('class="scene') && html.includes('class="flow-art'), 'Thiếu ảnh hoặc họa tiết tại ' + path);
+  }
+  for (const [, attr, raw] of html.matchAll(/\b(href|src|srcset)="([^"]+)"/g)) {
+    if (raw.startsWith('data:') || raw.startsWith('mailto:') || raw.startsWith('tel:')) continue;
+    const value = attr === 'srcset' ? raw.split(/\s/)[0] : raw;
+    const url = new URL(value, origin + path);
+    if (url.origin !== origin) continue;
+    if (attr === 'href' && documents.has(url.pathname)) {
+      if (url.hash) assert(documents.get(url.pathname).includes('id="' + decodeURIComponent(url.hash.slice(1)) + '"'), path + ' thiếu điểm đến ' + url.href);
+    } else {
+      await checkAsset(url, path);
+    }
+    references += 1;
+  }
+}
+for (const mandatory of ['_headers', '_redirects', 'robots.txt', 'favicon.ico']) {
+  await checkAsset(new URL('/' + mandatory, origin), '/');
+}
+console.log('Đã kiểm tra ' + files.length + ' tệp HTML, ' + listed.length + ' trang sitemap và ' + references + ' liên kết hoặc tài sản nội bộ.');

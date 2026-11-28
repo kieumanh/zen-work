@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import FlowArt from './FlowArt.astro';
+import { site, paths, navigation, footerResources } from '../data/site';
+---
+<footer class="site-footer">
+  <FlowArt kind="flow" class="footer-art"/>
+  <div class="container footer-content">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark footer-mark" href={paths.home} aria-label="Zenwork — Trang chủ"><img src="/brand/zenwork-horizontal-inverse.svg" width="151" height="48" alt="Zenwork" loading="lazy"/></a>
+        <p class="footer-line">{site.slogan}</p>
+        <p class="footer-description">Studio hoạch định chiến lược, thiết kế giải pháp và ứng dụng công nghệ trong hệ sinh thái Hương Thiền Nature.</p>
+        <a class="footer-parent" href={site.parent}>Hương Thiền Nature</a>
+      </div>
+      <nav aria-label="Khám phá Zenwork">
+        <h2>Khám phá</h2>
+        {navigation.map(item => <a href={item.href}>{item.title}</a>)}
+      </nav>
+      <nav aria-label="Tài nguyên Zenwork">
+        <h2>Tài nguyên</h2>
+        {footerResources.map(item => <a href={item.href}>{item.title}</a>)}
+      </nav>
+      <div class="footer-contact">
+        <h2>Liên hệ</h2>
+        <a href={'mailto:' + site.email}>{site.email}</a>
+        <a href={site.phoneLink}>{site.phone}</a>
+        <a href={site.zalo}>Nhắn qua Zalo</a>
+        <a href={paths.contact}>Gửi thông tin dự án</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p>© 2026 Zenwork <span aria-hidden="true">·</span> <a href={paths.versions}>v{site.version}</a></p>
+      <button type="button" class="quiet-button" id="motion-toggle" aria-pressed="false" aria-label="Chuyển động" hidden>
+        <Icon name="motion" size={18}/><span id="motion-label">Chuyển động</span>
+      </button>
+    </div>
+  </div>
+</footer>

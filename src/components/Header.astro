@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { navigation, paths } from '../data/site';
+
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href={paths.home} aria-label="Zenwork — Trang chủ">
+      <img src="/brand/zenwork-horizontal.svg" width="151" height="48" alt="Zenwork" decoding="async"/>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="show-menu"><Icon name="menu" size={22}/><span>Menu</span></span>
+      <span class="hide-menu"><Icon name="close" size={22}/><span>Đóng</span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+      {navigation.map(item => <a href={item.href} aria-current={path === item.href ? 'page' : path.startsWith(item.href) ? 'location' : undefined}>{item.title}</a>)}
+      <a class="button button--primary header-contact" href={paths.contact} aria-current={path === paths.contact ? 'page' : undefined}>Trao đổi dự án</a>
+    </nav>
+  </div>
+</header>

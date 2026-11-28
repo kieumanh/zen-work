@@ -1,0 +1,59 @@
+---
+interface Props {
+  kind?: 'flow' | 'orbit' | 'grid' | 'layers';
+  class?: string;
+}
+
+const { kind = 'flow', class: className } = Astro.props;
+const lines = Array.from({ length: 13 }, (_, i) => i);
+const grid = Array.from({ length: 28 }, (_, i) => [160 + (i % 7) * 51, 90 + Math.floor(i / 7) * 48]);
+---
+<svg class:list={['flow-art', 'flow-art--' + kind, className]} viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+  {kind === 'flow' && (
+    <>
+      <g stroke="currentColor" stroke-width="1" class="ambient flow-breath">
+        {lines.map(i => (
+          <path opacity={0.36 + i * 0.04} d={`M -42 ${265 + i * 9} C 111 ${330 - i * 3}, 195 ${118 + i * 4}, 336 ${170 + i * 8} S 524 ${308 + i * 5}, 685 ${71 + i * 15}`}/>
+        ))}
+      </g>
+      <path d="M -28 317 C 128 333 204 160 336 217 S 536 314 659 157" stroke="currentColor" stroke-width="2" stroke-dasharray="5 15" class="ambient flow-trace"/>
+      <circle class="ambient flow-spark" cx="466" cy="107" r="7" fill="#F6A700"/>
+    </>
+  )}
+  {kind === 'orbit' && (
+    <>
+      <g transform="translate(405 201)">
+        <g stroke="currentColor" stroke-width="1" opacity=".83">
+          <circle r="51"/><circle r="86"/><circle r="126"/><circle r="165"/><circle r="203"/>
+          <path d="M -225 0H225M0-225V225" stroke-dasharray="3 7" opacity=".7"/>
+        </g>
+        <g class="ambient orbit-spin">
+          <circle cx="-126" cy="0" r="6" fill="#F6A700"/>
+          <circle cx="39" cy="-76" r="4" fill="currentColor"/>
+          <circle cx="76" cy="146" r="3" fill="currentColor"/>
+        </g>
+        <circle r="9" fill="#F6A700" class="ambient flow-spark"/>
+      </g>
+    </>
+  )}
+  {kind === 'grid' && (
+    <>
+      <g class="ambient grid-breath" stroke="currentColor">
+        {grid.map(([x, y], index) => <circle cx={x} cy={y} r={index % 5 === 0 ? 6 : 2.5} opacity={index % 3 === 0 ? .9 : .5}/>)}
+        <path d="M160 234h102l51-96h102l51 48" stroke-width="1.4"/>
+        <path d="M211 90l51 96h102l51 48" stroke-dasharray="3 7"/>
+      </g>
+      <circle cx="415" cy="138" r="8" fill="#F6A700" class="ambient flow-spark"/>
+    </>
+  )}
+  {kind === 'layers' && (
+    <>
+      <g stroke="currentColor" stroke-width="1" class="ambient flow-breath">
+        {lines.map(i => (
+          <path opacity={0.4 + i * 0.04} d={`M -20 ${340 + i * 11} Q 144 ${176 - i * 6}, 269 ${216 + i * 3} T 510 ${155 + i * 12} Q 592 ${57 + i * 3}, 664 ${49 + i * 14}`}/>
+        ))}
+      </g>
+      <circle cx="472" cy="119" r="7" fill="#F6A700" class="ambient flow-spark"/>
+    </>
+  )}
+</svg>

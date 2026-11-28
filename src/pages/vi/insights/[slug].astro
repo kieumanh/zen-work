@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ArticleCards from '../../../components/ArticleCards.astro';
+import { articles } from '../../../data/editorial';
+import { paths } from '../../../data/site';
+
+export function getStaticPaths() {
+  return articles.map(article => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props;
+const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'long' }).format(new Date(article.date));
+---
+<Base title={article.title} description={article.description} socialType="article">
+  <PageHero title={article.title} introduction={article.description} photo={article.photo} pattern={article.pattern} eyebrow={article.category} parent={{ title: 'Góc nhìn', href: paths.insights }}>
+    <p class="article-meta"><time datetime={article.date}>{date}</time> · {article.minutes} phút đọc</p>
+  </PageHero>
+  <article class="container page-section article-layout">
+    <aside class="article-aside">
+      <nav class="anchor-nav anchor-nav--vertical" aria-label="Mục lục bài viết">
+        {article.parts.map(([title], index) => <a href={'#phan-' + (index + 1)}>{title}</a>)}
+        <a href="#thu-ngay">Thử trong công việc</a>
+      </nav>
+    </aside>
+    <div class="article-body rich-text">
+      {article.parts.map(([title, text], index) => <section id={'phan-' + (index + 1)}><h2>{title}</h2><p>{text}</p></section>)}
+      <section class="example-box" id="thu-ngay"><h2>Thử trong công việc.</h2><p>{article.exercise}</p></section>
+    </div>
+  </article>
+  <section class="page-section section-tint">
+    <div class="container">
+      <div class="section-heading"><h2>Đọc tiếp.</h2></div>
+      <ArticleCards exclude={article.slug}/>
+    </div>
+  </section>
+</Base>

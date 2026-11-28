@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import Scene from '../../components/Scene.astro';
+import Icon from '../../components/Icon.astro';
+import PillarCards from '../../components/PillarCards.astro';
+import MethodBoard from '../../components/MethodBoard.astro';
+import ProjectCards from '../../components/ProjectCards.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { site, paths } from '../../data/site';
+---
+<Base title={site.name} description="Zenwork giúp doanh nghiệp và hệ sinh thái Hương Thiền Nature hoạch định chiến lược, thiết kế giải pháp và triển khai công nghệ phù hợp.">
+  <section class="container home-hero">
+    <div class="home-hero-copy">
+      <p class="eyebrow brand-eyebrow"><span aria-hidden="true"></span>{site.designation}</p>
+      <h1>Tư duy sáng rõ.<br/><span>Giải pháp<br class="hero-line"/> có ý nghĩa.</span></h1>
+      <p class="lead">Zenwork cùng bạn hiểu điều cần giải quyết, thiết kế cách làm phù hợp và chọn công nghệ mà đội ngũ có thể làm chủ.</p>
+      <div class="actions">
+        <a class="button button--primary" href={paths.contact}>Trao đổi về dự án</a>
+        <a class="button button--outline" href={paths.method}>Khám phá phương pháp</a>
+      </div>
+    </div>
+    <Scene photo="valley" pattern="flow" eager credit class="hero-landscape"/>
+  </section>
+
+  <section class="container premise">
+    <p class="eyebrow">Creative Zen</p>
+    <h2>Bắt đầu từ điều thực sự cần giải quyết.</h2>
+    <p>Khi việc tạo ra một sản phẩm trở nên dễ hơn, lựa chọn điều đáng làm càng quan trọng. Chúng tôi bắt đầu bằng quan sát công việc thực tế, rồi thử cách đơn giản nhất có thể tạo ra thay đổi.</p>
+  </section>
+
+  <section class="page-section section-tint">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Năng lực</p>
+          <h2>Từ câu hỏi đúng<br/>đến cách làm cụ thể.</h2>
+        </div>
+        <a class="text-link" href={paths.capabilities}>Xem các năng lực</a>
+      </div>
+      <PillarCards/>
+    </div>
+  </section>
+
+  <section class="container page-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Zenwork Method</p>
+        <h2>Hiểu, thử nghiệm<br/>và tiếp tục học.</h2>
+      </div>
+      <p>Sáu bước có đầu ra rõ ràng. Mỗi vòng kết thúc bằng một quyết định dựa trên điều đội ngũ quan sát được.</p>
+    </div>
+    <MethodBoard/>
+  </section>
+
+  <section class="container page-section home-service">
+    <Scene photo="studio" pattern="grid"/>
+    <div class="split-copy">
+      <p class="eyebrow">Dịch vụ</p>
+      <h2>Thiết kế giải pháp.<br/>Cố vấn triển khai.</h2>
+      <p>Từ làm rõ bài toán đến nghiệm thu, Zenwork có thể thiết kế phương án, đồng hành cùng đội ngũ thực hiện và chuyển giao để bạn tự vận hành.</p>
+      <ul class="check-list">
+        <li><Icon name="check" size={21}/> Khảo sát, định hướng và nguyên mẫu.</li>
+        <li><Icon name="check" size={21}/> Cố vấn công nghệ, triển khai và đo hiệu quả.</li>
+        <li><Icon name="check" size={21}/> Bàn giao, đào tạo và cải tiến theo giai đoạn.</li>
+      </ul>
+      <a class="button button--outline" href={paths.services}>Xem dịch vụ</a>
+    </div>
+  </section>
+
+  <section class="page-section section-tint">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Hệ sinh thái</p>
+          <h2>Giải pháp trong thực tế.</h2>
+        </div>
+        <a class="text-link" href={paths.projects}>Xem hồ sơ dự án</a>
+      </div>
+      <ProjectCards/>
+      <p class="ecosystem-note">Zenwork phụ trách chiến lược truyền thông và công nghệ vận hành trong hệ sinh thái <a href={site.parent}>Hương Thiền Nature</a>.</p>
+    </div>
+  </section>
+
+  <section class="container page-section home-philosophy">
+    <Scene photo="stillness" pattern="orbit"/>
+    <div class="split-copy">
+      <p class="eyebrow">Triết lý Zenwork</p>
+      <h2>Tâm tĩnh lặng.<br/>Công nghệ có ý nghĩa.</h2>
+      <p>Sự tĩnh lắng cho mình thời gian nhìn kỹ, nghe đủ và chọn cách làm đem lại lợi ích cho người sử dụng. Tinh thần ấy đi từ một câu hỏi nhỏ đến từng quyết định triển khai.</p>
+      <a href={paths.about} class="text-link">Đọc triết lý Creative Zen</a>
+    </div>
+  </section>
+
+  <ContactBand/>
+</Base>

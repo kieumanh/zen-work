@@ -1,0 +1,64 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  socialType?: 'website' | 'article';
+}
+
+const { title, description, noindex = false, socialType = 'website' } = Astro.props;
+const pageTitle = title === site.name ? title + ' — ' + site.slogan : title + ' | ' + site.name;
+const canonical = new URL(Astro.url.pathname, site.origin).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.origin,
+  email: site.email,
+  telephone: '+84 388 000 680',
+  logo: new URL('/brand/zenwork-horizontal.svg', site.origin).href,
+  parentOrganization: { '@type': 'Organization', name: 'Hương Thiền Nature', url: site.parent },
+};
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#F7F8F4"/>
+    <meta name="description" content={description}/>
+    {noindex && <meta name="robots" content="noindex, follow"/>}
+    {!noindex && <link rel="canonical" href={canonical}/>}
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"/>
+    <link rel="icon" sizes="any" href="/favicon.ico"/>
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"/>
+    <link rel="stylesheet" href="/fonts/fonts.css"/>
+    <meta property="og:site_name" content={site.name}/>
+    <meta property="og:type" content={socialType}/>
+    <meta property="og:locale" content="vi_VN"/>
+    <meta property="og:title" content={pageTitle}/>
+    <meta property="og:description" content={description}/>
+    {!noindex && <meta property="og:url" content={canonical}/>}
+    <meta property="og:image" content={new URL('/brand/zenwork-og.jpg', site.origin).href}/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="Zenwork · Sáng trong tư duy. Tạo giá trị thực."/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <title>{pageTitle}</title>
+    {Astro.url.pathname === '/vi/' && <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline/>}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Đến nội dung chính</a>
+    <Header/>
+    <main id="main" tabindex="-1"><slot/></main>
+    <Footer/>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import FlowArt from './FlowArt.astro';
+import { method } from '../data/method';
+import { paths } from '../data/site';
+---
+<div class="method-board" data-method>
+  <div class="method-ambient"><FlowArt kind="orbit"/></div>
+  <div class="method-tabs" data-method-tabs aria-label="Các bước trong phương pháp Zenwork" hidden>
+    {method.map((step, index) => (
+      <button type="button" data-method-button={step.key} id={'select-' + step.key} aria-controls={'panel-' + step.key}>
+        <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
+        <span>{step.label}</span>
+      </button>
+    ))}
+  </div>
+  <div class="method-panels">
+    {method.map((step, index) => (
+      <section id={'panel-' + step.key} data-method-panel={step.key}>
+        <div class="method-panel-content">
+          <p class="eyebrow"><Icon name={step.icon} size={20}/> Bước {index + 1} · {step.english}</p>
+          <h3>{step.question}</h3>
+          <p>{step.action}</p>
+          <p><strong>Đầu ra</strong><br/>{step.output}</p>
+        </div>
+      </section>
+    ))}
+    <a class="text-link method-link" href={paths.method}>Xem phương pháp đầy đủ</a>
+  </div>
+</div>
