@@ -1,7 +1,7 @@
 export const site = {
   name: 'Zenwork',
   origin: 'https://zenwork.io.vn',
-  version: '1.3.3',
+  version: '1.4.2',
   releaseDate: '2026-11-28',
   designation: 'Strategic Innovation & Technology Studio',
   slogan: 'Sáng trong tư duy. Tạo giá trị thực.',

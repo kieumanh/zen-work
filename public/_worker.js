@@ -53,7 +53,7 @@ function contactFields(data) {
   return { name, email, description, topic, organization, scope, token, requestId };
 }
 
-async function challengePassed(token, secret, ip) {
+async function challengePassed(token, secret, ip, action = 'contact') {
   const body = new URLSearchParams({ secret, response: token });
   if (ip) body.set('remoteip', ip);
   const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -61,7 +61,7 @@ async function challengePassed(token, secret, ip) {
   });
   if (!response.ok) throw new Error('Validation unavailable');
   const result = await response.json();
-  return result.success === true && result.action === 'contact'
+  return result.success === true && result.action === action
     && result.hostname === new URL(origin).hostname;
 }
 
@@ -162,6 +162,7 @@ async function sendContact(fields, key) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/comments' || url.pathname === '/api/comments/moderate') return routeComments(request, env, url);
     if (url.pathname !== '/api/contact') return env.ASSETS.fetch(request);
     if (url.origin !== origin || !env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY || !env.SUPPORT_RESEND_API_KEY) {
       return respond({ error: 'unavailable' }, 503);
@@ -189,3 +190,128 @@ export default {
     }
   },
 };
+
+const commentPageSize = 20;
+const week = 7 * 24 * 60 * 60 * 1000;
+const articlePath = slug => '/vi/insights/' + slug + '/';
+const validArticle = slug => typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+){1,14}$/.test(slug) && slug.length <= 100;
+const commentColumns = 'id, name, body, created_at, approved_at, reply';
+
+function hex(bytes) {
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function moderatorHash(token) {
+  return hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token))));
+}
+
+async function sendModerationEmail(comment, token, key) {
+  const options = [['approve', 'Duyệt'], ['delete', 'Xóa'], ['reply', 'Phản hồi']];
+  const link = action => origin + articlePath(comment.article) + '#kiem-duyet=' + comment.id + '.' + token + '&viec=' + action;
+  const guidance = 'Mở liên kết để xem đúng bình luận rồi xác nhận thao tác trên website. Liên kết có hiệu lực 7 ngày.';
+  const buttons = options.map(([action, label]) =>
+    `<a href="${escapeHtml(link(action))}" style="display:inline-block;margin:4px;padding:9px 15px;border-radius:7px;background:${action === 'delete' ? '#77515a' : '#59346a'};color:#fff;text-decoration:none;font-weight:bold">${label}</a>`
+  ).join('');
+  const html = emailLayout('GÓC NHÌN', 'Bình luận mới đang chờ duyệt',
+    `<p>Bài viết: <a href="${origin + articlePath(comment.article)}">${escapeHtml(comment.article)}</a></p>
+    <p style="margin-bottom:4px"><strong>${escapeHtml(comment.name)}</strong></p>
+    <div style="background:#f7eff8;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(comment.body)}</div>
+    <p>${guidance}</p><p>${buttons}</p>`);
+  const text = ['Bình luận mới: ' + origin + articlePath(comment.article), comment.name, comment.body, guidance,
+    ...options.map(([action, label]) => label + ': ' + link(action))].join('\n\n');
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json',
+      'Idempotency-Key': 'zenwork-comment-' + comment.id },
+    body: JSON.stringify({ from: sender, to: [inbox], subject: 'Zenwork · Bình luận chờ duyệt', html, text }),
+    signal: AbortSignal.timeout(8500),
+  });
+  if (!response.ok || !(await response.json()).id) throw new Error('Moderation email unavailable');
+}
+
+async function postComment(data, request, env) {
+  const { article, token } = data ?? {};
+  const name = typeof data?.name === 'string' ? data.name.trim() : '';
+  const body = typeof data?.body === 'string' ? data.body.trim() : '';
+  if (!validArticle(article) || !name || name.length > 60 || /[\r\n]/.test(name) ||
+      body.length < 3 || body.length > 1600 || typeof token !== 'string' || !token || token.length > 2048) {
+    return respond({ error: 'invalid' }, 400);
+  }
+  if (!env.TURNSTILE_SECRET_KEY || !env.SUPPORT_RESEND_API_KEY) return respond({ error: 'unavailable' }, 503);
+  if (!await challengePassed(token, env.TURNSTILE_SECRET_KEY, request.headers.get('CF-Connecting-IP'), 'comment')) {
+    return respond({ error: 'challenge' }, 422);
+  }
+  const page = await env.ASSETS.fetch(new Request(origin + articlePath(article), { method: 'HEAD' }));
+  if (page.status !== 200) return respond({ error: 'invalid' }, 400);
+
+  const id = crypto.randomUUID();
+  const key = hex(crypto.getRandomValues(new Uint8Array(32)));
+  const now = Date.now();
+  const db = env.COMMENTS_DB;
+  await db.prepare(`INSERT INTO article_comments (id, article, name, body, created_at, moderator_hash, moderator_expires)
+    VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(id, article, name, body, now, await moderatorHash(key), now + week).run();
+  try {
+    await sendModerationEmail({ id, article, name, body }, key, env.SUPPORT_RESEND_API_KEY);
+  } catch (error) {
+    await db.prepare('DELETE FROM article_comments WHERE id = ? AND approved_at IS NULL').bind(id).run();
+    throw error;
+  }
+  return respond({ status: 'pending' }, 201);
+}
+
+async function moderateComment(data, db) {
+  const { id, token, article, action } = data ?? {};
+  if (typeof id !== 'string' || !/^[a-f0-9-]{36}$/.test(id) || typeof token !== 'string' ||
+    !/^[a-f0-9]{64}$/.test(token) || !validArticle(article)) return respond({ error: 'invalid' }, 400);
+  const scope = 'id = ? AND article = ? AND moderator_hash = ? AND moderator_expires > ?';
+  const now = Date.now();
+  const args = [id, article, await moderatorHash(token), now];
+  let result;
+  if (action === 'inspect') {
+    result = await db.prepare(`SELECT ${commentColumns} FROM article_comments WHERE ${scope}`).bind(...args).first();
+  } else if (action === 'approve') {
+    result = await db.prepare(`UPDATE article_comments SET approved_at = COALESCE(approved_at, ?)
+      WHERE ${scope} RETURNING id`).bind(now, ...args).first();
+  } else if (action === 'reply') {
+    const reply = typeof data.reply === 'string' ? data.reply.trim() : '';
+    if (reply.length < 2 || reply.length > 1600) return respond({ error: 'invalid' }, 400);
+    result = await db.prepare(`UPDATE article_comments SET reply = ?, approved_at = COALESCE(approved_at, ?)
+      WHERE ${scope} RETURNING id`).bind(reply, now, ...args).first();
+  } else if (action === 'delete') {
+    result = await db.prepare(`DELETE FROM article_comments WHERE ${scope} RETURNING id`).bind(...args).first();
+  } else {
+    return respond({ error: 'invalid' }, 400);
+  }
+  if (!result) return respond({ error: 'moderation_link' }, 404);
+  return respond(action === 'inspect' ? { comment: result } : { status: action });
+}
+
+async function routeComments(request, env, url) {
+  if (url.origin !== origin || !env.COMMENTS_DB) return respond({ error: 'unavailable' }, 503);
+  const moderation = url.pathname.endsWith('/moderate');
+  try {
+    if (request.method === 'GET' && !moderation) {
+      const article = url.searchParams.get('article');
+      const offset = Number(url.searchParams.get('offset') ?? '0');
+      if (!validArticle(article) || !Number.isInteger(offset) || offset < 0 || offset > 100_000) {
+        return respond({ error: 'invalid' }, 400);
+      }
+      const { results } = await env.COMMENTS_DB.prepare(`SELECT ${commentColumns} FROM article_comments
+        WHERE article = ? AND approved_at IS NOT NULL ORDER BY approved_at DESC, id DESC LIMIT ? OFFSET ?`)
+        .bind(article, commentPageSize + 1, offset).all();
+      return respond({
+        comments: results.slice(0, commentPageSize),
+        next: results.length > commentPageSize ? offset + commentPageSize : null,
+        siteKey: env.TURNSTILE_SITE_KEY ?? null,
+      });
+    }
+    if (request.method !== 'POST') return respond({ error: 'method' }, 405);
+    if (request.headers.get('Origin') !== origin) return respond({ error: 'origin' }, 403);
+    if (!request.headers.get('Content-Type')?.startsWith('application/json')) return respond({ error: 'invalid' }, 415);
+    const data = await readRequest(request).catch(() => null);
+    if (!data) return respond({ error: 'invalid' }, 400);
+    return moderation ? await moderateComment(data, env.COMMENTS_DB) : await postComment(data, request, env);
+  } catch {
+    return respond({ error: 'unavailable' }, 502);
+  }
+}

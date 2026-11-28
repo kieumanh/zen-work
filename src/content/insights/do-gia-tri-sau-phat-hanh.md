@@ -1,6 +1,7 @@
 ---
 title: "Đo giá trị của một dự án sau khi phát hành"
 description: "Chọn một kết quả cho người dùng, đọc số cùng tình huống thực tế và hẹn lúc quyết định giữ, sửa hoặc dừng."
+takeaway: "Hẹn trước ngày xem kết quả. Đọc một chỉ số chính cùng điều kiện đo và các tình huống thực tế, rồi quyết định giữ, sửa hoặc dừng."
 category: "Đo lường"
 date: "2026-11-28"
 order: 8
@@ -60,6 +61,14 @@ Nếu dấu hiệu tốt và phần việc phát sinh vừa sức, giữ thay đ
 Một báo cáo gọn có thể gồm điều đã đổi, khoảng thời gian quan sát, nguồn và quyết định. Thay vì viết “trải nghiệm tốt hơn”, mô tả tác vụ đã thử và cách biết người đọc tìm đúng. Khi kết quả đến từ nhóm nhỏ hoặc có yếu tố thời vụ, ghi điều đó cạnh dòng kết quả. Giữ ví dụ có liên quan rồi bỏ chi tiết cá nhân.
 
 Bản ghi cũng nên cho biết nhóm sẽ làm gì với điều đã học. Một số thay đổi như cách gọi tên một mục giúp trang hiện tại dễ dùng và gợi ý cách đặt nhãn ở nơi khác. Hãy thử lại ở bối cảnh thứ hai trước khi áp dụng rộng. Mỗi lần rà soát có thể biến thành một trang ngắn để người mới hiểu cách đội ra quyết định.
+
+## Khi chỉ số tốt lên nhưng công việc vẫn khó
+
+Giả sử thời gian xử lý trung bình giảm sau khi thay mẫu tiếp nhận. Trong một ca nhiều yêu cầu, người trực vẫn phải gọi lại vì mẫu bỏ sót trường hợp khách đến muộn. Nhìn vào trường hợp này giúp nhóm hiểu ai được hưởng lợi và ai vẫn chịu công việc bổ sung. Hãy so số lượt gọi lại theo loại yêu cầu, ghi cả lượng việc trong từng ca và chọn một ví dụ để mọi người cùng xem. Một số trung bình vừa khích lệ nhóm vừa có thể che khuất phần khó nằm ở một nhóm nhỏ.
+
+Bạn có thể dùng hai tín hiệu đối chiếu: thời gian hoàn thành và số trường hợp phải xử lý lại. Nếu chỉ đo thời gian, việc chuyển nhanh sang trạng thái hoàn tất có thể làm đẹp báo cáo trước khi người dùng thực sự nhận được kết quả. Nếu chỉ đếm lỗi, nhóm dễ kéo dài thời gian kiểm tra mà chưa biết lợi ích đạt ở đâu. Ghi rõ lúc nào một việc được tính là hoàn thành, ai ghi nhận và dữ liệu nào đang thiếu. Sau đó so với tình trạng ban đầu bằng cùng định nghĩa.
+
+Trong buổi nhìn lại, thống nhất điều cần giữ và một phần cần thử tiếp. Ví dụ giữ mẫu cho các yêu cầu thường gặp, thử bổ sung lối xử lý cho khách đến muộn và đo lại sau hai tuần. Khi có một người phụ trách cùng ngày xem lại, số liệu trở thành căn cứ ra quyết định cho vòng sau.
 
 ## Thử trong công việc
 

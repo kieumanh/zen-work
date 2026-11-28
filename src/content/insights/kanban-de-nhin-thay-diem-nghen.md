@@ -1,6 +1,7 @@
 ---
 title: "Dùng Kanban để nhìn thấy điểm nghẽn"
 description: "Tổ chức bảng công việc để thấy lúc nào nên giúp hoàn thành một việc đang dở và lúc nào mới nên nhận thêm."
+takeaway: "Cho công việc đang chờ hiện rõ trên bảng. Dùng giới hạn việc đang làm để quyết định nên giúp một thẻ đi tiếp hay bắt đầu việc mới."
 category: "Vận hành"
 date: "2026-11-28"
 order: 7
@@ -62,6 +63,14 @@ Khi nhóm làm trên nhiều thiết bị, hãy để dòng tóm tắt nằm đ�
 [Kanban Zen Studio](/vi/du-an/kanban-zen-studio/) kết nối bảng việc, các chế độ xem theo thời gian và ghi chú. Một nhóm có thể dùng bảng để thấy trạng thái, lịch để giữ cam kết ngày và ghi chú cho tài liệu chưa thành nhiệm vụ. Bắt đầu từ một chế độ xem dùng mỗi ngày. Thêm phần khác khi nhóm có câu hỏi cụ thể, ví dụ công việc nào chồng thời gian với đợt duyệt.
 
 Trong buổi trao đổi ngắn, mở bảng và đi từ việc gần xong trở lại. Hỏi điều gì cần để giao được, ai có thể giúp và việc nào phải chờ tới ngày khác. Kết thúc bằng lời hẹn ngắn trên những thẻ cần theo dõi. Người vắng buổi họp có thể đọc bảng và hiểu bước tiếp theo.
+
+## Một buổi họp đứng có thể đổi quyết định thế nào
+
+Giả sử trên bảng có sáu bài chờ duyệt và hai người đang chuẩn bị bài mới. Bắt đầu bằng thẻ nằm lâu nhất trong cột chờ. Hỏi nó đang đợi một câu trả lời hay đợi người có quyền duyệt. Nếu ba bài cùng thiếu một thông tin, có thể nhờ một người liên hệ nguồn một lần rồi cập nhật cả nhóm. Nếu chỉ có một người duyệt và họ vắng mặt, cả đội cần biết ai có thể nhận thay hoặc việc nào phải hẹn lại. Các lựa chọn ấy cụ thể hơn lời nhắc “cố gắng làm nhanh”.
+
+Sau buổi họp, giữ thông tin vừa đủ trên thẻ. Ví dụ ghi “Chờ xác nhận ngày tổ chức từ người phụ trách, xem lại chiều thứ Tư” thay vì gắn nhãn “kẹt” rồi để nguyên tuần. Người khác có thể giúp bằng cách kiểm tra cùng nguồn, tìm việc thay thế hoặc phân công người đón kết quả. Điều đó giảm công hỏi vòng quanh và giúp người mới hiểu lịch sử của một việc.
+
+Cuối tuần, xem thẻ đã lưu chuyển thế nào. Nếu cột duyệt vẫn là chỗ dồn nhiều việc, thử một thay đổi nhỏ như hẹn một khung duyệt cố định hoặc thống nhất điều kiện để bản thảo được gửi qua. Đo thời gian chờ ở cột đó cùng chất lượng đầu ra. Một bảng tốt giúp nhóm tìm được nơi can thiệp rồi nhìn ra can thiệp có tác dụng hay không.
 
 ## Thử trong công việc
 

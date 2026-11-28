@@ -1,6 +1,7 @@
 ---
 title: "Lắng nghe trước khi thiết kế giải pháp"
 description: "Một cách phỏng vấn và quan sát để biến yêu cầu chung thành điều đội ngũ có thể kiểm chứng."
+takeaway: "Bắt đầu bằng một tình huống vừa xảy ra. Tách việc đã thấy khỏi cách mình lý giải rồi mời người làm xác nhận trước khi thiết kế."
 category: "Thiết kế"
 date: "2026-11-28"
 order: 2
@@ -66,6 +67,14 @@ Bản nháp cũng nên để người phụ trách cập nhật thử. Họ ph�
 Một bản đồ hành trình nhỏ có thể ghi năm dòng là đủ. Dòng một là lúc người dùng muốn biết điều gì. Dòng hai là thông tin họ đang xem. Dòng ba là trở ngại. Dòng bốn là người có thể sửa trở ngại đó. Dòng năm là điều kiện để biết thay đổi có hiệu quả. Mỗi dòng cần một ví dụ người trong nhóm nhận ra được.
 
 Giữ cách ghi ấy khi dự án chuyển sang thiết kế giao diện. Nếu một nút xuất hiện vì người dùng cần gì ở bước hiện tại, viết điều đó ngay cạnh bản vẽ. Người duyệt có thể góp ý dựa vào bối cảnh thay vì chỉ chọn màu ưa thích. Khi một giả định đổi, nhóm biết phần nào của giao diện cần xem lại. Đầu ra của lắng nghe là một vấn đề đủ rõ để nhiều người cùng tham gia giải, kể cả người không dự buổi đầu tiên.
+
+## Khi hai người kể về cùng một sự cố theo hai cách
+
+Người tiếp nhận có thể nói hồ sơ đã đủ, trong khi người kiểm tra cho rằng thiếu thông tin. Nếu ghi ngay “hai bên phối hợp kém”, bạn có một nhận xét khó đem đi thử. Hãy chọn một hồ sơ cụ thể và hỏi từng người họ nhìn màn hình nào, thấy trạng thái nào và dựa vào đâu để chuyển hồ sơ. Có thể một bên dùng “đã nhận” để nói đã có tin nhắn, còn bên kia hiểu là đã đủ giấy tờ. Mỗi lời kể có lý trong phần việc của họ.
+
+Khi trả lại điều đã nghe, hãy dùng các giao điểm có thể cùng kiểm tra: “Ở bước này, hồ sơ được chuyển đi khi có tin nhắn đầu tiên. Người kiểm tra cần cả hai giấy tờ trước khi xử lý. Hai bên có thể phân biệt hai thời điểm ấy bằng cách nào?” Nếu cuộc họp có người quản lý, cho người trực tiếp thực hiện thời gian chỉnh bản mô tả trước hoặc góp ý riêng. Họ có thể biết những ngoại lệ chỉ xuất hiện vào giờ cao điểm.
+
+Đầu ra của buổi nghe có thể chỉ là một nét sửa trên sơ đồ và câu hỏi để quan sát ở lượt kế tiếp. Thử hai trạng thái, nhờ người trực chọn một trạng thái trên hồ sơ mẫu, rồi nhìn xem người nhận có hiểu bước tiếp theo hay không. Lần thử này cho biết vấn đề nằm ở tên gọi, ở nguồn thông tin hay ở việc phân công. Bạn có thêm cơ sở để chọn đúng phần cần thiết kế.
 
 ## Thử trong công việc
 

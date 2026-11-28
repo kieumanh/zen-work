@@ -1,18 +1,4 @@
-export {};
-
-type ContactWidget = {
-  render(element: HTMLElement, config: {
-    sitekey: string;
-    action: string;
-    appearance: 'interaction-only';
-    size: 'compact' | 'flexible';
-    language: string;
-    callback: (token: string) => void;
-    'expired-callback': () => void;
-    'error-callback': () => void;
-  }): string;
-  reset(id: string): void;
-};
+import { loadTurnstile } from './turnstile';
 
 const form = document.querySelector<HTMLFormElement>('#project-form');
 const status = document.querySelector<HTMLElement>('#contact-status');
@@ -35,15 +21,7 @@ if (form && status && challenge && submit && caption) {
     if (!config.ok) throw new Error('Contact unavailable');
     const { siteKey } = await config.json();
     if (typeof siteKey !== 'string' || !siteKey) throw new Error('Widget missing');
-    await new Promise<void>((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      script.onload = () => resolve();
-      script.onerror = () => reject(new Error('Widget unavailable'));
-      document.head.append(script);
-    });
-    const widget = (window as Window & { turnstile?: ContactWidget }).turnstile;
-    if (!widget) throw new Error('Widget unavailable');
+    const widget = await loadTurnstile();
     form.hidden = false;
     notice('Đang chuẩn bị xác minh lượt gửi.', 'verify');
     const id = widget.render(challenge, {

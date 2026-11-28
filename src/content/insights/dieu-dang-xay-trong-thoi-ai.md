@@ -1,6 +1,7 @@
 ---
 title: "Khi việc xây dựng trở nên dễ hơn, điều gì đáng xây?"
 description: "Từ một lời đề nghị làm phần mềm đến quyết định đầu tư có căn cứ, qua ví dụ về quy trình xác nhận đặt phòng."
+takeaway: "Thử thay đổi nhỏ nhất có thể giải quyết điểm nghẽn quan sát được. Quyết định đầu tư sau khi nhìn thấy lợi ích, chi phí duy trì và người chịu trách nhiệm."
 category: "Chiến lược"
 date: "2026-11-28"
 order: 1
@@ -66,6 +67,14 @@ Buổi quyết định cũng cần một lựa chọn dừng. Nếu vấn đề 
 Tài liệu dự án thường đầy tính năng đã làm. Người tiếp quản cần thêm chuyện xảy ra khi tính năng ấy chưa có. Một dòng mô tả quyết định nên ghi thời điểm, tình huống, người tham gia, phương án đã thử và điều gì khiến nhóm chọn hướng này. Nếu giá dịch vụ thay đổi hoặc đội ngũ đổi ca, bản ghi giúp phân biệt thứ nên giữ với điều có thể thử lại.
 
 Có thể giữ mọi thứ trong một trang được cập nhật vào cuối mỗi lần thử. Viết rõ nguồn của phản hồi và ai có quyền thay đổi quy trình. Những câu hỏi còn mở được đưa vào cuộc rà soát tiếp theo. Nhịp này giúp người ngoài cuộc lần theo công việc mà không cần gọi hẳn một cuộc họp chỉ để hỏi vì sao mình có thêm một cột trong bảng.
+
+## Khi cách làm thủ công đã đủ tốt
+
+Giả sử nhóm lễ tân đã thử mẫu bàn giao trong hai tuần. Số lượt hỏi lại giảm vì giờ nhận phòng, hình thức đặt cọc và yêu cầu đặc biệt đều nằm ở một chỗ. Sau khi đi qua ba ca khác nhau, cả người mới lẫn người cũ đều biết cập nhật ở đâu. Kết quả như vậy ủng hộ việc giữ mẫu thêm một tháng và định kỳ kiểm tra dữ liệu. Viết ứng dụng riêng lúc này sẽ mở thêm phần việc về quyền truy cập, sửa lỗi và đào tạo. Hãy ghi rõ dấu hiệu khiến nhóm xem lại lựa chọn, chẳng hạn lượng đặt phòng tăng đến mức mỗi ca phải chép lại thông tin nhiều lần.
+
+Cũng có tình huống mẫu chung làm rõ một giới hạn thực sự. Khi nhiều kênh thay đổi đặt phòng đồng thời, người trực vẫn có thể trông thấy hai phiên bản của cùng một lịch. Từ đó, bài toán đầu tư trở nên cụ thể: cần nhận thay đổi từ những kênh nào, ai xác nhận xung đột, và việc nào vẫn do lễ tân quyết định. Phạm vi tích hợp đầu tiên có thể chỉ bao gồm hai kênh mang lại nhiều lần cập nhật nhất. Sau khi thử, nhóm kiểm tra xem thông tin nào còn rơi khỏi quy trình.
+
+Việc chưa xây thêm cũng là một quyết định thiết kế. Hãy trao cho quyết định ấy một ngày xem lại, một người chịu trách nhiệm và điều kiện mở lại. Nhờ vậy, đội ngũ có thể ưu tiên công việc hôm nay mà vẫn có căn cứ để thay đổi khi tình huống đổi khác.
 
 ## Thử trong công việc
 

@@ -1,5 +1,9 @@
 ---
 import { journey } from '../../data/journey';
+import { portfolioProjects } from '../../data/projects';
+import Icon from '../../components/Icon.astro';
+
+const projectMilestones = [...portfolioProjects].sort((a, b) => a.milestone.date.localeCompare(b.milestone.date));
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import FlowArt from '../../components/FlowArt.astro';
@@ -27,9 +31,9 @@ import ValueExplorer from '../../components/ValueExplorer.astro';
       <FlowArt kind="flow"/>
       <div class="manifesto-content">
         <p class="eyebrow">Tuyên ngôn Zenwork</p>
-        <blockquote>
-          {manifesto.map(line => <p>{line}</p>)}
-          <p class="manifesto-end">Lấy tỉnh thức làm gốc.<br/>Lấy trí tuệ làm phương tiện.<br/>Lấy lợi ích con người làm đích đến.</p>
+        <blockquote class="manifesto-quote">
+          <ul>{manifesto.map(line => <li>{line}</li>)}</ul>
+          <p class="manifesto-end">Lấy <strong>tỉnh thức</strong> làm gốc.<br/>Lấy <strong>trí tuệ</strong> làm phương tiện.<br/>Lấy <strong>lợi ích con người</strong> làm đích đến.</p>
         </blockquote>
       </div>
     </div>
@@ -61,8 +65,29 @@ import ValueExplorer from '../../components/ValueExplorer.astro';
         <a class="text-link" href="https://kieumanh.github.io/Portfolio/#journey">Đọc hành trình gốc của Mạnh ↗</a>
         <p><a class="text-link" href={paths.projects}>Xem các dự án Mạnh đã xây dựng →</a></p>
       </header>
-      <div><h3>Những chặng đường đến Zenwork</h3>
-        <ol class="manager-journey">{journey.map(([year, title, detail]) => <li><span>{year}</span><h4>{title}</h4><p>{detail}</p></li>)}</ol>
+      <div class="manager-timeline">
+        <h3>Những chặng đường đến Zenwork</h3>
+        <p>Từ truyền thông và cộng đồng thực hành đến những sản phẩm số giải quyết việc cụ thể.</p>
+        <ol class="manager-journey">
+          {journey.slice(0, -1).map(([year, title, detail]) => <li><div class="journey-card"><span>{year}</span><h4>{title}</h4><p>{detail}</p></div></li>)}
+          {projectMilestones.map(project => (
+            <li class="journey-project">
+              <div class="journey-card">
+                <time datetime={project.milestone.date}>{project.milestone.label}</time>
+                <h4><a href={paths.projects + project.slug + '/'}>{project.name}<Icon name="arrow" size={17}/></a></h4>
+                <p>{project.introduction}</p>
+                <small>{project.milestone.note}</small>
+              </div>
+            </li>
+          ))}
+          <li class="journey-project">
+            <div class="journey-card">
+              <time datetime="2026-11">Tháng 11/2026</time>
+              <h4><a href={paths.projects + 'zenwork/'}>{journey.at(-1)?.[1]}<Icon name="arrow" size={17}/></a></h4>
+              <p>{journey.at(-1)?.[2]}</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>

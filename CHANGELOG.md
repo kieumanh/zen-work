@@ -1,5 +1,12 @@
 # Thay đổi Zenwork
 
+## 1.4.2 — 28/11/2026
+
+- Làm rõ trang đang mở trong menu và cải thiện tuyên ngôn, thẻ giá trị, năng lực, dịch vụ, phương pháp cùng chân trang.
+- Đưa năm hồ sơ dự án vào timeline Kiều Mạnh, dùng mốc có nguồn trong từng hồ sơ.
+- Biên tập tám bài Góc nhìn, bổ sung hồ sơ tác giả và họa tiết chuyển động trong minh họa.
+- Bình luận hiển thị sau khi duyệt. Quản trị viên mở đúng bình luận từ thư Resend để duyệt, xóa hoặc phản hồi.
+
 ## 1.3.3 — 28/11/2026
 
 - Làm mới thư liên hệ và tinh gọn trang liên hệ.

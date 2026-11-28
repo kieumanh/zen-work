@@ -1,6 +1,7 @@
 ---
 title: "Tổ chức nội dung khi một hệ sinh thái lớn dần"
 description: "Dùng việc người đọc muốn làm, nội dung chuẩn và người phụ trách để kết nối câu chuyện, khóa học và tài nguyên."
+takeaway: "Xây lối vào từ việc người đọc muốn làm. Với thông tin thay đổi như lịch, điều kiện tham gia và bộ nhận diện, chọn một nguồn chuẩn và một người cập nhật."
 category: "Thương hiệu"
 date: "2026-11-28"
 order: 6
@@ -58,6 +59,14 @@ Mỗi trang chính nên có một người có quyền sửa và một nhịp r�
 Cho người mới đường dẫn trang chủ và một yêu cầu cụ thể, ví dụ tìm buổi dành cho người chưa từng tập hoặc tìm cách ghé vườn. Hỏi họ sẽ vào đâu và xem họ làm. Ghi điểm dừng, từ gây nghi ngờ và thông tin họ nêu ra để xác nhận đã tìm đúng. Sau đó đưa cùng tác vụ cho người thường xuyên dùng website để thấy sự khác biệt hai nhóm.
 
 Hẹn rà nội dung sau khi đổi nhãn hoặc cấu trúc. Kiểm tra lượt hỏi lại và một số đường dẫn từ bài cũ, xem người đọc có về đúng nơi và còn tìm được nội dung họ từng lưu hay không. Tổ chức nội dung thành công khi mỗi phần giúp người đọc hiểu vị trí của mình trong hệ sinh thái và biết một việc tiếp theo vừa với nhu cầu.
+
+## Từ một bài lưu cũ đến việc người đọc cần hôm nay
+
+Hãy tưởng tượng một người từng lưu bài viết giới thiệu một khóa thực hành. Nửa năm sau họ mở lại và quyết định đăng ký. Nếu bài vẫn giữ giờ, địa điểm và biểu mẫu cũ, người đọc có thể tới sai nơi. Hãy tách phần trải nghiệm cá nhân của bài khỏi phần thông tin cần cập nhật. Giữ câu chuyện cùng thời điểm bài ra đời, đặt một liên kết dễ thấy sang lịch hiện hành và dùng vài chữ mô tả người đọc sẽ tìm được gì ở đó.
+
+Việc dọn đường cũng cần đi từ phía người biên tập. Với mỗi nhóm nội dung, ghi các câu hỏi mà trang trả lời, tần suất cập nhật và người chịu trách nhiệm. Khi một trang phải gộp hoặc đổi tên, lập danh sách bài đang dẫn tới nó. Nếu đường dẫn từng được chia sẻ, chuyển khách từ đó đến nội dung tương ứng. Nếu chương trình đã kết thúc, có thể giữ trang tổng kết cùng đường dẫn đến lựa chọn hiện hành. Như vậy người đọc cũ vẫn tìm thấy điều mình đã lưu và hiểu trạng thái hiện tại.
+
+Đối với thư viện dài, thử làm một đường đọc ngắn gồm ba bài cho một mục tiêu cụ thể. Mời vài người kể lại họ đã hiểu gì và muốn thử việc gì sau đó. Những chỗ người đọc dừng lại là dữ liệu để đổi thứ tự, bổ sung dẫn giải hoặc viết một bài nối còn thiếu.
 
 ## Thử trong công việc
 

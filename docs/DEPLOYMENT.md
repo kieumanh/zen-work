@@ -10,3 +10,9 @@
 - Kênh liên hệ hiện hành lấy từ src/data/site.ts. Biểu mẫu gọi /api/contact trên Pages Functions. Khi triển khai tải kèm _worker.js và _routes.json. Production cần SUPPORT_RESEND_API_KEY và TURNSTILE_SECRET_KEY dạng secret cùng TURNSTILE_SITE_KEY. Resend gửi nội dung đến Zenwork và thư xác nhận đến khách.
 
 Tài liệu Cloudflare: https://developers.cloudflare.com/pages/get-started/direct-upload/
+
+## Bình luận Góc nhìn
+
+- Chạy `migrations/0001-comments.sql` trên database D1 dành riêng cho bình luận, rồi gắn binding `COMMENTS_DB` trong môi trường production trước khi tạo deployment. Giữ nguyên các biến Resend và Turnstile của trang Liên hệ.
+- Bình luận mới gửi thư kiểm duyệt đến support@zenwork.io.vn. Ba liên kết mở đúng bình luận và thao tác. Liên kết có hiệu lực bảy ngày, chỉ cấp quyền với bình luận được chỉ định và được bỏ khỏi URL sau khi mở trang. Không chuyển tiếp thư có liên kết kiểm duyệt.
+- Nội dung chỉ xuất hiện công khai sau khi duyệt hoặc khi quản trị viên chủ động đăng phản hồi. Bình luận đã xóa sẽ mất cùng phản hồi. Bản sao trong thư kiểm duyệt được quản lý tại hộp thư.

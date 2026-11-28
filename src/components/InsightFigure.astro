@@ -1,7 +1,9 @@
 ---
 import Icon from './Icon.astro';
+import FlowArt from './FlowArt.astro';
 
 interface Props {
+  pattern: 'flow' | 'orbit' | 'grid' | 'layers';
   figure: {
     title: string;
     format: 'sequence' | 'criteria';
@@ -9,11 +11,12 @@ interface Props {
   };
 }
 
-const { figure } = Astro.props;
+const { figure, pattern } = Astro.props;
 const icons = ['compass', 'layers', 'check', 'spark'] as const;
 const List = figure.format === 'sequence' ? 'ol' : 'ul';
 ---
 <figure class:list={['insight-figure', 'insight-figure--' + figure.format]}>
+  <FlowArt kind={pattern}/>
   <figcaption>{figure.title}</figcaption>
   <List>
     {figure.items.map((item, index) => (
@@ -30,6 +33,9 @@ const List = figure.format === 'sequence' ? 'ol' : 'ul';
 
 <style>
   .insight-figure {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     padding: clamp(.95rem, 2.6vw, 1.65rem);
     margin: 0 0 2rem;
     border: 1px solid #e2cde2;
@@ -37,6 +43,7 @@ const List = figure.format === 'sequence' ? 'ol' : 'ul';
     background: linear-gradient(142deg, #f2e7f6, #fff6e8 95%);
     color: #462b4d;
   }
+  .insight-figure :global(.flow-art) { z-index: -1; opacity: .23; color: #793e80; }
   .insight-figure figcaption { font: 700 clamp(1.04rem, 3vw, 1.25rem)/1.4 var(--heading); margin-bottom: .9rem; }
   .insight-figure :is(ol, ul) {
     list-style: none;
@@ -67,6 +74,11 @@ const List = figure.format === 'sequence' ? 'ol' : 'ul';
     left: 1.85rem;
     height: .66rem;
     border-inline-start: 2px solid #b77c9c;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .figure-icon { transition: transform var(--soft); }
+    .insight-figure li:hover .figure-icon { transform: rotate(-9deg) scale(1.07); }
+    :global(html[data-motion="paused"]) .insight-figure li:hover .figure-icon { transform: none; transition: none; }
   }
   @media (max-width: 52rem) { .insight-figure--criteria ul { grid-template-columns: 1fr; } }
 </style>

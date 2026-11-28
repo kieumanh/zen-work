@@ -9,9 +9,11 @@ const insights = defineCollection({
     title: z.string(),
     description: z.string(),
     category: z.string(),
+    takeaway: z.string(),
     date: z.iso.date(),
     order: z.number().int().positive(),
-    photo: z.string().refine((key): key is keyof typeof photos => Object.hasOwn(photos, key)),
+    photo: z.string().refine((key): key is keyof typeof photos => Object.hasOwn(photos, key))
+      .refine(key => 'source' in photos[key], 'Ảnh bài viết cần có nguồn Pixabay'),
     pattern: z.enum(['flow', 'orbit', 'grid', 'layers']),
     figure: z.object({
       title: z.string(),

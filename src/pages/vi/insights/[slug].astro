@@ -4,6 +4,8 @@ import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import ArticleCards from '../../../components/ArticleCards.astro';
 import InsightFigure from '../../../components/InsightFigure.astro';
+import ArticleComments from '../../../components/ArticleComments.astro';
+import { insightAuthor } from '../../../data/author';
 import { getInsights, readingMinutes } from '../../../data/insights';
 import { paths } from '../../../data/site';
 
@@ -18,19 +20,37 @@ const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', da
 ---
 <Base title={article.title} description={article.description} socialType="article">
   <PageHero title={article.title} introduction={article.description} photo={article.photo} pattern={article.pattern} eyebrow={article.category} parent={{ title: 'Góc nhìn', href: paths.insights }}>
-    <p class="article-meta"><time datetime={article.date}>{date}</time> · {readingMinutes(entry)} phút đọc</p>
+    <p class="article-meta"><a href="#tac-gia" rel="author">{insightAuthor.name}</a> <span aria-hidden="true">·</span> <time datetime={article.date}>{date}</time> <span aria-hidden="true">·</span> {readingMinutes(entry)} phút đọc</p>
   </PageHero>
   <article class="container page-section article-layout reading-layout">
     <aside class="article-aside">
       <nav class="anchor-nav anchor-nav--vertical reading-index" aria-label="Mục lục bài viết">
         <b>Trong bài viết</b>
         {headings.filter(heading => heading.depth === 2).map(heading => <a href={'#' + heading.slug}>{heading.text}</a>)}
+        <a href="#binh-luan">Bình luận</a>
       </nav>
     </aside>
     <div class="article-body rich-text reading-body">
-      <InsightFigure figure={article.figure}/>
+      <div class="reading-takeaway">
+        <b>Điểm chính</b>
+        <p>{article.takeaway}</p>
+      </div>
+      <InsightFigure figure={article.figure} pattern={article.pattern}/>
       <Content/>
-      <a class="text-link" href={paths.insights}>Về Góc nhìn Zenwork</a>
+      <section id="tac-gia" class="article-author" aria-labelledby="author-name">
+        <img src={insightAuthor.photo} width="295" height="293" alt={insightAuthor.fullName} loading="lazy" decoding="async"/>
+        <div>
+          <p class="eyebrow">Tác giả</p>
+          <h2 id="author-name">{insightAuthor.name}</h2>
+          <p class="author-role">{insightAuthor.role}</p>
+          <p>{insightAuthor.bio}</p>
+          <div class="actions">
+            <a class="text-link" href={paths.about + '#kieu-manh'}>Hành trình của Kiều Mạnh</a>
+            <a class="text-link" rel="author" href={insightAuthor.portfolio}>Portfolio</a>
+          </div>
+        </div>
+      </section>
+      <ArticleComments article={entry.id}/>
     </div>
   </article>
   <section class="page-section section-tint">
@@ -45,7 +65,21 @@ const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', da
   .reading-layout { grid-template-columns: minmax(13rem, .33fr) minmax(0, 1fr); }
   .reading-index { padding: 1.05rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--paper); }
   .reading-index b { display: block; padding-bottom: .44rem; color: var(--plum-deep); }
+  .reading-index { max-height: calc(100dvh - 9rem); overflow-y: auto; }
   .reading-index a { white-space: normal; }
+  .article-meta a { color: var(--plum); font-weight: 700; }
+  .reading-takeaway { padding: clamp(1rem, 3vw, 1.55rem); margin-bottom: 1.25rem; border-inline-start: 4px solid #966299; border-radius: 0 1rem 1rem 0; background: #f5e9f4; color: #492b54; }
+  .reading-takeaway p { margin: .35rem 0 0; line-height: 1.65; }
+  .article-author { margin-top: 2.75rem; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: clamp(.95rem, 3vw, 1.55rem); border: 1px solid #e3d5e6; border-radius: 1.35rem; padding: clamp(1rem, 3vw, 1.6rem); background: #fffbf7; }
+  .article-author img { width: clamp(3.55rem, 10vw, 5.6rem); height: auto; border-radius: 1.25rem; }
+  .article-author h2 { margin: 0; }
+  .article-author .eyebrow { margin: 0 0 .3rem; }
+  .author-role { color: #674472; font-weight: 650; margin: .35rem 0 .65rem; }
+  .article-author .actions { font-size: .92rem; }
+  @media (max-width: 32rem) {
+    .article-author { grid-template-columns: 1fr; }
+    .reading-layout .reading-index { display: grid; max-height: none; overflow: visible; }
+  }
   .reading-body { max-width: min(100%, 47rem); min-width: 0; }
   .reading-body :global(p), .reading-body :global(li) { max-width: 71ch; }
   .reading-body :global(> h2) { margin-top: clamp(2rem, 5vw, 3.65rem); color: var(--plum-deep); line-height: 1.25; }

@@ -1,6 +1,7 @@
 ---
 title: "Chọn công nghệ đội ngũ có thể làm chủ"
 description: "Dùng tác vụ thật, chi phí vận hành và thử nghiệm xuất dữ liệu để chọn công cụ vừa với đội ngũ."
+takeaway: "Đưa các công cụ vào cùng một tác vụ. Quan sát cả lần đầu sử dụng, cách xử lý ngoại lệ và khả năng mang dữ liệu sang hệ thống khác."
 category: "Công nghệ"
 date: "2026-11-28"
 order: 3
@@ -68,6 +69,14 @@ Nếu một công cụ quảng bá khả năng soạn nội dung bằng AI, yêu
 Một bảng quyết định nhỏ có thể gồm bốn dòng là làm được việc, vận hành vừa sức, xuất được dữ liệu và bàn giao được. Mỗi dòng ghi người kiểm tra, tác vụ, kết quả và điều còn hỏi. Đánh dấu những điều bắt buộc trước khi tính điểm cho sở thích. Tên công cụ chỉ cần xuất hiện ở phần đối chiếu phương án.
 
 Sau khi chọn, đặt một buổi làm việc với người sẽ nhận quyền. Cho họ thực hiện việc đã dùng để so sánh và một lần sửa sai. Cuối buổi, họ nên biết gọi ai khi vấn đề vượt quyền của mình, tìm tài liệu ở đâu và thông báo thế nào nếu một bước quan trọng ngừng hoạt động. Nếu họ vẫn phải hỏi người xây ở mỗi bước, nhóm đã có yêu cầu vận hành cụ thể để xử lý trước khi mở rộng.
+
+## Thử điều gì khi hai công cụ cùng đạt yêu cầu
+
+Giả sử hai lựa chọn đều xử lý được hồ sơ thường gặp. Một công cụ cho phép cấu hình nhiều hơn, công cụ kia để người mới hoàn thành việc nhanh hơn. Mời người sẽ tiếp quản tự chỉnh một trường bắt buộc và chuyển một hồ sơ sai về trạng thái trước đó. Yêu cầu họ dùng quyền mà mình thực sự sẽ có, trong một không gian thử với dữ liệu giả. Nếu thao tác nhỏ chỉ làm được bằng tài khoản của nhà cung cấp, hãy đưa thời gian chờ hỗ trợ vào so sánh.
+
+Tiếp theo, viết một kịch bản chi phí khi nhu cầu tăng. Ví dụ một đội ba người đang quản lý hai biểu mẫu có thể cần thêm đối tác chỉ được đọc báo cáo. Kiểm tra cách công cụ tính tiền tài khoản, giới hạn lịch sử và mức công để bảo trì quy tắc. Chia giả định thành ba nhóm: đã được kiểm tra trên bản thử, đã được nhà cung cấp xác nhận bằng văn bản và còn cần xác nhận. Điều đó giúp cuộc họp quyết định nhìn đúng phần chưa chắc.
+
+Cuối cùng, hãy giữ một bản xuất đại diện và hướng dẫn người phụ trách cách lấy bản mới. Tệp có thể mở được vẫn cần giữ nghĩa của dữ liệu. Chẳng hạn, nếu cột “hoàn tất” mất ngày hoặc không còn biết hồ sơ nào đi kèm, bạn sẽ tốn công phục hồi mối liên hệ. Một lần bàn giao thử cho thấy con số chi phí thực tế gần với công việc hơn bảng giá.
 
 ## Thử trong công việc
 

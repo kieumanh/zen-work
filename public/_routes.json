@@ -1,5 +1,9 @@
 {
   "version": 1,
-  "include": ["/api/contact"],
+  "include": [
+    "/api/contact",
+    "/api/comments",
+    "/api/comments/moderate"
+  ],
   "exclude": []
 }

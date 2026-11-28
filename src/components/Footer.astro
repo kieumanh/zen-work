@@ -7,7 +7,7 @@ import { site, paths, navigation, footerResources } from '../data/site';
   <FlowArt kind="flow" class="footer-art"/>
   <div class="container footer-content">
     <div class="footer-grid">
-      <div>
+      <div class="footer-brand">
         <a class="wordmark footer-mark" href={paths.home} aria-label="Zenwork — Trang chủ"><img src="/brand/zenwork-horizontal-inverse.svg" width="151" height="48" alt="Zenwork" loading="lazy"/></a>
         <p class="footer-line">{site.slogan}</p>
         <p class="footer-description">Studio hoạch định chiến lược, thiết kế giải pháp và ứng dụng công nghệ trong hệ sinh thái Hương Thiền Nature.</p>
@@ -23,10 +23,10 @@ import { site, paths, navigation, footerResources } from '../data/site';
       </nav>
       <div class="footer-contact">
         <h2>Liên hệ</h2>
-        <a href={'mailto:' + site.email}>{site.email}</a>
-        <a href={site.phoneLink}>{site.phone}</a>
-        <a href={site.zalo}>Nhắn qua Zalo</a>
-        <a href={paths.contact}>Gửi thông tin dự án</a>
+        <a href={'mailto:' + site.email}><Icon name="mail" size={17}/>{site.email}</a>
+        <a href={site.phoneLink}><Icon name="phone" size={17}/>{site.phone}</a>
+        <a href={site.zalo}><Icon name="message" size={17}/>Nhắn qua Zalo</a>
+        <a class="footer-cta" href={paths.contact}>Trao đổi dự án <Icon name="arrow" size={17}/></a>
       </div>
     </div>
     <div class="footer-meta">

@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import { paths } from '../data/site';
+const { article } = Astro.props as { article: string };
+---
+<section id="binh-luan" class="article-comments" data-article={article} aria-labelledby="comments-title">
+  <div class="comments-heading">
+    <span aria-hidden="true"><Icon name="message" size={24}/></span>
+    <div>
+      <h2 id="comments-title">Bình luận</h2>
+      <p>Bạn có ví dụ thực tế, câu hỏi hay góc nhìn khác? Hãy chia sẻ với Zenwork.</p>
+    </div>
+  </div>
+  <section id="comment-admin" class="comment-panel" aria-labelledby="comment-admin-title" hidden>
+    <h3 id="comment-admin-title" tabindex="-1">Kiểm duyệt bình luận</h3>
+    <div id="comment-admin-preview"></div>
+    <form id="comment-admin-form" hidden>
+      <p id="comment-admin-instruction"></p>
+      <label id="comment-reply-field" hidden>Phản hồi công khai
+        <textarea name="reply" rows="4" minlength="2" maxlength="1600"></textarea>
+      </label>
+      <div class="actions">
+        <button type="submit" class="button button--primary"></button>
+        <button type="button" class="button button--outline" id="comment-admin-cancel">Đóng kiểm duyệt</button>
+      </div>
+    </form>
+    <p id="comment-admin-status" role="status"></p>
+  </section>
+  <div id="public-comments" class="comment-list"></div>
+  <p id="comment-list-status" role="status"></p>
+  <button type="button" class="button button--outline" id="comments-more" hidden>Xem thêm bình luận</button>
+  <details class="comment-panel" id="comment-compose" hidden>
+    <summary>Viết bình luận</summary>
+    <form id="article-comment-form">
+      <label>Tên hiển thị <input name="name" autocomplete="name" required maxlength="60"/></label>
+      <label>Bình luận <textarea name="body" required minlength="3" maxlength="1600" rows="5"></textarea></label>
+      <p class="comment-note">Tên và nội dung sẽ xuất hiện sau khi Zenwork duyệt. Bạn có thể đọc thêm về <a href={paths.privacy + '#binh-luan'}>quyền riêng tư</a>.</p>
+      <div id="comment-verify"></div>
+      <button type="submit" class="button button--primary" disabled>Gửi bình luận</button>
+    </form>
+    <p id="comment-submit-status" role="status"></p>
+  </details>
+  <noscript><p>Bật JavaScript để đọc và gửi bình luận.</p></noscript>
+</section>
+
+<script>
+  import '../scripts/article-comments';
+</script>
+
+<style>
+  .article-comments { margin-top: 3rem; padding-top: clamp(1.4rem, 4vw, 2.75rem); border-top: 1px solid #dfcde2; }
+  .comments-heading { display: flex; align-items: start; gap: .95rem; }
+  .comments-heading > span { display: grid; place-items: center; flex: none; width: 2.8rem; height: 2.8rem; color: #634073; background: #efe0f4; border-radius: .8rem; }
+  .comments-heading h2 { margin: 0 0 .3rem; line-height: 1.25; }
+  .comments-heading p, .comment-note, [role="status"] { color: var(--muted); font-size: .95rem; }
+  [role="status"]:empty { display: none; }
+  [role="status"] { margin: .75rem 0 0; }
+  .comment-panel { border: 1px solid #e4d2e8; border-radius: 1.25rem; background: #fffdfb; padding: clamp(1rem, 3.5vw, 1.65rem); margin-top: 1rem; }
+  #comment-admin { background: #f9eff9; }
+  summary { cursor: pointer; color: var(--plum); font-weight: 700; padding-block: .32rem; }
+  details[open] summary { margin-bottom: .8rem; }
+  form:not([hidden]) { display: grid; justify-items: start; gap: .9rem; }
+  label:not([hidden]) { display: grid; gap: .4rem; width: 100%; font-weight: 650; }
+  input, textarea { width: 100%; padding: .7rem .8rem; border: 1px solid #bea6c4; border-radius: .75rem; font: inherit; font-weight: 400; color: var(--text); background: #fffcfa; }
+  textarea { resize: vertical; }
+  button:disabled { opacity: .65; cursor: default; }
+  .comment-note { margin: 0; }
+  #comment-verify { width: 100%; }
+  .comment-list { display: grid; gap: .7rem; }
+  #comments-more { margin-block: .75rem .25rem; }
+  .article-comments :global(.published-comment) { background: var(--paper); border: 1px solid #e8d9ea; padding: .95rem 1rem; border-radius: .95rem; overflow-wrap: anywhere; }
+  .article-comments :global(.published-comment strong) { color: var(--plum-deep); }
+  .article-comments :global(.published-comment time) { display: block; color: var(--muted); font-size: .84rem; }
+  .article-comments :global(.published-comment p) { white-space: pre-wrap; margin: .4rem 0 0; }
+  .article-comments :global(.comment-reply) { margin: .8rem 0 0; padding: .65rem .85rem; border-inline-start: 3px solid #b06d9b; background: #f8eff7; border-radius: 0 .65rem .65rem 0; }
+  .article-comments :global([data-error]) { color: #882d46; }
+</style>

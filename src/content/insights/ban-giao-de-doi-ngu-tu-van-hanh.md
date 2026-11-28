@@ -1,6 +1,7 @@
 ---
 title: "Bàn giao để đội ngũ thực sự tự vận hành"
 description: "Thiết kế một buổi nghiệm thu qua nhiệm vụ thật, quyền hạn rõ và cách xử lý tình huống sai."
+takeaway: "Nghiệm thu bằng việc người tiếp quản tự thực hiện một nhiệm vụ thật, xử lý một lỗi thường gặp và biết tìm hỗ trợ khi vượt quyền."
 category: "Vận hành"
 date: "2026-11-28"
 order: 4
@@ -60,6 +61,14 @@ Cách báo sự cố nên ghi trang hoặc tác vụ bị ảnh hưởng, giờ 
 Hẹn một buổi xem lại sau chu kỳ làm việc đầu tiên. Đếm câu hỏi cần nhờ hỗ trợ, chú ý câu hỏi lặp và xem công việc nào bị dồn vào một vai trò. Cùng người dùng mở đúng kịch bản gặp khó. Nhờ họ đi lại bước đó và chọn cách sửa nhỏ. Có thể giảm một thông báo trùng hoặc thêm lời nhắc ai đang giữ việc.
 
 Ghi phần đã làm được và phần cần tiếp tục luyện. Nếu người dùng đã tự xử lý đúng và có thể hướng dẫn người mới, nhóm có thể giảm lượt hỗ trợ. Nếu họ vẫn đi đường vòng, cần điều chỉnh cách làm trước khi nâng phạm vi. Bàn giao xong khi người nhận làm được việc trong nhịp bình thường và biết chỗ tìm hỗ trợ khi gặp ngoại lệ.
+
+## Bàn giao cả tình huống đội ngũ ít gặp
+
+Có những thao tác chỉ xảy ra mỗi tháng, chẳng hạn xuất báo cáo hoặc thêm tài khoản nhân viên mới. Trong buổi nghiệm thu, mọi người có thể thao tác trơn tru vì vừa được hướng dẫn. Sau một tháng, họ dễ quên cần vào đâu và file tải về phải được kiểm tra thế nào. Hãy để người tiếp nhận tìm và làm theo hướng dẫn sau vài ngày, rồi ghi phần nào phải hỏi lại. Dùng kết quả để sửa tài liệu, đặt liên kết ở nơi họ dễ tìm và bổ sung ảnh chỉ tại bước khó nhận biết.
+
+Một tình huống khác là người đang nắm quyền nghỉ phép. Khi đó, ai có quyền ghi nhận lỗi? Ai được phép đổi cấu hình và ai cần được thông báo trước? Hãy chọn một việc nhỏ cần hai vai trò và diễn tập bằng các tài khoản dành cho từng người. Người thực hiện biết phạm vi quyết định, người hỗ trợ biết lúc nào cần đến. Chốt cách chuyển giao tài khoản theo quy trình của đội ngũ và giữ thông tin đăng nhập trong nơi quản lý phù hợp.
+
+Trong biên bản, ghi nhận cả phần đã tự làm được lẫn phần vẫn cần hỗ trợ. Nếu đội đã tự xuất báo cáo nhưng chưa có người đọc sai lệch số liệu, hãy hẹn buổi xem lại trước kỳ báo cáo tiếp theo. Một mốc có thời điểm và người chịu trách nhiệm giúp thu hẹp dần sự phụ thuộc sau ngày bàn giao.
 
 ## Thử trong công việc
 

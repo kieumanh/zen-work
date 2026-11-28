@@ -1,6 +1,7 @@
 ---
 title: "Đưa AI vào quy trình có người chịu trách nhiệm"
 description: "Thiết kế một bản thử tra cứu tài liệu có nguồn, có người duyệt và có cách xử lý câu trả lời thiếu căn cứ."
+takeaway: "Giao cho AI một nhiệm vụ có đầu ra kiểm tra được. Xác định nguồn có hiệu lực, trường hợp phải chuyển cho người phụ trách và cách dừng thử nghiệm."
 category: "AI ứng dụng"
 date: "2026-11-28"
 order: 5
@@ -60,6 +61,14 @@ Ghi nhận phản hồi với thông tin tối thiểu phục vụ cải tiến.
 Sau vài lượt thử, so thời gian toàn vòng, số câu tìm được nguồn đúng và số lần người trực phải làm lại. Đọc các trường hợp thiếu căn cứ trước khi xem mức tiết kiệm thời gian. Nếu trợ lý hiệu quả ở câu về địa điểm nhưng hay lẫn lịch, nhóm có thể giữ phần địa chỉ và chuyển câu về lịch cho người phụ trách.
 
 Khi muốn mở rộng, mang cách kiểm tra sang nhiệm vụ mới và xác nhận người chịu trách nhiệm. Mỗi nhóm thông tin có nguồn và mức độ cập nhật khác nhau. Thêm một tính năng dễ hơn việc duy trì độ tin cậy của tất cả những phần đã thêm. Chọn một buổi rà soát để quyết định cái gì còn đủ tốt cho công việc hiện tại.
+
+## Tính công duyệt vào chi phí của thử nghiệm
+
+Một trợ lý soạn thư có thể tạo bản nháp trong vài giây. Người nhận bản nháp vẫn cần đọc, mở nguồn và sửa các chi tiết dễ nhầm. Trong tuần thử, hãy ghi thời gian từ lúc có câu hỏi đến lúc thư đủ điều kiện gửi. Tách trường hợp dùng được ngay sau khi kiểm tra với trường hợp phải viết lại gần hết. Nếu nhóm dễ bỏ qua bước đối chiếu vì câu chữ nghe tự tin, đặt nguồn cạnh nội dung cần kiểm tra và dùng câu hỏi không có đáp án để diễn tập cách chuyển cho người phụ trách.
+
+Nên xem riêng lỗi ít xảy ra nhưng hậu quả lớn. Một hướng dẫn về giờ mở cửa sai có thể được sửa ngay. Một bản nháp tự thêm cam kết hoàn tiền hoặc hứa một điều nhóm không có quyền xác nhận cần được chặn trước lúc gửi. Với nhóm việc như vậy, hãy xác định trường thông tin hoặc từ khóa buộc chuyển người phụ trách. Tập lưu một lý do ngắn cho từng lần chuyển, đủ để nhóm nhận ra quy luật mà vẫn tránh đưa dữ liệu cá nhân vào bản ghi.
+
+Khi báo cáo, hãy ghi điều kiện tạo ra kết quả: phiên bản nguồn, phạm vi câu hỏi, người kiểm tra và thời gian bỏ ra. Nếu lợi ích chỉ rõ ràng với một nhóm tình huống hẹp, giữ tính năng cho đúng nhóm đó. Điều này tạo một điểm xuất phát đáng tin cho vòng tiếp theo.
 
 ## Thử trong công việc
 
