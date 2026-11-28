@@ -7,7 +7,7 @@ export async function getInsights() {
 }
 
 export function readingMinutes(entry: CollectionEntry<'insights'>) {
-  const text = (entry.body ?? '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  const text = (entry.body ?? '').replace(/<[^>]+>/g, ' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
   const words = text.match(/\p{L}[\p{L}\p{M}\p{N}’-]*/gu)?.length ?? 0;
   return Math.max(1, Math.ceil(words / 195));
 }

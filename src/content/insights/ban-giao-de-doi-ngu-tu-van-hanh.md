@@ -40,6 +40,11 @@ Kịch bản thứ hai nên gồm một lỗi có thể đảo ngược trên m�
 
 Giữ sai sót có giới hạn và dùng dữ liệu thử. Nếu sai sót thông thường cần nhiều tầng trợ giúp, ghi tác vụ nào có thể đưa vào quyền sẵn có. Nếu một thao tác quá khó nhớ, có thể thêm mô tả ngay tại màn hình hoặc giảm số nơi phải kiểm tra. Buổi nghiệm thu là cơ hội cuối để bắt những vướng mắc hằng ngày với đủ người có thể sửa chúng.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/ban-giao-de-doi-ngu-tu-van-hanh-photo.webp" width="1024" height="627" alt="Tay cầm bút đang chuẩn bị viết trên tờ giấy trắng." loading="lazy" decoding="async"/>
+  <figcaption>Viết hướng dẫn từ công việc mà người tiếp nhận cần hoàn thành. <a href="https://pixabay.com/photos/writing-hand-write-pen-handwriting-3709125/">Ảnh: Mohamed_hassan / Pixabay</a></figcaption>
+</figure>
+
 ## Viết hướng dẫn theo việc cần hoàn thành
 
 Một tài liệu tốt bắt đầu từ câu hỏi của người đang làm. “Đổi giờ buổi học đã thông báo” dễ tìm hơn “Quản trị sự kiện”. Trong mỗi mục, ghi điều kiện trước khi bắt đầu, đường tới thao tác, cách kiểm tra lại và người cần gọi nếu gặp ngoại lệ. Hình chụp nên đặt cạnh đúng câu giải thích. Khi chữ trên nút đổi, giữ tác vụ và kiểm tra hình có còn đúng không.

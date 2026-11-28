@@ -1,7 +1,7 @@
 export const site = {
   name: 'Zenwork',
   origin: 'https://zenwork.io.vn',
-  version: '1.4.4',
+  version: '1.5.0',
   releaseDate: '2026-11-28',
   designation: 'Strategic Innovation & Technology Studio',
   slogan: 'Sáng trong tư duy. Tạo giá trị thực.',
@@ -29,6 +29,8 @@ export const paths = {
   brand: '/vi/nhan-dien-thuong-hieu/',
 } as const;
 
+export const ecosystemHref = paths.about + '#he-sinh-thai';
+
 export const navigation = [
   { title: 'Về Zenwork', href: paths.about },
   { title: 'Năng lực', href: paths.capabilities },
@@ -39,6 +41,7 @@ export const navigation = [
 ] as const;
 
 export const footerResources = [
+  { title: 'Hệ sinh thái Zenwork', href: ecosystemHref },
   { title: 'Đồng hành', href: paths.partnership },
   { title: 'Labs', href: paths.labs },
   { title: 'Số phiên bản', href: paths.versions },

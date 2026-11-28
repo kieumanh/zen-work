@@ -1,5 +1,10 @@
 # Thay đổi Zenwork
 
+## 1.5.0 — 28/11/2026
+
+- Công bố bảy trụ cột vận hành Zenwork và thứ tự ưu tiên trong sơ đồ tương tác.
+- Bổ sung ảnh Pixabay và tranh động theo chủ đề của từng bài Góc nhìn. Dùng chung ảnh Kiều Mạnh giữa hồ sơ tác giả và timeline.
+
 ## 1.4.4 — 28/11/2026
 
 - Làm mới trang Ứng dụng công nghệ, làm rõ ba chặng triển khai và nội dung bàn giao.

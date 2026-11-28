@@ -34,6 +34,11 @@ Một dấu hiệu dễ bỏ qua là cách người làm tự vá quy trình. C�
 
 Trong buổi trao đổi, cho chủ cơ sở và lễ tân xem cùng một đơn đặt. Mỗi bên có thể đang gọi hai việc khác nhau bằng cùng chữ “xác nhận”. Chủ cơ sở quan tâm phòng đã được giữ. Lễ tân cần biết khách đã phản hồi, giờ dự kiến và ai sẽ chuẩn bị phòng. Thống nhất một câu cụ thể trước khi mở danh sách tính năng.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/dieu-dang-xay-trong-thoi-ai-photo.webp" width="1024" height="682" alt="Bảng trắng với các tuần và nhiều giấy ghi chú màu xanh." loading="lazy" decoding="async"/>
+  <figcaption>Đặt phần việc theo từng tuần giúp đội ngũ thấy điều gì cần thử trước. <a href="https://pixabay.com/photos/whiteboard-strategy-diagram-849803/">Ảnh: StartupStockPhotos / Pixabay</a></figcaption>
+</figure>
+
 ## Chọn cách thử có thể đảo ngược
 
 <span id="phan-2"></span>

@@ -34,6 +34,11 @@ Chọn thêm một trường hợp khó vừa sức. Nhóm có thể thử sửa
 
 Đọc kết quả cùng nhóm. Công cụ phù hợp với người duyệt trên máy tính có thể bất tiện với người cập nhật từ điện thoại. Bảng so sánh cần phản ánh ai dùng thường xuyên và hậu quả nếu họ nhầm. Đưa những nhu cầu thiết yếu lên trước sở thích về giao diện hoặc số tính năng hỗ trợ.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/chon-cong-nghe-phu-hop-photo.webp" width="1024" height="682" alt="Búa, kìm, tua vít và các dụng cụ khác trên bàn gỗ." loading="lazy" decoding="async"/>
+  <figcaption>Mỗi công cụ phù hợp với một việc. Bài thử chung giúp thấy sự khác biệt. <a href="https://pixabay.com/photos/tools-construct-craft-repair-864983/">Ảnh: picjumbo_com / Pixabay</a></figcaption>
+</figure>
+
 ## Nhìn chi phí sau ngày cài đặt
 
 <span id="phan-2"></span>

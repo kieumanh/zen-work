@@ -34,6 +34,11 @@ Người vận hành cũng cần được nghe. Chọn một buổi đã công b
 
 Đừng hỏi “bạn có muốn lịch đẹp và tiện hơn không”. Câu hỏi ấy rất dễ được đồng ý. Hỏi về lựa chọn thật giữa hai buổi hoặc lý do họ liên hệ giúp họ nhớ đến điều có ích cho mình. Sau đó để lại vài giây yên lặng. Nhiều người cần thấy cuộc trao đổi đủ an toàn mới kể họ từng hiểu sai chữ nào hoặc ngại hỏi lại vì sợ mất thời gian của người khác.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/nghe-truoc-khi-thiet-ke-photo.webp" width="1024" height="682" alt="Một người đang viết ghi chú bên bàn họp." loading="lazy" decoding="async"/>
+  <figcaption>Ghi lại lời kể và thao tác ngay tại nơi công việc diễn ra. <a href="https://pixabay.com/photos/to-note-take-notes-write-down-desk-376397/">Ảnh: niekverlaan / Pixabay</a></figcaption>
+</figure>
+
 ## Tách điều đã thấy và cách mình hiểu
 
 <span id="phan-2"></span>

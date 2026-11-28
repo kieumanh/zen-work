@@ -40,6 +40,11 @@ Nguồn chuẩn cũng có thể áp dụng cho nội dung ít đổi hơn như l
 
 Khi rà dọn website, lập danh sách những nơi đang nói cùng một điều. Chọn bản có trách nhiệm duy trì và dùng đường dẫn từ phần còn lại. Nếu bài cũ có giá trị lịch sử, thêm mốc thời gian và đường tới thông tin hiện hành. Người đọc hiểu bối cảnh của bài cũ, còn nhóm tránh phải sửa từng câu ở bốn nơi mỗi lần lịch đổi.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/kien-truc-noi-dung-he-sinh-thai-photo.webp" width="1024" height="576" alt="Lối đi giữa hai dãy kệ sách trong thư viện." loading="lazy" decoding="async"/>
+  <figcaption>Cách xếp nội dung quyết định người đọc có tìm lại được điều họ cần hay không. <a href="https://pixabay.com/photos/library-books-shelves-bookshelf-2684238/">Ảnh: RHMLMarketing / Pixabay</a></figcaption>
+</figure>
+
 ## Dùng chủ đề và đường đọc để bài cũ còn có ích
 
 Một người đến thẳng một bài từ công cụ tìm kiếm có thể chưa biết website còn phần nào liên quan. Sau mỗi bài, đặt một đường đọc có lý do. Một bài về quan sát hơi thở có thể dẫn tới hướng dẫn chuẩn bị cho lần tập đầu, hoặc một bài nói kỹ hơn về điều người đọc vừa gặp. Dùng một câu chỉ ra bài kế giúp họ làm gì. Hai liên kết tốt thường dễ chọn hơn một danh sách dài chỉ ghi tiêu đề.

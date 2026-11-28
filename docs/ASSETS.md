@@ -31,3 +31,16 @@ Giấy phép: https://pixabay.com/service/license-summary/
 - `kieu-manh-ben-bien.webp` là ảnh Kiều Mạnh cung cấp, cắt khung để xem rõ nhân vật trên web.
 - `public/images/living-zen/` và `src/content/brand/living-zen.md` lấy từ [cẩm nang và tài sản nguồn của Hương Thiền Nature](https://github.com/kieumanh/huong-thien-nature-web/tree/49d7db8aace5c493460dbd3e527b1f8153f64d4f/brand). Nội dung, bảng và trạng thái phê duyệt theo bản nguồn 2.0.1. Hình chuyển sang WebP để đọc trên web.
 - Bài Góc nhìn dùng ảnh từ `src/data/media.ts`, ghi nguồn trên từng bài và sơ đồ riêng trong dữ liệu bài viết.
+
+## Hình trong nội dung Góc nhìn v1.5.0
+
+Mỗi bài có thêm một ảnh Pixabay đặt cạnh nội dung liên quan, ghi tên tác giả dưới ảnh. Tám tranh gốc do Zenwork tạo cho từng chủ đề, xuất WebP và có lớp chuyển động CSS trên website. Khi tắt chuyển động, bố cục và tranh tĩnh vẫn hiển thị.
+
+- [dieu-dang-xay-trong-thoi-ai](https://pixabay.com/photos/whiteboard-strategy-diagram-849803/) · StartupStockPhotos
+- [nghe-truoc-khi-thiet-ke](https://pixabay.com/photos/to-note-take-notes-write-down-desk-376397/) · niekverlaan
+- [chon-cong-nghe-phu-hop](https://pixabay.com/photos/tools-construct-craft-repair-864983/) · picjumbo_com
+- [ban-giao-de-doi-ngu-tu-van-hanh](https://pixabay.com/photos/writing-hand-write-pen-handwriting-3709125/) · Mohamed_hassan
+- [ai-co-nguoi-chiu-trach-nhiem](https://pixabay.com/photos/checklist-paper-notebook-watch-pen-2098425/) · Leamsii
+- [kien-truc-noi-dung-he-sinh-thai](https://pixabay.com/photos/library-books-shelves-bookshelf-2684238/) · RHMLMarketing
+- [kanban-de-nhin-thay-diem-nghen](https://pixabay.com/photos/whiteboard-kanban-work-work-process-4054377/) · geralt
+- [do-gia-tri-sau-phat-hanh](https://pixabay.com/photos/chart-graph-finance-financial-data-2779119/) · Goumbik

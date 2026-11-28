@@ -30,6 +30,11 @@ Khi vẽ bảng, để người đang làm nói tên các bước họ dùng. Đ
 
 Trên một bảng dùng cho nhiều loại việc, hãy làm rõ những chỗ tiêu chí khác nhau. Bài mới có thể cần người duyệt, còn cập nhật chính tả trên trang đã có có thể đi theo đường ngắn hơn. Khi ngoại lệ xảy ra thường xuyên, ghi cách xử lý ngay cạnh bước để mọi người không phải nhớ một luật truyền miệng.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/kanban-de-nhin-thay-diem-nghen-photo.webp" width="1024" height="667" alt="Bảng Kanban chia thành nhiều cột với các thẻ màu." loading="lazy" decoding="async"/>
+  <figcaption>Mỗi cột cho thấy việc đang ở giai đoạn nào và nơi có thể đang bị dồn. <a href="https://pixabay.com/photos/whiteboard-kanban-work-work-process-4054377/">Ảnh: geralt / Pixabay</a></figcaption>
+</figure>
+
 ## Hiện lý do công việc đang chờ
 
 Một thẻ đang ở cột duyệt có thể đang được đọc, đợi tới lượt hoặc cần người viết trả lời. Chỉ tên cột khó giúp người khác chọn hành động. Thêm một ghi chú ngắn với lý do và người có thể làm tiếp. Chẳng hạn, “Cần xác nhận giờ lớp từ người phụ trách, xem lại chiều thứ Tư”. Nếu giờ đã xác nhận ở chỗ khác, đưa nguồn vào thẻ để người duyệt khỏi hỏi lại.

@@ -1,0 +1,122 @@
+---
+import type { MotionScene } from '../data/insight-media';
+interface Props { art: MotionScene; }
+const { art } = Astro.props;
+---
+<figure class:list={['insight-motion', 'motion-' + art.scene]}>
+  <div class="motion-frame">
+    <img src={'/images/insights/' + art.scene + '-motion.webp'} width={art.width} height={art.height}
+      alt={art.alt} loading="lazy" decoding="async"/>
+    <div class="motion-layer" aria-hidden="true">
+      <span class="motion-mark ambient"></span>
+      <span class="motion-mark ambient"></span>
+      <span class="motion-mark ambient"></span>
+    </div>
+  </div>
+  <figcaption><strong>{art.caption}</strong><span>Minh họa động · Zenwork</span></figcaption>
+</figure>
+
+<style>
+  .insight-motion {
+    margin: 2.65rem 0 0;
+    padding: clamp(.55rem, 1.35vw, .85rem);
+    border: 1px solid #e5d7e5;
+    border-radius: 1.35rem;
+    background: #fffaf5;
+    overflow: hidden;
+  }
+  .motion-frame { position: relative; overflow: hidden; border-radius: .85rem; isolation: isolate; }
+  .motion-frame img { display: block; width: 100%; height: auto; }
+  .motion-layer { position: absolute; inset: 0; pointer-events: none; }
+  .motion-mark {
+    position: absolute;
+    display: none;
+    left: var(--mark-x, 50%);
+    top: var(--mark-y, 50%);
+    width: var(--mark-size, .72rem);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #fff0b9;
+    box-shadow: 0 0 .6rem .18rem #ffcd70b8;
+  }
+  .insight-motion figcaption {
+    display: grid;
+    gap: .28rem;
+    padding: .82rem .42rem .35rem;
+    line-height: 1.55;
+  }
+  .insight-motion figcaption strong { color: #4d315a; font-weight: 700; font-size: .95rem; }
+  .insight-motion figcaption span { color: #675769; font-size: .8rem; }
+
+  .motion-choice .motion-mark:first-child,
+  .motion-handover .motion-mark:first-child,
+  .motion-library .motion-mark:first-child,
+  .motion-kanban .motion-mark:first-child {
+    display: block;
+    animation: trace 7.6s ease-in-out infinite;
+  }
+  .motion-choice .motion-mark:first-child {
+    --mark-x: 39%; --mark-y: 83%; --mid-x: 59%; --mid-y: 51%; --target-x: 82%; --target-y: 45%;
+  }
+  .motion-handover .motion-mark:first-child {
+    --mark-x: 22%; --mark-y: 68%; --mid-x: 50%; --mid-y: 53%; --target-x: 83%; --target-y: 64%;
+  }
+  .motion-library .motion-mark:first-child {
+    --mark-x: 21%; --mark-y: 64%; --mid-x: 53%; --mid-y: 54%; --target-x: 52%; --target-y: 27%;
+  }
+  .motion-kanban .motion-mark:first-child {
+    --mark-x: 17%; --mark-y: 56%; --mid-x: 52%; --mid-y: 52%; --target-x: 82%; --target-y: 57%;
+    width: clamp(.52rem, 1.6vw, .85rem);
+    aspect-ratio: .82;
+    border-radius: .16rem;
+    animation-name: pass-card;
+  }
+  @keyframes trace {
+    0%, 7% { opacity: 0; }
+    17% { opacity: 1; }
+    44% { left: var(--mid-x); top: var(--mid-y); opacity: 1; }
+    72%, 83% { left: var(--target-x); top: var(--target-y); opacity: 1; }
+    92%, 100% { left: var(--target-x); top: var(--target-y); opacity: 0; }
+  }
+  @keyframes pass-card {
+    0%, 9% { opacity: 0; }
+    18% { opacity: 1; }
+    36%, 60% { left: var(--mid-x); top: var(--mid-y); opacity: 1; }
+    79%, 87% { left: var(--target-x); top: var(--target-y); opacity: 1; }
+    94%, 100% { left: var(--target-x); top: var(--target-y); opacity: 0; }
+  }
+  .motion-listen .motion-mark {
+    --mark-x: 49%; --mark-y: 53%; --mark-size: clamp(1.8rem, 10vw, 4rem);
+    display: block;
+    background: none;
+    border: 1px solid #fff9cf;
+    box-shadow: 0 0 .65rem #ffefbd6e;
+    animation: ripple 5.8s ease-out infinite;
+  }
+  .motion-listen .motion-mark:nth-child(2) { animation-delay: -1.85s; }
+  .motion-listen .motion-mark:nth-child(3) { animation-delay: -3.7s; }
+  @keyframes ripple {
+    0% { opacity: .85; transform: translate(-50%, -50%) scale(.22, .15); }
+    67%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.15, 1.35); }
+  }
+  .motion-fit .motion-mark, .motion-review .motion-mark:not(:last-child), .motion-measure .motion-mark:not(:last-child) {
+    display: block;
+    animation: focus-glow 7s ease-in-out infinite;
+  }
+  .motion-fit .motion-mark:nth-child(1) { --mark-x: 29%; --mark-y: 70%; }
+  .motion-fit .motion-mark:nth-child(2) { --mark-x: 54%; --mark-y: 69%; animation-delay: 1.2s; }
+  .motion-fit .motion-mark:nth-child(3) { --mark-x: 78%; --mark-y: 64%; animation-delay: 2.4s; }
+  .motion-review .motion-mark:first-child { --mark-x: 80%; --mark-y: 56%; --mark-size: 1rem; }
+  .motion-review .motion-mark:nth-child(2) { --mark-x: 67%; --mark-y: 80%; animation-delay: 1.35s; }
+  .motion-measure .motion-mark:first-child { --mark-x: 36%; --mark-y: 71%; --mark-size: .95rem; }
+  .motion-measure .motion-mark:nth-child(2) { --mark-x: 72%; --mark-y: 39%; --mark-size: .95rem; animation-delay: 2.1s; }
+  @keyframes focus-glow {
+    0%, 65%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.65); }
+    21%, 36% { opacity: .95; transform: translate(-50%, -50%) scale(1.28); }
+  }
+  :global(html[data-motion="paused"]) .motion-layer { display: none; }
+  @media (prefers-reduced-motion: reduce), print {
+    .motion-layer { display: none; }
+  }
+</style>

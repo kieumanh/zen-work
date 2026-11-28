@@ -5,7 +5,9 @@ import PageHero from '../../../components/PageHero.astro';
 import ArticleCards from '../../../components/ArticleCards.astro';
 import InsightFigure from '../../../components/InsightFigure.astro';
 import ArticleComments from '../../../components/ArticleComments.astro';
-import { insightAuthor } from '../../../data/author';
+import { insightAuthor, managerPortrait } from '../../../data/author';
+import InsightMotion from '../../../components/InsightMotion.astro';
+import { insightMotion } from '../../../data/insight-media';
 import { getInsights, readingMinutes } from '../../../data/insights';
 import { paths } from '../../../data/site';
 
@@ -15,6 +17,7 @@ export async function getStaticPaths() {
 interface Props { entry: CollectionEntry<'insights'>; }
 const { entry } = Astro.props;
 const article = entry.data;
+const motionArt = insightMotion[entry.id];
 const { Content, headings } = await render(entry);
 const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'long' }).format(new Date(article.date));
 ---
@@ -37,8 +40,9 @@ const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', da
       </div>
       <InsightFigure figure={article.figure} pattern={article.pattern}/>
       <Content/>
+      {motionArt && <InsightMotion art={motionArt}/>}
       <section id="tac-gia" class="article-author" aria-labelledby="author-name">
-        <img src={insightAuthor.photo} width="295" height="293" alt={insightAuthor.fullName} loading="lazy" decoding="async"/>
+        <img {...managerPortrait} loading="lazy" decoding="async"/>
         <div>
           <p class="eyebrow">Tác giả</p>
           <h2 id="author-name">{insightAuthor.name}</h2>
@@ -71,7 +75,11 @@ const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', da
   .reading-takeaway { padding: clamp(1rem, 3vw, 1.55rem); margin-bottom: 1.25rem; border-inline-start: 4px solid #966299; border-radius: 0 1rem 1rem 0; background: #f5e9f4; color: #492b54; }
   .reading-takeaway p { margin: .35rem 0 0; line-height: 1.65; }
   .article-author { margin-top: 2.75rem; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: clamp(.95rem, 3vw, 1.55rem); border: 1px solid #e3d5e6; border-radius: 1.35rem; padding: clamp(1rem, 3vw, 1.6rem); background: #fffbf7; }
-  .article-author img { width: clamp(3.55rem, 10vw, 5.6rem); height: auto; border-radius: 1.25rem; }
+  .article-author img { width: clamp(4.7rem, 12vw, 7rem); height: auto; border-radius: 1.2rem; }
+  .reading-body :global(.insight-inline-photo) { margin: clamp(1.4rem, 4vw, 2.5rem) 0; }
+  .reading-body :global(.insight-inline-photo img) { width: 100%; height: auto; border-radius: 1rem; }
+  .reading-body :global(.insight-inline-photo figcaption) { padding: .65rem .3rem 0; font-size: .88rem; line-height: 1.55; color: #625366; }
+  .reading-body :global(.insight-inline-photo figcaption a) { display: inline-block; margin-inline-start: .24rem; }
   .article-author h2 { margin: 0; }
   .article-author .eyebrow { margin: 0 0 .3rem; }
   .author-role { color: #674472; font-weight: 650; margin: .35rem 0 .65rem; }

@@ -48,6 +48,11 @@ Chuẩn bị các câu hỏi người trực thường gặp, một số cách v
 
 Thử cả trường hợp trợ lý trả lời “chưa có thông tin trong tài liệu” hoặc đề nghị người dùng cung cấp ngày. Một câu trả lời biết dừng có thể giúp người trực chọn đúng việc cần hỏi. Ghi những câu gây lúng túng nhất và chạy lại sau khi sửa nguồn hoặc đổi cách hiển thị. Chỉ thêm quy tắc khi biết nó giải quyết trường hợp nào.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/ai-co-nguoi-chiu-trach-nhiem-photo.webp" width="1024" height="682" alt="Sổ tay mở cạnh một cây bút và đồng hồ đeo tay." loading="lazy" decoding="async"/>
+  <figcaption>Một danh sách kiểm tra ngắn giúp người duyệt biết mình cần đối chiếu gì. <a href="https://pixabay.com/photos/checklist-paper-notebook-watch-pen-2098425/">Ảnh: Leamsii / Pixabay</a></figcaption>
+</figure>
+
 ## Giữ bước duyệt đủ nhẹ để người ta thực sự làm
 
 Một luồng có người duyệt sẽ hoạt động khi việc kiểm tra vừa với thời gian và quyền của họ. Đặt nguồn cạnh câu nháp, cho phép mở nhanh đúng đoạn, để người duyệt chỉnh lại và biết khi nào chuyển cho người khác. Nếu phải đi qua nhiều màn hình mà vẫn thiếu thông tin, người trực sẽ có xu hướng trả lời theo trí nhớ hoặc gửi bản nháp khi đang vội.

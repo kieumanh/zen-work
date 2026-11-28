@@ -48,6 +48,11 @@ Cũng nên đánh dấu tác dụng phụ cần theo dõi. Một thay đổi rú
 
 Thu những gì cần cho quyết định và ghi theo cách vừa sức. Bảng có ngày, tình huống, trạng thái hoàn thành và nhận xét ngắn có thể đủ cho nhiều nhóm nhỏ. Khi kế hoạch có thay đổi, viết một câu lý do bên cạnh dữ liệu. Cuối tháng người đọc không phải đoán vì sao có một đoạn thiếu số.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/do-gia-tri-sau-phat-hanh-photo.webp" width="1024" height="678" alt="Tờ báo cáo có biểu đồ cột và biểu đồ đường đặt trên bàn gỗ." loading="lazy" decoding="async"/>
+  <figcaption>Đọc biểu đồ cùng bối cảnh và ví dụ thực tế trước khi quyết định bước tiếp theo. <a href="https://pixabay.com/photos/chart-graph-finance-financial-data-2779119/">Ảnh: Goumbik / Pixabay</a></figcaption>
+</figure>
+
 ## Hẹn lúc nhìn lại và chọn việc tiếp theo
 
 Trước khi đưa thay đổi ra, chốt buổi sẽ xem lại. Sau một chu kỳ làm việc, mở một vài trường hợp đi hết luồng, một vài trường hợp phải hỏi lại và các phản hồi đáng chú ý. Để người vận hành kể điều họ đã làm, rồi hỏi người dùng cần giúp gì ở bước đó. Đọc số cùng ví dụ giúp tránh kết luận từ một tuần đặc biệt.
