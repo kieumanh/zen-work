@@ -167,14 +167,14 @@ main:focus { outline: none; }
 .header-contact { min-height: 2.75rem; white-space: nowrap; }
 .menu-toggle { display: none; }
 
-.home-hero { display: grid; grid-template-columns: 45fr 55fr; align-items: center; gap: clamp(1.75rem, 4.5vw, 5rem); padding-block: clamp(2rem, 5.6vw, 5.6rem) clamp(2.25rem, 4.6vw, 4.8rem); }
+.home-hero { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); align-items: center; gap: clamp(1.75rem, 4.5vw, 5rem); padding-block: clamp(2rem, 5.6vw, 5.6rem) clamp(2.25rem, 4.6vw, 4.8rem); }
 .home-hero-copy h1 { margin-bottom: .35em; }
 .home-hero-copy h1 > span { color: var(--zen-teal); }
 .home-hero-copy .lead { max-width: 38ch; }
 .brand-eyebrow { display: flex; align-items: center; gap: .72rem; }
 .brand-eyebrow > span { background-color: var(--insight-amber); border-radius: 50%; width: .58rem; height: .58rem; flex: none; }
 .home-hero .actions { margin-top: 1.85rem; }
-.hero-line { display: none; }
+.hero-line { display: initial; }
 .scene {
   position: relative;
   isolation: isolate;
@@ -183,6 +183,7 @@ main:focus { outline: none; }
   align-items: stretch;
   margin: 0;
   min-width: 0;
+  width: 100%;
   border-radius: var(--round);
   background: #2a4345;
   color: #e5f6f1;
@@ -462,6 +463,7 @@ html[data-motion="paused"] .ambient { animation-play-state: paused !important; }
 .accordion p { padding: 0 0 1rem 1.1rem; color: var(--muted); }
 
 .contact-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: clamp(1.5rem, 5vw, 4.7rem); }
+.contact-layout:has(.contact-form-wrap[hidden]) { grid-template-columns: 1fr; max-width: 50rem; }
 .contact-layout h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 .contact-prep { margin-top: 1.4rem; }
 .contact-prep ul { padding-left: 1.15rem; }

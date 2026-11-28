@@ -35,7 +35,6 @@ if (motionButton && motionLabel) {
     const reduced = reduceMotion.matches;
     const disabled = reduced || paused;
     document.documentElement.dataset.motion = disabled ? 'paused' : 'active';
-    motionButton.setAttribute('aria-pressed', String(disabled));
     motionButton.disabled = reduced;
     motionLabel.textContent = reduced ? 'Chuyển động đã giảm' : paused ? 'Bật chuyển động' : 'Dừng chuyển động';
   };
