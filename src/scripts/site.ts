@@ -1,26 +1,46 @@
+const root = document.documentElement;
+root.classList.add('js');
+
 const menuButton = document.querySelector<HTMLButtonElement>('#menu-toggle');
-const navigation = document.querySelector<HTMLElement>('#site-nav');
+const mobileMenu = document.querySelector<HTMLDialogElement>('#mobile-menu');
+const menuClose = document.querySelector<HTMLButtonElement>('#menu-close');
 const mobileNavigation = matchMedia('(max-width: 1080px)');
 
-if (menuButton && navigation) {
-  const closeMenu = (restoreFocus = false) => {
-    menuButton.setAttribute('aria-expanded', 'false');
-    navigation.classList.remove('is-open');
-    if (restoreFocus) menuButton.focus();
+if (menuButton && mobileMenu && menuClose && typeof mobileMenu.showModal === 'function') {
+  root.classList.add('menu-ready');
+  const syncMenuState = () => {
+    root.classList.toggle('menu-open', mobileMenu.open);
+    menuButton.setAttribute('aria-expanded', String(mobileMenu.open));
   };
-  document.documentElement.classList.add('js');
+  const closeMenu = () => {
+    if (mobileMenu.open) mobileMenu.close();
+    syncMenuState();
+  };
+
   menuButton.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
-    navigation.classList.toggle('is-open', open);
+    if (!mobileNavigation.matches || mobileMenu.open) return;
+    mobileMenu.showModal();
+    syncMenuState();
   });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true);
+  menuClose.addEventListener('click', closeMenu);
+  mobileMenu.addEventListener('close', () => {
+    syncMenuState();
+    if (!mobileMenu.open && mobileNavigation.matches) menuButton.focus({ preventScroll: true });
   });
-  navigation.addEventListener('click', event => {
-    if (event.target instanceof Element && event.target.closest('a')) closeMenu();
+  mobileMenu.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.target instanceof Element && event.target.closest('a[href]')) closeMenu();
   });
-  mobileNavigation.addEventListener('change', () => closeMenu());
+  mobileNavigation.addEventListener('change', event => {
+    if (!event.matches) {
+      const hadFocus = mobileMenu.open;
+      closeMenu();
+      if (hadFocus) document.querySelector<HTMLElement>('#site-nav a')?.focus({ preventScroll: true });
+    }
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) closeMenu();
+  });
 }
 
 const motionButton = document.querySelector<HTMLButtonElement>('#motion-toggle');

@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { navigation, paths } from '../data/site';
+
+interface Props { mobile?: boolean; }
+const { mobile = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+{navigation.map(item => (
+  <a href={item.href} aria-current={path === item.href ? 'page' : path.startsWith(item.href) ? 'location' : undefined}>
+    {item.title}{mobile && <Icon name="arrow" size={19}/>}
+  </a>
+))}
+<a class="button button--primary header-contact" href={paths.contact} aria-current={path === paths.contact ? 'page' : undefined}>
+  Trao đổi dự án{mobile && <Icon name="arrow" size={19}/>}
+</a>

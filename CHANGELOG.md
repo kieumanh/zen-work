@@ -1,5 +1,9 @@
 # Thay đổi Zenwork
 
+## 1.4.1 — 28/11/2026
+
+- Menu toàn màn hình trên điện thoại và máy tính bảng, với điều hướng bằng bàn phím và cuộn bên trong khi cần.
+
 ## 1.4.0 — 28/11/2026
 
 - Tăng độ rõ của các khối nội dung, điều hướng và biểu mẫu trên màn hình hẹp.

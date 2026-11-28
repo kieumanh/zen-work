@@ -570,14 +570,8 @@ html[data-motion="paused"] .ambient { animation-play-state: paused !important; }
 @media (max-width: 1080px) {
   .header-inner { min-height: 4.2rem; flex-wrap: wrap; }
   .site-nav { width: 100%; flex-wrap: wrap; gap: 0 .95rem; padding-bottom: .7rem; }
-  .js .site-nav:not(.is-open) { display: none; }
-  .js .site-nav { position: absolute; inset: 100% 0 auto; display: grid; gap: .18rem; padding: .8rem var(--space) 1.25rem; background: var(--cloud-ivory); border-bottom: 1px solid var(--border); max-height: calc(100dvh - 4.25rem); overflow-y: auto; }
-  .js .site-nav > a:not(.button) { padding: .6rem .2rem; }
-  .js .site-nav .header-contact { justify-self: start; margin-top: .5rem; }
-  .js .menu-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.7rem; padding: .35rem .55rem; border: 1px solid var(--border); border-radius: .65rem; color: var(--text); background: var(--surface-raised); font-weight: 600; font-size: .86rem; }
-  .menu-toggle > span { display: inline-flex; align-items: center; gap: .35rem; }
-  .menu-toggle .hide-menu, .menu-toggle[aria-expanded="true"] .show-menu { display: none; }
-  .menu-toggle[aria-expanded="true"] .hide-menu { display: inline-flex; }
+  .menu-ready .site-nav { display: none; }
+  .menu-ready .menu-toggle { display: inline-flex; }
   html { scroll-padding-top: 5rem; }
   .article-aside { top: 5rem; }
   .home-hero { gap: 1.5rem; }
