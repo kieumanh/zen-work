@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { paths, site } from '../../data/site';
+
+const channels = [
+  { label: 'Email', value: site.email, href: 'mailto:' + site.email, icon: 'mail' },
+  { label: 'Điện thoại', value: site.phone, href: site.phoneLink, icon: 'phone' },
+  { label: 'Zalo', value: 'Nhắn qua Zalo', href: site.zalo, icon: 'message' },
+] as const;
+---
+<Base title="Liên hệ" description="Trao đổi với Zenwork về dự án qua zenwork@gmail.com, điện thoại hoặc Zalo 0388000680.">
+  <PageHero title="Trao đổi về dự án" introduction="Chia sẻ một tình huống bạn muốn cải thiện, những người liên quan và điều bạn kỳ vọng sau khi thử thay đổi." photo="lake" pattern="flow"/>
+  <section class="container page-section contact-layout">
+    <div>
+      <h2>Chọn kênh liên hệ.</h2>
+      <div class="contact-channels">
+        {channels.map(channel => (
+          <a class="channel" href={channel.href}>
+            <span class="pillar-icon"><Icon name={channel.icon} size={20}/></span>
+            <span><span class="channel-label">{channel.label}</span><strong>{channel.value}</strong></span>
+          </a>
+        ))}
+      </div>
+      <div class="example-box contact-prep">
+        <h3>Thông tin có thể chuẩn bị</h3>
+        <ul>
+          <li>Một tình huống gần đây cho thấy vấn đề.</li>
+          <li>Việc đội ngũ đã thử và kết quả mong muốn.</li>
+          <li>Mốc thời gian hoặc giới hạn cần cân nhắc.</li>
+        </ul>
+        <a class="text-link" href={paths.services}>Xem phạm vi và cách trao đổi chi phí</a>
+      </div>
+    </div>
+    <div class="contact-form-wrap" id="contact-draft-section" hidden>
+      <h2>Chuẩn bị nội dung trao đổi.</h2>
+      <p id="draft-help">Soạn bản nháp tại đây, sau đó mở ứng dụng email hoặc sao chép nội dung để gửi qua kênh bạn chọn.</p>
+      <form id="project-form" aria-describedby="draft-help" hidden>
+        <div class="form-row">
+          <label>Tên của bạn <span>(bắt buộc)</span><input name="name" autocomplete="name" maxlength="80" required/></label>
+          <label>Email <span>(bắt buộc)</span><input name="email" type="email" autocomplete="email" maxlength="120" required/></label>
+        </div>
+        <label>Tổ chức hoặc tên dự án<input name="organization" autocomplete="organization" maxlength="100"/></label>
+        <label>Nhu cầu trao đổi<select name="topic">
+          <option>Khảo sát & định hướng</option>
+          <option>Thiết kế giải pháp</option>
+          <option>Cố vấn xây dựng & triển khai</option>
+          <option>Đồng hành vận hành & cải tiến</option>
+          <option>Trao đổi khác</option>
+        </select></label>
+        <label>Vấn đề và kết quả mong muốn <span>(bắt buộc)</span><textarea name="description" rows="5" maxlength="1200" required></textarea></label>
+        <label>Mốc thời gian hoặc ngân sách dự kiến<input name="scope" maxlength="120"/></label>
+        <p class="form-note">Nội dung được soạn trên thiết bị của bạn. Xem <a href={paths.privacy}>quyền riêng tư</a>.</p>
+        <button class="button button--primary" type="submit">Tạo bản nháp</button>
+      </form>
+      <div id="project-draft" class="draft-box" hidden>
+        <h3 id="draft-title" tabindex="-1">Bản nháp của bạn</h3>
+        <p id="draft-instruction">Mở ứng dụng email để xem lại bản nháp trước khi gửi.</p>
+        <label for="draft-text" class="visually-hidden">Nội dung bản nháp</label>
+        <textarea rows="8" id="draft-text" readonly></textarea>
+        <div class="actions">
+          <a class="button button--primary" id="draft-mail" href={'mailto:' + site.email}>Mở ứng dụng email</a>
+          <button class="button button--outline" id="copy-draft" type="button"><Icon name="copy" size={18}/> Sao chép</button>
+        </div>
+        <p role="status" class="form-note" id="draft-status"></p>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { site } from '../../data/site';
+
+  const formSection = document.querySelector<HTMLElement>('#contact-draft-section');
+  const form = document.querySelector<HTMLFormElement>('#project-form');
+  const draft = document.querySelector<HTMLElement>('#project-draft');
+  const text = document.querySelector<HTMLTextAreaElement>('#draft-text');
+  const mail = document.querySelector<HTMLAnchorElement>('#draft-mail');
+  const instructions = document.querySelector('#draft-instruction');
+  const title = document.querySelector<HTMLElement>('#draft-title');
+  const copy = document.querySelector<HTMLButtonElement>('#copy-draft');
+  const status = document.querySelector('#draft-status');
+
+  if (formSection && form && draft && text && mail && instructions && title && copy && status) {
+    formSection.hidden = false;
+    form.hidden = false;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const read = (key: string) => String(data.get(key) ?? '').trim();
+      const lines = [
+        'Chào Zenwork,',
+        '',
+        'Tên: ' + read('name'),
+        'Email: ' + read('email'),
+        read('organization') ? 'Tổ chức/dự án: ' + read('organization') : '',
+        'Nhu cầu: ' + read('topic'),
+        '',
+        'Vấn đề và kết quả mong muốn',
+        read('description'),
+        read('scope') ? '\nMốc thời gian/ngân sách: ' + read('scope') : '',
+        '',
+        'Cảm ơn Zenwork.',
+      ];
+      text.value = lines.join('\n').replace(/\n{3,}/g, '\n\n');
+      const subject = 'mailto:' + site.email + '?subject=' + encodeURIComponent('Trao đổi dự án Zenwork — ' + read('topic'));
+      const withBody = subject + '&body=' + encodeURIComponent(text.value);
+      mail.href = withBody.length <= 1900 ? withBody : subject;
+      instructions.textContent = withBody.length <= 1900
+        ? 'Mở ứng dụng email để xem lại bản nháp trước khi gửi.'
+        : 'Bản nháp khá dài. Sao chép nội dung rồi dán vào email hoặc Zalo.';
+      status.textContent = '';
+      draft.hidden = false;
+      title.focus();
+    });
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text.value);
+        status.textContent = 'Đã sao chép bản nháp.';
+      } catch {
+        text.focus();
+        text.select();
+        status.textContent = 'Nội dung đã được chọn. Dùng chức năng sao chép trên thiết bị.';
+      }
+    });
+  }
+</script>

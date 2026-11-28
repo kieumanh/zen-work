@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { site, paths } from '../../data/site';
+
+const releases = [
+  {
+    version: 'v' + site.version, title: 'Website Zenwork', date: site.releaseDate, state: 'Phiên bản hiện tại', icon: 'spark',
+    notes: [
+      'Công bố triết lý Creative Zen, ba nhóm năng lực và phương pháp sáu bước.',
+      'Giới thiệu dịch vụ thiết kế giải pháp, cố vấn xây dựng và đồng hành triển khai.',
+      'Mở hồ sơ dự án, góc nhìn, Labs và các kênh liên hệ trực tiếp.',
+      'Công bố quy chuẩn Flow Arc, bộ tệp nhận diện và tùy chọn chuyển động.',
+    ],
+  },
+  {
+    version: 'v0.2.0', title: 'Đặc tả nền tảng', date: '2026-11-28', state: 'Mốc định hướng', icon: 'layers',
+    notes: ['Xác định nội dung, hành trình khách hàng, cách dùng ảnh, nhịp chuyển động và chuẩn kỹ thuật cho website.'],
+  },
+  {
+    version: 'v1.0', title: 'Bộ nhận diện Creative Zen', date: '2026-11-28', state: 'Tài liệu thương hiệu', icon: 'waves',
+    notes: ['Chọn Concept A Flow Arc, bảng màu Adaptive Spectrum và bốn họ họa tiết Clear Flow.'],
+  },
+] as const;
+---
+<Base title="Số phiên bản" description="Timeline các mốc phát triển của Zenwork.io.vn, từ bộ nhận diện Flow Arc và đặc tả đến website v1.0.0.">
+  <PageHero title="Số phiên bản" introduction="Các mốc hình thành nhận diện, thiết kế trải nghiệm và mở rộng nội dung của Zenwork.io.vn." photo="horizon" pattern="layers">
+    <span class="state-tag">Website v{site.version}</span>
+  </PageHero>
+  <section class="container page-section version-section">
+    <div class="section-heading"><h2>Hành trình phát triển.</h2></div>
+    <ol class="timeline version-timeline">
+      {releases.map(release => (
+        <li>
+          <div class="timeline-point"><Icon name={release.icon} size={20}/></div>
+          <article class="timeline-content">
+            <time datetime={release.date}>{release.date.split('-').reverse().join('/')}</time>
+            <p class="eyebrow">{release.version} · {release.state}</p>
+            <h3>{release.title}</h3>
+            <ul>{release.notes.map(note => <li>{note}</li>)}</ul>
+          </article>
+        </li>
+      ))}
+    </ol>
+    <a class="text-link" href={paths.brand}>Xem bộ nhận diện hiện hành</a>
+  </section>
+</Base>

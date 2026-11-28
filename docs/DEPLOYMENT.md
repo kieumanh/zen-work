@@ -1,0 +1,10 @@
+# Triển khai Zenwork
+
+- GitHub: kieumanh/zen-work.
+- Production: https://zenwork.io.vn/vi/.
+- Cloudflare Pages: Zenwork, repository gốc, lệnh build npm run build, đầu ra dist, nhánh main. Dùng Node tương ứng .node-version.
+- Sau build, kiểm tra _headers, _redirects, sitemap.xml và 404.html. Dùng HTTPS để thử trang chủ, dịch vụ, liên hệ, phiên bản và nhận diện sau mỗi lần phát hành.
+- Khi có bản lỗi, mở Deployments của dự án Zenwork trên Cloudflare Pages, chọn lần triển khai production trước đã xác minh và dùng Rollback. Khi cần sửa nội dung gốc, tạo commit hoàn tác có truy vết trên main rồi kiểm tra bản mới.
+- Kênh liên hệ hiện hành lấy từ src/data/site.ts. Mẫu nháp vận hành phía trình duyệt. Mọi thay đổi sang gửi tự động cần có địa chỉ gửi đã xác minh, xác thực đầu vào và phép thử trạng thái gửi thật.
+
+Tài liệu Cloudflare: https://developers.cloudflare.com/pages/configuration/git-integration/

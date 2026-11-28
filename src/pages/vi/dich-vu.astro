@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { services } from '../../data/method';
+import { paths } from '../../data/site';
+---
+<Base title="Dịch vụ" description="Zenwork thiết kế giải pháp và cố vấn xây dựng, triển khai cho doanh nghiệp và hệ sinh thái. Chi phí trao đổi trực tiếp theo tính chất dự án.">
+  <PageHero title="Dịch vụ thiết kế giải pháp & cố vấn triển khai" introduction="Dành cho doanh nghiệp, đội ngũ nội bộ và các dự án trong hệ sinh thái cần một phương án rõ ràng và người cùng đưa phương án vào thực tế." photo="studio" pattern="grid">
+    <div class="actions"><a href={paths.contact} class="button button--primary">Trao đổi về dự án</a><a href="#pham-vi" class="text-link">Xem phạm vi dịch vụ</a></div>
+  </PageHero>
+  <section class="container page-section" id="pham-vi">
+    <div class="section-heading">
+      <h2>Chọn cách hợp tác theo nhu cầu.</h2>
+      <p>Bạn có thể bắt đầu từ một buổi khảo sát, một bản thiết kế hoặc một giai đoạn cố vấn cùng đội ngũ đang triển khai.</p>
+    </div>
+    <div class="service-list">
+      {services.map(service => (
+        <article class="service-item" id={service.id}>
+          <div class="service-title">
+            <span class="pillar-icon"><Icon name={service.icon}/></span>
+            <p class="eyebrow">{service.category}</p>
+            <h3>{service.title}</h3>
+            <p>{service.who}</p>
+          </div>
+          <dl class="service-detail">
+            <div><dt>Zenwork tham gia</dt><dd>{service.work}</dd></div>
+            <div><dt>Đầu ra</dt><dd>{service.output}</dd></div>
+            <div><dt>Cách nghiệm thu</dt><dd>{service.acceptance}</dd></div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="page-section section-tint">
+    <div class="container editorial-split">
+      <div><p class="eyebrow">Phạm vi & chi phí</p><h2>Chi phí trao đổi trực tiếp.</h2></div>
+      <div class="rich-text">
+        <p>Zenwork đề xuất chi phí sau khi hai bên hiểu tính chất, độ phức tạp, nguồn lực và thời gian của dự án. Phạm vi công việc, chi phí bên thứ ba, mốc thanh toán và tiêu chí nghiệm thu được thống nhất trước khi bắt đầu.</p>
+        <p>Doanh nghiệp nhỏ, cơ sở lưu trú, đội ngũ giáo dục, nông trại và dự án cộng đồng có thể bắt đầu bằng một việc cụ thể đang gây tốn thời gian hoặc khó phối hợp.</p>
+        <a href={paths.partnership} class="text-link">Tìm hiểu cách đồng hành</a>
+      </div>
+    </div>
+  </section>
+  <ContactBand title="Cùng xác định phạm vi phù hợp." text="Hãy mô tả vấn đề, người liên quan và thời điểm cần có kết quả đầu tiên."/>
+</Base>

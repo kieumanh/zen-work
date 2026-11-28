@@ -1,0 +1,24 @@
+---
+import FlowArt from './FlowArt.astro';
+import { photos, type PhotoKey } from '../data/media';
+
+interface Props {
+  photo: PhotoKey;
+  pattern?: 'flow' | 'orbit' | 'grid' | 'layers';
+  eager?: boolean;
+  class?: string;
+  credit?: boolean;
+}
+
+const { photo, pattern = 'flow', eager = false, class: className, credit = false } = Astro.props;
+const image = photos[photo];
+const imagePath = '/images/' + image.file;
+---
+<figure class:list={['scene', 'scene--' + photo, className]}>
+  <picture>
+    <source media="(max-width: 640px)" srcset={imagePath + '-640.webp'}/>
+    <img src={imagePath + '-1280.webp'} width={image.width} height={image.height} alt={image.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'}/>
+  </picture>
+  <FlowArt kind={pattern}/>
+  {credit && <figcaption><a href={image.source}>Ảnh minh họa · Pixabay</a></figcaption>}
+</figure>

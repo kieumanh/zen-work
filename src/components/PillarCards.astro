@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { pillars, paths } from '../data/site';
+---
+<div class="pillar-grid">
+  {pillars.map(pillar => (
+    <a class:list={['pillar-card', 'tone-' + pillar.tone]} href={paths.capabilities + pillar.slug + '/'}>
+      <span class="pillar-icon"><Icon name={pillar.icon} size={28}/></span>
+      <p class="eyebrow">{pillar.tag}</p>
+      <h3>{pillar.title}</h3>
+      <p>{pillar.summary}</p>
+      <span class="text-link" aria-hidden="true">Tìm hiểu thêm</span>
+    </a>
+  ))}
+</div>

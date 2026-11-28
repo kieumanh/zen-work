@@ -1,0 +1,21 @@
+---
+import Scene from './Scene.astro';
+import { articles } from '../data/editorial';
+import { paths } from '../data/site';
+
+interface Props { exclude?: string; headingLevel?: 2 | 3; }
+const { exclude, headingLevel = 3 } = Astro.props;
+const CardHeading = headingLevel === 2 ? 'h2' : 'h3';
+---
+<div class="editorial-grid">
+  {articles.filter(article => article.slug !== exclude).map(article => (
+    <article class="editorial-card">
+      <Scene photo={article.photo} pattern={article.pattern}/>
+      <div class="editorial-card-content">
+        <p class="eyebrow">{article.category} · {article.minutes} phút đọc</p>
+        <CardHeading class="card-title"><a href={paths.insights + article.slug + '/'}>{article.title}</a></CardHeading>
+        <p>{article.description}</p>
+      </div>
+    </article>
+  ))}
+</div>

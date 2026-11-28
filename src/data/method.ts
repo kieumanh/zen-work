@@ -1,0 +1,81 @@
+export const method = [
+  {
+    key: 'understand', label: 'Thấu hiểu', english: 'Understand', icon: 'eye',
+    question: 'Điều gì đang cản trở người dùng hoặc đội ngũ?',
+    input: 'Mục tiêu ban đầu, phản hồi, hoạt động thực tế và dữ liệu sẵn có.',
+    action: 'Quan sát công việc, phỏng vấn có trọng tâm và tìm bước thường gây chậm trễ hoặc lặp lại.',
+    output: 'Bản mô tả vấn đề, nhóm bị ảnh hưởng và tình trạng ban đầu.',
+    acceptance: 'Đội ngũ có thể cùng mô tả một vấn đề bằng ví dụ thực tế.',
+  },
+  {
+    key: 'strategize', label: 'Hoạch định', english: 'Strategize', icon: 'compass',
+    question: 'Chúng ta chọn mục tiêu nào và đầu tư đến mức nào?',
+    input: 'Vấn đề đã mô tả, nguồn lực và các giới hạn của dự án.',
+    action: 'Đặt ưu tiên, đánh giá chi phí cơ hội và thống nhất một chỉ số chính.',
+    output: 'Mục tiêu ưu tiên, phạm vi thử nghiệm và dự kiến nguồn lực.',
+    acceptance: 'Có người phụ trách, chỉ số, mốc thời gian và lý do chọn phạm vi.',
+  },
+  {
+    key: 'design', label: 'Thiết kế', english: 'Design', icon: 'layers',
+    question: 'Người dùng sẽ trải nghiệm giải pháp như thế nào?',
+    input: 'Phạm vi đã chốt, hành trình hiện tại và giả định cần kiểm tra.',
+    action: 'Thiết kế quy trình hoặc nguyên mẫu. So sánh cách làm thủ công, tích hợp và xây mới.',
+    output: 'Nguyên mẫu có thể thử, tiêu chí chọn phương án và kế hoạch kiểm chứng.',
+    acceptance: 'Người đại diện có thể thực hiện luồng chính và đưa phản hồi.',
+  },
+  {
+    key: 'implement', label: 'Triển khai', english: 'Implement', icon: 'network',
+    question: 'Cần chuẩn bị gì để thử nghiệm trong điều kiện thật?',
+    input: 'Nguyên mẫu được chọn, dữ liệu an toàn và người vận hành.',
+    action: 'Thiết lập công cụ, mốc kiểm tra chất lượng, quyền truy cập và phương án quay lui.',
+    output: 'Bản triển khai giới hạn và tài liệu cho người trực tiếp sử dụng.',
+    acceptance: 'Luồng chính hoạt động, có người hỗ trợ và cách phục hồi nếu xảy ra lỗi.',
+  },
+  {
+    key: 'validate', label: 'Kiểm chứng', english: 'Validate', icon: 'check',
+    question: 'Giải pháp tạo lợi ích gì trong thực tế?',
+    input: 'Tình trạng ban đầu, dữ liệu sau thử nghiệm và phản hồi người dùng.',
+    action: 'Đối chiếu chỉ số, xem chi phí bảo trì, thời gian tiết kiệm và trở ngại còn lại.',
+    output: 'Biên bản nghiệm thu, những gì đã biết và quyết định tiếp tục, điều chỉnh hoặc dừng.',
+    acceptance: 'Kết luận có dữ liệu hỗ trợ và ghi rõ điều kiện đo.',
+  },
+  {
+    key: 'evolve', label: 'Cải tiến', english: 'Evolve', icon: 'leaf',
+    question: 'Đội ngũ có thể tiếp tục vận hành và học được gì?',
+    input: 'Kết quả, phản hồi và năng lực vận hành sau bàn giao.',
+    action: 'Chuyển giao, hướng dẫn xử lý trường hợp thường gặp và chọn ưu tiên cho vòng sau.',
+    output: 'Tài liệu vận hành, người phụ trách và danh sách cải tiến có thứ tự.',
+    acceptance: 'Đội ngũ tự xử lý tác vụ chính và biết khi nào cần đánh giá lại.',
+  },
+] as const;
+
+export const services = [
+  {
+    id: 'kham-pha', title: 'Khảo sát & định hướng', category: 'Discovery', icon: 'eye',
+    who: 'Doanh nghiệp thấy một điểm nghẽn nhưng còn nhiều giả thuyết về nguyên nhân.',
+    work: 'Trao đổi với người liên quan, rà soát quy trình và xác định mục tiêu có thể kiểm chứng.',
+    output: 'Bản tóm tắt hiện trạng, vấn đề ưu tiên và bước tiếp theo.',
+    acceptance: 'Hai bên thống nhất vấn đề cần giải quyết và tiêu chí đánh giá.',
+  },
+  {
+    id: 'thiet-ke', title: 'Thiết kế giải pháp', category: 'Strategy & Solution Design', icon: 'layers',
+    who: 'Doanh nghiệp hoặc dự án đã có mục tiêu và cần một cách làm phù hợp với nguồn lực.',
+    work: 'Thiết kế trải nghiệm, quy trình, dữ liệu hoặc nguyên mẫu. So sánh phương án và chi phí duy trì.',
+    output: 'Bản thiết kế, nguyên mẫu nếu phù hợp và lộ trình triển khai theo mốc.',
+    acceptance: 'Nhóm chủ dự án có thể xem thử luồng chính và ra quyết định dựa trên tiêu chí chung.',
+  },
+  {
+    id: 'co-van', title: 'Cố vấn xây dựng & triển khai', category: 'Implementation Advisory', icon: 'network',
+    who: 'Đội ngũ nội bộ hoặc đối tác kỹ thuật cần một người cùng giữ định hướng, chất lượng và tiến độ.',
+    work: 'Thẩm định công nghệ, tách phạm vi, tham gia nghiệm thu theo mốc và hỗ trợ triển khai phần đã thống nhất.',
+    output: 'Tiêu chí kỹ thuật, biên bản quyết định, tài liệu bàn giao và kết quả thử nghiệm.',
+    acceptance: 'Các luồng ưu tiên hoạt động và có người tiếp nhận để tự vận hành.',
+  },
+  {
+    id: 'van-hanh', title: 'Đồng hành vận hành & cải tiến', category: 'Long-term Partnership', icon: 'leaf',
+    who: 'Đối tác trong hệ sinh thái muốn cải thiện giải pháp theo dữ liệu sử dụng thực tế.',
+    work: 'Đánh giá định kỳ, chọn phần cần cải tiến, đào tạo và hỗ trợ đội ngũ từng bước làm chủ công cụ.',
+    output: 'Kế hoạch cải tiến, tài liệu vận hành được cập nhật và mốc đánh giá tiếp theo.',
+    acceptance: 'Nguồn lực, chỉ số và trách nhiệm được xem lại cùng đối tác sau mỗi giai đoạn.',
+  },
+] as const;
