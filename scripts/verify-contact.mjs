@@ -3,7 +3,7 @@ import worker from '../public/_worker.js';
 
 const origin = 'https://zenwork.io.vn';
 const endpoint = origin + '/api/contact';
-const env = { TURNSTILE_SITE_KEY: 'site-test', TURNSTILE_SECRET_KEY: 'secret-test', RESEND_API_KEY: 'resend-test' };
+const env = { TURNSTILE_SITE_KEY: 'site-test', TURNSTILE_SECRET_KEY: 'secret-test', SUPPORT_RESEND_API_KEY: 'resend-test' };
 const form = {
   name: 'Khách thử nghiệm', email: 'visitor@example.org', topic: 'Thiết kế giải pháp',
   description: 'Cần tìm điểm nghẽn trong quy trình.', token: 'test-token', requestId: crypto.randomUUID(),
@@ -25,7 +25,7 @@ globalThis.fetch = async (url, request) => {
   }
   assert.equal(url, 'https://api.resend.com/emails/batch');
   const [inquiry, receipt] = JSON.parse(request.body);
-  assert.deepEqual(inquiry.to, ['zenwork@gmail.com']);
+  assert.deepEqual(inquiry.to, ['support@zenwork.io.vn']);
   assert.equal(inquiry.reply_to, form.email);
   assert(inquiry.text.includes(form.description));
   assert.deepEqual(receipt.to, [form.email]);

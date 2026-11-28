@@ -1,6 +1,6 @@
 const origin = 'https://zenwork.io.vn';
-const inbox = 'zenwork@gmail.com';
-const sender = 'Zenwork <lien-he@huongthiennature.com>';
+const inbox = 'support@zenwork.io.vn';
+const sender = 'Zenwork <support@zenwork.io.vn>';
 const topics = [
   'Khảo sát & định hướng',
   'Thiết kế giải pháp',
@@ -111,7 +111,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname !== '/api/contact') return env.ASSETS.fetch(request);
-    if (url.origin !== origin || !env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY || !env.RESEND_API_KEY) {
+    if (url.origin !== origin || !env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY || !env.SUPPORT_RESEND_API_KEY) {
       return respond({ error: 'unavailable' }, 503);
     }
     if (request.method === 'GET') return respond({ siteKey: env.TURNSTILE_SITE_KEY });
@@ -130,7 +130,7 @@ export default {
     try {
       const valid = await challengePassed(fields.token, env.TURNSTILE_SECRET_KEY, request.headers.get('CF-Connecting-IP'));
       if (!valid) return respond({ error: 'challenge' }, 422);
-      const reference = await sendContact(fields, env.RESEND_API_KEY);
+      const reference = await sendContact(fields, env.SUPPORT_RESEND_API_KEY);
       return respond({ reference });
     } catch {
       return respond({ error: 'delivery' }, 502);

@@ -1,5 +1,9 @@
 # Thay đổi Zenwork
 
+## 1.3.2 — 28/11/2026
+
+- Dùng support@zenwork.io.vn để nhận và gửi email liên hệ.
+
 ## 1.3.1 — 28/11/2026
 
 - Gửi yêu cầu liên hệ trực tiếp qua Resend, kèm thư xác nhận.
