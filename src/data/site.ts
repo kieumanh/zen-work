@@ -1,7 +1,7 @@
 export const site = {
   name: 'Zenwork',
   origin: 'https://zenwork.io.vn',
-  version: '1.2.0',
+  version: '1.3.0',
   releaseDate: '2026-11-28',
   designation: 'Strategic Innovation & Technology Studio',
   slogan: 'Sáng trong tư duy. Tạo giá trị thực.',
@@ -92,17 +92,6 @@ export const pillars = [
     example: 'Một nhóm nội dung có thể dùng AI để tóm tắt tài liệu nội bộ, với nguồn trích dẫn và bước duyệt của biên tập viên cho nội dung xuất bản.',
     service: 'co-van',
   },
-] as const;
-
-export const values = [
-  ['Sáng rõ', 'Ghi lại vấn đề và cách đo trước khi lựa chọn giải pháp.'],
-  ['Giản dị', 'Thử bước khả thi nhỏ nhất và cắt công việc thừa.'],
-  ['Chính trực', 'Gọi đúng trạng thái của một ý tưởng, bản thử hoặc kết quả.'],
-  ['Thấu cảm', 'Lắng nghe người trực tiếp sử dụng và người vận hành sau bàn giao.'],
-  ['Trí tuệ', 'Cân nhắc giá trị với chi phí, tác động và giới hạn thực tế.'],
-  ['Trách nhiệm', 'Thống nhất người phụ trách, quyền dữ liệu và cách sửa sai.'],
-  ['Thích nghi', 'Điều chỉnh lựa chọn khi quan sát mới thay đổi giả định ban đầu.'],
-  ['Bền vững', 'Tính cả công bảo trì và thời gian học của đội ngũ khi chọn công cụ.'],
 ] as const;
 
 export const manifesto = [

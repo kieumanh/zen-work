@@ -1,4 +1,11 @@
 export const photos = {
+  "dam-chieu": {
+    "file": "dam-chieu",
+    "alt": "Mặt đầm phẳng lặng phản chiếu nắng vàng giữa sương đào và mây tím",
+    "credit": "Minh họa Zenwork",
+    "width": 1280,
+    "height": 853
+  },
   "valley": {
     "file": "valley",
     "alt": "Các lớp núi xanh nối nhau qua thung lũng lúc sáng sớm",

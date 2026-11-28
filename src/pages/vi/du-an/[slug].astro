@@ -4,7 +4,7 @@ import PageHero from '../../../components/PageHero.astro';
 import ProjectCover from '../../../components/ProjectCover.astro';
 import Scene from '../../../components/Scene.astro';
 import ContactBand from '../../../components/ContactBand.astro';
-import { projects } from '../../../data/projects';
+import { livingZenGuide, projects } from '../../../data/projects';
 import { paths } from '../../../data/site';
 
 export function getStaticPaths() {
@@ -16,6 +16,7 @@ const profile = 'brand' in project ? project : undefined;
 <Base title={project.name} description={project.introduction}>
   <PageHero title={project.name} introduction={project.introduction} photo={project.photo} pattern={project.pattern} eyebrow={project.field} parent={{ title: 'Dự án', href: paths.projects }}>
     <p class="state-tag">{project.status}</p>
+    {profile?.brand.reference && <div class="actions"><a class="button button--outline" href={profile.brand.reference.href}>{profile.brand.reference.label}</a></div>}
     <Fragment slot="visual">
       {profile ? <ProjectCover cover={profile.cover} pattern={project.pattern} eager/> : <Scene photo={project.photo} pattern={project.pattern} eager credit/>}
     </Fragment>
@@ -27,6 +28,7 @@ const profile = 'brand' in project ? project : undefined;
         <a href="#boi-canh">Bối cảnh</a>
         <a href="#giai-phap">Giải pháp</a>
         <a href="#vai-tro">Vai trò</a>
+        {profile && <a href="#gia-tri-su-dung">Giá trị khi sử dụng</a>}
         {profile && <a href="#nhan-dien">Hồ sơ nhận diện</a>}
         <a href="#bang-chung">Phần công khai</a>
       </nav>
@@ -42,6 +44,16 @@ const profile = 'brand' in project ? project : undefined;
       <section id="boi-canh"><h2>Bối cảnh</h2><p>{project.context}</p></section>
       <section id="giai-phap"><h2>Giải pháp</h2><p>{project.solution}</p></section>
       <section id="vai-tro"><h2>{profile ? 'Vai trò của Kiều Mạnh' : 'Vai trò trong hệ sinh thái'}</h2><p>{project.role}</p></section>
+      {profile && (
+        <section id="gia-tri-su-dung" class="project-value">
+          <h2>Giá trị khi sử dụng</h2>
+          <p>{profile.impact.value}</p>
+          <div class="accordion"><details>
+            <summary>Thử một lượt sử dụng</summary>
+            <p>{profile.impact.check}</p>
+          </details></div>
+        </section>
+      )}
       {profile && (
         <section id="nhan-dien" class="project-brand">
           <h2>Hồ sơ nhận diện thương hiệu</h2>
@@ -66,7 +78,10 @@ const profile = 'brand' in project ? project : undefined;
           </ul>
           <h3>Kiểu chữ</h3>
           <p>{profile.brand.typography}</p>
-          {profile.brand.reference && <p><a href={profile.brand.reference.href}>{profile.brand.reference.label} ↗</a></p>}
+          {profile.brand.reference && <div class="actions">
+            <a class="button button--primary" href={profile.brand.reference.href}>{profile.brand.reference.label}</a>
+            <a class="text-link" href={livingZenGuide.pdf}>Mở PDF gốc ↗</a>
+          </div>}
         </section>
       )}
       <section id="bang-chung"><h2>Phần có thể xem công khai</h2><p>{project.evidence}</p></section>
@@ -81,6 +96,7 @@ const profile = 'brand' in project ? project : undefined;
 </Base>
 
 <style>
+  .project-value { padding: clamp(1rem, 3vw, 2rem); background: #f8eef9; border-radius: .75rem 1.55rem 1.55rem; }
   .project-brand {
     background: linear-gradient(130deg,#f7eef9,#fff8ed);
     border: 1px solid var(--border);

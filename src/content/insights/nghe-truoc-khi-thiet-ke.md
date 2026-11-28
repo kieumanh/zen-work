@@ -1,0 +1,76 @@
+---
+title: "Lắng nghe trước khi thiết kế giải pháp"
+description: "Một cách phỏng vấn và quan sát để biến yêu cầu chung thành điều đội ngũ có thể kiểm chứng."
+category: "Thiết kế"
+date: "2026-11-28"
+order: 2
+photo: "stillness"
+pattern: "orbit"
+figure:
+  title: "Từ lời đề nghị đến câu hỏi thiết kế"
+  format: "sequence"
+  items:
+    - heading: "Kể lại lần gần nhất"
+      text: "Chọn một công việc đã xảy ra và đi theo từng bước."
+    - heading: "Xem công việc tại chỗ"
+      text: "Quan sát thứ người dùng mở, điền, bỏ qua hoặc hỏi lại."
+    - heading: "Trả lại điều đã nghe"
+      text: "Đọc bản tóm tắt cho người làm sửa và bổ sung."
+    - heading: "Thử trên một bước"
+      text: "Đặt một tiêu chí rồi quan sát một lượt mới."
+related: ["dieu-dang-xay-trong-thoi-ai", "kien-truc-noi-dung-he-sinh-thai", "kanban-de-nhin-thay-diem-nghen"]
+---
+
+“Học viên hay nhắn hỏi lịch. Làm thêm một mục Lịch trên website được không?” Yêu cầu này có thể mở đầu một buổi thiết kế cho lớp thực hành nhỏ. Lịch mới có thể giúp. Cũng có thể lịch đã nằm đúng chỗ và người đọc vẫn chưa biết buổi nào dành cho người mới. Hai tình huống nhìn giống nhau trong hộp thư hỗ trợ, nhưng dẫn tới hai thiết kế khác nhau. Chất lượng buổi lắng nghe nằm ở chỗ tìm được tín hiệu giúp phân biệt chúng.
+
+## Hỏi về một việc họ vừa làm
+
+<span id="phan-1"></span>
+
+“Lần gần nhất anh phải hỏi lịch là khi nào?” Cho người được hỏi chọn một lần họ nhớ. Họ đang ở đâu, dùng thiết bị nào, có bao nhiêu thời gian và điều gì xảy ra tiếp theo? Nếu họ chỉ nói “trang khó tìm lắm”, mời họ mở trên điện thoại như lần trước rồi xem đường đi. Ghi thứ họ chạm vào, từ nào khiến họ dừng và lúc nào họ đổi sang nhắn trực tiếp.
+
+Người vận hành cũng cần được nghe. Chọn một buổi đã công bố, xem người phụ trách lấy lịch từ đâu và thông báo đổi giờ thế nào. Nếu thông tin đổi trong nhóm chat trước khi website cập nhật, xếp chỗ cho lịch mới sẽ chỉ giúp một phần. Cách công bố có thể cần quy ước ai sửa, ở đâu và với trạng thái nào.
+
+Đừng hỏi “bạn có muốn lịch đẹp và tiện hơn không”. Câu hỏi ấy rất dễ được đồng ý. Hỏi về lựa chọn thật giữa hai buổi hoặc lý do họ liên hệ giúp họ nhớ đến điều có ích cho mình. Sau đó để lại vài giây yên lặng. Nhiều người cần thấy cuộc trao đổi đủ an toàn mới kể họ từng hiểu sai chữ nào hoặc ngại hỏi lại vì sợ mất thời gian của người khác.
+
+## Tách điều đã thấy và cách mình hiểu
+
+<span id="phan-2"></span>
+
+Trong ghi chép, để một cột cho hành vi, một cột cho cách hiểu. “Cuộn qua khối lịch, mở trang liên hệ, hỏi buổi tối có nhận người mới không” là hành vi. “Chữ lịch khó nhìn” là một cách diễn giải. Giữ thêm ít nhất một khả năng khác. Có thể họ nhìn thấy lịch nhưng nghĩ mọi lớp đều yêu cầu đã từng tập.
+
+Bản ghi càng cụ thể, đội ngũ càng dễ nhìn lại sau buổi họp. Thay vì viết “người dùng bị rối”, có thể viết “người mới đọc được giờ nhưng chưa biết mình có thể tham gia, nên nhắn để xác nhận”. Nếu người dùng cho phép chụp màn hình quy trình, bỏ thông tin cá nhân khi chia sẻ bản ghi. Thông tin phục vụ thiết kế là thứ họ cần nhìn thấy và quyết định lúc đó.
+
+Mời người kể đọc câu tóm tắt. Họ có thể nói thực ra chữ giờ buổi tối không rõ múi giờ, hoặc họ từng thấy hai lịch khác nhau. Một câu sửa như vậy có giá trị hơn việc cả nhóm hào hứng đồng ý với suy đoán ban đầu. Ghi cả điều đối lập từ người khác. Người đi thường xuyên muốn thấy buổi sắp tới, người mới cần biết mỗi buổi phù hợp với mình ra sao.
+
+## Đi qua những chỗ chuyển giao
+
+Một hành trình có phần người dùng nhìn thấy và phần việc bên trong nhóm. Phía ngoài là nút xem lịch, bản ghi danh và thư xác nhận. Phía trong là người nhập giờ, danh sách phòng, cách thay lịch nếu hướng dẫn viên bận và việc thông báo cho người đã đăng ký. Thiết kế tốt nhìn được hai phía trên cùng một tờ giấy và thấy chỗ thông tin đổi tay.
+
+Ví dụ, nếu nhóm có lịch sinh hoạt ở nhiều nơi, hãy vẽ từng nguồn và mũi tên tới trang đang hiển thị. Gọi tên người có thể xác nhận thay đổi giờ. Khi một ai đó sửa bài đăng mà quên sửa thông báo, lần theo chỗ họ có thể thấy danh sách cần cập nhật. Có trường hợp một bảng lịch duy nhất với người phụ trách rõ ràng tạo ra tác động lớn hơn việc thêm chức năng vào website.
+
+Cũng nên ghi một trường hợp khó. Một người tìm lớp trên máy màn hình nhỏ, mạng chậm hoặc dùng bàn phím thay chuột sẽ cho thấy thông tin nào cần hiện trước. Chọn người dựa vào hoàn cảnh tác vụ và lấy ví dụ ở giờ khác nhau. Dữ liệu ít vẫn có ích nếu bài toán được mô tả đủ sát. Khi cần chốt nguyên nhân rộng hơn, hỏi thêm người và xem có cùng dấu hiệu hay chưa.
+
+## Giữ thử nghiệm nhỏ, mở cho người thật
+
+<span id="phan-3"></span>
+
+Giả sử hai người mới đều phải hỏi về điều kiện tham gia. Có thể thử một khối lịch có câu “Dành cho người mới” ngay trong thẻ buổi, với nút xem hướng dẫn chuẩn bị. Đặt bản thử cạnh luồng hiện tại và nhờ người khác tự tìm buổi phù hợp, nói to lý do họ chọn. Mỗi câu hỏi phụ phát sinh cho biết phần thông tin còn thiếu.
+
+Trước khi thử, quyết định điều gì đủ để nhóm sửa trang. Chẳng hạn người tham gia cần chỉ được buổi họ đi và một việc cần chuẩn bị, bằng thông tin tìm được trên trang trong thời gian thoải mái. Ghi cả cách họ kiểm tra lại. Có thể họ hiểu nhưng thấy lịch đã cũ vì thiếu ngày cập nhật. Một dấu hiệu nhỏ như vậy thay đổi câu hỏi thiết kế sang việc xác nhận lịch còn hiệu lực.
+
+Bản nháp cũng nên để người phụ trách cập nhật thử. Họ phải thay giờ và báo cho đúng nhóm mà vẫn làm xong công việc khác. Nếu công việc thêm quá nhiều, thử một dòng tóm tắt dùng được ở cả trang và thư xác nhận. Thiết kế được kiểm tra từ hai phía có cơ hội sống lâu hơn sau ngày bàn giao.
+
+## Đem điều đã học vào tài liệu dự án
+
+Một bản đồ hành trình nhỏ có thể ghi năm dòng là đủ. Dòng một là lúc người dùng muốn biết điều gì. Dòng hai là thông tin họ đang xem. Dòng ba là trở ngại. Dòng bốn là người có thể sửa trở ngại đó. Dòng năm là điều kiện để biết thay đổi có hiệu quả. Mỗi dòng cần một ví dụ người trong nhóm nhận ra được.
+
+Giữ cách ghi ấy khi dự án chuyển sang thiết kế giao diện. Nếu một nút xuất hiện vì người dùng cần gì ở bước hiện tại, viết điều đó ngay cạnh bản vẽ. Người duyệt có thể góp ý dựa vào bối cảnh thay vì chỉ chọn màu ưa thích. Khi một giả định đổi, nhóm biết phần nào của giao diện cần xem lại. Đầu ra của lắng nghe là một vấn đề đủ rõ để nhiều người cùng tham gia giải, kể cả người không dự buổi đầu tiên.
+
+## Thử trong công việc
+
+<span id="thu-ngay"></span>
+
+Chọn một yêu cầu bạn nhận gần đây. Mời một người chịu ảnh hưởng kể lần gần nhất họ vướng. Chuẩn bị ba câu hỏi về tình huống, một chỗ ghi điều quan sát được và một chỗ ghi giả định. Dùng năm phút cuối để đọc lại bản tóm tắt cho họ sửa.
+
+Trước khi hẹn buổi tiếp theo, viết một thay đổi nhẹ có thể thử qua dữ liệu giả định hoặc nguyên mẫu. Ghi điều gì khiến bạn đổi ý nếu quan sát được. Nếu người dùng cho thấy trở ngại nằm trước chỗ bạn định sửa, theo họ về đúng điểm vướng rồi đặt lại câu hỏi. Bạn vừa thu được dữ liệu tốt nhất để bắt đầu cầm bút thiết kế.

@@ -1,5 +1,12 @@
 # Thay đổi Zenwork
 
+## 1.3.0 — 28/11/2026
+
+- Cẩm nang Living Zen 2.0.1 có bản đọc web với tám phần, 44 mục, mục lục và 20 hình gốc.
+- Giao diện Creative Zen với bề mặt đọc sáng, điều hướng bán mờ và trạng thái tương tác rõ.
+- Ảnh mới của Kiều Xuân Mạnh. Tám giá trị có tình huống thực tế và thao tác mở rộng.
+- Tám bài Góc nhìn có ảnh, sơ đồ, bài tập, mục lục và bộ lọc chủ đề.
+
 ## 1.2.0 — 28/11/2026
 
 - Timeline năm dự án của Kiều Mạnh với ảnh, tóm tắt, nhận diện và mốc xây dựng.

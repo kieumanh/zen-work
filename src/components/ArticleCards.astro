@@ -1,20 +1,24 @@
 ---
 import Scene from './Scene.astro';
-import { articles } from '../data/editorial';
+import { getInsights, readingMinutes } from '../data/insights';
 import { paths } from '../data/site';
 
-interface Props { exclude?: string; headingLevel?: 2 | 3; }
-const { exclude, headingLevel = 3 } = Astro.props;
+interface Props { related?: readonly string[]; limit?: number; headingLevel?: 2 | 3; }
+const { related, limit, headingLevel = 3 } = Astro.props;
+const articles = await getInsights();
+const selection = related
+  ? related.flatMap(id => articles.filter(article => article.id === id))
+  : articles;
 const CardHeading = headingLevel === 2 ? 'h2' : 'h3';
 ---
 <div class="editorial-grid">
-  {articles.filter(article => article.slug !== exclude).map(article => (
-    <article class="editorial-card">
-      <Scene photo={article.photo} pattern={article.pattern}/>
+  {selection.slice(0, limit ?? selection.length).map(article => (
+    <article class="editorial-card" data-article-category={article.data.category}>
+      <Scene photo={article.data.photo} pattern={article.data.pattern}/>
       <div class="editorial-card-content">
-        <p class="eyebrow">{article.category} · {article.minutes} phút đọc</p>
-        <CardHeading class="card-title"><a href={paths.insights + article.slug + '/'}>{article.title}</a></CardHeading>
-        <p>{article.description}</p>
+        <p class="eyebrow">{article.data.category} · {readingMinutes(article)} phút đọc</p>
+        <CardHeading class="card-title"><a href={paths.insights + article.id + '/'}>{article.data.title}</a></CardHeading>
+        <p>{article.data.description}</p>
       </div>
     </article>
   ))}

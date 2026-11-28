@@ -24,3 +24,10 @@ Giấy phép: https://pixabay.com/service/license-summary/
 - Sổ Nợ An Tâm dùng [ảnh chia sẻ của ứng dụng](https://so-no-an-tam.huongthiennature.com/social-preview-v1610.jpg) và favicon trên trang đăng nhập.
 - Kanban Zen Studio dùng [ảnh chia sẻ của ứng dụng](https://kanban.huongthiennature.com/og-kanban.png) và favicon trên trang chủ.
 - Farm Gửi yêu thương vào đất dùng [ảnh chia sẻ của farm](https://guiyeuthuongvaodat.com/assets/farm-share-v291.jpg) và [biểu trưng của farm](https://guiyeuthuongvaodat.com/assets/logo.svg).
+
+## Ảnh và minh họa v1.3.0
+
+- `dam-chieu-*.webp` là hình minh họa được tạo cho trang chủ Creative Zen.
+- `kieu-manh-ben-bien.webp` là ảnh Kiều Mạnh cung cấp, cắt khung để xem rõ nhân vật trên web.
+- `public/images/living-zen/` và `src/content/brand/living-zen.md` lấy từ [cẩm nang và tài sản nguồn của Hương Thiền Nature](https://github.com/kieumanh/huong-thien-nature-web/tree/49d7db8aace5c493460dbd3e527b1f8153f64d4f/brand). Nội dung, bảng và trạng thái phê duyệt theo bản nguồn 2.0.1. Hình chuyển sang WebP để đọc trên web.
+- Bài Góc nhìn dùng ảnh từ `src/data/media.ts`, ghi nguồn trên từng bài và sơ đồ riêng trong dữ liệu bài viết.

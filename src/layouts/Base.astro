@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
+import '../styles/creative-zen.css';
 
 interface Props {
   title: string;
@@ -30,7 +31,7 @@ const schema = {
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#F7F8F4"/>
+    <meta name="theme-color" content="#FFFAF6"/>
     <meta name="description" content={description}/>
     {noindex && <meta name="robots" content="noindex, follow"/>}
     {!noindex && <link rel="canonical" href={canonical}/>}

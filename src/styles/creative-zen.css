@@ -1,0 +1,158 @@
+:root {
+  --plum-deep: #2d1c3c;
+  --plum: #603771;
+  --lavender: #e9dcf4;
+  --peach: #f8d7b9;
+  --gold: #e3b16a;
+  --paper: #fffdfb;
+  --display: "Lora", Georgia, serif;
+  --ease-out: cubic-bezier(.2, .72, .21, 1);
+  --quick: 150ms ease-out;
+  --soft: 260ms var(--ease-out);
+  --action: #62396e;
+  --focus: #70418a;
+}
+html { scroll-padding-top: 6.5rem; }
+body {
+  background: radial-gradient(ellipse 61% 29rem at 82% 5rem, #f5d8bf 0%, transparent 90%),
+    radial-gradient(ellipse 55% 38rem at 12% 0%, #e9dbf3 0%, transparent 88%), var(--surface);
+}
+
+.site-header { top: .65rem; margin-top: .65rem; background: none; border: 0; }
+.header-inner {
+  position: relative;
+  width: min(calc(100% - 2 * var(--space)), var(--max));
+  padding-inline: clamp(.8rem, 2.3vw, 1.65rem);
+  border: 1px solid #f0dfea;
+  border-radius: 4rem;
+  background: #fffaf8;
+  box-shadow: 0 .45rem 1.9rem #3b254114, inset 0 1px 0 #ffffffde;
+}
+@supports (backdrop-filter: blur(14px)) {
+  .header-inner { background: #fffaf4ee; backdrop-filter: blur(14px) saturate(115%); }
+}
+.site-nav > a[aria-current]:not(.button), .site-nav > a:not(.button):hover { color: var(--plum); border-bottom-color: var(--plum); }
+.site-nav .header-contact { box-shadow: none; }
+.button--primary { background: linear-gradient(112deg, #532f68, #7f426e); box-shadow: 0 .25rem .6rem #572c6a24; }
+.button--primary:hover { background: #522b60; }
+.button--outline { border-color: #bb9ebc; background: #fffaf56b; }
+.button--outline:hover { background: #f3e6f4; border-color: var(--plum); }
+.button:active { transform: translateY(1px); }
+.text-link svg { margin-inline-start: .18em; transition: transform var(--quick); }
+.text-link:hover svg, .text-link:focus-visible svg { transform: translateX(.23rem); }
+
+.creative-hero { align-items: center; padding-top: clamp(2.4rem, 6.5vw, 7rem); padding-bottom: clamp(2.5rem, 6.5vw, 6.8rem); }
+.creative-hero .home-hero-copy h1 {
+  color: var(--plum-deep);
+  font-size: clamp(2.48rem, 5.1vw, 5.45rem);
+  font-weight: 750;
+  letter-spacing: -.065em;
+  line-height: 1.08;
+  text-wrap: initial;
+}
+.creative-hero .home-hero-copy h1 span {
+  display: block;
+  margin-top: .18em;
+  color: #6e3c6d;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: .95em;
+  letter-spacing: -.065em;
+  background: none;
+}
+.creative-hero .lead { max-width: 43ch; }
+.creative-hero .hero-landscape {
+  min-height: 0;
+  aspect-ratio: 1.22;
+  color: #f9dfb9;
+  border: 1px solid #fdf1d8;
+  border-radius: 28% 5% 5% 5% / 25% 6% 6% 6%;
+  box-shadow: .65rem .75rem 0 #efd1b0, 1rem 1.13rem 0 #dfc7ea;
+}
+.creative-hero .hero-landscape::after { background: linear-gradient(152deg, transparent 66%, #45283f76); }
+.creative-hero .hero-landscape .flow-art { opacity: .41; }
+.creative-hero .scene figcaption { margin-right: 0; }
+.scene-credit { display: inline-block; padding: .22rem .55rem; border-radius: .45rem; color: #fdf5e9; background: #20172cb9; font-size: .71rem; }
+.section-tint { background: linear-gradient(120deg, #f3e9f8 0%, #fff8f0 61%, #fbeddb 100%); }
+.pillar-card, .editorial-card, .portfolio-entry {
+  box-shadow: 0 .45rem 1.7rem #4c2d5010;
+  transition: box-shadow var(--soft), transform var(--soft), border-color var(--quick);
+}
+.pillar-card:focus-visible, .editorial-card:focus-within, .portfolio-entry:focus-within {
+  border-color: #a77ab8;
+  box-shadow: 0 .55rem 1.55rem #6339731a;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pillar-card:hover, .editorial-card:hover, .portfolio-entry:hover {
+    transform: translateY(-4px);
+    border-color: #c8a6d3;
+    box-shadow: 0 .9rem 1.85rem #4c2d5018;
+  }
+}
+.method-board { background: linear-gradient(129deg, #32223f, #632e56 74%, #804d3c); }
+.method-tabs button { border-color: #9b7293; background: #42243f; }
+.method-tabs button:hover { background: #67395e; }
+.method-tabs button[aria-selected="true"] { background: #fae4ca; color: #3b253f; border-color: #fae4ca; }
+.method-panel-content .eyebrow, .method-link { color: #f7d39c; }
+.method-panel-content p:not(.eyebrow) { color: #f3e8ef; }
+.js .method-panels [role="tabpanel"]:not([hidden]) { animation: panel-in 250ms var(--ease-out) both; }
+@keyframes panel-in { from { opacity: .25; translate: 0 .35rem; } to { opacity: 1; translate: none; } }
+
+.manager-intro .manager-photo {
+  width: min(100%, 22rem);
+  margin: 0 0 1.8rem;
+}
+.manager-intro .manager-photo img {
+  width: 100%;
+  height: auto;
+  margin: 0 0 .9rem;
+  border-radius: 2.9rem .9rem 2.4rem 1rem;
+  box-shadow: .45rem .55rem 0 #eac4a0;
+}
+.manager-photo figcaption { font-size: .82rem; color: var(--muted); }
+.article-aside { top: 7.1rem; }
+
+@media (max-width: 960px) {
+  html { scroll-padding-top: 5.5rem; }
+  .header-inner { flex-wrap: wrap; }
+  .js .site-nav {
+    inset: calc(100% + .55rem) 0 auto;
+    border: 1px solid #f0dfeb;
+    border-radius: 1.45rem;
+    padding: .7rem 1.1rem 1.1rem;
+    background: #fffaf6;
+    box-shadow: 0 .9rem 2.25rem #3b254124;
+    max-height: calc(100dvh - 6.3rem);
+  }
+  .js .menu-toggle { border-radius: 3rem; padding-inline: .75rem; }
+  html:not(.js) .header-inner { border-radius: 1.5rem; }
+  html:not(.js) .site-header { position: static; }
+}
+@media (max-width: 700px) {
+  .creative-hero { padding-top: 2.65rem; padding-bottom: 2.6rem; }
+  .creative-hero .home-hero-copy h1 { font-size: clamp(2.35rem, 9.2vw, 4rem); }
+  .creative-hero .hero-landscape { aspect-ratio: 1.32; box-shadow: .35rem .47rem 0 #efd1b0, .63rem .79rem 0 #dfc7ea; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .header-inner { backdrop-filter: none; background: var(--surface); }
+}
+@media print {
+  .site-header, .site-footer, .skip-link { display: none; }
+  body { background: #fff; }
+}
+html[data-motion="paused"] :is(.button, .text-link svg, .pillar-card, .editorial-card, .portfolio-entry) { transition: none; transform: none; }
+html[data-motion="paused"] .method-panels [role="tabpanel"] { animation: none; }
+
+.accordion details {
+  margin-block: .62rem;
+  padding-inline: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  transition: background-color var(--quick), border-color var(--quick);
+}
+.accordion summary { color: var(--plum); }
+.accordion summary:hover { color: #40224e; }
+.accordion details:hover, .accordion details[open] { border-color: #c49ac7; }
+.accordion details[open] > p { animation: panel-in 240ms var(--ease-out) both; }
+html[data-motion="paused"] .accordion details, html[data-motion="paused"] .accordion details[open] > p { animation: none; transition: none; }

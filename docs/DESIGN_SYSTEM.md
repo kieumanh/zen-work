@@ -8,3 +8,11 @@ Nguồn hình ưu tiên là board Concept A ở trang cuối của tài liệu P
 - Mindful Expressive dùng bố cục biên tập, đường nét mềm, chữ đủ độ tương phản, focus rõ và khoảng cách nhất quán.
 
 Khi điều chỉnh nhận diện, sửa trang /vi/nhan-dien-thuong-hieu/, SVG liên quan, bộ tệp tải xuống và changelog. Đối chiếu hiển thị favicon 16/24/32/48 và nền sáng/tối. Tài liệu PDF tải xuống giữ board mẫu Concept A; bộ SVG phân phối là vector được dựng lại cho website v1.0.0. Mẫu in cần được kiểm tra theo vật liệu và thiết bị in.
+
+## Giao diện web Creative Zen
+
+Creative Zen dùng nền sáng đọc dài, tím mận cho tác vụ chính và cam đào, vàng ấm cho chiều sâu. Lora dùng để nhấn câu ở trang chủ, phối với Plus Jakarta Sans và Be Vietnam Pro. Các token cho trạng thái và tương tác nằm tại `src/styles/creative-zen.css`.
+
+- Cấp bậc nút và trạng thái có phản hồi dựa trên các nguyên tắc [Material Design 3](https://m3.material.io/styles/motion). Thẻ giá trị dùng HTML `details` với ví dụ, liên kết đọc sâu và hoạt động khi tắt JavaScript.
+- Lớp mờ chỉ dùng ở thanh điều hướng, theo nguyên tắc phân lớp trong [hướng dẫn về vật liệu của Apple](https://developer.apple.com/design/human-interface-guidelines/materials). Lớp điều hướng có nền dự phòng và chế độ giảm trong suốt.
+- Chuyển động mở nội dung tôn trọng cài đặt giảm chuyển động và nút dừng hiệu ứng của website. Hover hỗ trợ thiết bị có chuột. Bàn phím có vòng focus và thao tác mở bằng Enter hoặc Space.

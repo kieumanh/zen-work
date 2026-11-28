@@ -1,5 +1,11 @@
 import type { PhotoKey } from './media';
 
+export const livingZenGuide = {
+  path: '/vi/du-an/huong-thien-nature/cam-nang-living-zen/',
+  pdf: 'https://raw.githubusercontent.com/kieumanh/huong-thien-nature-web/49d7db8aace5c493460dbd3e527b1f8153f64d4f/brand/guidelines/brand-book-web.pdf',
+  source: 'https://github.com/kieumanh/huong-thien-nature-web/tree/main/brand',
+} as const;
+
 type Reference = { label: string; href: string };
 
 type Project = {
@@ -27,6 +33,7 @@ type PortfolioProject = Project & {
     colors: [string, string][];
     reference?: Reference;
   };
+  impact: { value: string; check: string };
   alternate?: Reference;
 };
 
@@ -44,6 +51,10 @@ export const portfolioProjects: PortfolioProject[] = [
     solution: 'Tổ chức phần giới thiệu, nội dung thực hành, phương tiện hỗ trợ và hỏi đáp để người đọc tìm được thông tin trước khi liên hệ.',
     role: 'Kiều Mạnh tham gia xây dựng website cho dự án cộng đồng Học Thiền Đà Nẵng.',
     evidence: 'Website giới thiệu lịch sử cộng đồng, các nội dung thực hành và câu hỏi thường gặp.',
+    impact: {
+      value: 'Người mới có một nơi đọc về cộng đồng, hiểu các hình thức thực hành và tìm câu trả lời trước khi liên hệ.',
+      check: 'Từ trang chủ, thử tìm dự án hình thành ra sao, người mới cần biết gì và nên đi tới mục nào nếu có câu hỏi.',
+    },
     milestone: {
       date: '2025-01', label: 'Tháng 1/2025', note: 'Mốc xây dựng website theo portfolio Kiều Mạnh.',
       source: { label: 'Hành trình Kiều Mạnh', href: 'https://kieumanh.github.io/Portfolio/#journey' },
@@ -69,6 +80,10 @@ export const portfolioProjects: PortfolioProject[] = [
     solution: 'Tổ chức website theo nhu cầu tìm hiểu câu chuyện, đọc bài, thực hành và khám phá các nhánh trong hệ sinh thái.',
     role: 'Kiều Mạnh đồng phát triển nền tảng số và định hướng hệ sinh thái, kết nối nội dung, nhận diện thương hiệu và công nghệ vận hành.',
     evidence: 'Có thể xem hệ sinh thái, tản văn, khóa thực hành và các trang kể chuyện trên website.',
+    impact: {
+      value: 'Một người lần đầu biết đến Hương Thiền có thể chọn giữa đọc câu chuyện, tìm bài thực hành và khám phá các nhánh trong hệ sinh thái.',
+      check: 'Mở trang Hệ sinh thái rồi chọn lối vào cho người mới. Kiểm tra xem đường đi từ lời giới thiệu tới nội dung cần đọc hoặc lịch thực hành có giúp bạn biết mình đang ở đâu.',
+    },
     milestone: {
       date: '2026-10', label: 'Tháng 10/2026', note: 'Mốc mã nguồn trên GitHub. Website tiếp tục phát triển sau mốc này.',
       source: { label: 'Mã nguồn Hương Thiền Nature', href: 'https://github.com/kieumanh/huong-thien-nature-web' },
@@ -79,7 +94,7 @@ export const portfolioProjects: PortfolioProject[] = [
       concept: 'Living Zen dùng biểu trưng tam giác và hình ảnh thiên nhiên. Xanh rừng tạo cảm giác gần gũi, tím lan dành cho nội dung nội tâm và vàng kim làm điểm nhấn.',
       typography: 'Dancing Script cho các câu ngắn giàu cảm xúc, Lora cho tiêu đề và nội dung biên tập, Be Vietnam Pro cho tài liệu in.',
       colors: [['Xanh rừng', '#243F32'], ['Tím lan', '#713C63'], ['Vàng kim', '#F4C76B']],
-      reference: { label: 'Đọc cẩm nang Living Zen (PDF)', href: 'https://raw.githubusercontent.com/kieumanh/huong-thien-nature-web/main/brand/guidelines/brand-book-web.pdf' },
+      reference: { label: 'Đọc cẩm nang Living Zen', href: livingZenGuide.path },
     },
   },
   {
@@ -95,6 +110,10 @@ export const portfolioProjects: PortfolioProject[] = [
     solution: 'Đưa khoản vay, lịch thanh toán và tiến độ trả vào cùng một ứng dụng. Phần nhìn tổng quan giúp phân biệt số đã trả và số còn nợ.',
     role: 'Kiều Mạnh xây dựng và cải tiến ứng dụng, từ cách ghi nhận giao dịch đến giao diện theo dõi công nợ.',
     evidence: 'Trang đăng nhập công khai cho thấy ứng dụng và nhận diện hiện hành.',
+    impact: {
+      value: 'Số đã trả và số còn lại được đọc cạnh nhau. Mỗi đợt thanh toán có chỗ ghi riêng để người dùng có thể đối chiếu thay đổi qua thời gian.',
+      check: 'Trong tài khoản của bạn, dùng một khoản thử để xem cách thông tin khoản vay, kỳ hạn và từng lần ghi nhận thanh toán liên hệ với nhau.',
+    },
     milestone: {
       date: '2026-10', label: 'Tháng 10/2026', note: 'Đã có bản ứng dụng trong tháng 10/2026, theo ảnh giao diện phiên bản 1.4.6 được lưu ngày 08/10.',
       source: { label: 'Dự án trong portfolio Kiều Mạnh', href: 'https://kieumanh.github.io/Portfolio/#projects' },
@@ -120,6 +139,10 @@ export const portfolioProjects: PortfolioProject[] = [
     solution: 'Dùng các tab để chuyển giữa dự án, kết nối nhiệm vụ với các chế độ xem thời gian và giữ ghi chú trong cùng không gian làm việc.',
     role: 'Kiều Mạnh thiết kế sản phẩm và phát triển ứng dụng.',
     evidence: 'Cổng ứng dụng và hồ sơ sản phẩm trong portfolio trình bày các chế độ xem và cách tổ chức công việc.',
+    impact: {
+      value: 'Cùng một việc có thể được nhìn theo trạng thái và theo thời gian. Người dùng có thể quay lại checklist để biết bước cụ thể cần làm tiếp.',
+      check: 'Trong một bảng thử, tạo hai việc có ngày hẹn. Mở Kanban để xem trạng thái, rồi chuyển sang chế độ xem theo thời gian để thấy ngày các việc trùng nhau.',
+    },
     milestone: {
       date: '2026-10-25', label: 'Tháng 10/2026', note: 'Hồ sơ phiên bản 1.7.0 được cập nhật ngày 25/10/2026.',
       source: { label: 'Hồ sơ Kanban trong portfolio', href: 'https://kieumanh.github.io/Portfolio/projects/kanban-studio-project/' },
@@ -145,6 +168,10 @@ export const portfolioProjects: PortfolioProject[] = [
     solution: 'Kết hợp chân dung chủ vườn, ảnh thực tế, bài viết về đất sống và hướng dẫn ghé thăm để người đọc theo dõi khu vườn qua từng mùa.',
     role: 'Kiều Mạnh xây dựng và phát triển website giới thiệu farm. Khu vườn và câu chuyện thực hành gắn với chủ vườn Lê Lam Sơn.',
     evidence: 'Website công khai có câu chuyện, hình ảnh khu vườn, nội dung học làm vườn và thông tin ghé thăm.',
+    impact: {
+      value: 'Khách đọc được cách chủ vườn chăm đất và hình dung nơi họ sắp đến. Thông tin ghé thăm đưa sự tò mò thành một việc có thể chuẩn bị.',
+      check: 'Từ câu chuyện khu vườn, thử tìm một ví dụ về cách chăm đất và thông tin cần có trước khi sắp xếp chuyến ghé.',
+    },
     milestone: {
       date: '2026-10-26', label: 'Tháng 10/2026', note: 'Bản website v2.2.0 được đưa lên GitHub ngày 26/10/2026 sau giai đoạn đầu trên ChatGPT Sites.',
       source: { label: 'Lịch sử phát triển website farm', href: 'https://github.com/kieumanh/farm-gui-yeu-thuong-vao-dat#readme' },

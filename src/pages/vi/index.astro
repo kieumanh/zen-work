@@ -1,4 +1,6 @@
 ---
+import ValueExplorer from '../../components/ValueExplorer.astro';
+import ArticleCards from '../../components/ArticleCards.astro';
 import Base from '../../layouts/Base.astro';
 import Scene from '../../components/Scene.astro';
 import Icon from '../../components/Icon.astro';
@@ -9,23 +11,23 @@ import ContactBand from '../../components/ContactBand.astro';
 import { site, paths } from '../../data/site';
 ---
 <Base title={site.name} description="Zenwork giúp doanh nghiệp và hệ sinh thái Hương Thiền Nature hoạch định chiến lược, thiết kế giải pháp và triển khai công nghệ phù hợp.">
-  <section class="container home-hero">
+  <section class="container home-hero creative-hero">
     <div class="home-hero-copy">
-      <p class="eyebrow brand-eyebrow"><span aria-hidden="true"></span>{site.designation}</p>
-      <h1>Tư duy sáng rõ.<br/><span>Giải pháp<br class="hero-line"/> có ý nghĩa.</span></h1>
-      <p class="lead">Zenwork cùng bạn hiểu điều cần giải quyết, thiết kế cách làm phù hợp và chọn công nghệ mà đội ngũ có thể làm chủ.</p>
+      <p class="eyebrow">Hoạch định chiến lược · Thiết kế giải pháp</p>
+      <h1>Hiểu điều cần đổi.<span>Xây điều đáng làm.</span></h1>
+      <p class="lead">Zenwork cùng đội ngũ của bạn tìm điểm nghẽn trong công việc, thử cách tháo gỡ và đưa giải pháp vào vận hành.</p>
       <div class="actions">
         <a class="button button--primary" href={paths.contact}>Trao đổi về dự án</a>
-        <a class="button button--outline" href={paths.method}>Khám phá phương pháp</a>
+        <a class="button button--outline" href={paths.projects}>Xem dự án đã xây dựng</a>
       </div>
     </div>
-    <Scene photo="valley" pattern="flow" eager credit class="hero-landscape"/>
+    <Scene photo="dam-chieu" pattern="flow" eager credit class="hero-landscape"/>
   </section>
 
   <section class="container premise">
     <p class="eyebrow">Creative Zen</p>
-    <h2>Bắt đầu từ điều thực sự cần giải quyết.</h2>
-    <p>Khi việc tạo ra một sản phẩm trở nên dễ hơn, lựa chọn điều đáng làm càng quan trọng. Chúng tôi bắt đầu bằng quan sát công việc thực tế, rồi thử cách đơn giản nhất có thể tạo ra thay đổi.</p>
+    <h2>Trước khi chọn công cụ, hãy nhìn một ngày làm việc thật.</h2>
+    <p>Người đón khách phải hỏi lại vì thiếu thông tin nào? Ai sửa dữ liệu khi hai hệ thống lệch nhau? Câu trả lời giúp chọn việc cần thử và cách biết nó có ích.</p>
   </section>
 
   <section class="page-section section-tint">
@@ -89,6 +91,16 @@ import { site, paths } from '../../data/site';
       <p>Sự tĩnh lắng cho mình thời gian nhìn kỹ, nghe đủ và chọn cách làm đem lại lợi ích cho người sử dụng. Tinh thần ấy đi từ một câu hỏi nhỏ đến từng quyết định triển khai.</p>
       <a href={paths.about} class="text-link">Đọc triết lý Creative Zen</a><p><a class="text-link" href="/vi/ve-zenwork/#kieu-manh">Gặp Kiều Mạnh, người quản lý dự án →</a></p>
     </div>
+  </section>
+
+  <ValueExplorer preview/>
+
+  <section class="container page-section">
+    <div class="section-heading">
+      <h2>Góc nhìn Zenwork</h2>
+      <a href={paths.insights} class="text-link">Xem tất cả bài viết <Icon name="arrow" size={17}/></a>
+    </div>
+    <ArticleCards limit={3}/>
   </section>
 
   <ContactBand/>

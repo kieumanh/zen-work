@@ -6,7 +6,7 @@ import type { PhotoKey } from '../data/media';
 interface Props {
   title: string;
   introduction: string;
-  photo: PhotoKey;
+  photo?: PhotoKey;
   pattern?: 'flow' | 'orbit' | 'grid' | 'layers';
   parent?: {title: string; href: string};
   eyebrow?: string;
@@ -29,6 +29,6 @@ const { title, introduction, photo, pattern, parent, eyebrow } = Astro.props;
       <p class="lead">{introduction}</p>
       <slot/>
     </div>
-    <slot name="visual"><Scene photo={photo} pattern={pattern} eager credit/></slot>
+    <slot name="visual">{photo && <Scene photo={photo} pattern={pattern} eager credit/>}</slot>
   </div>
 </section>

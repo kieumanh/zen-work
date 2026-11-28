@@ -5,5 +5,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never', format: 'directory' },
+  markdown: { syntaxHighlight: false },
   vite: { build: { assetsInlineLimit: 0 } },
 });

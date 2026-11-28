@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  figure: {
+    title: string;
+    format: 'sequence' | 'criteria';
+    items: { heading: string; text: string }[];
+  };
+}
+
+const { figure } = Astro.props;
+const icons = ['compass', 'layers', 'check', 'spark'] as const;
+const List = figure.format === 'sequence' ? 'ol' : 'ul';
+---
+<figure class:list={['insight-figure', 'insight-figure--' + figure.format]}>
+  <figcaption>{figure.title}</figcaption>
+  <List>
+    {figure.items.map((item, index) => (
+      <li>
+        <span class="figure-icon"><Icon name={icons[index]} size={23}/></span>
+        <div>
+          <strong>{item.heading}</strong>
+          <p>{item.text}</p>
+        </div>
+      </li>
+    ))}
+  </List>
+</figure>
+
+<style>
+  .insight-figure {
+    padding: clamp(.95rem, 2.6vw, 1.65rem);
+    margin: 0 0 2rem;
+    border: 1px solid #e2cde2;
+    border-radius: 1.5rem .75rem 1.5rem 1.5rem;
+    background: linear-gradient(142deg, #f2e7f6, #fff6e8 95%);
+    color: #462b4d;
+  }
+  .insight-figure figcaption { font: 700 clamp(1.04rem, 3vw, 1.25rem)/1.4 var(--heading); margin-bottom: .9rem; }
+  .insight-figure :is(ol, ul) {
+    list-style: none;
+    display: grid;
+    gap: .65rem;
+    padding: 0;
+    margin: 0;
+  }
+  .insight-figure--criteria ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insight-figure li {
+    position: relative;
+    display: flex;
+    align-items: start;
+    gap: .7rem;
+    padding: .7rem;
+    border-radius: .8rem;
+    background: #fffdf9;
+    border: 1px solid #e9daec;
+  }
+  .insight-figure li p { font-size: .88rem; line-height: 1.55; color: var(--muted); margin: .22rem 0 0; }
+  .insight-figure li strong { display: block; line-height: 1.4; }
+  .figure-icon { flex: none; display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border-radius: 45%; color: #603572; background: #eadef3; }
+  .insight-figure li:nth-child(even) .figure-icon { color: #814725; background: #fde8cf; }
+  .insight-figure--sequence li + li::before {
+    content: "";
+    position: absolute;
+    top: -.67rem;
+    left: 1.85rem;
+    height: .66rem;
+    border-inline-start: 2px solid #b77c9c;
+  }
+  @media (max-width: 52rem) { .insight-figure--criteria ul { grid-template-columns: 1fr; } }
+</style>

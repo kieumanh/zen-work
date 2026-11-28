@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+import { values } from '../data/values';
+import { paths } from '../data/site';
+
+interface Props {
+  preview?: boolean;
+}
+const { preview = false } = Astro.props;
+const visibleValues = preview ? values.slice(0, 4) : values;
+---
+<section id="gia-tri" class="page-section values-section" aria-labelledby="gia-tri-title">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Creative Zen</p>
+        <h2 id="gia-tri-title">Giá trị thể hiện qua cách làm</h2>
+      </div>
+      {preview ? <a class="text-link" href={paths.about + '#gia-tri'}>Xem tám giá trị <Icon name="arrow" size={17}/></a>
+        : <p>Mở từng giá trị để xem cách áp dụng vào một tình huống cụ thể.</p>}
+    </div>
+    <div class="value-explorer">
+      {visibleValues.map(value => (
+        <details class="value-card">
+          <summary>
+            <span class="value-icon"><Icon name={value.icon} size={24}/></span>
+            <span class="value-label"><strong>{value.title}</strong><span>{value.summary}</span></span>
+            <span class="value-toggle"><Icon name="plus" size={19}/></span>
+          </summary>
+          <div class="value-detail">
+            <p>{value.detail}</p>
+            <p class="value-example">{value.example}</p>
+            <a class="text-link" href={paths.insights + value.article + '/'} aria-label={'Đọc thêm về giá trị ' + value.title}>Đọc thêm <Icon name="arrow" size={16}/></a>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .values-section {
+    background:
+      radial-gradient(ellipse at 3% 5%, #ecdbf4 0%, transparent 63%),
+      radial-gradient(ellipse at 98% 100%, #ffd9ab 0%, transparent 64%),
+      #fff7ee;
+  }
+  .value-explorer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: .85rem;
+  }
+  .value-card {
+    --value-icon-bg: #e9dbf2;
+    --value-icon-ink: #5c3375;
+    border: 1px solid #e8d8e3;
+    background: #fffdfb;
+    border-radius: 1.8rem .8rem 1.8rem 1.8rem;
+    transition: border-color var(--quick), box-shadow var(--soft), transform var(--soft);
+  }
+  .value-card:nth-child(4n + 2), .value-card:nth-child(4n + 3) {
+    --value-icon-bg: #fce6cb;
+    --value-icon-ink: #854b2b;
+  }
+  .value-card[open] { border-color: #bd95c6; box-shadow: 0 .75rem 1.75rem #48254b12; }
+  .value-card summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(.6rem, 1.7vw, 1.05rem);
+    padding: clamp(.75rem, 2vw, 1.3rem);
+    border-radius: inherit;
+    list-style: none;
+  }
+  .value-card summary::-webkit-details-marker { display: none; }
+  .value-card summary:active .value-toggle { scale: .89; }
+  .value-icon, .value-toggle { display: inline-grid; place-items: center; border-radius: 999px; }
+  .value-icon { width: 2.85rem; height: 2.85rem; background: var(--value-icon-bg); color: var(--value-icon-ink); }
+  .value-label { min-width: 0; }
+  .value-label strong { display: block; color: #311d43; font: 700 clamp(1.06rem, 2vw, 1.3rem)/1.4 var(--heading); }
+  .value-label > span { display: block; color: var(--muted); font-size: .88rem; }
+  .value-toggle {
+    width: 2rem;
+    height: 2rem;
+    color: #683c78;
+    background: #f2eaf4;
+    transition: transform var(--soft), color var(--quick), background var(--quick);
+  }
+  .value-card[open] .value-toggle { transform: rotate(45deg); color: #fff; background: #653671; }
+  .value-detail { padding: 0 clamp(1rem, 2vw, 1.45rem) 1.35rem; color: var(--muted); font-size: .94rem; }
+  .value-card[open] .value-detail { animation: value-appear 270ms var(--ease-out) both; }
+  .value-example { margin-block: .75rem; padding: .75rem .9rem; border-inline-start: 3px solid #d99c54; border-radius: 0 .75rem .75rem 0; background: #fdf2e4; color: #4b3534; }
+  @keyframes value-appear { from { opacity: .2; transform: translateY(-.32rem); } to { opacity: 1; transform: none; } }
+  @media (hover: hover) and (pointer: fine) {
+    .value-card:hover { transform: translateY(-3px); border-color: #bd95c6; box-shadow: 0 .8rem 1.7rem #48254b13; }
+  }
+  .value-card:focus-within { border-color: #9465a7; }
+  :global(html[data-motion="paused"]) .value-card, :global(html[data-motion="paused"]) .value-toggle { transition: none; }
+  :global(html[data-motion="paused"]) .value-card:hover { transform: none; }
+  :global(html[data-motion="paused"]) .value-card summary:active .value-toggle { scale: none; }
+  :global(html[data-motion="paused"]) .value-card[open] .value-detail { animation: none; }
+  @media (max-width: 48rem) { .value-explorer { grid-template-columns: 1fr; } }
+</style>

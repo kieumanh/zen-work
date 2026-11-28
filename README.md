@@ -23,7 +23,9 @@ Astro xuất trang tĩnh vào `dist/`. `npm run preview` phục vụ bản đã 
 | Tên, thông điệp, liên hệ và điều hướng | `src/data/site.ts` |
 | Phương pháp và dịch vụ | `src/data/method.ts` |
 | Hồ sơ dự án | `src/data/projects.ts` |
-| Góc nhìn và Labs | `src/data/editorial.ts` |
+| Góc nhìn | `src/content/insights/` |
+| Labs | `src/data/editorial.ts` |
+| Cẩm nang Living Zen | `src/content/brand/living-zen.md` |
 | Logo, màu, kiểu chữ, họa tiết | `src/data/brand.ts`, `src/styles/global.css`, `public/brand/` |
 | Mốc phát triển website | `src/pages/vi/phien-ban.astro`, `CHANGELOG.md` |
 | Nguồn ảnh, triển khai, bàn giao | `docs/` |

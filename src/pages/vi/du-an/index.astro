@@ -28,6 +28,7 @@ import { paths } from '../../../data/site';
                 <p class="portfolio-note">{project.milestone.note}</p>
                 <div class="actions">
                   <a class="button button--primary" href={profile + '#nhan-dien'} aria-label={'Hồ sơ nhận diện ' + project.name}>Hồ sơ nhận diện</a>
+                  {project.brand.reference && <a class="text-link" href={project.brand.reference.href}>Cẩm nang Living Zen</a>}
                   <a class="text-link" href={project.href} aria-label={'Mở website ' + project.name}>Mở website ↗</a>
                 </div>
               </div>

@@ -1,0 +1,55 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import ProjectCover from '../../../../components/ProjectCover.astro';
+import { Content as LivingZen, getHeadings } from '../../../../content/brand/living-zen.md';
+import { livingZenGuide, portfolioProjects } from '../../../../data/projects';
+import { paths } from '../../../../data/site';
+import '../../../../styles/guide.css';
+
+const project = portfolioProjects.find(project => project.slug === 'huong-thien-nature')!;
+const profile = paths.projects + project.slug + '/';
+const parts: { slug: string; text: string; sections: { slug: string; text: string }[] }[] = [];
+for (const heading of getHeadings()) {
+  if (heading.depth === 2) parts.push({ ...heading, sections: [] });
+  if (heading.depth === 3) parts.at(-1)?.sections.push(heading);
+}
+---
+<Base title="Cẩm nang nhận diện Living Zen" description="Đọc trọn cẩm nang Living Zen 2.0.1 của Hương Thiền Nature ngay trên web, gồm chiến lược, logo, màu sắc, họa tiết, ứng dụng và quản trị.">
+  <PageHero title="Cẩm nang Living Zen" eyebrow="Hương Thiền Nature · 2.0.1" introduction="Cẩm nang nhận diện đầy đủ để tra cứu từ định hướng thương hiệu đến hướng dẫn thiết kế, ứng dụng và quản trị tài sản.">
+    <ProjectCover cover={project.cover} pattern={project.pattern} eager slot="visual"/>
+    <div class="actions">
+      <a class="button button--primary" href="#muc-luc">Mở mục lục</a>
+      <a class="button button--outline" href={livingZenGuide.pdf}>Mở PDF gốc ↗</a>
+    </div>
+  </PageHero>
+  <div class="container page-section guide-layout">
+    <aside id="muc-luc">
+      <nav class="guide-index" aria-label="Mục lục cẩm nang">
+        <h2>Mục lục</h2>
+        {parts.map((part, index) => (
+          <details open={index === 0}>
+            <summary>{part.text}</summary>
+            <ul>
+              <li><a href={'#' + part.slug}>Đọc phần này</a></li>
+              {part.sections.map(section => <li><a href={'#' + section.slug}>{section.text}</a></li>)}
+            </ul>
+          </details>
+        ))}
+      </nav>
+    </aside>
+    <article class="guide-copy">
+      <div class="guide-source">
+        <p><strong>Hương Thiền Nature · Phiên bản 2.0.1</strong></p>
+        <p lang="en">Understand yourself. Live with nature. Live self-directed. Grow together.</p>
+        <p>Chọn ảnh trong cẩm nang để mở riêng. Các phương án thiết kế và trạng thái phê duyệt được ghi theo tài liệu gốc.</p>
+        <a class="text-link" href={livingZenGuide.source}>Mở thư mục tài liệu và tài sản gốc ↗</a>
+      </div>
+      <LivingZen/>
+      <div class="actions">
+        <a class="button button--outline" href={profile}>Về hồ sơ Hương Thiền Nature</a>
+        <a class="text-link" href="#muc-luc">Lên mục lục ↑</a>
+      </div>
+    </article>
+  </div>
+</Base>
