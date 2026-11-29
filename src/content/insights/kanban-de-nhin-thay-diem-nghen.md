@@ -1,8 +1,9 @@
 ---
 title: "Dùng Kanban để nhìn thấy điểm nghẽn"
-description: "Tổ chức bảng công việc để thấy lúc nào nên giúp hoàn thành một việc đang dở và lúc nào mới nên nhận thêm."
-takeaway: "Cho công việc đang chờ hiện rõ trên bảng. Dùng giới hạn việc đang làm để quyết định nên giúp một thẻ đi tiếp hay bắt đầu việc mới."
+description: "Mình dùng bảng Kanban để tìm việc đang chờ, giới hạn công việc dở dang và chọn cách giúp một thẻ tiến lên."
+takeaway: "Mình ghi rõ vì sao công việc đang dừng, ai có thể gỡ và khi nào xem lại. Bảng giúp nhóm chọn việc nên hoàn thành trước."
 category: "Vận hành"
+journey: "van-hanh-ban-giao"
 date: "2026-11-28"
 order: 7
 photo: "notebook"
@@ -19,6 +20,9 @@ figure:
       text: "Nhìn sức chứa của khâu kế tiếp trước khi kéo thêm việc."
 related: ["ban-giao-de-doi-ngu-tu-van-hanh", "nghe-truoc-khi-thiet-ke", "do-gia-tri-sau-phat-hanh"]
 ---
+
+Trong Kanban Zen Studio, mình thiết kế nhiều góc nhìn cho cùng một thẻ. Khi thử một quy trình, mình trở lại bảng để xem việc đứng ở đâu, rồi kiểm tra lịch nếu hạn đang đến gần. Ở bài này, mình dùng ví dụ dựng trang giới thiệu để tách một cách đọc bảng khỏi chuyện chọn phần mềm. [Đọc nhật ký Kanban Zen Studio](/vi/insights/kanban-zen-studio-ngoai-bang-cong-viec/).
+
 
 Một bảng Kanban có thể rất sinh động vào sáng thứ Hai. Thẻ mới xuất hiện, người phụ trách được gắn tên và nhiều việc chuyển sang “Đang làm”. Đến thứ Sáu, cả đội thấy mình bận nhưng khó kể công việc nào đã đến tay người cần. Nếu nhóm đang chờ một người duyệt hoặc vướng hai câu hỏi chưa có đáp án, thêm thẻ khiến sự chờ đợi khuất đi. Bảng thật sự hữu ích khi nó giúp đội chọn được việc cần tháo gỡ ngay trong ngày.
 
@@ -79,4 +83,4 @@ Cuối tuần, xem thẻ đã lưu chuyển thế nào. Nếu cột duyệt vẫ
 
 ## Thử trong công việc
 
-Chọn một cột đang tích nhiều việc. Xem ba thẻ nằm lâu nhất, ghi lý do và gọi tên người có thể tháo gỡ. Thử ngừng nhận thêm việc cùng loại trong một buổi để giúp hoàn thành một thẻ. Cuối buổi, ghi kết quả đã đến được tay ai và điều gì vẫn cần xử lý. Nếu việc chạy tốt hơn, dùng ghi chép đó để đặt giới hạn trong tuần tiếp theo.
+Mình chọn một cột đang tích nhiều thẻ và đọc ba thẻ nằm lâu nhất. Với mỗi thẻ mình ghi lý do chờ và người có thể gỡ. Trong một buổi, mình đề xuất nhóm bớt nhận thêm việc cùng loại để cùng đưa một thẻ qua khâu chờ. Khi xem lại, mình ghi kết quả đã tới ai và điều gì còn thiếu. Nếu cách làm giúp việc tiến lên, mình dùng ghi chép ấy để thử một giới hạn hợp với nhóm trong tuần sau.

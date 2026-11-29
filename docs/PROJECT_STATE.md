@@ -1,7 +1,9 @@
-# Zenwork v1.0.0
+# Zenwork v1.6.0
 
-Website tĩnh tiếng Việt cho Zenwork.io.vn. Các trang gồm trang chủ, triết lý, ba năng lực, dịch vụ, phương pháp, hồ sơ dự án, đồng hành, góc nhìn, Labs, liên hệ, quyền riêng tư, lịch sử phiên bản, nhận diện và 404.
+Zenwork là website tiếng Việt của Kiều Mạnh về hoạch định chiến lược, thiết kế giải pháp và ứng dụng công nghệ. Trang chủ dẫn từ hai vấn đề mẫu đến hồ sơ và dịch vụ liên quan. Phạm vi hợp tác mẫu ở `/vi/pham-vi-hop-tac-mau/`.
 
-Hương Thiền Nature và Zen Studio được trình bày qua các kênh công khai đã kiểm tra. Hồ sơ Zenwork dùng chính website làm ví dụ. Các ý tưởng chưa thử ở Labs có nhãn giả thuyết. Phiên bản này dùng email, điện thoại và Zalo. Dữ liệu bản nháp ở trang liên hệ chỉ tồn tại trong trình duyệt tới khi khách chọn kênh gửi.
+Góc nhìn có ba lối đọc và năm bài nhật ký dự án. Nội dung nằm trong `src/content/insights/`. Hồ sơ và nguồn đối chiếu nằm trong `src/data/projects.ts`. Đường dẫn công khai dùng tiền tố `/vi/`. Góc nhìn và hồ sơ có liên kết hai chiều.
 
-Giải pháp tĩnh giữ công việc chỉnh nội dung trong GitHub và giảm phần hạ tầng cần vận hành. Các bản dịch tương lai có thể thêm dưới một tiền tố ngôn ngữ. Đường dẫn công khai hiện tại dùng /vi/.
+Astro xuất trang tĩnh cho Cloudflare Pages. Worker nhận Liên hệ và bình luận. Cloudflare Turnstile xác minh lượt gửi. Resend chuyển thư yêu cầu, thư xác nhận và thư kiểm duyệt. D1 lưu bình luận, thời điểm duyệt và mã tiếp nhận để giữ lượt gửi nhất quán khi thử lại.
+
+Tên miền production là `https://zenwork.io.vn`. Hướng dẫn phát hành và điểm kiểm tra nằm ở `docs/DEPLOYMENT.md` và `docs/TESTING.md`.

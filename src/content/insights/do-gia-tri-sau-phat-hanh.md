@@ -1,8 +1,9 @@
 ---
 title: "Đo giá trị của một dự án sau khi phát hành"
-description: "Chọn một kết quả cho người dùng, đọc số cùng tình huống thực tế và hẹn lúc quyết định giữ, sửa hoặc dừng."
-takeaway: "Hẹn trước ngày xem kết quả. Đọc một chỉ số chính cùng điều kiện đo và các tình huống thực tế, rồi quyết định giữ, sửa hoặc dừng."
+description: "Mình dùng một tác vụ cụ thể để nhìn trước và sau phát hành, rồi hẹn lúc quyết định giữ, sửa hoặc dừng."
+takeaway: "Mình chọn một kết quả quan sát được và giữ cùng điều kiện đo. Khi đọc số liệu, mình xem thêm những trường hợp cho thấy vì sao kết quả thay đổi."
 category: "Đo lường"
+journey: "van-hanh-ban-giao"
 date: "2026-11-28"
 order: 8
 photo: "horizon"
@@ -21,6 +22,9 @@ figure:
       text: "Giữ, chỉnh hoặc dừng tại mốc rà soát đã hẹn."
 related: ["dieu-dang-xay-trong-thoi-ai", "ban-giao-de-doi-ngu-tu-van-hanh", "kien-truc-noi-dung-he-sinh-thai"]
 ---
+
+Trong một dự án như Sổ Nợ An Tâm, mình muốn biết người dùng có tự đọc được phần còn lại của một kỳ và giải thích con số từ lịch sử hay không. Đó là một việc quan sát được. Trước khi đổi giao diện, mình sẽ ghi lại cách họ đang làm để có điểm so. [Đọc ví dụ đối chiếu theo từng kỳ](/vi/insights/so-no-an-tam-doi-chieu-tung-ky/).
+
 
 Ngày đưa một website lên, đội ngũ có thể kiểm tra trang mở, nút liên hệ hoạt động và hình ảnh hiển thị. Đó là những điều cần có để nghiệm thu kỹ thuật. Một câu hỏi khác chỉ trả lời được khi website đi vào đời sống. Người vào trang có tìm được thông tin đủ để làm việc họ cần không? Nếu họ tiếp tục nhắn hỏi cùng một điều ở nhiều nơi, nhóm nên xem lại nội dung, thứ tự trình bày hoặc cách tiếp nhận phản hồi. Ngày phát hành là lúc bắt đầu thu câu trả lời cho câu hỏi ấy.
 
@@ -71,10 +75,10 @@ Bản ghi cũng nên cho biết nhóm sẽ làm gì với điều đã học. M�
 
 Giả sử thời gian xử lý trung bình giảm sau khi thay mẫu tiếp nhận. Trong một ca nhiều yêu cầu, người trực vẫn phải gọi lại vì mẫu bỏ sót trường hợp khách đến muộn. Nhìn vào trường hợp này giúp nhóm hiểu ai được hưởng lợi và ai vẫn chịu công việc bổ sung. Hãy so số lượt gọi lại theo loại yêu cầu, ghi cả lượng việc trong từng ca và chọn một ví dụ để mọi người cùng xem. Một số trung bình vừa khích lệ nhóm vừa có thể che khuất phần khó nằm ở một nhóm nhỏ.
 
-Bạn có thể dùng hai tín hiệu đối chiếu: thời gian hoàn thành và số trường hợp phải xử lý lại. Nếu chỉ đo thời gian, việc chuyển nhanh sang trạng thái hoàn tất có thể làm đẹp báo cáo trước khi người dùng thực sự nhận được kết quả. Nếu chỉ đếm lỗi, nhóm dễ kéo dài thời gian kiểm tra mà chưa biết lợi ích đạt ở đâu. Ghi rõ lúc nào một việc được tính là hoàn thành, ai ghi nhận và dữ liệu nào đang thiếu. Sau đó so với tình trạng ban đầu bằng cùng định nghĩa.
+Mình đối chiếu bằng hai tín hiệu là thời gian hoàn thành và số trường hợp phải xử lý lại. Nếu chỉ đo thời gian, việc chuyển nhanh sang trạng thái hoàn tất có thể làm đẹp báo cáo trước khi người dùng thực sự nhận được kết quả. Nếu chỉ đếm lỗi, nhóm dễ kéo dài thời gian kiểm tra mà chưa biết lợi ích đạt ở đâu. Ghi rõ lúc nào một việc được tính là hoàn thành, ai ghi nhận và dữ liệu nào đang thiếu. Sau đó so với tình trạng ban đầu bằng cùng định nghĩa.
 
 Trong buổi nhìn lại, thống nhất điều cần giữ và một phần cần thử tiếp. Ví dụ giữ mẫu cho các yêu cầu thường gặp, thử bổ sung lối xử lý cho khách đến muộn và đo lại sau hai tuần. Khi có một người phụ trách cùng ngày xem lại, số liệu trở thành căn cứ ra quyết định cho vòng sau.
 
 ## Thử trong công việc
 
-Viết một mục tiêu theo mẫu “người này làm được việc này trong tình huống này”. Chọn một dấu hiệu hoàn thành và một dấu hiệu phải nhờ trợ giúp. Ghi vài trường hợp trước và sau thay đổi theo cùng cách, đặt ngày xem lại và mời người giữ quy trình đọc cùng. Kết thúc buổi bằng một quyết định có người theo dõi và một câu giải thích để đội sau đọc lại.
+Mình nêu mục tiêu theo câu “người này làm được việc này trong tình huống này”. Mình chọn một dấu hiệu hoàn thành và một tình huống phải nhờ trợ giúp. Người giữ quy trình cùng ghi vài trường hợp trước và sau theo cùng cách. Đến ngày xem lại, mình đọc số cùng các ví dụ, ghi quyết định và người theo dõi tiếp. Một dòng giải thích về phạm vi giúp đội sau biết số liệu còn áp dụng ở đâu.

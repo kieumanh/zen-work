@@ -22,7 +22,8 @@ if (slug) {
   const submit = form.querySelector<HTMLButtonElement>('button')!;
   const dateLabel = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh' });
   let siteKey: string | null = null;
-  let next: number | null = null;
+  let next: string | number | null = null;
+  let loadVersion = 0;
 
   function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
     const element = document.createElement(tag);
@@ -46,28 +47,34 @@ if (slug) {
     return card;
   }
 
-  async function refreshComments(offset = 0) {
+  async function refreshComments(cursor: string | number | null = null) {
+    const currentLoad = ++loadVersion;
+    const params = new URLSearchParams({ article });
+    if (typeof cursor === 'string') params.set('cursor', cursor);
+    if (typeof cursor === 'number') params.set('offset', String(cursor));
     more.disabled = true;
     try {
-      const response = await fetch('/api/comments?' + new URLSearchParams({ article, offset: String(offset) }),
+      const response = await fetch('/api/comments?' + params,
         { signal: AbortSignal.timeout(9000) });
       if (!response.ok) throw new Error('Comments unavailable');
-      const payload: { comments: Comment[]; next: number | null; siteKey: string | null } = await response.json();
-      if (!offset) list.replaceChildren();
+      const payload: { comments: Comment[]; next: number | null; nextCursor?: string | null; siteKey: string | null } = await response.json();
+      if (currentLoad !== loadVersion) return;
+      if (cursor === null) list.replaceChildren();
       for (const comment of payload.comments) {
         if (!document.getElementById('binh-luan-' + comment.id)) list.append(commentCard(comment, true));
       }
       siteKey = payload.siteKey;
       compose.hidden = !siteKey;
-      next = payload.next;
+      next = payload.nextCursor ?? payload.next ?? null;
       more.hidden = next === null;
       listStatus.textContent = list.children.length ? '' : 'Chưa có bình luận được duyệt.';
       delete listStatus.dataset.error;
     } catch {
+      if (currentLoad !== loadVersion) return;
       listStatus.dataset.error = '';
       listStatus.textContent = 'Chưa thể tải bình luận. Bạn có thể tải lại trang để thử lại.';
     } finally {
-      more.disabled = false;
+      if (currentLoad === loadVersion) more.disabled = false;
     }
   }
 
@@ -94,6 +101,7 @@ if (slug) {
       const widget = await loadTurnstile();
       let token = '';
       let busy = false;
+      let submission: { name: string; body: string; requestId: string } | undefined;
       const waitingText = status.textContent;
       const id = widget.render(challenge, {
         sitekey: siteKey,
@@ -123,17 +131,26 @@ if (slug) {
           status.textContent = 'Hãy điền tên hiển thị và ít nhất 3 ký tự cho bình luận.';
           return;
         }
+        if (submission?.name !== name || submission?.body !== body) {
+          submission = { name, body, requestId: crypto.randomUUID() };
+        }
         busy = true;
         submit.disabled = true;
         status.textContent = 'Đang gửi bình luận…';
         try {
-          await post('/api/comments', { name, body, token });
-          form.reset();
+          await post('/api/comments', { ...submission, token });
+          const current = new FormData(form);
+          if (String(current.get('name') ?? '').trim() === name && String(current.get('body') ?? '').trim() === body) {
+            form.reset();
+          }
+          submission = undefined;
           delete status.dataset.error;
-          status.textContent = 'Zenwork đã nhận bình luận. Nội dung sẽ xuất hiện sau khi được duyệt.';
-        } catch {
+          status.textContent = 'Mình đã nhận bình luận. Nội dung sẽ xuất hiện sau khi được duyệt.';
+        } catch (error) {
           status.dataset.error = '';
-          status.textContent = 'Chưa gửi được bình luận. Nội dung vẫn còn trong biểu mẫu để bạn thử lại.';
+          status.textContent = error instanceof Error && error.message === '410'
+            ? 'Chưa xác nhận được bình luận này. Bạn có thể liên hệ Zenwork để kiểm tra. Nội dung vẫn còn trong biểu mẫu.'
+            : 'Chưa gửi được bình luận. Nội dung vẫn còn trong biểu mẫu để bạn thử lại.';
         } finally {
           busy = false;
           token = '';

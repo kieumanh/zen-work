@@ -8,7 +8,7 @@ const { article } = Astro.props as { article: string };
     <span aria-hidden="true"><Icon name="message" size={24}/></span>
     <div>
       <h2 id="comments-title">Bình luận</h2>
-      <p>Bạn có ví dụ thực tế, câu hỏi hay góc nhìn khác? Hãy chia sẻ với Zenwork.</p>
+      <p>Nếu có ví dụ, câu hỏi hay góc nhìn khác, hãy chia sẻ với mình.</p>
     </div>
   </div>
   <section id="comment-admin" class="comment-panel" aria-labelledby="comment-admin-title" hidden>
@@ -34,7 +34,7 @@ const { article } = Astro.props as { article: string };
     <form id="article-comment-form">
       <label>Tên hiển thị <input name="name" autocomplete="name" required maxlength="60"/></label>
       <label>Bình luận <textarea name="body" required minlength="3" maxlength="1600" rows="5"></textarea></label>
-      <p class="comment-note">Tên và nội dung sẽ xuất hiện sau khi Zenwork duyệt. Bạn có thể đọc thêm về <a href={paths.privacy + '#binh-luan'}>quyền riêng tư</a>.</p>
+      <p class="comment-note">Mình sẽ đọc và duyệt trước khi tên và nội dung xuất hiện. Xem thêm về <a href={paths.privacy + '#binh-luan'}>quyền riêng tư</a>.</p>
       <div id="comment-verify"></div>
       <button type="submit" class="button button--primary" disabled>Gửi bình luận</button>
     </form>

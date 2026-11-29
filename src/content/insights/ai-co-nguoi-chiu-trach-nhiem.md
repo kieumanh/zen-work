@@ -1,8 +1,9 @@
 ---
 title: "Đưa AI vào quy trình có người chịu trách nhiệm"
-description: "Thiết kế một bản thử tra cứu tài liệu có nguồn, có người duyệt và có cách xử lý câu trả lời thiếu căn cứ."
-takeaway: "Giao cho AI một nhiệm vụ có đầu ra kiểm tra được. Xác định nguồn có hiệu lực, trường hợp phải chuyển cho người phụ trách và cách dừng thử nghiệm."
+description: "Mình chọn một việc có nguồn đối chiếu để thử AI, rồi ghi rõ vai trò của người duyệt và lúc cần chuyển câu hỏi khỏi hệ thống."
+takeaway: "Mình giao cho AI một việc có thể kiểm tra. Phần thiết kế cần ghi nguồn hiện hành, người xử lý ca ngoài phạm vi và dấu hiệu dừng thử."
 category: "AI ứng dụng"
+journey: "thu-giai-phap"
 date: "2026-11-28"
 order: 5
 photo: "alpine"
@@ -21,6 +22,9 @@ figure:
       text: "Chuyển cho người phụ trách khi nguồn chưa đủ."
 related: ["chon-cong-nghe-phu-hop", "kien-truc-noi-dung-he-sinh-thai", "do-gia-tri-sau-phat-hanh"]
 ---
+
+Việc xuất bản tản văn và cập nhật trang hoạt động trong Hương Thiền Nature giúp mình thấy rõ trách nhiệm của người biên tập. Nếu muốn thử một trợ lý tra cứu trong bối cảnh ấy, mình sẽ bắt đầu ở câu hỏi có nguồn công khai và để người duyệt đi trọn luồng cùng mình. Tình huống dưới đây là cách mình thiết kế bản thử. [Xem cách mình tổ chức nội dung Hương Thiền Nature](/vi/insights/huong-thien-nature-loi-vao-he-sinh-thai/).
+
 
 Một nhóm tổ chức hoạt động nhận cùng một câu hỏi nhiều lần trong tuần. Người mới muốn biết buổi nào phù hợp, đi lúc mấy giờ và cần chuẩn bị gì. Tài liệu đã có trên website, phần hướng dẫn và thông báo thay đổi lịch nằm ở hai trang khác nhau. Một trợ lý AI có thể giúp người trực tìm đoạn cần đọc. Nếu nó lấy lịch cũ rồi soạn câu trả lời rất trôi chảy, việc nhanh hơn đi cùng nguy cơ người tham dự đến nhầm giờ. Thiết kế cần giải quyết cả chỗ tìm nhanh lẫn chỗ xác nhận nguồn.
 
@@ -77,6 +81,6 @@ Khi báo cáo, hãy ghi điều kiện tạo ra kết quả: phiên bản nguồ
 
 ## Thử trong công việc
 
-Chọn mười câu hỏi đã có đáp án trong tài liệu công khai. Thêm hai câu thiếu ngày hoặc thiếu điều kiện. Cho một người thử xử lý với quy trình hiện tại, rồi dùng bản nháp có nguồn trên một lượt tương tự. Bấm giờ từ lúc đọc đến lúc xác nhận xong, ghi chỗ phải mở thêm tài liệu và thử bàn giao một câu thiếu căn cứ.
+Mình chọn mười câu có đáp án trong tài liệu công khai và hai câu thiếu thông tin. Mình nhờ người duyệt đi hết cả hai lượt, một lượt theo quy trình hiện tại và một lượt dùng bản nháp có nguồn. Khi bấm giờ, mình tính đến lúc người duyệt xác nhận xong. Với câu thiếu căn cứ, mình thử chuyển cho đúng người và xem họ đã nhận đủ ngữ cảnh hay chưa.
 
-Cuối buổi, chốt ba việc. Nhóm nào được dùng bản thử? Việc nào vẫn do con người trả lời trực tiếp? Ai xem lại nguồn nếu thông tin đổi? Ba câu trả lời đó là phần đầu của một quy trình có thể phát triển khi nhu cầu thực sự tăng.
+Cuối buổi, mình chốt nhóm được dùng bản thử, việc cần con người trả lời trực tiếp và ai xem lại nguồn khi thông tin đổi. Mình chỉ mở rộng khi cả người dùng lẫn người duyệt giải thích được luồng này bằng lời của họ.

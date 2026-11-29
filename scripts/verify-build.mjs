@@ -61,4 +61,26 @@ for (const [path, html] of documents) {
 for (const mandatory of ['_headers', '_redirects', 'robots.txt', 'favicon.ico']) {
   await checkAsset(new URL('/' + mandatory, origin), '/');
 }
+
+const editorialFiles = (await readdir('src/content/insights')).filter(name => name.endsWith('.md'));
+const usedSharePhotos = new Set();
+const projectStories = new Set();
+for (const file of editorialFiles) {
+  const [, frontmatter, body] = (await readFile(join('src/content/insights', file), 'utf8')).split(/^---\s*$/m);
+  const articlePath = '/vi/insights/' + file.replace(/\.md$/, '') + '/';
+  const html = documents.get(articlePath);
+  const sharePhoto = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  assert(sharePhoto && !usedSharePhotos.has(sharePhoto), articlePath + ' cần ảnh chia sẻ riêng');
+  usedSharePhotos.add(sharePhoto);
+  await checkAsset(new URL(sharePhoto), articlePath);
+  const project = frontmatter.match(/^project: "([^"]+)"/m)?.[1];
+  if (!project) continue;
+  const words = body.match(/\p{L}[\p{L}\p{M}\p{N}’-]*/gu)?.length ?? 0;
+  assert(words > 1500 && words <= 2000, articlePath + ' có ' + words + ' chữ');
+  assert(html.includes('data-story-motion') && html.includes('pixabay.com/photos/'));
+  const profile = documents.get('/vi/du-an/' + project + '/');
+  assert(profile?.includes(articlePath) && html.includes('/vi/du-an/' + project + '/'));
+  projectStories.add(project);
+}
+assert.equal(projectStories.size, 5, 'Cần năm nhật ký dự án có liên kết hai chiều');
 console.log('Đã kiểm tra ' + files.length + ' tệp HTML, ' + listed.length + ' trang sitemap và ' + references + ' liên kết hoặc tài sản nội bộ.');

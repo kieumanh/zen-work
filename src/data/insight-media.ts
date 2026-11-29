@@ -48,3 +48,54 @@ export const insightMotion: Partial<Record<string, MotionScene>> = {
     caption: 'Giữ cùng tiêu chí khi nhìn trước và sau để hiểu điều gì thực sự đổi.',
   },
 };
+
+export const insightSharePhotos: Partial<Record<string, { src: string; width: number; height: number; alt: string }>> = {
+  "ai-co-nguoi-chiu-trach-nhiem": {
+    "src": "/images/insights/ai-co-nguoi-chiu-trach-nhiem-photo.webp",
+    "width": 1024,
+    "height": 682,
+    "alt": "Sổ tay mở cạnh một cây bút và đồng hồ đeo tay."
+  },
+  "ban-giao-de-doi-ngu-tu-van-hanh": {
+    "src": "/images/insights/ban-giao-de-doi-ngu-tu-van-hanh-photo.webp",
+    "width": 1024,
+    "height": 627,
+    "alt": "Tay cầm bút đang chuẩn bị viết trên tờ giấy trắng."
+  },
+  "chon-cong-nghe-phu-hop": {
+    "src": "/images/insights/chon-cong-nghe-phu-hop-photo.webp",
+    "width": 1024,
+    "height": 682,
+    "alt": "Búa, kìm, tua vít và các dụng cụ khác trên bàn gỗ."
+  },
+  "dieu-dang-xay-trong-thoi-ai": {
+    "src": "/images/insights/dieu-dang-xay-trong-thoi-ai-photo.webp",
+    "width": 1024,
+    "height": 682,
+    "alt": "Bảng trắng với các tuần và nhiều giấy ghi chú màu xanh."
+  },
+  "do-gia-tri-sau-phat-hanh": {
+    "src": "/images/insights/do-gia-tri-sau-phat-hanh-photo.webp",
+    "width": 1024,
+    "height": 678,
+    "alt": "Tờ báo cáo có biểu đồ cột và biểu đồ đường đặt trên bàn gỗ."
+  },
+  "kanban-de-nhin-thay-diem-nghen": {
+    "src": "/images/insights/kanban-de-nhin-thay-diem-nghen-photo.webp",
+    "width": 1024,
+    "height": 667,
+    "alt": "Bảng Kanban chia thành nhiều cột với các thẻ màu."
+  },
+  "kien-truc-noi-dung-he-sinh-thai": {
+    "src": "/images/insights/kien-truc-noi-dung-he-sinh-thai-photo.webp",
+    "width": 1024,
+    "height": 576,
+    "alt": "Lối đi giữa hai dãy kệ sách trong thư viện."
+  },
+  "nghe-truoc-khi-thiet-ke": {
+    "src": "/images/insights/nghe-truoc-khi-thiet-ke-photo.webp",
+    "width": 1024,
+    "height": 682,
+    "alt": "Một người đang viết ghi chú bên bàn họp."
+  }
+};

@@ -2,6 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { photos } from './data/media';
+import { portfolioProjects } from './data/projects';
+import { readingPathIds } from './data/reading-paths';
 
 const insights = defineCollection({
   loader: glob({ base: './src/content/insights', pattern: '*.md' }),
@@ -9,6 +11,8 @@ const insights = defineCollection({
     title: z.string(),
     description: z.string(),
     category: z.string(),
+    journey: z.enum(readingPathIds),
+    project: z.string().refine(slug => portfolioProjects.some(project => project.slug === slug)).optional(),
     takeaway: z.string(),
     date: z.iso.date(),
     order: z.number().int().positive(),

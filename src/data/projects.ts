@@ -34,6 +34,7 @@ type PortfolioProject = Project & {
     reference?: Reference;
   };
   impact: { value: string; check: string };
+  decisions?: { method: string; deliverable: string; verify: string; service: string };
   alternate?: Reference;
 };
 
@@ -48,8 +49,8 @@ export const portfolioProjects: PortfolioProject[] = [
     href: 'https://www.hocthiendanang.com/',
     introduction: 'Website giúp người quan tâm tìm hiểu về cộng đồng, đọc tài liệu và tìm hoạt động thực hành thiền tại Đà Nẵng.',
     context: 'Người mới cần một nơi để đọc về dự án và tìm hiểu hình thức thực hành phù hợp trước khi tham gia.',
-    solution: 'Tổ chức phần giới thiệu, nội dung thực hành, phương tiện hỗ trợ và hỏi đáp để người đọc tìm được thông tin trước khi liên hệ.',
-    role: 'Kiều Mạnh tham gia xây dựng website cho dự án cộng đồng Học Thiền Đà Nẵng.',
+    solution: 'Mình tổ chức phần giới thiệu, nội dung thực hành, phương tiện hỗ trợ và hỏi đáp để người đọc tìm được thông tin trước khi liên hệ.',
+    role: 'Mình tham gia xây dựng website cho dự án cộng đồng Học Thiền Đà Nẵng.',
     evidence: 'Website giới thiệu lịch sử cộng đồng, các nội dung thực hành và câu hỏi thường gặp.',
     impact: {
       value: 'Người mới có một nơi đọc về cộng đồng, hiểu các hình thức thực hành và tìm câu trả lời trước khi liên hệ.',
@@ -77,8 +78,8 @@ export const portfolioProjects: PortfolioProject[] = [
     href: 'https://huongthiennature.com/vi/',
     introduction: 'Nền tảng để tìm hiểu lối sống thuận tự nhiên, đọc tản văn và tiếp cận các chương trình thực hành của Hương Thiền Nature.',
     context: 'Khi nội dung, hoạt động và sản phẩm cùng phát triển, người mới cần lối vào rõ ràng để chọn cách tham gia phù hợp.',
-    solution: 'Tổ chức website theo nhu cầu tìm hiểu câu chuyện, đọc bài, thực hành và khám phá các nhánh trong hệ sinh thái.',
-    role: 'Kiều Mạnh đồng phát triển nền tảng số và định hướng hệ sinh thái, kết nối nội dung, nhận diện thương hiệu và công nghệ vận hành.',
+    solution: 'Mình tổ chức website theo nhu cầu tìm hiểu câu chuyện, đọc bài, thực hành và khám phá các nhánh trong hệ sinh thái.',
+    role: 'Mình đồng phát triển nền tảng số và định hướng hệ sinh thái, kết nối nội dung, nhận diện thương hiệu và công nghệ vận hành.',
     evidence: 'Có thể xem hệ sinh thái, tản văn, khóa thực hành và các trang kể chuyện trên website.',
     impact: {
       value: 'Một người lần đầu biết đến Hương Thiền có thể chọn giữa đọc câu chuyện, tìm bài thực hành và khám phá các nhánh trong hệ sinh thái.',
@@ -96,6 +97,12 @@ export const portfolioProjects: PortfolioProject[] = [
       colors: [['Xanh rừng', '#243F32'], ['Tím lan', '#713C63'], ['Vàng kim', '#F4C76B']],
       reference: { label: 'Đọc cẩm nang Living Zen', href: livingZenGuide.path },
     },
+    decisions: {
+      method: 'Mình đặt lối vào theo việc người đọc muốn làm. Câu chuyện dẫn tới tản văn hoặc hoạt động thực hành. Cẩm nang Living Zen cho người biên tập một nơi đối chiếu lựa chọn nhận diện.',
+      deliverable: 'Website công khai gồm trang hệ sinh thái, tản văn và khóa thực hành. Cẩm nang nhận diện có bản đọc trên web.',
+      verify: 'Bắt đầu từ một bài được chia sẻ, rồi tìm thông tin thực hành hiện hành. Có thể kiểm tra đường dẫn trên website. Mức độ dễ tìm với người mới cần một lượt thử riêng.',
+      service: 'thiet-ke',
+    },
   },
   {
     slug: 'so-no-an-tam',
@@ -107,12 +114,12 @@ export const portfolioProjects: PortfolioProject[] = [
     href: 'https://so-no-an-tam.huongthiennature.com/',
     introduction: 'Ghi lại khoản đi vay và cho vay, theo dõi từng lần thanh toán và xem số tiền còn lại ở một nơi.',
     context: 'Khi số tiền, ngày hẹn và lần trả nằm ở nhiều chỗ, người dùng khó biết khoản nào sắp đến hạn hoặc còn bao nhiêu.',
-    solution: 'Đưa khoản vay, lịch thanh toán và tiến độ trả vào cùng một ứng dụng. Phần nhìn tổng quan giúp phân biệt số đã trả và số còn nợ.',
-    role: 'Kiều Mạnh xây dựng và cải tiến ứng dụng, từ cách ghi nhận giao dịch đến giao diện theo dõi công nợ.',
+    solution: 'Mình đưa khoản vay, lịch thanh toán và tiến độ trả vào cùng một ứng dụng. Phần nhìn tổng quan giúp phân biệt số đã trả và số còn nợ.',
+    role: 'Mình xây dựng và cải tiến ứng dụng, từ cách ghi nhận giao dịch đến giao diện theo dõi công nợ.',
     evidence: 'Trang đăng nhập công khai cho thấy ứng dụng và nhận diện hiện hành.',
     impact: {
       value: 'Số đã trả và số còn lại được đọc cạnh nhau. Mỗi đợt thanh toán có chỗ ghi riêng để người dùng có thể đối chiếu thay đổi qua thời gian.',
-      check: 'Trong tài khoản của bạn, dùng một khoản thử để xem cách thông tin khoản vay, kỳ hạn và từng lần ghi nhận thanh toán liên hệ với nhau.',
+      check: 'Trong tài khoản thử, tạo một khoản để xem cách thông tin khoản vay, kỳ hạn và từng lần ghi nhận thanh toán liên hệ với nhau.',
     },
     milestone: {
       date: '2026-10', label: 'Tháng 10/2026', note: 'Đã có bản ứng dụng trong tháng 10/2026, theo ảnh giao diện phiên bản 1.4.6 được lưu ngày 08/10.',
@@ -136,8 +143,8 @@ export const portfolioProjects: PortfolioProject[] = [
     href: 'https://kanban.huongthiennature.com/',
     introduction: 'Không gian lập kế hoạch và theo dõi công việc bằng Kanban, Timeline, Lịch và Gantt, đi cùng ghi chú và checklist.',
     context: 'Một dự án nhỏ có thể phải dùng nhiều nơi để ghi ý tưởng, giao việc và theo dõi thời hạn. Người làm mất thời gian ghép lại bức tranh chung.',
-    solution: 'Dùng các tab để chuyển giữa dự án, kết nối nhiệm vụ với các chế độ xem thời gian và giữ ghi chú trong cùng không gian làm việc.',
-    role: 'Kiều Mạnh thiết kế sản phẩm và phát triển ứng dụng.',
+    solution: 'Mình dùng các tab để chuyển giữa dự án, kết nối nhiệm vụ với các chế độ xem thời gian và giữ ghi chú trong cùng không gian làm việc.',
+    role: 'Mình thiết kế sản phẩm và phát triển ứng dụng.',
     evidence: 'Cổng ứng dụng và hồ sơ sản phẩm trong portfolio trình bày các chế độ xem và cách tổ chức công việc.',
     impact: {
       value: 'Cùng một việc có thể được nhìn theo trạng thái và theo thời gian. Người dùng có thể quay lại checklist để biết bước cụ thể cần làm tiếp.',
@@ -154,6 +161,12 @@ export const portfolioProjects: PortfolioProject[] = [
       typography: 'Giao diện dùng chữ sans-serif và nhấn theo cấp độ tiêu đề, tên bảng và tên nhiệm vụ.',
       colors: [['Tím', '#7544B8'], ['Hồng', '#D76AA1'], ['Cam', '#EF9656']],
     },
+    decisions: {
+      method: 'Mình giữ thông tin của một nhiệm vụ qua nhiều góc nhìn. Bảng cho thấy trạng thái, lịch cho thấy ngày hẹn và checklist cho thấy việc cần làm tiếp.',
+      deliverable: 'Cổng ứng dụng và hồ sơ công khai trình bày bảng, lịch, timeline, Gantt và ghi chú. Thao tác với dữ liệu thử thực hiện trong tài khoản.',
+      verify: 'Tạo hai việc gần ngày hẹn, đưa một việc sang bước chờ và mở lịch. Đối chiếu việc và ngày qua các góc nhìn. Bước này chưa đo hiệu quả của một nhóm đang dùng sản phẩm.',
+      service: 'kham-pha',
+    },
   },
   {
     slug: 'gui-yeu-thuong-vao-dat',
@@ -165,8 +178,8 @@ export const portfolioProjects: PortfolioProject[] = [
     href: 'https://guiyeuthuongvaodat.com/',
     introduction: 'Website kể câu chuyện khu vườn thuận tự nhiên của Lê Lam Sơn ở Cư M’gar, Đắk Lắk, và giúp người quan tâm tìm hiểu cách ghé thăm.',
     context: 'Khách muốn hiểu cách chăm đất, hình dung khu vườn và tìm thông tin về trải nghiệm tại farm trước khi ghé.',
-    solution: 'Kết hợp chân dung chủ vườn, ảnh thực tế, bài viết về đất sống và hướng dẫn ghé thăm để người đọc theo dõi khu vườn qua từng mùa.',
-    role: 'Kiều Mạnh xây dựng và phát triển website giới thiệu farm. Khu vườn và câu chuyện thực hành gắn với chủ vườn Lê Lam Sơn.',
+    solution: 'Mình kết hợp chân dung chủ vườn, ảnh thực tế, bài viết về đất sống và hướng dẫn ghé thăm để người đọc theo dõi khu vườn qua từng mùa.',
+    role: 'Mình xây dựng và phát triển website giới thiệu farm. Khu vườn và câu chuyện thực hành gắn với chủ vườn Lê Lam Sơn.',
     evidence: 'Website công khai có câu chuyện, hình ảnh khu vườn, nội dung học làm vườn và thông tin ghé thăm.',
     impact: {
       value: 'Khách đọc được cách chủ vườn chăm đất và hình dung nơi họ sắp đến. Thông tin ghé thăm đưa sự tò mò thành một việc có thể chuẩn bị.',
@@ -183,6 +196,12 @@ export const portfolioProjects: PortfolioProject[] = [
       typography: 'Vuon Serif cho tiêu đề, chữ hệ thống sans-serif cho phần đọc và điều hướng.',
       colors: [['Xanh rừng', '#234430'], ['Đất đỏ', '#83422A'], ['Nắng', '#E8A33D'], ['Giấy mộc', '#FAF7EC']],
     },
+    decisions: {
+      method: 'Mình dùng ảnh thực tế và câu chuyện của chủ vườn để giải thích công việc chăm đất. Hướng dẫn ghé được đặt thành một lối riêng cho người đã sẵn sàng tìm thông tin thực tế.',
+      deliverable: 'Website giới thiệu khu vườn với câu chuyện, hình ảnh và thông tin ghé thăm. Người đọc có thể xem trực tiếp các phần này.',
+      verify: 'Mở câu chuyện, tìm một việc làm cụ thể và xác định bước cần làm trước khi ghé. Mình dùng cùng nhiệm vụ khi thử với người mới để biết thông tin nào cần đưa lên sớm hơn.',
+      service: 'thiet-ke',
+    },
     alternate: { label: 'Mở bản Cloudflare Pages', href: 'https://farm-gui-yeu-thuong-vao-dat.pages.dev/' },
   },
 ];
@@ -193,17 +212,17 @@ export const additionalProjects = [
     status: 'Cổng truy cập công khai', href: 'https://studio.huongthiennature.com/',
     introduction: 'Không gian làm việc cho việc biên tập và xuất bản nội dung của Hương Thiền Nature.',
     context: 'Một bài viết có thể qua nhiều lần sửa trước khi xuất bản. Người viết cần biết bản nào đang xử lý và bài nào đã sẵn sàng đưa lên website.',
-    solution: 'Đặt quy trình biên tập vào một công cụ riêng cho hệ sinh thái, với các bước chuẩn bị, xem trước và xuất bản.',
-    role: 'Zen Studio là một sản phẩm trong hệ sinh thái Hương Thiền Nature. Hồ sơ dùng quy trình biên tập làm ví dụ về cách đưa công nghệ vào một công việc cụ thể.',
+    solution: 'Mình đặt quy trình biên tập vào một công cụ riêng cho hệ sinh thái, với các bước chuẩn bị, xem trước và xuất bản.',
+    role: 'Mình dùng quy trình biên tập của Hương Thiền Nature để thiết kế không gian chuẩn bị, xem trước và xuất bản nội dung.',
     evidence: 'Có thể kiểm tra cổng truy cập của sản phẩm. Dữ liệu làm việc và nội dung chưa xuất bản được quản lý trong khu vực của người dùng.',
   },
   {
     slug: 'zenwork', name: 'Zenwork.io.vn', field: 'Nhận diện & website thương hiệu', photo: 'valley', pattern: 'layers',
-    status: 'Phiên bản 1.0.0', href: '/vi/nhan-dien-thuong-hieu/',
+    status: 'Ra mắt ở v1.0.0', href: '/vi/nhan-dien-thuong-hieu/',
     introduction: 'Bộ nhận diện Flow Arc và website giới thiệu phương pháp, dịch vụ cùng những ứng dụng đầu tiên của Zenwork.',
     context: 'Zenwork cần giải thích bằng ngôn ngữ cụ thể vì sao một dự án nên bắt đầu bằng quan sát công việc và mục tiêu của con người.',
-    solution: 'Xây một website tĩnh với các trang năng lực, dịch vụ và phương pháp. Công bố hồ sơ nhận diện và lịch sử phiên bản ngay trên website để có thể đọc và cập nhật về sau.',
-    role: 'Zenwork là dự án thực hành nội bộ. Nhận diện, cấu trúc nội dung và lựa chọn kỹ thuật được thể hiện trong chính website này.',
+    solution: 'Mình xây một website tĩnh với các trang năng lực, dịch vụ và phương pháp. Công bố hồ sơ nhận diện và lịch sử phiên bản ngay trên website để có thể đọc và cập nhật về sau.',
+    role: 'Mình dùng chính website này để thử cách giải thích phương pháp, giới thiệu dịch vụ và công bố những lựa chọn có thể kiểm chứng.',
     evidence: 'Có thể đối chiếu logo, màu sắc, các chế độ chuyển động và mốc phát triển ngay trên trang nhận diện và số phiên bản.',
   },
 ] satisfies Project[];

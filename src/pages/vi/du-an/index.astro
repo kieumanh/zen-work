@@ -7,7 +7,7 @@ import { additionalProjects, portfolioProjects } from '../../../data/projects';
 import { paths } from '../../../data/site';
 ---
 <Base title="Hồ sơ dự án" description="Hành trình xây dựng các website và ứng dụng của Kiều Mạnh, với ảnh dự án, nhận diện thương hiệu và liên kết trải nghiệm.">
-  <PageHero title="Hồ sơ dự án" introduction="Những website và ứng dụng Kiều Mạnh đã tham gia xây dựng, từ cộng đồng thực hành thiền đến quản lý công việc, tài chính cá nhân và nông trại thuận tự nhiên." photo="field" pattern="layers"/>
+  <PageHero title="Hồ sơ dự án" introduction="Mình ghi lại bối cảnh, lựa chọn và phần có thể kiểm chứng từ những website và ứng dụng mình đã tham gia xây dựng." photo="field" pattern="layers"/>
   <section class="container page-section" aria-labelledby="hanh-trinh-du-an">
     <div class="section-heading">
       <h2 id="hanh-trinh-du-an">Hành trình xây dựng</h2>
@@ -27,7 +27,8 @@ import { paths } from '../../../data/site';
                 <p>{project.introduction}</p>
                 <p class="portfolio-note">{project.milestone.note}</p>
                 <div class="actions">
-                  <a class="button button--primary" href={profile + '#nhan-dien'} aria-label={'Hồ sơ nhận diện ' + project.name}>Hồ sơ nhận diện</a>
+                  <a class="button button--primary" href={profile + '#giai-phap'} aria-label={'Xem cách giải quyết ở ' + project.name}>Xem cách giải quyết</a>
+                  <a class="text-link" href={profile + '#nhan-dien'} aria-label={'Hồ sơ nhận diện ' + project.name}>Hồ sơ nhận diện</a>
                   {project.brand.reference && <a class="text-link" href={project.brand.reference.href}>Cẩm nang Living Zen</a>}
                   <a class="text-link" href={project.href} aria-label={'Mở website ' + project.name}>Mở website ↗</a>
                 </div>
