@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { paths } from '../../data/site';
+---
+<Base title="Tìm nội dung" description="Tìm giải pháp, bảng giá, dự án, công cụ và câu hỏi trên Zenwork bằng những từ bạn hay dùng.">
+  <PageHero title="Tìm điều bạn đang quan tâm." introduction="Tìm bằng từ có dấu hoặc không dấu. Ví dụ tên miền, bàn giao ca hoặc hệ sinh thái." photo="editorDesk" pattern="grid"/>
+  <section class="container page-section search-panel" aria-labelledby="search-title">
+    <h2 id="search-title">Tìm trên Zenwork</h2>
+    <div id="site-search-ui" hidden>
+      <label class="customer-input" for="site-search">Từ bạn muốn tìm<input type="search" id="site-search" maxlength="100" autocomplete="off" placeholder="Ví dụ: chi phí website"/></label>
+      <p id="search-status" role="status">Nhập vài từ để bắt đầu.</p>
+      <ul id="search-results"></ul>
+    </div>
+    <nav class="customer-nav" aria-label="Đọc theo mục"><a href={paths.solutions}>Giải pháp</a><a href={paths.services}>Dịch vụ</a><a href={paths.projects}>Dự án</a><a href={paths.faq}>Câu hỏi</a><a href={paths.templates}>Tài liệu</a><a href={paths.labs}>Công cụ</a></nav>
+  </section>
+</Base>
+<script src="../../scripts/search.ts"></script>
+<style>
+.search-panel { max-width: 58rem; }
+.search-panel .customer-nav { margin-top: 1.25rem; }
+#search-status { color: var(--muted); }
+#search-results { padding: 0; list-style: none; }
+#search-results li { padding: .8rem 0; border-bottom: 1px solid #e6dae6; }
+#search-results p { margin: .2rem 0 0; color: var(--muted); }
+#search-results small { display:block; color: var(--plum); font-weight: 700; }
+#search-results a { font-weight: 700; }
+</style>

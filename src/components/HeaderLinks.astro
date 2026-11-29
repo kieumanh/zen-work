@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import { contactLabel, navigation, paths } from '../data/site';
+const pathname = Astro.url.pathname;
+const current = (href: string) => pathname === href ? 'page' : pathname.startsWith(href) ? 'location' : undefined;
+---
+{navigation.map(item => <a href={item.href} aria-current={current(item.href)}>{item.title}</a>)}
+<a class="nav-search" href={paths.search} aria-label="Tìm nội dung" aria-current={current(paths.search)}><Icon name="search" size={20}/><span>Tìm nội dung</span></a>
+<a class="button button--primary header-contact" href={paths.contact} aria-current={current(paths.contact)}>{contactLabel}</a>

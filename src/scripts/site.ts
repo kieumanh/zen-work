@@ -1,26 +1,33 @@
-const menuButton = document.querySelector<HTMLButtonElement>('#menu-toggle');
-const navigation = document.querySelector<HTMLElement>('#site-nav');
-const mobileNavigation = matchMedia('(max-width: 960px)');
+const menuButton = document.querySelector<HTMLElement>('#menu-toggle');
+const navigation = document.querySelector<HTMLDetailsElement>('#mobile-navigation');
+const mobileNavigation = matchMedia('(max-width: 1090px)');
 
+document.documentElement.classList.add('js');
 if (menuButton && navigation) {
+  const reflectMenu = () => menuButton.setAttribute('aria-expanded', String(navigation.open));
   const closeMenu = (restoreFocus = false) => {
-    menuButton.setAttribute('aria-expanded', 'false');
-    navigation.classList.remove('is-open');
+    navigation.open = false;
+    reflectMenu();
     if (restoreFocus) menuButton.focus();
   };
-  document.documentElement.classList.add('js');
-  menuButton.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
-    navigation.classList.toggle('is-open', open);
-  });
+  reflectMenu();
+  navigation.addEventListener('toggle', reflectMenu);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true);
+    if (event.key === 'Escape' && navigation.open) closeMenu(true);
   });
   navigation.addEventListener('click', event => {
     if (event.target instanceof Element && event.target.closest('a')) closeMenu();
   });
   mobileNavigation.addEventListener('change', () => closeMenu());
+}
+
+if ('IntersectionObserver' in window) {
+  const visibleArt = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.toggleAttribute('data-art-visible',entry.isIntersecting));
+  });
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.flow-art').forEach(art=>visibleArt.observe(art));
+  }, {once:true});
 }
 
 const motionButton = document.querySelector<HTMLButtonElement>('#motion-toggle');

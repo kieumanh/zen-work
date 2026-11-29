@@ -65,3 +65,18 @@ Mỗi bài có thêm một ảnh Pixabay đặt cạnh nội dung liên quan, gh
 - Doanh nghiệp phát triển thật sự cần gì? · [Ảnh bìa tỉa nhánh](https://pixabay.com/photos/bud-pruning-shears-gardening-2133490/) · andreas160578 và [ảnh họp với thẻ tình huống](https://pixabay.com/photos/workshop-note-seminar-training-679524/) · ChristianeFriedemann
 
 Các sơ đồ đặt trong Markdown để gắn với đoạn văn liên quan. `insight-examples.css` và `insight-motion.ts` điều khiển chuyển động. Sơ đồ có bố cục tĩnh đọc được từ đầu.
+
+## Ảnh cho v1.7.0
+
+Các ảnh sau được dùng làm minh họa, phục vụ qua WebP ở kích thước 640 và 1280. Hình cuộc họp chỉ minh họa nội dung. Kiều Mạnh dùng ảnh thật đã có trong hồ sơ. Hương Thiền được thể hiện bằng hình lớp dữ liệu và hai dải Flow Arc.
+
+- Bàn làm việc chung · [StartupStockPhotos trên Pixabay](https://pixabay.com/photos/startup-start-up-people-593344/)
+- Bàn trao đổi có sổ và cà phê · [StartupStockPhotos trên Pixabay](https://pixabay.com/photos/startup-meeting-brainstorming-594090/)
+- Bản vẽ và bút · [ds_30 trên Pixabay](https://pixabay.com/photos/plan-drawing-architecture-planning-5370032/)
+- Biển giờ trên cửa · [nhattienle94 trên Pixabay](https://pixabay.com/photos/sign-close-symbol-signing-1549650/)
+- Sổ và giấy tính chi phí · [ds_30 trên Pixabay](https://pixabay.com/photos/pen-books-paper-document-office-4850075/)
+- Bàn tay bên bản vẽ · [Ảnh trên Pixabay](https://pixabay.com/photos/blueprints-entrepreneur-hands-1837238/)
+- Bút và sổ mở cạnh máy tính · [JessBaileyDesign trên Pixabay](https://pixabay.com/photos/work-write-journal-office-desk-3015484/)
+- Sổ và văn phòng phẩm · [freephotocc trên Pixabay](https://pixabay.com/photos/pencils-clips-colour-pencils-1280558/)
+
+Vòng tròn doanh nghiệp là SVG dựng riêng theo hình tham chiếu do Mạnh gửi. Nhãn và mô tả vẫn đọc được qua danh sách khi dừng chuyển động. Tài liệu tham chiếu giữ trong phần đính kèm gốc.

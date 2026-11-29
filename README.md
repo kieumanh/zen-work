@@ -21,7 +21,8 @@ Astro xuất trang tĩnh vào `dist/`. `npm run preview` phục vụ bản đã 
 | Nội dung | Nơi lưu |
 | --- | --- |
 | Tên, thông điệp, liên hệ và điều hướng | `src/data/site.ts` |
-| Phương pháp và dịch vụ | `src/data/method.ts` |
+| Cách làm, giá và đồng hành | `src/data/method.ts`, `src/data/offers.ts`, `src/data/partnership.ts` |
+| Giải pháp, FAQ, công cụ tự đánh giá | `src/data/solutions.ts`, `src/data/faq.ts`, `src/data/clarity.ts` |
 | Hồ sơ dự án | `src/data/projects.ts` |
 | Góc nhìn | `src/content/insights/` |
 | Labs | `src/data/editorial.ts` |

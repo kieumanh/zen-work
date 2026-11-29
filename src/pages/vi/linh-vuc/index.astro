@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ContactBand from '../../../components/ContactBand.astro';
+import { sectors, sectorHref } from '../../../data/solutions';
+---
+<Base title="Giải pháp theo lĩnh vực" description="Gợi ý cách làm cho lưu trú, nông nghiệp, giáo dục, chăm sóc thân tâm, cộng đồng và doanh nghiệp nhỏ.">
+  <PageHero title="Việc của bạn, trong lĩnh vực của bạn." introduction="Cùng một công cụ có thể phù hợp với nơi này và gây thêm việc ở nơi khác. Những trang dưới đây bắt đầu bằng một ngày làm việc quen thuộc." photo="field" pattern="layers"/>
+  <section class="container page-section">
+    <div class="section-heading"><h2>Chọn lĩnh vực gần với bạn</h2></div>
+    <div class="customer-grid">{sectors.map(sector => <article class="customer-card"><h3><a href={sectorHref(sector.id)}>{sector.title}</a></h3><p>{sector.intro}</p></article>)}</div>
+  </section>
+  <ContactBand/>
+</Base>

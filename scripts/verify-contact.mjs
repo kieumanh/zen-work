@@ -7,6 +7,7 @@ const env = { TURNSTILE_SITE_KEY: 'site-test', TURNSTILE_SECRET_KEY: 'secret-tes
 const form = {
   name: 'Khách thử nghiệm', email: 'visitor@example.org', topic: 'Thiết kế giải pháp',
   description: 'Cần <script>alert(1)</script> & tìm điểm nghẽn.', token: 'test-token', requestId: crypto.randomUUID(),
+  budget: '6000000', desired: 'Giao ca rõ ràng', clarity: {mode:'quick',goal:'work',scores:[0,100,50,null,null,null,null]},
 };
 const post = (fields = form, source = origin) =>
   worker.fetch(new Request(endpoint, { method: 'POST', headers: { Origin: source, 'Content-Type': 'application/json' }, body: JSON.stringify(fields) }), env);
@@ -15,6 +16,9 @@ const config = await worker.fetch(new Request(endpoint), env);
 assert.deepEqual(await config.json(), { siteKey: 'site-test' });
 assert.equal((await post(form, 'https://example.org')).status, 403);
 assert.equal((await post({ ...form, email: 'a@b.test,c@d.test' })).status, 400);
+assert.equal((await post({ ...form, clarity: {mode:'quick',goal:'work',scores:[0,101,null,null,null,null,null]} })).status,400);
+assert.equal((await post({ ...form, desired:'x'.repeat(301) })).status,400);
+assert.equal((await post({ ...form, resources:{private:'fixture'} })).status,400);
 
 const sends = [];
 let passed = false;
@@ -31,6 +35,9 @@ globalThis.fetch = async (url, request) => {
   assert.deepEqual(inquiry.to, ['support@zenwork.io.vn']);
   assert.equal(inquiry.reply_to, form.email);
   assert(inquiry.text.includes(form.description));
+  assert(inquiry.text.includes('Khoảng ngân sách: 6000000'));
+  assert(inquiry.html.includes('Hướng đi 0/100'));
+  assert(!receipt.text.includes('Hướng đi 0/100'));
   assert(inquiry.html.includes('&lt;script&gt;alert(1)&lt;/script&gt; &amp;'));
   assert(!inquiry.html.includes('<script>'));
   assert(inquiry.html.includes('Mã trao đổi'));

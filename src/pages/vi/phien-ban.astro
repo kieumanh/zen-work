@@ -6,7 +6,11 @@ import { site, paths } from '../../data/site';
 
 const releases = [
   {
-    version: 'v' + site.version, title: 'Minh họa trong Góc nhìn', date: site.releaseDate, state: 'Phiên bản hiện tại', icon: 'spark',
+    version: 'v' + site.version, title: 'Bắt đầu từ việc của khách', date: site.releaseDate, state: 'Phiên bản hiện tại', icon: 'spark',
+    notes: ['Nói rõ ai sẽ làm cùng bạn. Thêm giá website, ứng dụng và xây hệ sinh thái.', 'Thêm hướng giải quyết theo vấn đề, lĩnh vực, câu hỏi thường gặp và tài liệu tải về.', 'Mở Business Clarity, hai công cụ tính nhanh và lối từ kết quả đến cuộc trao đổi.'],
+  },
+  {
+    version: 'v1.6.1', title: 'Minh họa trong Góc nhìn', date: '2026-11-29', state: 'Bài viết', icon: 'spark',
     notes: ['Bổ sung ảnh Pixabay và sơ đồ động ngay trong thân năm nhật ký dự án.', 'Xuất bản bài về cách doanh nghiệp quyết định nên tạo mới, bỏ bớt hay thử cả hai.'],
   },
   {
@@ -81,7 +85,7 @@ const releases = [
     <span class="state-tag">Website v{site.version}</span>
   </PageHero>
   <section class="container page-section version-section">
-    <div class="section-heading"><h2>Hành trình phát triển.</h2></div>
+    <div class="section-heading"><h2>Những lần website thay đổi.</h2></div>
     <ol class="timeline version-timeline">
       {releases.map(release => (
         <li>

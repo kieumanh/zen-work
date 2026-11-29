@@ -85,6 +85,10 @@ Cũng có tình huống mẫu chung làm rõ một giới hạn thực sự. Khi
 
 Việc chưa xây thêm cũng là một quyết định thiết kế. Hãy trao cho quyết định ấy một ngày xem lại, một người chịu trách nhiệm và điều kiện mở lại. Nhờ vậy, đội ngũ có thể ưu tiên công việc hôm nay mà vẫn có căn cứ để thay đổi khi tình huống đổi khác.
 
+## Khi nào bản thử đủ để thành một sản phẩm?
+
+Mình muốn thấy một người mới đi hết việc chính, nhận ra đã xong và biết hỏi ai khi có trường hợp khác. Người tiếp quản cũng cần quyền, hướng dẫn ngắn và một cách giữ dữ liệu khi muốn đổi công cụ. Khi đạt, chọn vòng sau từ việc người dùng còn vướng. Nếu họ chỉ dùng được khi người dựng đứng cạnh, dành lượt tới cho việc đó trước khi mở thêm tính năng. [Xem hướng thử một ý tưởng](/vi/giai-phap/thu-y-tuong/).
+
 ## Thử trong công việc
 
 <span id="thu-ngay"></span>

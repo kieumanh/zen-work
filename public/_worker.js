@@ -7,7 +7,36 @@ const topics = [
   'Cố vấn xây dựng & triển khai',
   'Đồng hành vận hành & cải tiến',
   'Trao đổi khác',
+  'Website doanh nghiệp',
+  'Ứng dụng cho doanh nghiệp',
+  'Xây hệ sinh thái doanh nghiệp',
+  'Website + hệ sinh thái',
+  'Ứng dụng + hệ sinh thái',
+  'Website + ứng dụng + hệ sinh thái',
 ];
+const contactExtras = {
+  sector: { label: 'Lĩnh vực', max: 100 },
+  desired: { label: 'Kết quả mong muốn', max: 300 },
+  resources: { label: 'Người và công cụ đang có', max: 300 },
+  when: { label: 'Thời gian dự kiến', max: 100 },
+  budget: { label: 'Khoảng ngân sách', max: 100 },
+};
+const clarityAreas = ['Hướng đi', 'Thương hiệu', 'Trải nghiệm của khách', 'Công việc hằng ngày', 'Công cụ và AI', 'Dữ liệu và cách đo', 'Học hỏi và đổi cách làm'];
+const clarityGoals = {
+  overview: 'Nhìn tổng thể',
+  customer: 'Giúp khách dễ tìm và dễ mua hơn',
+  work: 'Bớt việc lặp và chờ nhau',
+  growth: 'Chọn hướng đi cho chặng tới',
+};
+
+function contactClarity(value) {
+  if (!value || typeof value !== 'object') return null;
+  const {mode, goal, scores} = value;
+  if (!['quick', 'deep'].includes(mode) || typeof goal !== 'string' || !Object.hasOwn(clarityGoals, goal)
+    || !Array.isArray(scores) || scores.length !== clarityAreas.length || scores.every(score => score === null)
+    || !scores.every(score => score === null || (Number.isInteger(score) && score >= 0 && score <= 100))) return null;
+  return {mode, goal, scores};
+}
 
 function respond(body, status = 200) {
   return Response.json(body, {
@@ -51,7 +80,7 @@ async function integrationJson(stage, url, options) {
   }
 }
 
-async function readRequest(request) {
+async function readRequest(request, maxBytes = 10_000) {
   const reader = request.body?.getReader();
   if (!reader) throw new Error('Body missing');
   const decoder = new TextDecoder('utf-8', { fatal: true });
@@ -61,7 +90,7 @@ async function readRequest(request) {
     const { value, done } = await reader.read();
     if (done) break;
     size += value.byteLength;
-    if (size > 10_000) {
+    if (size > maxBytes) {
       await reader.cancel();
       throw new Error('Body too large');
     }
@@ -81,11 +110,19 @@ function contactFields(data) {
   const scope = get('scope');
   const token = get('token');
   const requestId = get('requestId');
+  const extras = {};
+  for (const [key, {max}] of Object.entries(contactExtras)) {
+    const value = get(key);
+    if (value.length > max || /[\r\n]/.test(value) || (Object.hasOwn(data, key) && typeof data[key] !== 'string')) return null;
+    if (value) extras[key] = value;
+  }
+  const clarity = data.clarity === undefined ? undefined : contactClarity(data.clarity);
+  if (clarity === null) return null;
   if (!name || name.length > 80 || /[\r\n]/.test(name) || !description || description.length > 1200
     || email.length > 120 || !/^[^\s<>,;:"@]+@[^\s<>,;:"@]+\.[^\s<>,;:"@]+$/.test(email)
     || organization.length > 100 || scope.length > 120 || !topics.includes(topic)
     || !token || token.length > 2048 || !/^[0-9a-f-]{36}$/.test(requestId)) return null;
-  return { name, email, description, topic, organization, scope, token, requestId };
+  return { name, email, description, topic, organization, scope, ...extras, ...(clarity && {clarity}), token, requestId };
 }
 
 async function challengePassed(token, secret, ip, action = 'contact') {
@@ -128,13 +165,21 @@ function contactRow(label, value) {
 }
 
 async function sendContact(contact, key, fingerprint, reference) {
-  const subject = 'Zenwork · Yêu cầu dự án ' + reference;
+  const subject = 'Zenwork · Lời nhắn ' + reference;
+  const details = Object.entries(contactExtras).filter(([key]) => contact[key])
+    .map(([key, {label}]) => [label, contact[key]]);
+  const clarity = contact.clarity;
+  if (clarity) {
+    const values = clarity.scores.map((score, index) => score === null ? '' : clarityAreas[index] + ' ' + score + '/100').filter(Boolean);
+    details.push(['Business Clarity do khách chọn gửi', (clarity.mode === 'quick' ? 'Xem nhanh' : 'Xem kỹ') + ' · ' + clarityGoals[clarity.goal] + ' · ' + values.join(' · ')]);
+  }
   const text = [
     'Tên: ' + contact.name,
     'Email: ' + contact.email,
     'Nhu cầu: ' + contact.topic,
     ...(contact.organization ? ['Tổ chức hoặc dự án: ' + contact.organization] : []),
     ...(contact.scope ? ['Mốc thời gian hoặc ngân sách: ' + contact.scope] : []),
+    ...details.map(([label, value]) => label + ': ' + value),
     '',
     'Vấn đề và kết quả mong muốn',
     contact.description,
@@ -145,6 +190,7 @@ async function sendContact(contact, key, fingerprint, reference) {
     contactRow('Nhu cầu trao đổi', contact.topic),
     ...(contact.organization ? [contactRow('Tổ chức hoặc dự án', contact.organization)] : []),
     ...(contact.scope ? [contactRow('Thời gian hoặc ngân sách', contact.scope)] : []),
+    ...details.map(([label, value]) => contactRow(label, value)),
   ].join('');
   const inquiryHtml = emailLayout('YÊU CẦU MỚI', 'Có một dự án cần trao đổi',
     `<p style="margin:0 0 18px">Một khách hàng vừa gửi thông tin qua website Zenwork.</p>
@@ -186,9 +232,31 @@ async function sendContact(contact, key, fingerprint, reference) {
   }
 }
 
+const metricEvents = new Set([
+  'solutions_view', 'case_view', 'partnership_view', 'clarity_start', 'clarity_complete',
+  'template_download', 'contact_start', 'contact_sent',
+]);
+
+async function measure(request, env, url) {
+  if (request.method !== 'POST') return respond({error:'method'},405);
+  if (url.origin !== origin || request.headers.get('Origin') !== origin) return respond({error:'origin'},403);
+  if (!jsonRequest(request)) return respond({error:'invalid'},415);
+  const data = await readRequest(request, 128).catch(() => null);
+  if (!data || typeof data !== 'object' || Object.keys(data).length !== 1 || !metricEvents.has(data.event)) return respond({error:'invalid'},400);
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    await env.COMMENTS_DB?.prepare(`INSERT INTO website_metric_counts (day, event, tally) VALUES (?, ?, 1)
+      ON CONFLICT(day, event) DO UPDATE SET tally = tally + 1`).bind(day, data.event).run();
+  } catch {
+    logFailure('website_metrics','-',new IntegrationFailure('metrics_database'));
+  }
+  return new Response(null,{status:204,headers:{'Cache-Control':'no-store'}});
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/metrics') return measure(request, env, url);
     if (url.pathname === '/api/comments' || url.pathname === '/api/comments/moderate') return routeComments(request, env, url);
     if (url.pathname !== '/api/contact') return env.ASSETS.fetch(request);
     if (url.origin !== origin || !env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY || !env.SUPPORT_RESEND_API_KEY) {
