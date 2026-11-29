@@ -19,14 +19,14 @@ const { pillar } = Astro.props;
   </section>
   <section class="page-section section-tint">
     <div class="container">
-      <div class="section-heading"><h2>Chúng mình sẽ làm gì?</h2></div>
+      <div class="section-heading"><h2>Phạm vi công việc.</h2></div>
       <div class="detail-grid">
         {pillar.work.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}
       </div>
     </div>
   </section>
   <section class="container page-section editorial-split">
-    <div><p class="eyebrow">Khi bàn giao</p><h2>Bạn nhận được gì?</h2></div>
+    <div><p class="eyebrow">Kết quả bàn giao</p><h2>Đầu ra dùng được.</h2></div>
     <div class="rich-text">
       <p>{pillar.output}</p>
       <div class="example-box"><h3>Tình huống minh họa</h3><p>{pillar.example}</p></div>

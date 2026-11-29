@@ -1,23 +1,23 @@
 ---
 import Icon from './Icon.astro';
-import HeaderLinks from './HeaderLinks.astro';
 import { navigation, paths } from '../data/site';
 
 const path = Astro.url.pathname;
-const section = path === paths.contact ? 'Liên hệ' : navigation.find(item => path.startsWith(item.href))?.title;
+const current = (href: string) => path === href ? 'page' : path.startsWith(href) ? 'location' : undefined;
+const section = path === paths.contact ? 'Liên hệ' : navigation.find(item => current(item.href))?.title;
 ---
 <header class="site-header">
   <div class="container header-inner">
     <a class="wordmark" href={paths.home} aria-label="Zenwork — Trang chủ" aria-current={path === paths.home ? 'page' : undefined}>
       <img src="/brand/zenwork-horizontal.svg" width="151" height="48" alt="Zenwork" decoding="async"/>
     </a>
-    <nav class="site-nav site-nav--desktop" id="site-nav" aria-label="Điều hướng chính"><HeaderLinks/></nav>
-    <details class="site-mobile-nav" id="mobile-navigation">
-      <summary class="menu-toggle" id="menu-toggle" aria-controls="site-nav-mobile" aria-label={section ? 'Menu điều hướng, mục hiện tại là ' + section : 'Menu điều hướng'}>
-        <span class="show-menu"><Icon name="menu" size={22}/><span>{section || 'Menu'}</span></span>
-        <span class="hide-menu"><Icon name="close" size={22}/><span>Đóng</span></span>
-      </summary>
-      <nav class="site-nav" id="site-nav-mobile" aria-label="Điều hướng chính"><HeaderLinks/></nav>
-    </details>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={section ? 'Menu điều hướng, mục hiện tại là ' + section : 'Menu điều hướng'}>
+      <span class="show-menu"><Icon name="menu" size={22}/><span>{section || 'Menu'}</span></span>
+      <span class="hide-menu"><Icon name="close" size={22}/><span>Đóng</span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+      {navigation.map(item => <a href={item.href} aria-current={current(item.href)}>{item.title}</a>)}
+      <a class="button button--primary header-contact" href={paths.contact} aria-current={path === paths.contact ? 'page' : undefined}>Viết cho Mạnh</a>
+    </nav>
   </div>
 </header>

@@ -2,12 +2,12 @@ export const readingPaths = [
   {
     id: 'hieu-van-de',
     title: 'Hiểu vấn đề',
-    description: 'Nghe người trực tiếp làm và tìm việc nên giải quyết trước.',
+    description: 'Gỡ một yêu cầu còn mơ hồ, nghe người trực tiếp làm và tìm việc cần giải quyết trước.',
   },
   {
     id: 'thu-giai-phap',
     title: 'Thử giải pháp',
-    description: 'Chọn một việc đủ nhỏ để thử và biết có ích hay không.',
+    description: 'Chọn công cụ và phạm vi thử từ một việc có thể quan sát, so sánh hoặc đối chiếu.',
   },
   {
     id: 'van-hanh-ban-giao',

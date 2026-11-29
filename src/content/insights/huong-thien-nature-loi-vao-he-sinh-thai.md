@@ -24,7 +24,7 @@ related: ["kien-truc-noi-dung-he-sinh-thai", "ban-giao-de-doi-ngu-tu-van-hanh", 
 
 ## Một người ghé đọc cần biết nên bắt đầu ở đâu
 
-Khi đồng phát triển nền tảng số của Hương Thiền Nature, mình làm việc ở chỗ giao nhau giữa câu chuyện, nhận diện và công nghệ. Trên cùng một tên miền có phần giới thiệu lối sống thuận tự nhiên, bài tản văn, hoạt động thực hành và những nhánh đang hình thành. Người xây dựng biết vì sao từng nhánh có mặt. Một người ghé qua từ liên kết trong tin nhắn chỉ thấy trang đang mở. Họ cần hoàn cảnh đủ rõ để biết nội dung liên quan gì đến mình và liệu có thể đi tiếp tới một việc cụ thể hay không.
+Khi đồng phát triển nền tảng số của Hương Thiền Nature, mình làm việc ở chỗ giao nhau giữa câu chuyện, nhận diện và công nghệ. Trên cùng một tên miền có phần giới thiệu lối sống thuận tự nhiên, bài tản văn, hoạt động thực hành và những nhánh đang hình thành. Người xây dựng biết vì sao từng nhánh có mặt. Một người ghé qua từ liên kết trong tin nhắn chỉ thấy trang đang mở. Họ cần ngữ cảnh đủ rõ để biết nội dung liên quan gì đến mình và liệu có thể đi tiếp tới một việc cụ thể hay không.
 
 Mình thường hình dung ba người độc lập. Một người muốn đọc về hành trình của dự án. Một người đang tìm bài để suy ngẫm sau buổi thực hành. Người thứ ba muốn biết có hoạt động nào phù hợp với lịch tuần này. Cả ba có thể bấm vào cùng một bài chia sẻ. Nếu mọi người đều phải quay về trang chủ rồi học lại toàn bộ cấu trúc, website bắt họ chịu phần phức tạp của người xây dựng. Mình muốn mỗi điểm vào có thể dẫn người đọc về một nhánh dễ hiểu bằng một hoặc hai lựa chọn ngay trong trang.
 

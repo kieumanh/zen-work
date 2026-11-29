@@ -10,7 +10,7 @@ import InsightMotion from '../../../components/InsightMotion.astro';
 import ProjectStoryMotion from '../../../components/ProjectStoryMotion.astro';
 import { insightMotion, insightSharePhotos } from '../../../data/insight-media';
 import { getInsights, readingMinutes } from '../../../data/insights';
-import { paths, site } from '../../../data/site';
+import { paths } from '../../../data/site';
 import { photos } from '../../../data/media';
 import { portfolioProjects } from '../../../data/projects';
 import '../../../styles/insight-examples.css';
@@ -26,19 +26,11 @@ const portrait = photos[article.photo];
 const sharePhoto = insightSharePhotos[entry.id] ?? { src: '/images/' + portrait.file + '-1280.webp', width: portrait.width, height: portrait.height, alt: portrait.alt };
 const project = portfolioProjects.find(item => item.slug === article.project);
 const { Content, headings } = await render(entry);
-const schema = {
-  '@context': 'https://schema.org', '@type': 'Article',
-  headline: article.title, description: article.description,
-  datePublished: article.date, inLanguage: 'vi',
-  author: { '@type': 'Person', name: insightAuthor.name, url: new URL(paths.about + '#kieu-manh', site.origin).href },
-  image: new URL(sharePhoto.src, site.origin).href,
-  mainEntityOfPage: new URL(Astro.url.pathname, site.origin).href,
-};
 const toc = [...headings.filter(heading => heading.depth === 2).map(heading => [heading.slug, heading.text]), ['binh-luan', 'Bình luận']];
 const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'long' }).format(new Date(article.date));
 ---
-<Base structuredData={schema} title={article.title} description={article.description} socialType="article" socialImage={sharePhoto}>
-  <PageHero title={article.title} introduction={article.description} photo={article.photo} pattern={article.pattern} eyebrow={article.category} parent={{ title: 'Góc nhìn', href: paths.insights }}>
+<Base title={article.title} description={article.description} socialType="article" socialImage={sharePhoto}>
+  <PageHero title={article.title} introduction={article.description} photo={article.photo} pattern={article.pattern} eyebrow={article.category} parent={{ title: 'Nhật ký', href: paths.insights }}>
     <p class="article-meta"><a href="#tac-gia" rel="author">{insightAuthor.name}</a> <span aria-hidden="true">·</span> <time datetime={article.date}>{date}</time> <span aria-hidden="true">·</span> {readingMinutes(entry)} phút đọc</p>
   </PageHero>
   <article class="container page-section article-layout reading-layout">

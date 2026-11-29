@@ -3,9 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import { services } from '../../data/method';
-import { packages, bundles } from '../../data/offers';
-import { sectors } from '../../data/solutions';
-import { contactLabel, paths, site } from '../../data/site';
+import { paths, site } from '../../data/site';
 
 const channels = [
   { label: 'Email', value: site.email, href: 'mailto:' + site.email, icon: 'mail' },
@@ -14,10 +12,10 @@ const channels = [
 ] as const;
 ---
 <Base title="Liên hệ" description="Trao đổi với Zenwork về dự án qua support@zenwork.io.vn, điện thoại hoặc Zalo 0388000680.">
-  <PageHero title={contactLabel} introduction="Kể chúng mình nghe một việc vừa xảy ra và điều bạn muốn thay đổi. Kiều Mạnh là người đọc và trao đổi trực tiếp với bạn." photo="lake" pattern="flow"/>
+  <PageHero title="Viết cho Mạnh" introduction="Bạn đang chăm một cộng đồng, loay hoay với website hay chỉ muốn trao đổi về một trang nhật ký? Mình đọc thư ở đây." photo="notebook" pattern="flow"/>
   <section class="container page-section contact-layout">
     <div>
-      <h2>Bạn muốn liên hệ bằng cách nào?</h2>
+      <h2>Chọn kênh liên hệ.</h2>
       <div class="contact-channels">
         {channels.map(channel => (
           <a class="channel" href={channel.href}>
@@ -29,38 +27,21 @@ const channels = [
 
     </div>
     <div class="contact-form-wrap" id="contact-form-section">
-      <h2>Gửi lời nhắn cho Zenwork</h2>
-      <p id="contact-help">Sau khi gửi thành công, bạn nhận mã trao đổi và thư xác nhận. Có thể trả lời thư để bổ sung thông tin.</p>
+      <h2>Gửi yêu cầu cho Zenwork</h2>
+      <p id="contact-help">Mình sẽ gửi thư xác nhận đến email đã điền. Bạn có thể trả lời thư đó để bổ sung thông tin về dự án.</p>
       <form id="project-form" aria-describedby="contact-help" hidden>
         <div class="form-row">
           <label>Tên người liên hệ <span>(bắt buộc)</span><input name="name" autocomplete="name" maxlength="80" required/></label>
           <label>Email <span>(bắt buộc)</span><input name="email" type="email" autocomplete="email" maxlength="120" required/></label>
         </div>
-        <label>Việc bạn muốn trao đổi<select name="topic">
-          <option selected>Trao đổi khác</option>
-          <optgroup label="Website, ứng dụng và hệ sinh thái">{packages.map(item => <option data-service={item.id}>{item.title}</option>)}</optgroup>
-          <optgroup label="Gói kết hợp">{bundles.map(item => <option data-service={item.id}>{item.title}</option>)}</optgroup>
-          <optgroup label="Cách làm cùng nhau">{services.map(service => <option data-service={service.id}>{service.title}</option>)}</optgroup>
+        <label>Tổ chức hoặc tên dự án<input name="organization" autocomplete="organization" maxlength="100"/></label>
+        <label>Nhu cầu trao đổi<select name="topic">
+          {services.map(service => <option data-service={service.id} value={service.topic}>{service.title}</option>)}
+          <option>Trao đổi khác</option>
         </select></label>
-        <label>Việc nào đang làm bạn mất công? <span>(bắt buộc)</span><textarea name="description" rows="5" maxlength="1200" required placeholder="Kể về một lần gần đây, hoặc điều bạn muốn thay đổi."></textarea></label>
-        <details id="contact-details" class="contact-extra">
-          <summary>Thêm thông tin về công việc</summary>
-          <div>
-            <label>Doanh nghiệp hoặc tên dự án<input name="organization" autocomplete="organization" maxlength="100"/></label>
-            <label>Lĩnh vực<select name="sector"><option value="">Chọn nếu phù hợp</option>{sectors.map(sector => <option>{sector.title}</option>)}<option>Khác</option></select></label>
-            <label>Kết quả bạn mong muốn<input name="desired" maxlength="300"/></label>
-            <label>Người và công cụ đang có<input name="resources" maxlength="300"/></label>
-            <div class="form-row">
-              <label>Thời gian dự kiến<input name="when" maxlength="100"/></label>
-              <label>Khoảng ngân sách<input name="budget" maxlength="100"/></label>
-            </div>
-          </div>
-        </details>
-        <div id="contact-clarity" class="customer-callout" hidden>
-          <label class="contact-share"><input type="checkbox" name="shareClarity"/><span>Gửi kèm điểm tóm tắt Business Clarity</span></label>
-          <p id="contact-clarity-summary"></p>
-        </div>
-        <p class="form-note">Zenwork dùng thông tin bạn chọn gửi để đọc và trao đổi tiếp. <a href={paths.privacy}>Xem quyền riêng tư</a>.</p>
+        <label>Vấn đề và kết quả mong muốn <span>(bắt buộc)</span><textarea name="description" rows="5" maxlength="1200" required></textarea></label>
+        <label>Mốc thời gian hoặc ngân sách dự kiến<input name="scope" maxlength="120"/></label>
+        <p class="form-note">Mình dùng thông tin này để tiếp nhận và phản hồi yêu cầu. <a href={paths.privacy}>Xem quyền riêng tư</a>.</p>
         <div id="contact-challenge"></div>
         <button class="button button--primary" type="submit" disabled><Icon name="mail" size={19}/> <span>Gửi yêu cầu</span></button>
       </form>
@@ -71,12 +52,6 @@ const channels = [
 </Base>
 <style>
   #contact-form-section { scroll-margin-top: 7rem; }
-  .contact-extra { border: 1px solid #e8dce8; border-radius: .8rem; padding: .5rem .75rem; }
-  .contact-extra summary { cursor: pointer; color: var(--plum); font-weight: 700; padding-block: .4rem; }
-  .contact-extra > div { display: grid; gap: .75rem; padding-block: .4rem; }
-  #contact-clarity .contact-share { display: flex; align-items: center; gap: .6rem; }
-  #contact-clarity input { width: 1.2rem; min-height: 0; height: 1.2rem; flex: none; accent-color: var(--plum); }
-  #contact-clarity-summary { margin: .45rem 0 0; font-size: .85rem; }
 </style>
 <script>
   import '../../scripts/contact';

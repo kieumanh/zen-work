@@ -2,15 +2,11 @@ import { paths, pillars, site } from '../data/site';
 import { getInsights } from '../data/insights';
 import { livingZenGuide, projects } from '../data/projects';
 
-import { sectors, sectorHref, solutions, solutionHref } from '../data/solutions';
-
 export async function GET() {
   const articles = await getInsights();
   const entries = [
     ...Object.values(paths),
     livingZenGuide.path,
-    ...solutions.map(guide => solutionHref(guide.id)),
-    ...sectors.map(sector => sectorHref(sector.id)),
     ...pillars.map(pillar => paths.capabilities + pillar.slug + '/'),
     ...projects.map(project => paths.projects + project.slug + '/'),
     ...articles.map(article => paths.insights + article.id + '/'),
