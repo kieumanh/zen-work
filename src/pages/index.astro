@@ -1,5 +1,6 @@
 ---
-import { paths } from '../data/site';
+import { getPaths } from '../i18n/paths';
+const paths = getPaths('vi');
 ---
 <html lang="vi">
   <head>
@@ -9,5 +10,5 @@ import { paths } from '../data/site';
     <meta http-equiv="refresh" content={'0; url=' + paths.home}/>
     <title>Zenwork</title>
   </head>
-  <body><p><a href={paths.home}>Mở trang chủ Zenwork</a></p></body>
+  <body><p><a href={paths.home}>Mở trang chủ Zenwork</a> · <a href={getPaths('en').home} lang="en">English</a></p></body>
 </html>

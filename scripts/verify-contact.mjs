@@ -17,6 +17,7 @@ assert.equal((await post(form, 'https://example.org')).status, 403);
 assert.equal((await post({ ...form, email: 'a@b.test,c@d.test' })).status, 400);
 
 const sends = [];
+let language = 'vi';
 let passed = false;
 let turnstileStatus = 200;
 let resentStatus = 200;
@@ -34,7 +35,8 @@ globalThis.fetch = async (url, request) => {
   assert(inquiry.html.includes('&lt;script&gt;alert(1)&lt;/script&gt; &amp;'));
   assert(!inquiry.html.includes('<script>'));
   assert(inquiry.html.includes('Mã trao đổi'));
-  assert(receipt.html.includes('Cảm ơn bạn đã liên hệ'));
+  assert(receipt.html.includes('<html lang="' + language + '">'));
+  assert(receipt.html.includes(language === 'en' ? 'Thank you for writing to me' : 'Cảm ơn bạn đã liên hệ'));
   assert(!receipt.html.includes(form.description));
   assert.deepEqual(receipt.to, [form.email]);
   assert(!receipt.text.includes(form.description));
@@ -79,4 +81,13 @@ try {
 } finally {
   console.error = outputLog;
 }
+language = 'en';
+turnstileStatus = 200;
+resentStatus = 200;
+deliveryData = { data: [{ id: 'inquiry' }, { id: 'receipt' }] };
+const english = { ...form, language, requestId: crypto.randomUUID() };
+const received = await post(english);
+assert.equal(received.status, 200);
+assert.deepEqual(await (await post({ ...english, token: 'en-retry-token' })).json(), await received.json());
+assert.equal(sends.at(-1), sends.at(-2));
 console.log('Liên hệ: đạt xác minh, nội dung email, gửi lại và ghi mã đối chiếu khi dịch vụ gặp lỗi.');

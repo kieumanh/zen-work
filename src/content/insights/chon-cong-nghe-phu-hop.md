@@ -1,6 +1,6 @@
 ---
-title: "Chọn công nghệ đội ngũ có thể làm chủ"
-description: "Mình thử các công cụ bằng cùng một việc, tính chi phí duy trì và kiểm tra đường xuất dữ liệu trước khi chọn."
+title: "Mình chọn công cụ bằng một việc thật"
+description: "Mình cho mỗi công cụ làm cùng một việc, rồi xem công duy trì, quyền tiếp quản và cách lấy dữ liệu ra."
 takeaway: "Mình nhìn cả lần đầu thao tác, cách xử lý ngoại lệ và việc mang dữ liệu đi. Cùng một tác vụ cho phép so sánh công bằng."
 category: "Công nghệ"
 journey: "thu-giai-phap"

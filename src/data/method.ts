@@ -1,81 +1,88 @@
-export const method = [
-  {
-    key: 'understand', label: 'Thấu hiểu', english: 'Understand', icon: 'eye',
-    question: 'Điều gì đang cản trở người dùng hoặc đội ngũ?',
-    input: 'Mục tiêu ban đầu, phản hồi, hoạt động thực tế và dữ liệu sẵn có.',
-    action: 'Quan sát công việc, phỏng vấn có trọng tâm và tìm bước thường gây chậm trễ hoặc lặp lại.',
-    output: 'Bản mô tả vấn đề, nhóm bị ảnh hưởng và tình trạng ban đầu.',
-    acceptance: 'Đội ngũ có thể cùng mô tả một vấn đề bằng ví dụ thực tế.',
-  },
-  {
-    key: 'strategize', label: 'Hoạch định', english: 'Strategize', icon: 'compass',
-    question: 'Chúng ta chọn mục tiêu nào và đầu tư đến mức nào?',
-    input: 'Vấn đề đã mô tả, nguồn lực và các giới hạn của dự án.',
-    action: 'Đặt ưu tiên, đánh giá chi phí cơ hội và thống nhất một chỉ số chính.',
-    output: 'Mục tiêu ưu tiên, phạm vi thử nghiệm và dự kiến nguồn lực.',
-    acceptance: 'Có người phụ trách, chỉ số, mốc thời gian và lý do chọn phạm vi.',
-  },
-  {
-    key: 'design', label: 'Thiết kế', english: 'Design', icon: 'layers',
-    question: 'Người dùng sẽ trải nghiệm giải pháp như thế nào?',
-    input: 'Phạm vi đã chốt, hành trình hiện tại và giả định cần kiểm tra.',
-    action: 'Thiết kế quy trình hoặc nguyên mẫu. So sánh cách làm thủ công, tích hợp và xây mới.',
-    output: 'Nguyên mẫu có thể thử, tiêu chí chọn phương án và kế hoạch kiểm chứng.',
-    acceptance: 'Người đại diện có thể thực hiện luồng chính và đưa phản hồi.',
-  },
-  {
-    key: 'implement', label: 'Triển khai', english: 'Implement', icon: 'network',
-    question: 'Cần chuẩn bị gì để thử nghiệm trong điều kiện thật?',
-    input: 'Nguyên mẫu được chọn, dữ liệu an toàn và người vận hành.',
-    action: 'Thiết lập công cụ, mốc kiểm tra chất lượng, quyền truy cập và phương án quay lui.',
-    output: 'Bản triển khai giới hạn và tài liệu cho người trực tiếp sử dụng.',
-    acceptance: 'Luồng chính hoạt động, có người hỗ trợ và cách phục hồi nếu xảy ra lỗi.',
-  },
-  {
-    key: 'validate', label: 'Kiểm chứng', english: 'Validate', icon: 'check',
-    question: 'Giải pháp tạo lợi ích gì trong thực tế?',
-    input: 'Tình trạng ban đầu, dữ liệu sau thử nghiệm và phản hồi người dùng.',
-    action: 'Đối chiếu chỉ số, xem chi phí bảo trì, thời gian tiết kiệm và trở ngại còn lại.',
-    output: 'Biên bản nghiệm thu, những gì đã biết và quyết định tiếp tục, điều chỉnh hoặc dừng.',
-    acceptance: 'Kết luận có dữ liệu hỗ trợ và ghi rõ điều kiện đo.',
-  },
-  {
-    key: 'evolve', label: 'Cải tiến', english: 'Evolve', icon: 'leaf',
-    question: 'Đội ngũ có thể tiếp tục vận hành và học được gì?',
-    input: 'Kết quả, phản hồi và năng lực vận hành sau bàn giao.',
-    action: 'Chuyển giao, hướng dẫn xử lý trường hợp thường gặp và chọn ưu tiên cho vòng sau.',
-    output: 'Tài liệu vận hành, người phụ trách và danh sách cải tiến có thứ tự.',
-    acceptance: 'Đội ngũ tự xử lý tác vụ chính và biết khi nào cần đánh giá lại.',
-  },
-] as const;
+import { translate, type Language } from '../i18n/language';
 
-export const services = [
-  {
-    id: 'kham-pha', title: 'Khảo sát & định hướng', category: 'Discovery', icon: 'eye',
-    who: 'Doanh nghiệp thấy một điểm nghẽn nhưng còn nhiều giả thuyết về nguyên nhân.',
-    work: 'Trao đổi với người liên quan, rà soát quy trình và xác định mục tiêu có thể kiểm chứng.',
-    output: 'Bản tóm tắt hiện trạng, vấn đề ưu tiên và bước tiếp theo.',
-    acceptance: 'Hai bên thống nhất vấn đề cần giải quyết và tiêu chí đánh giá.',
-  },
-  {
-    id: 'thiet-ke', title: 'Thiết kế giải pháp', category: 'Strategy & Solution Design', icon: 'layers',
-    who: 'Doanh nghiệp hoặc dự án đã có mục tiêu và cần một cách làm phù hợp với nguồn lực.',
-    work: 'Thiết kế trải nghiệm, quy trình, dữ liệu hoặc nguyên mẫu. So sánh phương án và chi phí duy trì.',
-    output: 'Bản thiết kế, nguyên mẫu nếu phù hợp và lộ trình triển khai theo mốc.',
-    acceptance: 'Nhóm chủ dự án có thể xem thử luồng chính và ra quyết định dựa trên tiêu chí chung.',
-  },
-  {
-    id: 'co-van', title: 'Cố vấn xây dựng & triển khai', category: 'Implementation Advisory', icon: 'network',
-    who: 'Đội ngũ nội bộ hoặc đối tác kỹ thuật cần một người cùng giữ định hướng, chất lượng và tiến độ.',
-    work: 'Thẩm định công nghệ, tách phạm vi, tham gia nghiệm thu theo mốc và hỗ trợ triển khai phần đã thống nhất.',
-    output: 'Tiêu chí kỹ thuật, biên bản quyết định, tài liệu bàn giao và kết quả thử nghiệm.',
-    acceptance: 'Các luồng ưu tiên hoạt động và có người tiếp nhận để tự vận hành.',
-  },
-  {
-    id: 'van-hanh', title: 'Đồng hành vận hành & cải tiến', category: 'Long-term Partnership', icon: 'leaf',
-    who: 'Đối tác trong hệ sinh thái muốn cải thiện giải pháp theo dữ liệu sử dụng thực tế.',
-    work: 'Đánh giá định kỳ, chọn phần cần cải tiến, đào tạo và hỗ trợ đội ngũ từng bước làm chủ công cụ.',
-    output: 'Kế hoạch cải tiến, tài liệu vận hành được cập nhật và mốc đánh giá tiếp theo.',
-    acceptance: 'Nguồn lực, chỉ số và trách nhiệm được xem lại cùng đối tác sau mỗi giai đoạn.',
-  },
-] as const;
+
+export function getMethodContent(lang: Language) {
+  const t = translate(lang);
+  const method = [
+    {
+      key: 'understand', label: t('Nghe và quan sát', 'Listen and observe'), english: 'Understand', icon: 'eye',
+      question: t('Việc thường dừng ở đâu?', 'Where does the work usually stop?'),
+      input: t('Một việc thật, điều người dùng kể, số liệu đang có và kết quả nhóm mong muốn.', 'A real task, what people tell us, data we already have and what the team hopes to see.'),
+      action: t('Mình nhìn một lượt làm, hỏi người trực tiếp xử lý và ghi bước hay chậm hoặc phải làm lại.', 'I watch one pass, ask the person doing it and note steps that run late or get repeated.'),
+      output: t('Một bản ghi việc đang vướng, ai gặp khó và hiện giờ họ làm thế nào.', 'A note on what\'s stuck, who\'s affected and how they handle it today.'),
+      acceptance: t('Cả nhóm có thể kể cùng một ví dụ để nói về vấn đề.', 'The team can point to the same example when they describe the problem.'),
+    },
+    {
+      key: 'strategize', label: t('Chọn việc làm trước', 'Pick the first task'), english: 'Strategize', icon: 'compass',
+      question: t('Mình muốn sửa điều gì trước và có thể dành bao nhiêu công?', 'What do we want to change first, and how much effort can we spend?'),
+      input: t('Việc đang vướng, thời gian, người và khoản tiền có thể dùng.', 'The problem, available time, people and budget.'),
+      action: t('Mình cùng bạn chọn việc quan trọng nhất, xem lựa chọn đó lấy thời gian của việc nào khác và chốt một dấu hiệu để theo dõi.', 'We pick the most important task, check what it would take time away from and agree on one signal to watch.'),
+      output: t('Một đích trước mắt, phần đem thử và công sức dự kiến.', 'A near-term goal, a trial scope and an estimate of the effort.'),
+      acceptance: t('Mọi người biết ai làm, lúc nào xem kết quả, đo gì và vì sao thử trong phạm vi ấy.', 'Everyone knows who\'s doing it, when to review, what to measure and why the trial is that size.'),
+    },
+    {
+      key: 'design', label: t('Vẽ cách làm', 'Sketch an approach'), english: 'Design', icon: 'layers',
+      question: t('Người sử dụng sẽ đi qua những bước nào?', 'What steps will the person using it go through?'),
+      input: t('Phần đã chốt, các bước đang làm và câu hỏi cần thử.', 'The agreed scope, current steps and the question we want to test.'),
+      action: t('Mình vẽ các bước hoặc làm bản mẫu. Mình so cách làm tay, cách nối công cụ và cách xây mới.', 'I sketch the process or make a prototype. I compare manual work, connecting tools and building something new.'),
+      output: t('Một bản có thể thử, lý do chọn và cách xem thử có ích không.', 'A prototype people can try, the reasons we chose it and a way to check whether it helps.'),
+      acceptance: t('Một người sẽ dùng nó có thể thử việc chính và nói chỗ họ thấy khó.', 'Someone who\'ll use it can do the main task and tell us where they struggle.'),
+    },
+    {
+      key: 'implement', label: t('Đưa vào thử', 'Put it to work'), english: 'Implement', icon: 'network',
+      question: t('Cần chuẩn bị gì để người thật có thể thử?', 'What do people need to try it in real work?'),
+      input: t('Bản mẫu đã chọn, dữ liệu an toàn để thử và người trực tiếp làm.', 'The chosen prototype, safe test data and someone who does the work.'),
+      action: t('Mình cài công cụ, chốt quyền, hẹn lúc kiểm tra và chuẩn bị cách quay về cách cũ nếu cần.', 'I set up the tool, agree on access, schedule checks and prepare a way back if we need it.'),
+      output: t('Một bản dùng trong phạm vi nhỏ, cùng hướng dẫn cho người trực tiếp làm.', 'A version to use on a small scale, with instructions for those doing the work.'),
+      acceptance: t('Việc chính chạy được, có người để hỏi và có đường quay lại khi gặp lỗi.', 'The main task works, someone can help and there\'s a way back if something breaks.'),
+    },
+    {
+      key: 'validate', label: t('Xem kết quả', 'Review what happened'), english: 'Validate', icon: 'check',
+      question: t('Việc nào đã dễ hơn?', 'What got easier?'),
+      input: t('Ghi chép trước và sau khi thử, cùng lời người dùng kể.', 'Notes from before and after the trial, plus what users tell us.'),
+      action: t('Mình so số liệu, thời gian, công bảo trì và những việc vẫn còn khó.', 'I compare the numbers, time, maintenance effort and the tasks that are still difficult.'),
+      output: t('Ghi chép về kết quả và quyết định giữ, sửa hay dừng.', 'A record of the results and a decision to keep, change or stop the work.'),
+      acceptance: t('Cả nhóm có căn cứ để nói kết quả đo trong điều kiện nào và nó cho biết gì.', 'The team can explain the conditions under which it measured and what the result tells us.'),
+    },
+    {
+      key: 'evolve', label: t('Bàn giao và học tiếp', 'Hand over and keep learning'), english: 'Evolve', icon: 'leaf',
+      question: t('Người nhận có thể tự làm tiếp tới đâu?', 'How much can the next person do on their own?'),
+      input: t('Kết quả đã thấy, lời góp ý và người sẽ giữ việc sau bàn giao.', 'Observed results, feedback and who will own the work after handover.'),
+      action: t('Mình chuyển quyền, thử vài việc thường gặp cùng người nhận và hẹn việc cần xem tiếp.', 'I transfer access, go through common tasks with the next person and agree what to review later.'),
+      output: t('Hướng dẫn theo việc, tên người phụ trách và danh sách cải tiến theo thứ tự.', 'Instructions by task, an owner and a list of improvements in order.'),
+      acceptance: t('Người nhận tự làm được việc chính và biết lúc nào cần xem lại.', 'The person taking over can do the main task and knows when to review it.'),
+    },
+  ] as const;
+
+  const services = [
+    {
+      id: 'kham-pha', topic: 'Khảo sát & định hướng', title: t('Tìm chỗ đang vướng', 'Find what\'s stuck'), category: 'Discovery', icon: 'eye',
+      who: t('Bạn thấy việc hay dừng hoặc phải làm lại nhưng chưa biết vì sao.', 'A task keeps stopping or getting repeated and you want to understand why.'),
+      work: t('Mình nghe người trực tiếp làm, xem một lượt công việc và cùng bạn chọn điều cần thay đổi.', 'I listen to the people doing it, watch one pass and decide with you what to change.'),
+      output: t('Một ghi chép về cách làm hiện nay, việc cần gỡ trước và bước tiếp theo.', 'A note on how the work goes today, what to fix first and what to do next.'),
+      acceptance: t('Mình và bạn có thể chỉ vào cùng một ví dụ để nói chỗ vướng và cách biết đã gỡ được.', 'We can point to the same example and explain what\'s stuck and how we\'ll know we\'ve helped.'),
+    },
+    {
+      id: 'thiet-ke', topic: 'Thiết kế giải pháp', title: t('Vẽ một cách giải quyết', 'Sketch a way forward'), category: 'Strategy & Solution Design', icon: 'layers',
+      who: t('Bạn đã biết mình muốn điều gì thay đổi và cần một cách làm vừa với nhóm.', 'You know what you\'d like to change and need an approach your team can manage.'),
+      work: t('Mình vẽ các bước, dữ liệu hoặc bản thử. Cùng bạn so cách làm và công duy trì.', 'I sketch the process, data or prototype, and compare options and maintenance effort with you.'),
+      output: t('Một bản thiết kế, một bản thử nếu cần và các mốc để đưa vào dùng.', 'A design, a prototype if useful and milestones for putting it into use.'),
+      acceptance: t('Người trong nhóm tự đi qua được việc chính và có căn cứ chung để chọn.', 'Someone on the team can go through the main task and use agreed criteria to choose an option.'),
+    },
+    {
+      id: 'co-van', topic: 'Cố vấn xây dựng & triển khai', title: t('Cùng đưa vào dùng', 'Help put it to work'), category: 'Implementation Advisory', icon: 'network',
+      who: t('Bạn có đội ngũ hoặc đối tác đang xây và cần một người cùng xem tiến độ, lựa chọn và chất lượng.', 'You have a team or partner building the solution and want help reviewing progress, choices and quality.'),
+      work: t('Mình cùng nhóm xem công cụ, chia việc theo mốc, thử từng phần và hỗ trợ phần đã thống nhất.', 'I review the tools with the team, split work into milestones, try each part and help with what we agreed.'),
+      output: t('Danh sách cần kiểm tra, ghi chép lựa chọn, hướng dẫn bàn giao và kết quả thử.', 'A checklist, notes on decisions, handover instructions and trial results.'),
+      acceptance: t('Việc chính chạy được và người nhận có thể tự tiếp quản.', 'The main tasks work and the next person can take over.'),
+    },
+    {
+      id: 'van-hanh', topic: 'Đồng hành vận hành & cải tiến', title: t('Cùng chăm sau bàn giao', 'Keep improving after handover'), category: 'Long-term Partnership', icon: 'leaf',
+      who: t('Bạn đã đưa cách làm vào dùng và muốn cải thiện từ phản hồi thật.', 'You\'ve put the change into use and want to improve it from real feedback.'),
+      work: t('Mình cùng nhóm xem lại định kỳ, chọn phần cần sửa và hướng dẫn người trực tiếp dùng.', 'I review it regularly with the team, decide what to improve and show the people using it how.'),
+      output: t('Danh sách việc tiếp theo, hướng dẫn đã sửa và ngày cùng xem lại.', 'A list of next tasks, updated instructions and a time to review them together.'),
+      acceptance: t('Sau mỗi chặng, mình và bạn cùng xem lại công sức, số liệu và ai giữ việc.', 'After each stage, we review the effort, numbers and who owns the work.'),
+    },
+  ] as const;
+  return { method, services };
+}

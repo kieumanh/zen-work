@@ -1,6 +1,6 @@
 ---
-title: "Tổ chức nội dung khi một hệ sinh thái lớn dần"
-description: "Mình nối câu chuyện, bài đọc và hoạt động bằng câu hỏi người xem đang cần trả lời. Một nguồn chính giữ thông tin hay thay đổi."
+title: "Khi có nhiều nội dung, người đọc nên đi lối nào?"
+description: "Mình xếp câu chuyện, bài đọc và hoạt động theo câu hỏi người đọc đang cần trả lời, rồi giữ thông tin hay đổi ở một chỗ."
 takeaway: "Mình bắt đầu từ việc người đọc muốn làm. Lịch, điều kiện tham gia và tài liệu nhận diện cần một nguồn chính có người cập nhật."
 category: "Thương hiệu"
 journey: "hieu-van-de"

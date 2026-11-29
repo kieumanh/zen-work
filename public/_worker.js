@@ -81,11 +81,12 @@ function contactFields(data) {
   const scope = get('scope');
   const token = get('token');
   const requestId = get('requestId');
+  const language = get('language') === 'en' ? 'en' : 'vi';
   if (!name || name.length > 80 || /[\r\n]/.test(name) || !description || description.length > 1200
     || email.length > 120 || !/^[^\s<>,;:"@]+@[^\s<>,;:"@]+\.[^\s<>,;:"@]+$/.test(email)
     || organization.length > 100 || scope.length > 120 || !topics.includes(topic)
     || !token || token.length > 2048 || !/^[0-9a-f-]{36}$/.test(requestId)) return null;
-  return { name, email, description, topic, organization, scope, token, requestId };
+  return { name, email, description, topic, organization, scope, token, requestId, language };
 }
 
 async function challengePassed(token, secret, ip, action = 'contact') {
@@ -104,8 +105,9 @@ function escapeHtml(value) {
   })[char]);
 }
 
-function emailLayout(eyebrow, title, content) {
-  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head>
+function emailLayout(eyebrow, title, content, language = 'vi') {
+  const tagline = language === 'en' ? 'Kiều Mạnh’s solution design journal' : 'Nhật ký thiết kế giải pháp của Kiều Mạnh';
+  return `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head>
   <body style="margin:0;padding:0;background:#f6f0f5;color:#251a33;font-family:Arial,Helvetica,sans-serif">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f6f0f5"><tr><td align="center" style="padding:24px 12px">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#fffdfa;border:1px solid #e8dce8;border-radius:16px">
@@ -115,8 +117,8 @@ function emailLayout(eyebrow, title, content) {
   <h1 style="margin:0;font-size:25px;line-height:1.3;color:#ffffff">${title}</h1></td></tr>
   <tr><td style="padding:26px 24px;color:#33273b;font-size:16px;line-height:1.65">${content}</td></tr>
   <tr><td style="padding:18px 24px;border-top:1px solid #ede3eb;font-size:13px;line-height:1.6;color:#625767">
-  <strong style="color:#4f305c">Zenwork</strong><br>Sáng trong tư duy. Tạo giá trị thực.<br>
-  <a href="https://zenwork.io.vn/vi/" style="color:#63376f">zenwork.io.vn</a> · <a href="mailto:support@zenwork.io.vn" style="color:#63376f">support@zenwork.io.vn</a>
+  <strong style="color:#4f305c">Zenwork</strong><br>${tagline}<br>
+  <a href="${origin}/${language}/" style="color:#63376f">zenwork.io.vn</a> · <a href="mailto:support@zenwork.io.vn" style="color:#63376f">support@zenwork.io.vn</a>
   </td></tr></table></td></tr></table></body></html>`;
 }
 
@@ -127,7 +129,7 @@ function contactRow(label, value) {
   </td></tr>`;
 }
 
-async function sendContact(contact, key, fingerprint, reference) {
+async function sendContact(contact, key, fingerprint, reference, language) {
   const subject = 'Zenwork · Yêu cầu dự án ' + reference;
   const text = [
     'Tên: ' + contact.name,
@@ -153,22 +155,41 @@ async function sendContact(contact, key, fingerprint, reference) {
     <h2 style="margin:24px 0 8px;font-size:18px;color:#31213f">Vấn đề và kết quả mong muốn</h2>
     <div style="padding:16px;background:#f8f1f7;border-left:3px solid #b98bc0;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word">${escapeHtml(contact.description)}</div>
     <p style="margin:20px 0 0;color:#625767;font-size:14px">Trả lời thư này để phản hồi trực tiếp cho khách hàng.</p>`);
-  const receiptHtml = emailLayout('ĐÃ TIẾP NHẬN', 'Cảm ơn bạn đã liên hệ',
-    `<p style="margin:0 0 16px">Chào ${escapeHtml(contact.name)},</p>
-    <p style="margin:0 0 18px">Mình đã nhận được yêu cầu và sẽ phản hồi qua email để làm rõ bước tiếp theo.</p>
+  const receipt = language === 'en' ? {
+    eyebrow: 'MESSAGE RECEIVED',
+    title: 'Thank you for writing to me',
+    greeting: 'Hello ',
+    body: 'I received your message. I’ll reply by email so we can work out the next step.',
+    reference: 'Reference',
+    next: 'You can reply to this email if you’d like to tell me more about the work.',
+    signoff: 'Warmly,',
+    subject: 'Zenwork received your message ',
+  } : {
+    eyebrow: 'MÌNH ĐÃ NHẬN LỜI NHẮN',
+    title: 'Cảm ơn bạn đã liên hệ',
+    greeting: 'Chào ',
+    body: 'Mình đã nhận lời nhắn. Mình sẽ viết lại qua email để cùng bạn tìm bước tiếp theo.',
+    reference: 'Mã trao đổi',
+    next: 'Bạn có thể trả lời thư này nếu muốn kể thêm về việc đang làm.',
+    signoff: 'Thân mến,',
+    subject: 'Zenwork đã nhận lời nhắn ',
+  };
+  const greeting = receipt.greeting + contact.name + ',';
+  const signature = 'Kiều Mạnh · Zenwork';
+  const receiptHtml = emailLayout(receipt.eyebrow, receipt.title,
+    `<p style="margin:0 0 16px">${escapeHtml(greeting)}</p>
+    <p style="margin:0 0 18px">${receipt.body}</p>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;background:#f7eff8;border-radius:10px">
-    <tr><td style="padding:16px"><p style="margin:0 0 4px;font-size:13px;color:#746279">Mã trao đổi</p>
+    <tr><td style="padding:16px"><p style="margin:0 0 4px;font-size:13px;color:#746279">${receipt.reference}</p>
     <strong style="font-size:20px;letter-spacing:1px;color:#4e2d60">${reference}</strong></td></tr></table>
-    <p style="margin:20px 0 0">Bạn có thể trả lời thư này để bổ sung thông tin về dự án.</p>
-    <p style="margin:20px 0 0">Thân mến,<br><strong>Kiều Mạnh · Zenwork</strong></p>`);
+    <p style="margin:20px 0 0">${receipt.next}</p>
+    <p style="margin:20px 0 0">${receipt.signoff}<br><strong>${signature}</strong></p>`, language);
   const emailBatch = [
     { from: sender, to: [inbox], reply_to: contact.email, subject, text, html: inquiryHtml },
     {
-      from: sender, to: [contact.email], reply_to: inbox,
-      subject: 'Zenwork đã tiếp nhận yêu cầu ' + reference,
+      from: sender, to: [contact.email], reply_to: inbox, subject: receipt.subject + reference,
       html: receiptHtml,
-      text: 'Mình đã nhận được yêu cầu gửi từ biểu mẫu Liên hệ.\n\nMã trao đổi: ' + reference + '\n\n'
-        + 'Mình sẽ phản hồi qua email để làm rõ bước tiếp theo. Bạn có thể trả lời thư này để bổ sung thông tin.\n\nKiều Mạnh · Zenwork',
+      text: [greeting, receipt.body, receipt.reference + ': ' + reference, receipt.next, receipt.signoff + '\n' + signature].join('\n\n'),
     },
   ];
   const result = await integrationJson('resend_contact', 'https://api.resend.com/emails/batch', {
@@ -207,13 +228,14 @@ export default {
     }
     if (!fields) return respond({ error: 'invalid' }, 400);
 
-    const { token, requestId, ...contact } = fields;
-    const fingerprint = await sha256(JSON.stringify([requestId, contact]));
+    const { token, requestId, language, ...contact } = fields;
+    const submission = language === 'en' ? [requestId, contact, language] : [requestId, contact];
+    const fingerprint = await sha256(JSON.stringify(submission));
     const reference = fingerprint.slice(0, 10).toUpperCase();
     try {
       const valid = await challengePassed(token, env.TURNSTILE_SECRET_KEY, request.headers.get('CF-Connecting-IP'));
       if (!valid) return respond({ error: 'challenge' }, 422);
-      await sendContact(contact, env.SUPPORT_RESEND_API_KEY, fingerprint, reference);
+      await sendContact(contact, env.SUPPORT_RESEND_API_KEY, fingerprint, reference, language);
       return respond({ reference });
     } catch (error) {
       logFailure('contact', reference, error);

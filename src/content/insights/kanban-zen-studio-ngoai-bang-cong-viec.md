@@ -1,6 +1,6 @@
 ---
-title: "Kanban Zen Studio và những việc nằm ngoài chiếc bảng"
-description: "Mình kể cách nối trạng thái, ngày hẹn và ghi chú trong một dự án, rồi đề xuất một tuần thử để tìm nơi công việc thường dừng."
+title: "Kanban Zen Studio: một việc đi qua bảng, lịch và tay người nhận"
+description: "Mình kể cách giữ trạng thái, ngày hẹn và ghi chú của cùng một việc, rồi thử xem việc đó hay dừng ở đâu."
 category: "Nhật ký dự án"
 journey: "thu-giai-phap"
 project: "kanban-zen-studio"

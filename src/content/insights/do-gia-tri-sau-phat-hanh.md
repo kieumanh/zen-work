@@ -1,6 +1,6 @@
 ---
-title: "Đo giá trị của một dự án sau khi phát hành"
-description: "Mình dùng một tác vụ cụ thể để nhìn trước và sau phát hành, rồi hẹn lúc quyết định giữ, sửa hoặc dừng."
+title: "Sau ngày ra mắt, việc nào đã dễ hơn?"
+description: "Mình chọn một việc để xem trước và sau khi sửa, rồi cùng đội ngũ quyết định giữ, sửa tiếp hay dừng."
 takeaway: "Mình chọn một kết quả quan sát được và giữ cùng điều kiện đo. Khi đọc số liệu, mình xem thêm những trường hợp cho thấy vì sao kết quả thay đổi."
 category: "Đo lường"
 journey: "van-hanh-ban-giao"

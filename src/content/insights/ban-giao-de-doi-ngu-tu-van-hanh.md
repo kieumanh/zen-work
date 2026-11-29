@@ -1,6 +1,6 @@
 ---
-title: "Bàn giao để đội ngũ thực sự tự vận hành"
-description: "Mình dùng việc thật để bàn giao, từ cấp quyền, xử lý một lỗi thường gặp đến khôi phục một thay đổi."
+title: "Mình bàn giao bằng một việc người nhận tự làm"
+description: "Một buổi bàn giao của mình có việc thật để thử, quyền cần có, một lỗi thường gặp và cách quay lại."
 takeaway: "Mình nghiệm thu khi người tiếp quản tự làm được một việc thường gặp, xử lý được lỗi trong quyền hạn và biết tìm ai khi cần hỗ trợ."
 category: "Vận hành"
 journey: "van-hanh-ban-giao"
@@ -23,7 +23,7 @@ figure:
 related: ["chon-cong-nghe-phu-hop", "do-gia-tri-sau-phat-hanh", "kanban-de-nhin-thay-diem-nghen"]
 ---
 
-Khi xây website giới thiệu khu vườn Lê Lam Sơn, mình thấy “xong website” và “người ở vườn cập nhật được thông tin” là hai thời điểm khác nhau. Một nguyên mẫu có thể chạy tốt trong tay người làm. Mình muốn dành buổi bàn giao để người tiếp nhận thử sửa thông tin ghé thăm, kiểm tra trên điện thoại và biết chỗ quay về bản trước. [Đọc nhật ký xây website nông trại](/vi/insights/farm-gui-yeu-thuong-cau-chuyen-khu-vuon/).
+Khi xây website giới thiệu khu vườn Lê Lam Sơn, mình thấy “xong website” và “người ở vườn cập nhật được thông tin” là hai thời điểm khác nhau. Một bản mẫu có thể chạy tốt trong tay người làm. Mình muốn dành buổi bàn giao để người tiếp nhận thử sửa thông tin ghé thăm, kiểm tra trên điện thoại và biết chỗ quay về bản trước. [Đọc nhật ký xây website nông trại](/vi/insights/farm-gui-yeu-thuong-cau-chuyen-khu-vuon/).
 
 
 Một website được đưa lên, đội xây dựng gửi thông tin truy cập cùng tài liệu hướng dẫn. Mọi người vui vì sản phẩm đã mở được trên điện thoại. Vài hôm sau có thay đổi giờ lớp. Người trực tìm đúng bài nhưng thấy thiếu quyền duyệt, còn người có quyền đang đi xa. Bản hướng dẫn nêu cách sửa trong một màn hình cũ. Cuối cùng họ quay lại nhắn người đã xây website. Ngày bàn giao kết thúc từ lâu, công việc bàn giao vẫn đang tiếp diễn.
@@ -32,7 +32,7 @@ Một website được đưa lên, đội xây dựng gửi thông tin truy cậ
 
 Lập danh sách công việc sau khi phát hành. Với một website nội dung, có thể gồm sửa lịch, cập nhật ảnh, đưa bài lên, xử lý liên kết hỏng và trả lại phiên bản trước. Với một công cụ quản lý, có thể gồm thêm thành viên, thay vai trò, xuất dữ liệu và kiểm tra một tác vụ bị trùng. Ghi cạnh mỗi việc người làm, người có thể quyết và người hỗ trợ khi họ vắng mặt.
 
-Để người nhận xác nhận trực tiếp. Vai trò “quản lý” trong cuộc họp có thể chưa tương ứng với quyền sửa trên hệ thống. Có người chịu trách nhiệm nội dung nhưng không có thẩm quyền tạo tài khoản. Một người duyệt duy nhất cũng có thể thành điểm nghẽn. Chốt cách bàn giao quyền trước buổi thử, dùng đúng loại tài khoản và phạm vi họ sẽ có trong vận hành.
+Để người nhận xác nhận trực tiếp. Vai trò “quản lý” trong cuộc họp có thể chưa tương ứng với quyền sửa trên hệ thống. Có người chịu trách nhiệm nội dung nhưng không có thẩm quyền tạo tài khoản. Một người duyệt duy nhất cũng có thể thành chỗ việc hay dừng. Chốt cách bàn giao quyền trước buổi thử, dùng đúng loại tài khoản và phạm vi họ sẽ có trong vận hành.
 
 Đồng thời nói rõ ranh giới công việc. Người viết cần biết lúc nào họ được sửa tên hiển thị, lúc nào phải nhờ người quản lý vì thay đổi ảnh hưởng cả hệ thống. Trong tình huống cần sửa nhanh, ai quyết định tạm gỡ nội dung? Trả lời bằng ví dụ gần với lịch làm việc của đội hơn là một danh sách mô tả vai trò chung chung.
 

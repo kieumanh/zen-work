@@ -1,12 +1,18 @@
 ---
 import Icon from './Icon.astro';
 import FlowArt from './FlowArt.astro';
-import { method } from '../data/method';
-import { paths } from '../data/site';
+import { getMethodContent } from '../data/method';
+import { getLanguage, translate } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const { method } = getMethodContent(lang);
+const paths = getPaths(lang);
 ---
 <div class="method-board" data-method>
   <div class="method-ambient"><FlowArt kind="orbit"/></div>
-  <div class="method-tabs" data-method-tabs aria-label="Các bước trong phương pháp Zenwork" hidden>
+  <div class="method-tabs" data-method-tabs aria-label={t('Sáu bước mình làm việc', 'The six steps I use')} hidden>
     {method.map((step, index) => (
       <button type="button" data-method-button={step.key} id={'select-' + step.key} aria-controls={'panel-' + step.key}>
         <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
@@ -18,13 +24,13 @@ import { paths } from '../data/site';
     {method.map((step, index) => (
       <section id={'panel-' + step.key} data-method-panel={step.key}>
         <div class="method-panel-content">
-          <p class="eyebrow"><Icon name={step.icon} size={20}/> Bước {index + 1} · {step.english}</p>
+          <p class="eyebrow"><Icon name={step.icon} size={20}/> {t('Bước', 'Step')} {index + 1} · {step.english}</p>
           <h3>{step.question}</h3>
           <p>{step.action}</p>
-          <p><strong>Đầu ra</strong><br/>{step.output}</p>
+          <p><strong>{t('Sau bước này', 'What we have afterward')}</strong><br/>{step.output}</p>
         </div>
       </section>
     ))}
-    <a class="text-link method-link" href={paths.method}>Xem phương pháp đầy đủ</a>
+    <a class="text-link method-link" href={paths.method}>{t('Xem cả sáu bước', 'See all six steps')}</a>
   </div>
 </div>

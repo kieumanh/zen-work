@@ -1,10 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import { paths } from '../data/site';
+import ErrorPage from '../views/ErrorPage.astro';
 ---
-<Base title="Trang đã chuyển hoặc không tồn tại" description="Về trang chủ Zenwork hoặc tiếp tục khám phá các dịch vụ, dự án và phương pháp." noindex>
-  <PageHero title="Trang đã chuyển hoặc không tồn tại" introduction="Bạn có thể trở về trang chủ hoặc xem các dịch vụ của Zenwork." photo="forest" pattern="orbit" eyebrow="404">
-    <div class="actions"><a class="button button--primary" href={paths.home}>Về trang chủ</a><a class="button button--outline" href={paths.services}>Xem dịch vụ</a></div>
-  </PageHero>
-</Base>
+<ErrorPage/>

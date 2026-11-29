@@ -1,23 +1,62 @@
 ---
 import Icon from './Icon.astro';
-import { navigation, paths } from '../data/site';
+import { getSiteContent } from '../data/site';
+import { languageOfPath, translate } from '../i18n/language';
+import { getPaths, localPath } from '../i18n/paths';
+
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const { navigation } = getSiteContent(lang);
+const paths = getPaths(lang);
 
 const path = Astro.url.pathname;
+const otherLanguage = lang === 'vi' ? 'en' : 'vi';
+const languageHref = localPath(path, otherLanguage);
+const languageLabel = lang === 'vi' ? 'English' : 'Tiếng Việt';
 const current = (href: string) => path === href ? 'page' : path.startsWith(href) ? 'location' : undefined;
-const section = path === paths.contact ? 'Liên hệ' : navigation.find(item => current(item.href))?.title;
+const section = path === paths.contact ? t('Liên hệ', 'Contact') : navigation.find(item => current(item.href))?.title;
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href={paths.home} aria-label="Zenwork — Trang chủ" aria-current={path === paths.home ? 'page' : undefined}>
+    <a class="wordmark" href={paths.home} aria-label={t('Zenwork — Trang chủ', 'Zenwork home')} aria-current={path === paths.home ? 'page' : undefined}>
       <img src="/brand/zenwork-horizontal.svg" width="151" height="48" alt="Zenwork" decoding="async"/>
     </a>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={section ? 'Menu điều hướng, mục hiện tại là ' + section : 'Menu điều hướng'}>
+    <a class="language-link language-link--compact" href={languageHref} hreflang={otherLanguage}
+      lang={otherLanguage} aria-label={languageLabel}>{otherLanguage.toUpperCase()}</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={section ? t('Menu điều hướng, mục hiện tại là ', 'Navigation menu, current section: ') + section : t('Menu điều hướng', 'Navigation menu')}>
       <span class="show-menu"><Icon name="menu" size={22}/><span>{section || 'Menu'}</span></span>
-      <span class="hide-menu"><Icon name="close" size={22}/><span>Đóng</span></span>
+      <span class="hide-menu"><Icon name="close" size={22}/><span>{t('Đóng', 'Close')}</span></span>
     </button>
-    <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+    <nav class="site-nav" id="site-nav" aria-label={t('Điều hướng chính', 'Main navigation')}>
       {navigation.map(item => <a href={item.href} aria-current={current(item.href)}>{item.title}</a>)}
-      <a class="button button--primary header-contact" href={paths.contact} aria-current={path === paths.contact ? 'page' : undefined}>Trao đổi dự án</a>
+      <a class="button button--primary header-contact" href={paths.contact} aria-current={path === paths.contact ? 'page' : undefined}>{t('Kể mình nghe', 'Let\'s talk')}</a>
+      <a class="language-link language-link--wide" href={languageHref} hreflang={otherLanguage}
+        lang={otherLanguage} aria-label={languageLabel}>{otherLanguage.toUpperCase()}</a>
     </nav>
   </div>
 </header>
+
+<style>
+  .header-inner .language-link {
+    flex: none;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: inline-grid;
+    place-items: center;
+    padding: .25rem;
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    color: var(--plum-deep);
+    font-size: .78rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .header-inner .language-link:hover { background: #f6ebf3; }
+  .header-inner .language-link--compact { display: none; }
+
+  @media (max-width: 960px) {
+    .header-inner .language-link--wide { display: none; }
+    .header-inner .language-link--compact { display: inline-grid; margin-inline-start: auto; }
+    .header-inner .menu-toggle { max-width: min(9rem, 37%); }
+  }
+</style>

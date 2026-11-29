@@ -2,21 +2,28 @@
 import PageHero from './PageHero.astro';
 import ContactBand from './ContactBand.astro';
 import Icon from './Icon.astro';
-import { paths, type pillars } from '../data/site';
-import { technologySteps, technologyHandover, technologyExample } from '../data/technology';
+import { type Pillar } from '../data/site';
+import { getTechnology } from '../data/technology';
+import { getLanguage, translate } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const { technologySteps, technologyHandover, technologyExample } = getTechnology(lang);
+const paths = getPaths(lang);
 
 interface Props {
-  pillar: Extract<typeof pillars[number], { slug: 'cong-nghe' }>;
+  pillar: Extract<Pillar, { slug: 'cong-nghe' }>;
 }
 
 const { pillar } = Astro.props;
 ---
 <div class="technology-page">
   <PageHero title={pillar.title} introduction={pillar.summary} photo={pillar.photo} pattern={pillar.pattern}
-    eyebrow={pillar.tag} parent={{ title: 'Năng lực', href: paths.capabilities }}>
+    eyebrow={pillar.tag} parent={{ title: t('Cách mình làm', 'How I work'), href: paths.capabilities }}>
     <div class="tech-hero-actions">
-      <a href="#pham-vi" class="button button--primary">Xem phạm vi công việc <Icon name="arrow" size={17}/></a>
-      <a href="#ban-giao" class="text-link">Kết quả bàn giao</a>
+      <a href="#pham-vi" class="button button--primary">{t('Xem mình làm những gì', 'See what I do')} <Icon name="arrow" size={17}/></a>
+      <a href="#ban-giao" class="text-link">{t('Phần bàn giao', 'What I hand over')}</a>
     </div>
   </PageHero>
 
@@ -31,8 +38,8 @@ const { pillar } = Astro.props;
   <section id="pham-vi" class="page-section tech-scope" aria-labelledby="tech-scope-title">
     <div class="container">
       <div class="section-heading">
-        <h2 id="tech-scope-title">Phạm vi công việc</h2>
-        <p>Ba chặng từ chọn công cụ đến lúc đội ngũ có thể tiếp quản.</p>
+        <h2 id="tech-scope-title">{t('Những việc mình làm', 'What I do')}</h2>
+        <p>{t('Mình đi từ chọn công cụ đến lúc người dùng có thể tự làm tiếp.', 'I go from choosing a tool to making sure the people who use it can take over.')}</p>
       </div>
       <ol class="tech-steps">
         {pillar.work.map(([title, text], index) => {
@@ -55,8 +62,8 @@ const { pillar } = Astro.props;
 
   <section id="ban-giao" class="container page-section tech-outcomes" aria-labelledby="tech-outcome-title">
     <div class="tech-handover">
-      <p class="eyebrow">Kết quả bàn giao</p>
-      <h2 id="tech-outcome-title">Đội ngũ nhận được gì?</h2>
+      <p class="eyebrow">{t('Phần bàn giao', 'What I hand over')}</p>
+      <h2 id="tech-outcome-title">{t('Bạn nhận được gì?', 'What do you get?')}</h2>
       <dl class="tech-handover-list">
         {technologyHandover.map(([title, description]) => (
           <div>
@@ -67,18 +74,18 @@ const { pillar } = Astro.props;
       </dl>
     </div>
     <aside class="tech-example" aria-labelledby="tech-example-title">
-      <p class="eyebrow">Tình huống minh họa</p>
-      <h3 id="tech-example-title">AI hỗ trợ biên tập nội dung</h3>
-      <p>Một nhóm biên tập cần đọc nhanh nhiều tài liệu nội bộ trước khi viết.</p>
+      <p class="eyebrow">{t('Ví dụ', 'Example')}</p>
+      <h3 id="tech-example-title">{t('Dùng AI để đọc tài liệu nhanh hơn', 'Using AI to read documents faster')}</h3>
+      <p>{t('Một nhóm viết bài cần đọc nhiều tài liệu nội bộ trước khi đặt bút.', 'A writing team has a stack of internal documents to read before they can start a draft.')}</p>
       <ol>
         {technologyExample.map(([title, description]) => (
           <li><strong>{title}</strong><span>{description}</span></li>
         ))}
       </ol>
-      <a class="text-link" href={paths.services + '#' + pillar.service}>Xem dịch vụ liên quan <Icon name="arrow" size={16}/></a>
+      <a class="text-link" href={paths.services + '#' + pillar.service}>{t('Xem dịch vụ phù hợp', 'See the relevant service')} <Icon name="arrow" size={16}/></a>
     </aside>
   </section>
-  <ContactBand title="Bạn đang chọn công cụ hay cần hỗ trợ triển khai?" text="Chia sẻ quy trình hiện tại và kết quả mong muốn để cùng xác định bước đầu tiên."/>
+  <ContactBand title={t('Bạn đang chọn công cụ hay đã bắt đầu làm?', 'Are you choosing a tool or already putting it to work?')} text={t('Kể mình nghe hiện giờ nhóm làm thế nào và bạn muốn bước nào dễ hơn.', 'Tell me how your team works today and which step you\'d like to make easier.')}/>
 </div>
 
 <style>

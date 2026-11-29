@@ -1,4 +1,8 @@
+import { getLanguage, translate } from '../i18n/language';
 import { loadTurnstile } from './turnstile';
+
+const lang = getLanguage(document.documentElement.lang);
+const t = translate(lang);
 
 const form = document.querySelector<HTMLFormElement>('#project-form');
 const status = document.querySelector<HTMLElement>('#contact-status');
@@ -28,7 +32,7 @@ if (form && status && challenge && retry && submit && caption) {
 
   const prepareVerification = async () => {
     retry.hidden = true;
-    notice('Đang chuẩn bị xác minh lượt gửi.', 'verify');
+    notice(t('Mình đang chuẩn bị xác minh lượt gửi.', 'Getting the verification ready.'), 'verify');
     try {
       if (resetChallenge) {
         resetChallenge();
@@ -42,7 +46,7 @@ if (form && status && challenge && retry && submit && caption) {
       const id = widget.render(challenge, {
         sitekey: siteKey,
         action: 'contact',
-        language: 'vi',
+        language: lang,
         appearance: 'interaction-only',
         size: challenge.clientWidth < 305 ? 'compact' : 'flexible',
         callback(value) {
@@ -56,7 +60,7 @@ if (form && status && challenge && retry && submit && caption) {
           submit.disabled = true;
           if (!pending) {
             retry.hidden = false;
-            notice('Đã hết thời gian xác minh. Có thể thử lại ngay bên dưới.', 'error');
+            notice(t('Đã hết thời gian xác minh. Bạn có thể thử lại bên dưới.', 'Verification expired. Try again below.'), 'error');
           }
         },
         'error-callback'() {
@@ -64,14 +68,14 @@ if (form && status && challenge && retry && submit && caption) {
           submit.disabled = true;
           if (!pending) {
             retry.hidden = false;
-            notice('Chưa xác minh được lượt gửi. Có thể thử lại hoặc chọn email hay Zalo.', 'error');
+            notice(t('Chưa xác minh được. Bạn có thể thử lại hoặc nhắn mình qua email hay Zalo.', 'Verification didn\'t go through. Try again or reach me by email or Zalo.'), 'error');
           }
         },
       });
       resetChallenge = () => widget.reset(id);
     } catch {
       retry.hidden = false;
-      notice('Chưa tải được xác minh. Có thể thử lại hoặc chọn email hay Zalo.', 'error');
+      notice(t('Chưa mở được phần xác minh. Bạn có thể thử lại hoặc nhắn mình qua email hay Zalo.', 'Verification couldn\'t load. Try again or reach me by email or Zalo.'), 'error');
     }
   };
 
@@ -82,8 +86,8 @@ if (form && status && challenge && retry && submit && caption) {
     if (pending || !token) return;
     pending = true;
     submit.disabled = true;
-    caption.textContent = 'Đang gửi…';
-    notice('Đang chuyển yêu cầu tới Zenwork.');
+    caption.textContent = t('Đang gửi…', 'Sending…');
+    notice(t('Đang gửi lời nhắn cho mình.', 'Sending your message.'));
     const submittedId = requestId;
     const data = new FormData(form);
     const fields = ['name', 'email', 'organization', 'topic', 'description', 'scope'];
@@ -92,28 +96,28 @@ if (form && status && challenge && retry && submit && caption) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...contact, token, requestId: submittedId }),
+        body: JSON.stringify({ ...contact, language: lang, token, requestId: submittedId }),
         signal: AbortSignal.timeout(20000),
       });
       const result = await response.json();
       if (!response.ok || !result.reference) {
-        const reference = typeof result.reference === 'string' ? ' Mã trao đổi ' + result.reference + '.' : '';
+        const reference = typeof result.reference === 'string' ? t(' Mã trao đổi ', ' Reference ') + result.reference + '.' : '';
         notice(result.error === 'invalid'
-          ? 'Hãy kiểm tra các trường bắt buộc và địa chỉ email.'
-          : 'Chưa xác nhận được lượt gửi. Nội dung vẫn còn trong mẫu để thử lại.' + reference, 'error');
+          ? t('Hãy kiểm tra các trường bắt buộc và địa chỉ email.', 'Check the required fields and your email address.')
+          : t('Mình chưa xác nhận được lượt gửi. Lời nhắn vẫn ở đây để bạn thử lại.', 'I couldn\'t confirm delivery. Your message is still here so you can try again.') + reference, 'error');
         return;
       }
       if (requestId === submittedId) {
         form.reset();
         requestId = crypto.randomUUID();
       }
-      notice('Mình đã nhận yêu cầu ' + result.reference + '. Hãy kiểm tra email xác nhận.', 'success');
+      notice(t('Mình đã nhận lời nhắn ', 'I received your message ') + result.reference + t('. Bạn xem thư xác nhận trong email nhé.', '. Look for a confirmation in your inbox.'), 'success');
     } catch {
-      notice('Kết nối gián đoạn. Nội dung vẫn còn trong mẫu để thử lại.', 'error');
+      notice(t('Kết nối vừa gián đoạn. Lời nhắn vẫn ở đây để bạn gửi lại.', 'The connection dropped. Your message is still here so you can try again.'), 'error');
     } finally {
       pending = false;
       token = '';
-      caption.textContent = 'Gửi yêu cầu';
+      caption.textContent = t('Gửi lời nhắn', 'Send message');
       resetChallenge?.();
     }
   });

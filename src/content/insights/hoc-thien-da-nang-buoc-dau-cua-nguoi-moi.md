@@ -1,6 +1,6 @@
 ---
-title: "Học Thiền Đà Nẵng và bước đầu của người mới"
-description: "Mình xây website cộng đồng để người lần đầu tìm hiểu có thể đọc hướng dẫn, hình dung một buổi thực hành và biết hỏi ai khi còn băn khoăn."
+title: "Một người mới tìm đường vào Học Thiền Đà Nẵng"
+description: "Mình kể cách đưa lời giới thiệu, hướng dẫn và chỗ hỏi lên website để người mới hình dung được buổi thực hành đầu tiên."
 category: "Nhật ký dự án"
 journey: "hieu-van-de"
 project: "hoc-thien-da-nang"

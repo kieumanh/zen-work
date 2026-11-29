@@ -4,6 +4,11 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
 import '../styles/creative-zen.css';
+import { languageOfPath, translate } from '../i18n/language';
+import { localPath } from '../i18n/paths';
+
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
 
 interface Props {
   title: string;
@@ -14,36 +19,44 @@ interface Props {
 }
 
 const { title, description, noindex = false, socialType = 'website',
-  socialImage = { src: '/brand/zenwork-og.jpg', width: 1200, height: 630, alt: 'Zenwork · Sáng trong tư duy. Tạo giá trị thực.' } } = Astro.props;
-const pageTitle = title === site.name ? title + ' — ' + site.slogan : title + ' | ' + site.name;
+  socialImage = { src: '/brand/zenwork-og.jpg', width: 1200, height: 630, alt: t('Zenwork · Nhật ký thiết kế giải pháp của Kiều Mạnh', 'Zenwork · Kiều Mạnh\'s solution design journal') } } = Astro.props;
+const pageTitle = title === site.name ? title + ' — ' + t('Nhật ký thiết kế giải pháp của Kiều Mạnh', 'Kiều Mạnh’s solution design journal') : title + ' | ' + site.name;
+const otherLanguage = lang === 'vi' ? 'en' : 'vi';
+const locale = lang === 'vi' ? 'vi_VN' : 'en_GB';
+const altLocale = lang === 'vi' ? 'en_GB' : 'vi_VN';
+const alternate = new URL(localPath(Astro.url.pathname, otherLanguage), site.origin).href;
 const canonical = new URL(Astro.url.pathname, site.origin).href;
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'Blog',
   name: site.name,
-  url: site.origin,
-  email: site.email,
-  telephone: '+84 388 000 680',
-  logo: new URL('/brand/zenwork-horizontal.svg', site.origin).href,
-  parentOrganization: { '@type': 'Organization', name: 'Hương Thiền Nature', url: site.parent },
+  url: canonical,
+  inLanguage: lang,
+  author: { '@type': 'Person', name: 'Kiều Mạnh', url: new URL(localPath('/vi/ve-zenwork/#kieu-manh', lang), site.origin).href },
 };
 ---
 <!doctype html>
-<html lang="vi">
+<html lang={lang}>
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="theme-color" content="#FFFAF6"/>
     <meta name="description" content={description}/>
     {noindex && <meta name="robots" content="noindex, follow"/>}
-    {!noindex && <link rel="canonical" href={canonical}/>}
+    {!noindex && <>
+      <link rel="canonical" href={canonical}/>
+      <link rel="alternate" hreflang={lang} href={canonical}/>
+      <link rel="alternate" hreflang={otherLanguage} href={alternate}/>
+      <link rel="alternate" hreflang="x-default" href={lang === 'vi' ? canonical : alternate}/>
+    </>}
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"/>
     <link rel="icon" sizes="any" href="/favicon.ico"/>
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"/>
     <link rel="stylesheet" href="/fonts/fonts.css"/>
     <meta property="og:site_name" content={site.name}/>
     <meta property="og:type" content={socialType}/>
-    <meta property="og:locale" content="vi_VN"/>
+    <meta property="og:locale" content={locale}/>
+    <meta property="og:locale:alternate" content={altLocale}/>
     <meta property="og:title" content={pageTitle}/>
     <meta property="og:description" content={description}/>
     {!noindex && <meta property="og:url" content={canonical}/>}
@@ -53,10 +66,10 @@ const schema = {
     <meta property="og:image:alt" content={socialImage.alt}/>
     <meta name="twitter:card" content="summary_large_image"/>
     <title>{pageTitle}</title>
-    {Astro.url.pathname === '/vi/' && <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline/>}
+    {Astro.url.pathname === '/' + lang + '/' && <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline/>}
   </head>
   <body>
-    <a class="skip-link" href="#main">Đến nội dung chính</a>
+    <a class="skip-link" href="#main">{t('Đến nội dung chính', 'Skip to main content')}</a>
     <Header/>
     <main id="main" tabindex="-1"><slot/></main>
     <Footer/>

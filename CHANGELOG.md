@@ -1,5 +1,11 @@
 # Thay đổi Zenwork
 
+## 1.6.1 — Cập nhật ngày 30/11/2026
+
+- Viết lại nội dung website thành nhật ký thiết kế giải pháp của Kiều Mạnh.
+- Thêm bản tiếng Anh cho các trang, bài nhật ký, cẩm nang Living Zen trên web và thư xác nhận liên hệ. Hai ngôn ngữ dùng chung bình luận theo bài.
+- Giữ giao diện Creative Zen và đường dẫn tiếng Việt. Nút EN/VI mở bản dịch của trang đang đọc.
+
 ## 1.6.1 — 29/11/2026
 
 - Đặt ảnh Pixabay và sơ đồ động cạnh ví dụ trong thân năm nhật ký dự án.

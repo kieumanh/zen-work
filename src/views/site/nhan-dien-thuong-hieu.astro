@@ -1,0 +1,152 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FlowArt from '../../components/FlowArt.astro';
+import Icon from '../../components/Icon.astro';
+import { getSiteContent } from '../../data/site';
+import { getBrand } from '../../data/brand';
+import { getLanguage, translate } from '../../i18n/language';
+import { getPaths } from '../../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const { slogan } = getSiteContent(lang);
+const { brandColors, accentColors, fieldColors, patterns, logos } = getBrand(lang);
+const paths = getPaths(lang);
+
+const index = [
+  ['nen-tang', t('Nền tảng', 'Foundations')], ['logo', 'Logo'], ['mau-sac', t('Màu sắc', 'Colors')], ['kieu-chu', t('Kiểu chữ', 'Type')],
+  ['hoa-tiet', t('Họa tiết', 'Patterns')], ['chuyen-dong', t('Chuyển động', 'Motion')], ['ung-dung', t('Ứng dụng', 'Applications')], ['giao-dien-so', t('Giao diện số', 'Digital design')], ['quan-tri', t('Cập nhật', 'Maintenance')],
+];
+---
+<Base title={t('Bộ nhận diện thương hiệu', 'Brand identity')} description={t('Kiều Mạnh ghi lại cách mình dùng Flow Arc, màu sắc, kiểu chữ, họa tiết và chuyển động trên Zenwork.', 'Kiều Mạnh explains how he uses Flow Arc, color, type, patterns and motion on Zenwork.')}>
+  <PageHero title={t('Nhận diện của Zenwork', 'Zenwork\'s visual identity')} introduction={t('Đây là những lựa chọn mình dùng để thể hiện Creative Zen: biểu tượng Flow Arc, bảng màu Adaptive Spectrum, họa tiết Clear Flow và giao diện Mindful Expressive.', 'I use the Flow Arc mark, the Adaptive Spectrum palette, Clear Flow patterns and Mindful Expressive design to give Creative Zen a visible form.')} photo="alpine" pattern="flow" eyebrow="Brand Guidelines v1.0">
+    <div class="actions">
+      <a class="button button--primary" href="/brand/Zenwork-Brand-Kit-v1.0.zip" download><Icon name="download" size={18}/> {t('Tải bộ tệp nhận diện', 'Download brand assets')}</a>
+      <a class="button button--outline" href="/brand/Zenwork-Brand-Guidelines-v1.0.pdf">{t('Mở tài liệu PDF', 'Open the PDF guide')}</a>
+    </div>
+  </PageHero>
+  <div class="container brand-layout">
+    <aside class="article-aside">
+      <nav class="anchor-nav anchor-nav--vertical" aria-label={t('Mục lục bộ nhận diện', 'Brand guide contents')}>
+        {index.map(([id, title]) => <a href={'#' + id}>{title}</a>)}
+      </nav>
+    </aside>
+    <div class="brand-content">
+      <section id="nen-tang" class="brand-section">
+        <p class="eyebrow">Creative Zen</p>
+        <h2>{t('Mình bắt đầu từ đâu', 'Where I started')}</h2>
+        <p>{t('Mình xây Zenwork để ghi lại cách mình cùng khách hàng và đối tác giải quyết những việc cụ thể. Creative Zen là lời nhắc mình nhìn kỹ, nghe đủ và để người dùng có tiếng nói trong từng quyết định thiết kế.', 'I built Zenwork to record how I work through real problems with clients and partners. Creative Zen reminds me to look closely, hear people out and give users a voice in design decisions.')}</p>
+        <blockquote class="brand-quote">
+          <p>{slogan}</p>
+          {lang === 'vi' && <p lang="en">{getSiteContent('en').slogan}</p>}
+        </blockquote>
+        <p>{t('Mình kể bằng ví dụ, nói rõ việc đã làm đến đâu và để bạn tự xem phần có thể kiểm chứng.', 'I write with examples, say how far the work got and show what you can check for yourself.')}</p>
+      </section>
+
+      <section id="logo" class="brand-section">
+        <p class="eyebrow">Concept A</p>
+        <h2>Logo Flow Arc</h2>
+        <p>{t('Flow là dòng chảy. Arc là đường cong đi lên, gợi lúc mình biến một ý nghĩ thành việc làm. Spark là chấm vàng, như một khoảnh khắc nhận ra điều mới.', 'I think of Flow as a current and Arc as the upward curve from an idea to an action. Spark is the gold dot, like the moment something clicks.')}</p>
+        <div class="brand-logo-grid">
+          {logos.map(logo => (
+            <figure class="brand-logo-tile">
+              <div class:list={['logo-mat', 'logo-mat--' + logo.tone]}><img src={'/brand/' + logo.file} alt={logo.name + t(' của Zenwork', '  · Zenwork')} loading="lazy" decoding="async"/></div>
+              <figcaption><a href={'/brand/' + logo.file} download>{t('Tải SVG ·', 'Download SVG ·')} {logo.name}</a></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="brand-rules">
+          <div><h3>{t('Khoảng trống quanh logo', 'Clear space around the logo')}</h3><p>{t('Mình lấy đường kính chấm Spark làm đơn vị X và chừa ít nhất X ở mỗi cạnh.', 'I use the Spark\'s diameter as X and leave at least X on each side.')}</p></div>
+          <div><h3>{t('Kích thước trên màn hình', 'Screen sizes')}</h3><p>{t('Logo ngang cần ít nhất 120 px, biểu tượng ít nhất 24 px. Favicon riêng dùng được ở 16 px.', 'The horizontal logo needs at least 120 px and the mark at least 24 px. The separate favicon works at 16 px.')}</p></div>
+          <div><h3>{t('Chọn nền', 'Choosing a background')}</h3><p>{t('Mình chọn phiên bản dễ thấy nhất trên nền đang dùng, giữ tỷ lệ, hướng đường cong và vị trí của Spark.', 'I use the version with the clearest contrast against the background and keep the proportions, curve and Spark position.')}</p></div>
+        </div>
+      </section>
+
+      <section id="mau-sac" class="brand-section">
+        <p class="eyebrow">Adaptive Spectrum</p>
+        <h2>{t('Bảng màu', 'Palette')}</h2>
+        <p>{t('Mình dùng Cloud Ivory làm nền sáng và Ink Navy cho chữ. Zen Teal, Flow Blue và Idea Violet tạo dải chuyển màu. Insight Amber dành cho những chỗ cần nhìn thấy trước.', 'I use Cloud Ivory for the light background and Ink Navy for text. Zen Teal, Flow Blue and Idea Violet form the gradient. Insight Amber draws attention to what people should notice first.')}</p>
+        <div class="swatch-grid">
+          {brandColors.map(([id, title, hex, usage]) => (
+            <figure class="swatch"><div class={'swatch-sample swatch-' + id}></div><figcaption><strong>{title}</strong><code>{hex}</code><span>{usage}</span></figcaption></figure>
+          ))}
+        </div>
+        <h3>{t('Màu mở rộng', 'Extended colors')}</h3>
+        <div class="swatch-grid swatch-grid--compact">
+          {accentColors.map(([id, title, hex]) => (
+            <figure class="swatch"><div class={'swatch-sample swatch-' + id}></div><figcaption><strong>{title}</strong><code>{hex}</code></figcaption></figure>
+          ))}
+        </div>
+        <h3>{t('Phối màu theo nội dung', 'Color by subject')}</h3>
+        <table class="brand-table">
+          <thead><tr><th scope="col">{t('Lĩnh vực', 'Area')}</th><th scope="col">{t('Chữ và biểu tượng', 'Text and icons')}</th><th scope="col">{t('Nền', 'Background')}</th></tr></thead>
+          <tbody>{fieldColors.map(([title, tone, surface]) => <tr><th scope="row">{title}</th><td><code>{tone}</code></td><td><code>{surface}</code></td></tr>)}</tbody>
+        </table>
+        <p>{t('Mình lấy tỷ lệ 60/30/10 để tham khảo khi chia màu nền, màu chính và màu nhấn. Với nền sáng, mình dùng Ink Navy. Mình còn kiểm tra độ tương phản theo cỡ chữ và thêm nhãn hoặc biểu tượng cho trạng thái.', 'I use 60/30/10 as a guide for background, primary and accent colors. On light backgrounds I use Ink Navy, check contrast at the actual text size and add labels or icons to show status.')}</p>
+      </section>
+
+      <section id="kieu-chu" class="brand-section">
+        <p class="eyebrow">Mindful Expressive</p>
+        <h2>{t('Kiểu chữ và bố cục', 'Type and layout')}</h2>
+        <div class="type-grid">
+          <div><p class="type-demo type-demo--heading">{t('Aa Ă Â Đ', 'Aa Ă Â Đ')}</p><h3>Plus Jakarta Sans</h3><p>{t('Tiêu đề dùng độ đậm 500–700. Mình dùng 36–72 px cho tiêu đề trang, khoảng 28–40 px cho H2 và 20–28 px cho H3.', 'Headings use weights 500–700. I use 36–72 px for page titles, about 28–40 px for H2 and 20–28 px for H3.')}</p></div>
+          <div><p class="type-demo">{t('Aa Ă Â Đ', 'Aa Ă Â Đ')}</p><h3>Be Vietnam Pro</h3><p>{t('Phần đọc và nút dùng độ đậm 400–600. Mình chọn cỡ chữ 16–18 px và dòng cao 1,6–1,8. Tệp WOFF2 Latin và tiếng Việt được lưu ngay trên website theo giấy phép OFL.', 'Body and interface text use weights 400–600. I set reading text at 16–18 px with a line height of 1.6–1.8. Latin and Vietnamese WOFF2 files are hosted here under the OFL.')}</p></div>
+        </div>
+        <p>{t('Mình xếp nội dung theo lưới, lấy 4 hoặc 8 px làm nhịp khoảng cách và dùng góc bo mềm, biểu tượng nét tròn. Thứ tự đọc cần rõ cả trên điện thoại và màn hình rộng.', 'I arrange content on a grid, space things in multiples of 4 or 8 px and use soft corners and rounded icons. The reading order needs to make sense on phones and wide screens.')}</p>
+      </section>
+
+      <section id="hoa-tiet" class="brand-section">
+        <p class="eyebrow">Clear Flow</p>
+        <h2>{t('Họa tiết và hình ảnh', 'Patterns and imagery')}</h2>
+        <p>{t('Mình ưu tiên ánh sáng tự nhiên, đường nét hữu cơ và ảnh có dấu vết công việc thật. Ảnh minh họa có ghi nguồn. Họa tiết nằm phía sau và chừa khoảng trống quanh logo.', 'I look for natural light, organic shapes and pictures that show real work. Illustrations carry a credit. Patterns sit in the background and leave room around the logo.')}</p>
+        <div class="pattern-grid">
+          {patterns.map(pattern => (
+            <figure class="pattern-tile">
+              <div class={'pattern-preview pattern-preview--' + pattern.key}><FlowArt kind={pattern.key}/></div>
+              <figcaption><strong>{pattern.name}</strong><span>{pattern.text}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="chuyen-dong" class="brand-section">
+        <h2>{t('Chuyển động', 'Motion')}</h2>
+        <dl class="definition-list">
+          <div><dt>Flow</dt><dd>{t('Mình để đường nét trôi chậm qua ảnh hoặc cụm nội dung để mắt có thời gian nhìn theo.', 'I let lines drift slowly through a picture or group of content so the eye has time to follow.')}</dd></div>
+          <div><dt>Breath</dt><dd>{t('Ánh sáng đổi nhẹ để trang có khoảng dừng.', 'The light shifts gently to give the page a moment of pause.')}</dd></div>
+          <div><dt>Emergence</dt><dd>{t('Mình để các chấm và đường nối hiện dần, để người xem thấy chúng ghép thành một cấu trúc.', 'I let dots and lines appear gradually so you can see how they form a structure.')}</dd></div>
+        </dl>
+        <p>{t('Mình dùng khoảng 150–250 ms cho phản hồi ngắn và 300–500 ms cho đổi trạng thái khi cần. Bạn có thể dừng chuyển động ở chân trang hoặc dùng thiết lập giảm chuyển động trên thiết bị.', 'I use about 150–250 ms for short responses and 300–500 ms for a state change when needed. You can pause motion in the footer or use your device\'s reduced-motion setting.')}</p>
+      </section>
+
+      <section id="ung-dung" class="brand-section">
+        <h2>{t('Ứng dụng', 'Applications')}</h2>
+        <p>{t('Mình dùng tím mận cho tiêu đề và nút chính. Cam đào và vàng kim làm sáng ảnh và đánh dấu các mốc. Logo Flow Arc vẫn dùng bảng màu gốc.', 'I use plum for headings and primary buttons. Peach and gold warm the images and mark milestones. The Flow Arc logo uses its original colors.')}</p>
+        <div class="brand-application">
+          <img src="/brand/zenwork-og.jpg" alt={t('Mẫu ảnh chia sẻ của Zenwork có logo Flow Arc và thông điệp thương hiệu', 'Zenwork sharing image with the Flow Arc logo and brand message')} width="1200" height="630" loading="lazy" decoding="async"/>
+          <div><h3>{t('Website, tài liệu và sản phẩm số', 'Websites, documents and digital products')}</h3><p>{t('Mình dùng logo ngang ở menu và tài liệu đề xuất, biểu tượng ở favicon và ứng dụng. Bộ tệp gồm SVG, PNG, favicon ICO, ảnh chia sẻ và mẫu danh thiếp.', 'I use the horizontal logo in navigation and proposals, and the mark for favicons and app icons. The kit includes SVG, PNG, an ICO favicon, a sharing image and a business card template.')}</p><a class="text-link" href="/brand/Zenwork-Brand-Kit-v1.0.zip" download>{t('Tải bộ tệp dùng cho thiết kế', 'Download the design files')}</a></div>
+        </div>
+      </section>
+
+      <section id="giao-dien-so" class="brand-section">
+        <h2>{t('Giao diện số Creative Zen', 'Creative Zen on the web')}</h2>
+        <p>{t('Mình muốn người ghé tìm được mục họ cần rồi đọc sâu qua hồ sơ hoặc bài viết. Nền sáng giúp đọc lâu, tím mận đánh dấu việc chính và vàng ấm dùng ở những chỗ chuyển tiếp.', 'I want visitors to find what they need and then go deeper into a project or entry. Light surfaces support long reads, plum marks the primary action and warm gold highlights transitions.')}</p>
+        <dl class="definition-list">
+          <div><dt>{t('Material 3 · Nút bấm dễ nhận ra', 'Material 3 · Recognizable actions')}</dt><dd>{t('Mình phân cấp nút, chừa đủ chỗ bấm và làm rõ phần đang chọn. Khi mở một thẻ hoặc đổi bước, chuyển động ngắn cho bạn thấy nội dung vừa hiện.', 'I give buttons a clear order, leave enough room to tap and show what\'s selected. A short transition shows what just opened when you expand a card or change steps.')}</dd></div>
+          <div><dt>{t('Liquid Glass · Thanh điều hướng', ' Liquid Glass · Navigation')}</dt><dd>{t('Thanh điều hướng có lớp sáng mờ và theo bạn khi cuộn. Khi thiết bị yêu cầu giảm trong suốt hoặc trình duyệt không hỗ trợ, mình dùng nền đặc.', 'The navigation stays with you as you scroll on a lightly blurred surface. It uses a solid background when the device requests reduced transparency or the browser doesn\'t support the effect.')}</dd></div>
+          <div><dt>{t('Zenwork · Từ khoảng lặng đến hành động', 'Zenwork · From a pause to action')}</dt><dd>{t('Mình dùng Lora cho câu mở đầu, ảnh tím, cam và vàng cho nhịp thị giác. Mục lục và thẻ mở rộng giúp bạn đi ngay đến phần mình cần. Nút chuyển động dùng chung cho họa tiết và tương tác mở nội dung.', 'I use Lora for the opening line and purple, orange and gold images to set the pace. Contents and expandable cards let you go straight to what you need. The motion control applies to patterns and opening transitions.')}</dd></div>
+        </dl>
+        <p><a class="text-link" href="https://m3.material.io/styles/motion">{t('Chuyển động trong Material 3 ↗', 'Motion in Material 3 ↗')}</a> · <a class="text-link" href="https://developer.apple.com/design/human-interface-guidelines/materials">{t('Vật liệu giao diện theo Apple ↗', 'Apple\'s interface materials ↗')}</a></p>
+      </section>
+
+      <section id="quan-tri" class="brand-section">
+        <h2>{t('Cách mình cập nhật nhận diện', 'How I maintain the identity')}</h2>
+        <p>{t('Mình lưu nhận diện hiện hành của Zenwork ở đây. Mỗi lần thay logo, màu, kiểu chữ hoặc cách trình bày, mình cập nhật cùng lúc tệp tải xuống, hướng dẫn và lịch sử phiên bản.', 'I keep the current identity here. When a logo, color, typeface or layout rule changes, I update the downloadable assets, guidelines and release history together.')}</p>
+        <p>{t('Khi đặt Zenwork cạnh Hương Thiền Nature, mình ghi đúng phần đã làm, như “Truyền thông và công nghệ vận hành bởi Zenwork”. Mỗi thương hiệu giữ khoảng trống quanh logo và bảng màu của mình.', 'When Zenwork appears alongside Hương Thiền Nature, I credit the work as it was done, such as “Communications and operations technology by Zenwork.” Each brand keeps its own clear space and palette.')}</p>
+        <p>{t('Mình dựng bộ vector từ mẫu Concept A. Trước khi in, mình kiểm tra mẫu theo giấy, vật liệu và hệ màu của nhà in.', 'I drew the vector kit from the Concept A board. Before printing, I check a proof against the printer\'s stock, material and color system.')}</p>
+        <a class="text-link" href={paths.versions}>{t('Xem lịch sử phiên bản', 'See the release history')}</a>
+      </section>
+    </div>
+  </div>
+</Base>

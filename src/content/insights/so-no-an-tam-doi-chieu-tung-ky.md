@@ -1,6 +1,6 @@
 ---
-title: "Sổ Nợ An Tâm và cách mình làm rõ từng kỳ trả"
-description: "Mình lần theo từng giao dịch để thiết kế lịch trả, phần còn lại và cách đối chiếu khi một khoản được trả nhiều lần."
+title: "Sổ Nợ An Tâm: một kỳ trả nhiều lần thì còn bao nhiêu?"
+description: "Mình đi từ từng lần trả để thiết kế cách đọc lịch, xem số còn lại và kiểm tra khi phải sửa một giao dịch."
 category: "Nhật ký dự án"
 journey: "thu-giai-phap"
 project: "so-no-an-tam"

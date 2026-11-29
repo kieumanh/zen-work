@@ -1,6 +1,6 @@
 ---
-title: "Lắng nghe trước khi thiết kế giải pháp"
-description: "Mình phỏng vấn và quan sát một tình huống thật để biến lời đề nghị chung thành câu hỏi có thể kiểm chứng."
+title: "Trước khi vẽ, mình nghe người làm kể"
+description: "Mình hỏi về một lần vướng thật, xem họ làm việc rồi đọc lại cho họ sửa điều mình hiểu chưa đúng."
 takeaway: "Mình chọn một lần cụ thể, tách điều đã thấy khỏi cách mình hiểu và mời người trực tiếp làm xác nhận trước khi đặt giải pháp."
 category: "Thiết kế"
 journey: "hieu-van-de"
@@ -23,7 +23,7 @@ figure:
 related: ["dieu-dang-xay-trong-thoi-ai", "kien-truc-noi-dung-he-sinh-thai", "kanban-de-nhin-thay-diem-nghen"]
 ---
 
-Khi làm website Học Thiền Đà Nẵng, mình đặt mình vào vị trí người mới đang cố hiểu cộng đồng và tìm bước tiếp theo. Tình huống lịch sinh hoạt trong bài là bài tập giả định để thực hành cách nghe, từ câu hỏi về lần gần nhất đến nguyên mẫu nhẹ. [Đọc nhật ký Học Thiền Đà Nẵng](/vi/insights/hoc-thien-da-nang-buoc-dau-cua-nguoi-moi/).
+Khi làm website Học Thiền Đà Nẵng, mình đặt mình vào vị trí người mới đang cố hiểu cộng đồng và tìm bước tiếp theo. Tình huống lịch sinh hoạt trong bài là bài tập giả định để thực hành cách nghe, từ câu hỏi về lần gần nhất đến bản mẫu nhẹ. [Đọc nhật ký Học Thiền Đà Nẵng](/vi/insights/hoc-thien-da-nang-buoc-dau-cua-nguoi-moi/).
 
 
 “Học viên hay nhắn hỏi lịch. Làm thêm một mục Lịch trên website được không?” Yêu cầu này có thể mở đầu một buổi thiết kế cho lớp thực hành nhỏ. Lịch mới có thể giúp. Cũng có thể lịch đã nằm đúng chỗ và người đọc vẫn chưa biết buổi nào dành cho người mới. Hai tình huống nhìn giống nhau trong hộp thư hỗ trợ, nhưng dẫn tới hai thiết kế khác nhau. Chất lượng buổi lắng nghe nằm ở chỗ tìm được tín hiệu giúp phân biệt chúng.
@@ -91,4 +91,4 @@ Khi trả lại điều đã nghe, hãy dùng các giao điểm có thể cùng 
 
 Mình chọn một yêu cầu vừa nhận và mời một người chịu ảnh hưởng kể về lần gần nhất họ vướng. Trước buổi nghe, mình chuẩn bị ba câu hỏi và dành hai cột để ghi điều quan sát được cùng giả định. Năm phút cuối, mình đọc lại bản tóm tắt để họ bổ sung hoặc sửa.
 
-Sau buổi, mình ghi một thay đổi nhỏ có thể minh họa bằng dữ liệu giả hoặc nguyên mẫu. Mình ghi trước dấu hiệu có thể khiến mình đổi ý. Nếu người dùng cho thấy trở ngại nằm ở bước sớm hơn, mình đi lại các thao tác với họ rồi đặt lại câu hỏi thiết kế.
+Sau buổi, mình ghi một thay đổi nhỏ có thể minh họa bằng dữ liệu giả hoặc bản mẫu. Mình ghi trước dấu hiệu có thể khiến mình đổi ý. Nếu người dùng cho thấy trở ngại nằm ở bước sớm hơn, mình đi lại các thao tác với họ rồi đặt lại câu hỏi thiết kế.

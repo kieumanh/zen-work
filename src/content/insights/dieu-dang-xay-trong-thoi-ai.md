@@ -1,6 +1,6 @@
 ---
-title: "Khi việc xây dựng trở nên dễ hơn, điều gì đáng xây?"
-description: "Mình dùng tình huống xác nhận đặt phòng để chỉ ra khi nào nên sửa một bước bàn giao và khi nào đáng đầu tư vào phần mềm."
+title: "Khi làm phần mềm dễ hơn, mình nên xây gì?"
+description: "Mình kể một ca giao ca lễ tân để thấy khi nào chỉ cần đổi cách bàn giao và khi nào phần mềm đáng công xây."
 takeaway: "Mình thử thay đổi nhỏ có thể đo được. Quyết định đầu tư dựa trên lợi ích quan sát được, chi phí duy trì và người chịu trách nhiệm."
 category: "Chiến lược"
 journey: "hieu-van-de"
@@ -91,4 +91,4 @@ Việc chưa xây thêm cũng là một quyết định thiết kế. Hãy trao 
 
 Mình dành nửa giờ xem lại một việc đội ngũ phải làm hai lần. Mình nhờ người trực tiếp làm chỉ cho mình bước ngay trước lúc mắc, điều ca sau nhận được và cách xử lý tạm họ đang dùng. Sau đó mình chọn thay đổi có thể thử trong một ca hoặc một tuần.
 
-Với ví dụ đặt phòng, mục tiêu mình ghi là người nhận ca tìm được giờ đến và ghi chú đặc biệt trong một lượt mở. Mình hẹn thời điểm xem lại, quan sát người nhận tự thực hiện và ghi quyết định giữ, sửa hoặc dừng cùng lý do. Đó là đầu ra mình muốn có trước khi bàn việc tích hợp.
+Với ví dụ đặt phòng, mục tiêu mình ghi là người nhận ca tìm được giờ đến và ghi chú đặc biệt trong một lượt mở. Mình hẹn thời điểm xem lại, quan sát người nhận tự thực hiện và ghi quyết định giữ, sửa hoặc dừng cùng lý do. Đó là phần mình muốn có trước khi bàn việc tích hợp.

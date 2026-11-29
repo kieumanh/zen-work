@@ -1,38 +1,45 @@
 ---
 import Icon from './Icon.astro';
 import FlowArt from './FlowArt.astro';
-import { site, paths, navigation, footerResources } from '../data/site';
+import { getSiteContent, site } from '../data/site';
+import { languageOfPath, translate } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
+
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const { navigation, footerResources, slogan } = getSiteContent(lang);
+const paths = getPaths(lang);
 ---
 <footer class="site-footer">
   <FlowArt kind="flow" class="footer-art"/>
   <div class="container footer-content">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="wordmark footer-mark" href={paths.home} aria-label="Zenwork — Trang chủ"><img src="/brand/zenwork-horizontal-inverse.svg" width="151" height="48" alt="Zenwork" loading="lazy"/></a>
-        <p class="footer-line">{site.slogan}</p>
-        <p class="footer-description">Studio hoạch định chiến lược, thiết kế giải pháp và ứng dụng công nghệ trong hệ sinh thái Hương Thiền Nature.</p>
+        <a class="wordmark footer-mark" href={paths.home} aria-label={t('Zenwork — Trang chủ', 'Zenwork home')}><img src="/brand/zenwork-horizontal-inverse.svg" width="151" height="48" alt="Zenwork" loading="lazy"/></a>
+        <p class="footer-line">{slogan}</p>
+        <p class="footer-description">{t('Mình là Kiều Mạnh. Đây là cuốn nhật ký về những lần mình cùng khách hàng và đối tác tìm cách giải quyết việc họ đang vướng.', 'I\'m Kiều Mạnh. This is my journal about the times I\'ve worked with clients and partners on problems they\'ve run into.')}</p>
         <a class="footer-parent" href={site.parent}>Hương Thiền Nature</a>
       </div>
-      <nav aria-label="Khám phá Zenwork">
-        <h2>Khám phá</h2>
+      <nav aria-label={t('Khám phá Zenwork', 'Explore Zenwork')}>
+        <h2>{t('Khám phá', 'Explore')}</h2>
         {navigation.map(item => <a href={item.href}>{item.title}</a>)}
       </nav>
-      <nav aria-label="Tài nguyên Zenwork">
-        <h2>Tài nguyên</h2>
+      <nav aria-label={t('Tài nguyên Zenwork', 'Zenwork resources')}>
+        <h2>{t('Tài nguyên', 'Resources')}</h2>
         {footerResources.map(item => <a href={item.href}>{item.title}</a>)}
       </nav>
       <div class="footer-contact">
-        <h2>Liên hệ</h2>
+        <h2>{t('Liên hệ', 'Contact')}</h2>
         <a href={'mailto:' + site.email}><Icon name="mail" size={17}/>{site.email}</a>
         <a href={site.phoneLink}><Icon name="phone" size={17}/>{site.phone}</a>
-        <a href={site.zalo}><Icon name="message" size={17}/>Nhắn qua Zalo</a>
-        <a class="footer-cta" href={paths.contact}>Trao đổi dự án <Icon name="arrow" size={17}/></a>
+        <a href={site.zalo}><Icon name="message" size={17}/>{t('Nhắn qua Zalo', 'Message me on Zalo')}</a>
+        <a class="footer-cta" href={paths.contact}>{t('Kể mình nghe', 'Tell me about it')} <Icon name="arrow" size={17}/></a>
       </div>
     </div>
     <div class="footer-meta">
       <p>© 2026 Zenwork <span aria-hidden="true">·</span> <a href={paths.versions}>v{site.version}</a></p>
       <button type="button" class="quiet-button" id="motion-toggle" hidden>
-        <Icon name="motion" size={18}/><span id="motion-label">Chuyển động</span>
+        <Icon name="motion" size={18}/><span id="motion-label">{t('Chuyển động', 'Motion')}</span>
       </button>
     </div>
   </div>

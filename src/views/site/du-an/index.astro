@@ -1,0 +1,70 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ProjectCover from '../../../components/ProjectCover.astro';
+import ContactBand from '../../../components/ContactBand.astro';
+import { getProjects } from '../../../data/projects';
+import { getLanguage, translate } from '../../../i18n/language';
+import { getPaths } from '../../../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const { additionalProjects, portfolioProjects } = getProjects(lang);
+const paths = getPaths(lang);
+---
+<Base title={t('Dự án đã làm', 'Projects I\'ve worked on')} description={t('Kiều Mạnh kể lại cách mình xây website và ứng dụng, với ảnh, mốc thời gian và đường dẫn của từng dự án.', 'Kiều Mạnh looks back at the websites and apps he helped build, with images, dates and links for each project.')}>
+  <PageHero title={t('Những dự án mình đã làm', 'Projects I\'ve worked on')} introduction={t('Mỗi dự án bắt đầu từ một việc có người cần làm cho xong. Ở đây mình ghi lại chuyện ban đầu, cách đã thử và phần bạn có thể tự xem.', 'Each project began with something someone needed to get done. Here I write down where it started, what I tried and what you can see for yourself.')} photo="field" pattern="layers"/>
+  <section class="container page-section" aria-labelledby="hanh-trinh-du-an">
+    <div class="section-heading">
+      <h2 id="hanh-trinh-du-an">{t('Từng chặng mình đã đi qua', 'How the projects took shape')}</h2>
+      <a href={paths.about + '#kieu-manh'} class="text-link">{t('Về Kiều Mạnh', 'About Kiều Mạnh')}</a>
+    </div>
+    <ol class="portfolio-timeline">
+      {portfolioProjects.map(project => {
+        const profile = paths.projects + project.slug + '/';
+        return (
+          <li>
+            <time datetime={project.milestone.date}>{project.milestone.label}</time>
+            <article class="portfolio-entry">
+              <ProjectCover cover={project.cover}/>
+              <div class="portfolio-copy">
+                <p class="eyebrow">{project.field}</p>
+                <h3><a href={profile}>{project.name}</a></h3>
+                <p>{project.introduction}</p>
+                <p class="portfolio-note">{project.milestone.note}</p>
+                <div class="actions">
+                  <a class="button button--primary" href={profile + '#giai-phap'} aria-label={t('Xem cách giải quyết ở ', 'See what I tried for ') + project.name}>{t('Xem cách mình làm', 'See what I tried')}</a>
+                  <a class="text-link" href={profile + '#nhan-dien'} aria-label={t('Hồ sơ nhận diện ', 'Visual identity for ') + project.name}>{t('Hồ sơ nhận diện', 'Visual identity')}</a>
+                  {project.brand.reference && <a class="text-link" href={project.brand.reference.href}>{t('Cẩm nang Living Zen', 'Living Zen guide')}</a>}
+                  <a class="text-link" href={project.href} aria-label={t('Mở website ', 'Open website for ') + project.name}>{t('Mở website ↗', 'Open website ↗')}</a>
+                </div>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ol>
+    <section class="related-projects">
+      <h2>{t('Dự án liên quan', 'Related projects')}</h2>
+      <ul>{additionalProjects.map(project => <li><a href={paths.projects + project.slug + '/'}>{project.name}</a></li>)}</ul>
+    </section>
+  </section>
+  <ContactBand/>
+</Base>
+
+<style>
+  .portfolio-timeline { list-style: none; padding: 0 0 0 clamp(1rem, 3.4vw, 3.2rem); margin-left: .55rem; border-left: 2px solid #e2c3ce; }
+  .portfolio-timeline li { position: relative; margin-bottom: clamp(1.65rem, 4vw, 3.5rem); }
+  .portfolio-timeline li:last-child { margin-bottom: 0; }
+  .portfolio-timeline li::before { content: ""; position: absolute; left: calc(-1 * clamp(1rem, 3.4vw, 3.2rem) - .46rem); top: .46rem; width: .82rem; height: .82rem; border-radius: 50%; background: #efb55b; border: 2px solid #78415f; }
+  .portfolio-timeline time { display: inline-block; margin-bottom: .65rem; color: #76414f; font-size: .9rem; font-weight: 700; }
+  .portfolio-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: center; padding: clamp(.85rem, 2.6vw, 2rem); background: #fffdfb; border: 1px solid var(--border); border-radius: 1.5rem 1.5rem 1.85rem .7rem; box-shadow: 0 .5rem 1.5rem #613b8210; }
+  .portfolio-copy h3 { font-size: clamp(1.3rem, 2.7vw, 2rem); }
+  .portfolio-copy h3 a { color: var(--ink-navy); text-decoration-color: #c6acd7; }
+  .portfolio-copy .actions { margin-top: .95rem; }
+  .portfolio-copy .eyebrow { margin-bottom: .32rem; }
+  .portfolio-note { font-size: .88rem; color: var(--muted); }
+  .related-projects { margin-top: clamp(2rem, 5vw, 4rem); }
+  .related-projects ul { display: flex; gap: .4rem 1.5rem; flex-wrap: wrap; list-style: none; padding: 0; }
+  @media (max-width: 56rem) { .portfolio-entry { grid-template-columns: 1fr; } }
+</style>

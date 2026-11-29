@@ -1,6 +1,6 @@
 ---
-title: "Hương Thiền Nature và bài toán tìm lối vào hệ sinh thái"
-description: "Khi câu chuyện, tản văn và khóa thực hành cùng lớn lên, mình tổ chức website theo câu hỏi của người đọc và đề xuất cách giữ thông tin nhất quán qua mỗi lần xuất bản."
+title: "Mình mở lối cho người mới vào Hương Thiền Nature"
+description: "Khi bài viết và hoạt động cùng nhiều lên, mình sắp website theo việc người đọc muốn làm và giữ một chỗ cập nhật thông tin hay đổi."
 category: "Nhật ký dự án"
 journey: "hieu-van-de"
 project: "huong-thien-nature"

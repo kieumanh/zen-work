@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { languageOfPath, translate } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
+
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const paths = getPaths(lang);
+---
+<Base title={t('Mình chưa tìm thấy trang này', 'I couldn\'t find this page')} description={t('Bạn có thể về trang chủ hoặc xem các dịch vụ, dự án và cách mình làm việc.', 'You can go back home or explore my services, projects and way of working.')} noindex>
+  <PageHero title={t('Mình chưa tìm thấy trang này', 'I couldn\'t find this page')} introduction={t('Bạn có thể về trang chủ để đọc tiếp hoặc xem mình có thể giúp gì.', 'Head back home to keep reading, or see what I can help with.')} photo="forest" pattern="orbit" eyebrow="404">
+    <div class="actions"><a class="button button--primary" href={paths.home}>{t('Về trang chủ', 'Back to home')}</a><a class="button button--outline" href={paths.services}>{t('Xem dịch vụ', 'See services')}</a><a class="text-link" href={getPaths(lang === 'vi' ? 'en' : 'vi').home} lang={lang === 'vi' ? 'en' : 'vi'}>{t('Home in English', 'Về trang chủ tiếng Việt')}</a></div>
+  </PageHero>
+</Base>

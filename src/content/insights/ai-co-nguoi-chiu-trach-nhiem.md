@@ -1,6 +1,6 @@
 ---
-title: "Đưa AI vào quy trình có người chịu trách nhiệm"
-description: "Mình chọn một việc có nguồn đối chiếu để thử AI, rồi ghi rõ vai trò của người duyệt và lúc cần chuyển câu hỏi khỏi hệ thống."
+title: "Mình thử AI ở việc có người đọc lại"
+description: "Mình chọn một câu hỏi có nguồn rõ, cho AI viết nháp rồi cùng người duyệt thử cả lúc câu trả lời còn thiếu."
 takeaway: "Mình giao cho AI một việc có thể kiểm tra. Phần thiết kế cần ghi nguồn hiện hành, người xử lý ca ngoài phạm vi và dấu hiệu dừng thử."
 category: "AI ứng dụng"
 journey: "thu-giai-phap"

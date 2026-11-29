@@ -1,52 +1,58 @@
-import { paths } from './site';
+import { translate, type Language } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
 
-export const ecosystemPillars = [
-  {
-    id: 'thuong-hieu', label: 'Thương hiệu', title: 'Thương hiệu & website', icon: 'spark',
-    purpose: 'Giúp người mới hiểu Zenwork giải bài toán gì, cách làm việc ra sao và khi nào nên tìm đến.',
-    priority: 'Làm rõ định vị, cập nhật hồ sơ năng lực và giữ một lối liên hệ dễ tìm từ mọi trang.',
-    href: paths.brand, link: 'Xem nhận diện Zenwork',
-  },
-  {
-    id: 'tiep-nhan', label: 'Tiếp nhận', title: 'Tiếp nhận dự án', icon: 'message',
-    purpose: 'Biến một lời nhắn ban đầu thành cuộc trao đổi có bối cảnh và mục tiêu cụ thể.',
-    priority: 'Dùng câu hỏi ngắn về điểm nghẽn, người chịu ảnh hưởng và kết quả mong muốn. Cùng khách xác định bước khảo sát phù hợp.',
-    href: paths.contact, link: 'Trao đổi nhu cầu',
-  },
-  {
-    id: 'phuong-phap', label: 'Phương pháp', title: 'Phương pháp triển khai', icon: 'compass',
-    purpose: 'Tạo một cách làm chung để đội ngũ đi từ quan sát vấn đề đến thử, đo và bàn giao giải pháp.',
-    priority: 'Chuẩn hóa mẫu khảo sát, tiêu chí chọn công cụ, kế hoạch thử và tài liệu tiếp quản để dùng lại qua nhiều dự án.',
-    href: paths.method, link: 'Xem phương pháp',
-  },
-  {
-    id: 'du-an', label: 'Dự án', title: 'Dự án & kiểm chứng', icon: 'check',
-    purpose: 'Cho người đọc thấy một giải pháp đã được xây trong điều kiện nào và đội ngũ đã học được gì.',
-    priority: 'Mỗi hồ sơ cần nêu điểm xuất phát, quyết định chính, phạm vi thử, kết quả quan sát được và điều còn chưa biết.',
-    href: paths.projects, link: 'Xem hồ sơ dự án',
-  },
-  {
-    id: 'tri-thuc', label: 'Tri thức', title: 'Tri thức & truyền thông', icon: 'leaf',
-    purpose: 'Đưa bài học từ công việc vào những tài liệu một đội khác có thể hiểu, thử và điều chỉnh.',
-    priority: 'Chuyển bài học thành bài Góc nhìn hoặc cẩm nang có ví dụ. Chia sẻ qua kênh phù hợp và dẫn người đọc tới mẫu thực hành hoặc hồ sơ liên quan.',
-    href: paths.insights, link: 'Đọc Góc nhìn',
-  },
-  {
-    id: 'dong-hanh', label: 'Đồng hành', title: 'Đồng hành & cải tiến', icon: 'waves',
-    purpose: 'Giúp năng lực vận hành ở lại với đội ngũ sau khi giải pháp được bàn giao.',
-    priority: 'Thống nhất người phụ trách, hướng dẫn xử lý tình huống thường gặp và lịch xem lại kết quả sau một chu kỳ sử dụng.',
-    href: paths.partnership, link: 'Tìm hiểu cách đồng hành',
-  },
-  {
-    id: 'doi-tac', label: 'Đối tác', title: 'Mạng lưới đối tác', icon: 'network',
-    purpose: 'Kết nối đội ngũ phù hợp khi bài toán cần thêm năng lực phát triển, vận hành hoặc chuyên môn ngành.',
-    priority: 'Xây từ các lần cộng tác có phạm vi, vai trò và trách nhiệm rõ ràng. Ưu tiên chia sẻ bài học có thể dùng chung trong hệ sinh thái.',
-    href: paths.partnership + '#hoi-dap', link: 'Xem câu hỏi về hợp tác',
-  },
-] as const;
+export function getEcosystem(lang: Language) {
+  const t = translate(lang);
+  const paths = getPaths(lang);
+  const ecosystemPillars = [
+    {
+      id: 'thuong-hieu', label: t('Thương hiệu', 'Brand'), title: t('Thương hiệu & website', 'Brand and website'), icon: 'spark',
+      purpose: t('Mình muốn người mới hiểu mình giúp được việc gì và có thể tìm mình ở đâu.', 'I want new visitors to know what I can help with and where to find me.'),
+      priority: t('Mình viết rõ phần việc, cập nhật ví dụ đã làm và giữ một đường liên hệ dễ thấy từ mỗi trang.', 'I explain the work, keep past examples up to date and make it easy to reach me from any page.'),
+      href: paths.brand, link: t('Xem nhận diện Zenwork', 'See Zenwork\'s identity'),
+    },
+    {
+      id: 'tiep-nhan', label: t('Lời nhắn', 'Inquiries'), title: t('Nghe lời nhắn đầu tiên', 'The first message'), icon: 'message',
+      purpose: t('Mình đọc lời nhắn để hiểu việc đã xảy ra và hỏi điều người gửi muốn thay đổi.', 'I read the first message to understand what\'s happening and ask what the person would like to change.'),
+      priority: t('Mình hỏi ngắn về chỗ đang vướng, ai phải xử lý và kết quả mong muốn. Rồi hai bên cùng chọn cần xem thêm việc gì.', 'I ask a few questions about what\'s stuck, who deals with it and what they hope to see. Then we decide what to look at next.'),
+      href: paths.contact, link: t('Kể mình nghe', 'Get in touch'),
+    },
+    {
+      id: 'phuong-phap', label: t('Phương pháp', 'Method'), title: t('Cách mình thử một việc', 'How I try a change'), icon: 'compass',
+      purpose: t('Mình muốn cả nhóm có chung một cách nhìn việc đang vướng, thử, đo và bàn giao.', 'I want the team to share a way of finding what\'s stuck, testing a change, measuring it and handing it over.'),
+      priority: t('Mình giữ lại mẫu ghi chép, cách chọn công cụ, kế hoạch thử và hướng dẫn tiếp quản để có thể dùng lại qua nhiều việc.', 'I keep notes, a way to choose tools, trial plans and handover instructions that we can reuse.'),
+      href: paths.method, link: t('Xem sáu bước', 'See the six steps'),
+    },
+    {
+      id: 'du-an', label: t('Dự án', 'Projects'), title: t('Dự án và điều đã thấy', 'Projects and what I observed'), icon: 'check',
+      purpose: t('Mình kể cách làm ra đời trong điều kiện nào và đội ngũ đã học được gì.', 'I describe the conditions a solution came out of and what the team learned.'),
+      priority: t('Mình ghi chỗ bắt đầu, điều đã chọn, phần đã thử, kết quả quan sát được và câu hỏi còn mở.', 'I record where we started, what we chose, what we tried, what we saw and which questions are still open.'),
+      href: paths.projects, link: t('Xem các dự án', 'See the projects'),
+    },
+    {
+      id: 'tri-thuc', label: t('Ghi chép', 'Notes'), title: t('Ghi và chia sẻ điều học được', 'Record and share what I learn'), icon: 'leaf',
+      purpose: t('Mình viết lại bài học để một đội khác có thể hiểu, tự thử và sửa cho hợp với họ.', 'I write down lessons so another team can understand, test and adapt them.'),
+      priority: t('Mình đưa ví dụ vào nhật ký hoặc cẩm nang, chia sẻ ở nơi người cần sẽ thấy và để đường dẫn tới mẫu hoặc dự án có liên quan.', 'I put examples into the journal or a guide, share them where people will find them and link to relevant templates or projects.'),
+      href: paths.insights, link: t('Đọc nhật ký', 'Read the journal'),
+    },
+    {
+      id: 'dong-hanh', label: t('Cùng làm', 'Support'), title: t('Cùng chăm sau bàn giao', 'Support after handover'), icon: 'waves',
+      purpose: t('Mình muốn người tiếp quản có thể tự làm tiếp sau ngày bàn giao.', 'I want the people taking over to be able to carry on once the work is handed over.'),
+      priority: t('Mình cùng nhóm chọn người phụ trách, thử cách sửa vài lỗi thường gặp và hẹn lịch xem lại sau một thời gian dùng.', 'We name an owner, try fixing common problems and schedule a review after the team has used the solution for a while.'),
+      href: paths.partnership, link: t('Xem cách mình làm cùng bạn', 'See how we\'d work together'),
+    },
+    {
+      id: 'doi-tac', label: t('Đối tác', 'Partners'), title: t('Những người mình làm cùng', 'People I work with'), icon: 'network',
+      purpose: t('Khi việc cần thêm người xây, người vận hành hoặc hiểu ngành, mình tìm người phù hợp để cùng làm.', 'When the work calls for additional builders, operators or industry knowledge, I find the right people to help.'),
+      priority: t('Mình bắt đầu từ những lần làm chung có phần việc và trách nhiệm rõ ràng. Điều gì dùng chung được, mình ghi lại và chia sẻ.', 'I start with collaborations that spell out what each person does. When there\'s a lesson others can use, I write it down and share it.'),
+      href: paths.partnership + '#hoi-dap', link: t('Đọc câu hỏi về hợp tác', 'Read questions about collaboration'),
+    },
+  ] as const;
 
-export const ecosystemPriorities = [
-  ['Làm chắc nền tảng', 'Website, tiếp nhận dự án và phương pháp dùng chung.'],
-  ['Tích lũy bằng chứng', 'Xây hồ sơ dự án từ thực tế, rồi chuyển bài học thành nội dung hữu ích.'],
-  ['Duy trì giá trị', 'Hẹn nhịp cải tiến sau bàn giao và mở rộng hợp tác theo nhu cầu thực.'],
-] as const;
+  const ecosystemPriorities = [
+    [t('Làm cho chỗ bắt đầu rõ ràng', 'Make it easy to start'), t('Chuẩn bị website, cách nhận lời nhắn và cách làm việc chung.', 'Set up the website, contact path and shared way of working.')],
+    [t('Ghi lại việc đã thử', 'Keep a record of what we tried'), t('Dùng dự án thật để viết lại cách làm và điều người khác có thể thử.', 'Write up the work from real projects and include something others can try.')],
+    [t('Chăm sau bàn giao', 'Keep looking after the work'), t('Hẹn ngày xem lại. Mở rộng khi người dùng thật sự cần.', 'Set a date to review. Expand when people need it.')],
+  ] as const;
+  return { ecosystemPillars, ecosystemPriorities };
+}

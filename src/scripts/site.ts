@@ -1,3 +1,8 @@
+import { getLanguage, translate } from '../i18n/language';
+
+const lang = getLanguage(document.documentElement.lang);
+const t = translate(lang);
+
 const menuButton = document.querySelector<HTMLButtonElement>('#menu-toggle');
 const navigation = document.querySelector<HTMLElement>('#site-nav');
 const mobileNavigation = matchMedia('(max-width: 960px)');
@@ -36,7 +41,7 @@ if (motionButton && motionLabel) {
     const disabled = reduced || paused;
     document.documentElement.dataset.motion = disabled ? 'paused' : 'active';
     motionButton.disabled = reduced;
-    motionLabel.textContent = reduced ? 'Chuyển động đã giảm' : paused ? 'Bật chuyển động' : 'Dừng chuyển động';
+    motionLabel.textContent = reduced ? t('Đã giảm chuyển động', 'Reduced motion is on') : paused ? t('Bật chuyển động', 'Resume motion') : t('Dừng chuyển động', 'Pause motion');
   };
   updateMotion();
   motionButton.hidden = false;

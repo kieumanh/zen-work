@@ -1,8 +1,8 @@
 # Zenwork v1.6.1
 
-Zenwork là website tiếng Việt của Kiều Mạnh về hoạch định chiến lược, thiết kế giải pháp và ứng dụng công nghệ. Trang chủ dẫn từ hai vấn đề mẫu đến hồ sơ và dịch vụ liên quan. Phạm vi hợp tác mẫu ở `/vi/pham-vi-hop-tac-mau/`.
+Zenwork là nhật ký thiết kế giải pháp của Kiều Mạnh. Trang chủ viết từ những việc khách hàng và đối tác thường gặp. Các trang khác ghi cách mình nghe, thử một thay đổi, xem kết quả và bàn giao. Trang tiếng Anh dùng cùng bố cục và tài sản Creative Zen với bản tiếng Việt.
 
-Góc nhìn có 14 bài trong ba lối đọc, gồm năm nhật ký dự án. Sáu bài mới nhất có ảnh Pixabay và sơ đồ động trong thân bài. Nội dung nằm trong `src/content/insights/`. Hồ sơ và nguồn đối chiếu nằm trong `src/data/projects.ts`. Đường dẫn công khai dùng tiền tố `/vi/`. Góc nhìn và hồ sơ có liên kết hai chiều.
+Nhật ký có 14 bài ở mỗi ngôn ngữ, gồm năm bài kể về dự án. Mỗi bài dùng một định danh chung trong hai bản. `/vi/insights/` và `/en/journal/` có liên kết về đúng hồ sơ theo ngôn ngữ. Cẩm nang Living Zen có bản đọc tiếng Anh. Tài liệu tải về thuộc bộ nhận diện gốc.
 
 Astro xuất trang tĩnh cho Cloudflare Pages. Worker nhận Liên hệ và bình luận. Cloudflare Turnstile xác minh lượt gửi. Resend chuyển thư yêu cầu, thư xác nhận và thư kiểm duyệt. D1 lưu bình luận, thời điểm duyệt và mã tiếp nhận để giữ lượt gửi nhất quán khi thử lại.
 

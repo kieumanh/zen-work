@@ -1,6 +1,13 @@
 ---
 import Icon from './Icon.astro';
-import { pillars, paths } from '../data/site';
+import { getSiteContent } from '../data/site';
+import { getLanguage, translate } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const { pillars } = getSiteContent(lang);
+const paths = getPaths(lang);
 ---
 <div class="pillar-grid">
   {pillars.map(pillar => (
@@ -9,7 +16,7 @@ import { pillars, paths } from '../data/site';
       <p class="eyebrow">{pillar.tag}</p>
       <h3>{pillar.title}</h3>
       <p>{pillar.summary}</p>
-      <span class="text-link" aria-hidden="true">Tìm hiểu thêm</span>
+      <span class="text-link" aria-hidden="true">{t('Xem cách mình làm', 'See how I work')}</span>
     </a>
   ))}
 </div>

@@ -1,7 +1,13 @@
 ---
 import Icon from './Icon.astro';
-import { values } from '../data/values';
-import { paths } from '../data/site';
+import { getValues } from '../data/values';
+import { getLanguage, translate } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const values = getValues(lang);
+const paths = getPaths(lang);
 
 interface Props {
   preview?: boolean;
@@ -14,10 +20,10 @@ const visibleValues = preview ? values.slice(0, 4) : values;
     <div class="section-heading">
       <div>
         <p class="eyebrow">Creative Zen</p>
-        <h2 id="gia-tri-title">Giá trị thể hiện qua cách làm</h2>
+        <h2 id="gia-tri-title">{t('Những điều mình muốn giữ khi làm việc', 'What I want to hold on to in my work')}</h2>
       </div>
-      {preview ? <a class="text-link" href={paths.about + '#gia-tri'}>Xem tám giá trị <Icon name="arrow" size={17}/></a>
-        : <p>Mở từng giá trị để xem cách áp dụng vào một tình huống cụ thể.</p>}
+      {preview ? <a class="text-link" href={paths.about + '#gia-tri'}>{t('Đọc tám điều mình ghi lại', 'Read the eight notes')} <Icon name="arrow" size={17}/></a>
+        : <p>{t('Mở từng mục để đọc một ví dụ từ công việc.', 'Open any note for an example from the work.')}</p>}
     </div>
     <div class="value-explorer">
       {visibleValues.map(value => (
@@ -30,7 +36,7 @@ const visibleValues = preview ? values.slice(0, 4) : values;
           <div class="value-detail">
             <p>{value.detail}</p>
             <p class="value-example">{value.example}</p>
-            <a class="text-link" href={paths.insights + value.article + '/'} aria-label={'Đọc thêm về giá trị ' + value.title}>Đọc thêm <Icon name="arrow" size={16}/></a>
+            <a class="text-link" href={paths.insights + value.article + '/'} aria-label={t('Đọc thêm về ', 'Read more about ') + value.title}>{t('Đọc thêm', 'Read more')} <Icon name="arrow" size={16}/></a>
           </div>
         </details>
       ))}
