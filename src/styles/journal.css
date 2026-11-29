@@ -1,0 +1,55 @@
+:root {
+  --surface:#f9f6ee; --paper:#fffdf7; --text:#252e29; --muted:#535e55; --action:#315843;
+  --plum:#375c47; --plum-deep:#283f33; --border:#d6d3c5; --focus:#805026;
+  --heading:"Lora",Georgia,serif; --max:76rem; --rule:#c9c5b6;
+}
+body {background:var(--surface)}
+.site-header {margin-top:0;top:0;background:#f9f6eef7;border-bottom:1px solid var(--rule)}
+.site-header .header-inner {border:0;border-radius:0;box-shadow:none;background:none;padding-inline:0;backdrop-filter:none}
+.site-nav .header-contact,.button--primary,.journal-action {background:#334f40;color:#fffdf7;border-radius:.45rem;box-shadow:none}
+.site-nav .header-contact:hover,.button--primary:hover,.journal-action:hover {background:#223c2e}
+.inner-hero h1,.editorial-card h3,.section-heading h2,.journal h1,.journal h2,.journal h3 {font-family:var(--heading);font-weight:500;color:var(--text)}
+.inner-hero .scene,.editorial-card .scene,.margin-note .scene {border:6px solid #fffdf7;border-radius:2px;box-shadow:0 3px 12px #332a171a}
+.scene > .flow-art {display:none}
+.editorial-card,.service-item {border-color:var(--rule);background:#fffdf7;border-radius:.4rem}
+.contact-band,.site-footer {background:#263d31;color:#fffdf7}
+.site-footer .footer-art,.contact-band > .flow-art {opacity:.13}
+.journal {padding-bottom:clamp(2rem,6vw,5rem)}
+.cover {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:clamp(2.4rem,5vw,4.75rem) 0 clamp(3rem,6vw,6rem)}
+.rubric,.journal-cards small {font:600 .73rem/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#715137}
+.rubric span {display:inline-block;vertical-align:middle;margin-right:.6em;width:2.4rem;height:1px;background:currentColor}
+.cover h1 {font-size:clamp(3.3rem,6.35vw,6.5rem);line-height:1.12;letter-spacing:-.055em;margin:1.15rem 0}
+.cover h1 em {color:#49634b;font-weight:400}
+.cover-copy > p:not(.rubric) {font-size:clamp(1rem,1.4vw,1.17rem);max-width:38em}
+.journal-action {display:inline-flex;align-items:center;gap:1rem;padding:.78rem 1.2rem;text-decoration:none;margin-top:.55rem}
+.cover-art {position:relative;padding:1rem 2.8% 3rem 7%;isolation:isolate}
+.cover-art:before {content:"";position:absolute;inset:6% 1% 13% 11%;background:#ddd9c8;transform:rotate(5deg);z-index:-1}
+.cover-art figure {margin:0;background:#fffdf8;box-shadow:1px 5px 16px #372c1c25;text-align:center}
+.print {padding:2.3% 2.3% .7%;transform:rotate(2deg)}
+.print img {width:100%;aspect-ratio:1.38;object-fit:cover}
+.cover-art figcaption {padding:.6em 0;font:italic .9rem var(--display);color:#475442}
+.portrait-print {position:absolute;width:25%;max-width:9rem;bottom:0;left:0;padding:1.2%;transform:rotate(-8deg)}
+.portrait-print:before {content:"";width:46%;height:1rem;position:absolute;top:-.5rem;left:27%;transform:rotate(5deg);background:#d2bd8bc9}
+.portrait-print img {aspect-ratio:.9;object-fit:cover;width:100%}
+.journal-section,.journal-invite {border-top:1px solid var(--rule);padding-block:clamp(2rem,4.2vw,3.7rem)}
+.section-line {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.section-line h2 {margin:0}
+.section-line a,.journal-section a,.journal-invite a {color:#35573e;text-underline-offset:.28em}
+.journal-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.1rem,3vw,2.5rem)}
+.entry-link {display:block;text-decoration:none}
+.entry-link:hover h3 {text-decoration:underline}
+.entry-link img {width:100%;aspect-ratio:1.8;object-fit:cover;border:1px solid var(--rule);margin-bottom:1rem}
+.journal-cards h3 {font-size:clamp(1.35rem,2vw,1.9rem);margin:.35rem 0 .5rem}
+.journal-cards article p {color:var(--muted);line-height:1.7}
+.margin-note,.closing-note {display:grid;grid-template-columns:.85fr 1fr;align-items:center;gap:8%}
+.margin-note .scene {margin:0;transform:rotate(-1deg)}
+.journal-invite {background:#eaece1;padding-inline:clamp(1.2rem,5vw,4rem);border:1px solid var(--rule)}
+.journal-invite p {max-width:48rem}
+@media(max-width:47rem) {
+ .cover,.margin-note,.closing-note,.journal-cards {grid-template-columns:1fr;gap:1.6rem}
+ .cover-art {width:min(96%,30rem);margin:auto}
+ .cover h1 {font-size:clamp(3.2rem,12vw,5rem)}
+ .section-line {align-items:flex-start;flex-direction:column;gap:.55rem}
+ .entry-link img {max-height:18rem}
+ .journal-cards article + article {padding-top:1.45rem;border-top:1px solid var(--rule)}
+}

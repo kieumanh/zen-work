@@ -1,9 +1,0 @@
----
-import GuideDetail from '../../../components/GuideDetail.astro';
-import { solutions } from '../../../data/solutions';
-export function getStaticPaths() {
-  return solutions.map(guide => ({ params: { slug: guide.id }, props: { guide } }));
-}
-const { guide } = Astro.props;
----
-<GuideDetail guide={guide}/>

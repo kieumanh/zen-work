@@ -21,17 +21,3 @@ Tài liệu Cloudflare: https://developers.cloudflare.com/pages/get-started/dire
 ## Đối chiếu sự cố gửi thư
 
 Worker ghi sự kiện `zenwork_backend_failure` với loại thao tác, mã đối chiếu, công đoạn và mã HTTP từ nhà cung cấp nếu có. Xem log của Functions theo thời điểm và mã người gửi nhìn thấy. Log không ghi địa chỉ email, nội dung biểu mẫu, IP hay mã kiểm duyệt. Nếu Resend chưa trả kết quả, trình duyệt có thể thử lại cùng nội dung. Worker giữ mã thư kiểm duyệt ổn định và dừng tự gửi lại sau 23 giờ để tránh gửi trùng ngoài thời hạn khóa của Resend.
-
-## Đếm lượt sử dụng theo lựa chọn của người đọc
-
-Áp dụng `migrations/0003-website-metric-counts.sql` cho D1 qua binding `COMMENTS_DB` trước khi phát hành v1.7.0. Bảng riêng lưu tổng lượt theo ngày UTC và mã loại thao tác. Các bảng bình luận dùng schema từ v1.6.1. Tạo mốc D1 trước khi áp dụng. Có thể giữ bảng tổng hợp khi rollback mã website.
-
-`/api/metrics` chỉ nhận mã loại thao tác theo danh sách cho phép. Trình duyệt gửi lượt khi người đọc đã bật chia sẻ. Yêu cầu lỗi chỉ ghi công đoạn và hiển thị mềm ở phía website. Xem số tổng theo ngày bằng tài khoản Cloudflare có quyền đọc D1. Lượt đếm có thể xem bằng `SELECT day, event, tally FROM website_metric_counts ORDER BY day DESC, event`.
-
-## Giới hạn lượt gọi API
-
-Cloudflare WAF có một luật cho `/api/contact`, `/api/comments`, `/api/comments/moderate` và `/api/metrics`. Cửa sổ 10 giây, giới hạn 60 lượt theo IP tại mỗi điểm Cloudflare, dừng thêm lượt trong 10 giây khi chạm giới hạn. Các trang đọc dùng tệp tĩnh. Xem quyền và giới hạn gói Free trước khi sửa luật. Turnstile vẫn xác minh riêng biểu mẫu và bình luận.
-
-## Quay về v1.6.1
-
-Mốc mã nguồn `76206f8b778fcec40686b31a4b24fa98aae3dd82`. Bản triển khai production trước đợt nâng cấp có ID `05e1fce0-06d6-415a-bc52-bb46e5c2b177`. Có thể dùng Rollback của Cloudflare Pages. Dữ liệu bình luận dùng chung schema với v1.6.1. Có thể giữ bảng đếm riêng khi quay lại mã cũ. Điểm sao lưu D1 có thời hạn theo gói, nên ưu tiên rollback bản website và chỉ xem xét phục hồi dữ liệu nếu xác định sự cố nằm ở dữ liệu.

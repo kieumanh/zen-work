@@ -1,72 +1,64 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import ContactBand from '../../components/ContactBand.astro';
-import BusinessCircle from '../../components/BusinessCircle.astro';
 import Icon from '../../components/Icon.astro';
+import ContactBand from '../../components/ContactBand.astro';
 import { services } from '../../data/method';
-import { packages, bundles } from '../../data/offers';
-import { contactForService, paths, site } from '../../data/site';
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Website doanh nghiệp',
-  provider: { '@type': 'Organization', name: 'Zenwork', url: 'https://zenwork.io.vn/vi/' },
-  offers: { '@type': 'Offer', price: 6600000, priceCurrency: 'VND', url: 'https://zenwork.io.vn/vi/dich-vu/#website' },
-};
+import { contactForService, paths } from '../../data/site';
 ---
-<Base title="Dịch vụ và chi phí" description="Xem giá website doanh nghiệp 6,6 triệu đồng, ứng dụng 6–10 triệu đồng và gói xây hệ sinh thái 3–6 tháng của Zenwork." structuredData={schema}>
-  <PageHero title="Chi phí rõ để bạn dễ cân nhắc." introduction="Có thể bắt đầu từ website, một ứng dụng giúp bớt việc lặp hoặc cách chăm khách từ lúc biết đến bạn đến khi họ quay lại." photo="businessTable" pattern="flow">
-    <div class="actions"><a class="button button--primary" href="#bang-gia">Xem bảng giá</a><a class="text-link" href="#goi-ket-hop">Xem gói kết hợp</a></div>
+<Base title="Dịch vụ" description="Kiều Mạnh cùng bạn gỡ một việc khó, làm website và kết nối những hoạt động trong cộng đồng.">
+  <PageHero title="Mình có thể giúp gì?" introduction="Bạn có thể tìm đến mình khi muốn làm một website, nối các hoạt động trong cộng đồng, hoặc đơn giản là tìm cách làm việc nhẹ hơn. Hai bên bắt đầu bằng việc nghe nhau." photo="huongThienCase" pattern="grid">
+    <div class="actions"><a href={paths.contact} class="button button--primary">Trao đổi về dự án</a><a href="#pham-vi" class="text-link">Xem phạm vi dịch vụ</a></div>
   </PageHero>
-  <section class="container page-section" id="bang-gia">
-    <div class="section-heading"><div><p class="eyebrow">Chi phí xây dựng</p><h2>Ba cách bắt đầu.</h2></div><p>Trước khi làm, hai bên chốt phần việc, thời gian và khoản nào cần chi thêm để duy trì.</p></div>
-    <div class="customer-grid offer-grid">
-      {packages.map(offer => <article class="customer-card offer-card" id={offer.id}>
-        <h3>{offer.title}</h3><p class="offer-price">{offer.price}</p><p>{offer.use}</p>
-        <ul class="customer-list">{offer.items.map(item => <li>{item}</li>)}</ul><p class="offer-note">{offer.note}</p>
-        <a class="text-link" href={contactForService(offer.id)} aria-label={'Trao đổi về ' + offer.title.toLocaleLowerCase('vi-VN')}>Trao đổi về gói này <Icon name="arrow" size={17}/></a>
-      </article>)}
-    </div>
-  </section>
-  <BusinessCircle/>
-  <section class="page-section section-tint" id="goi-ket-hop">
-    <div class="container">
-      <div class="section-heading"><div><p class="eyebrow">Gói kết hợp</p><h2>Chọn những phần cần làm cùng nhau.</h2></div><p>Các quyền lợi dưới đây là đề xuất để trao đổi. Hai bên sẽ chốt điều kiện và mức ưu đãi trong báo giá.</p></div>
-      <div class="customer-grid">
-        {bundles.map(bundle => <article class="customer-card offer-card">
-          <h3>{bundle.title}</h3><p>{bundle.use}</p>
-          <dl class="bundle-totals"><div><dt>Với hệ sinh thái 3 tháng</dt><dd>{bundle.three}</dd></div><div><dt>Với hệ sinh thái 6 tháng</dt><dd>{bundle.six}</dd></div></dl>
-          <p>{bundle.benefit}</p><a class="text-link" href={contactForService(bundle.id)}>Hỏi về gói kết hợp <Icon name="arrow" size={16}/></a>
-        </article>)}
-      </div>
-      <p class="reader-note">Các con số là tổng giá từng dịch vụ, trước ưu đãi thêm của combo. Phần ứng dụng được chốt theo việc cần xây.</p>
-      <div class="customer-callout">
-        <h3>Quyền lợi khi trở thành đối tác</h3>
-        <p>Bạn được ưu tiên hỗ trợ công việc và kết nối với hệ sinh thái <a href={site.parent}>Hương Thiền Nature</a>. Bạn có thể tham gia các chương trình ưu đãi, phúc lợi và hỗ trợ dành cho đối tác, theo điều kiện của từng chương trình. Khi có nhu cầu phù hợp, hai bên có thể giới thiệu khách hàng hoặc cơ hội cùng làm với sự đồng ý của người liên quan.</p>
-      </div>
-    </div>
-  </section>
   <section class="container page-section" id="pham-vi">
-    <div class="section-heading"><div><h2>Bạn cũng có thể bắt đầu từ một phần nhỏ.</h2></div><p>Mỗi phần có một cách xem lại để bạn quyết định bước tiếp theo.</p></div>
-    <div class="service-list">
-      {services.map(service => <article class="service-item" id={service.id}>
-        <div class="service-title"><span class="pillar-icon"><Icon name={service.icon}/></span><h3>{service.title}</h3><p>{service.who}</p><a class="text-link service-contact" href={contactForService(service.id)}>Trao đổi việc này</a></div>
-        <dl class="service-detail"><div><dt>Chúng mình làm gì</dt><dd>{service.work}</dd></div><div class="service-outcome"><dt>Bạn nhận được gì</dt><dd>{service.output}</dd></div><div><dt>Cách cùng kiểm tra</dt><dd>{service.acceptance}</dd></div></dl>
-      </article>)}
+    <div class="section-heading">
+      <h2>Mình và bạn có thể bắt đầu từ đâu?</h2>
+      <p>Có khi ngồi cùng nhau một buổi đã nhìn ra chỗ cần sửa. Với việc dài hơi hơn, mình cùng bạn thống nhất phần mỗi người sẽ chăm.</p>
     </div>
-    <div class="customer-actions"><a class="button button--outline" href={paths.partnership}>Xem cách đồng hành</a><a class="text-link" href={paths.faq}>Những câu hỏi về chi phí</a></div>
+    <div class="service-list">
+      {services.map(service => (
+        <article class="service-item" id={service.id}>
+          <div class="service-title">
+            <span class="pillar-icon"><Icon name={service.icon}/></span>
+            <p class="eyebrow">{service.category}</p>
+            <h3>{service.title}</h3>
+            <p>{service.who}</p>
+            <a class="text-link service-contact" href={contactForService(service.id)} aria-label={'Trao đổi về dịch vụ ' + service.title}>Trao đổi về dịch vụ này</a>
+          </div>
+          <dl class="service-detail">
+            <div><dt>Phần mình phụ trách</dt><dd>{service.work}</dd></div>
+            <div class="service-outcome"><dt>Bạn mang về</dt><dd>{service.output}</dd></div>
+            <div><dt>Cùng xem lại</dt><dd>{service.acceptance}</dd></div>
+          </dl>
+        </article>
+      ))}
+    </div>
   </section>
-  <ContactBand/>
+  <section class="page-section section-tint">
+    <div class="container editorial-split">
+      <div><p class="eyebrow">Phạm vi & chi phí</p><h2>Chi phí trao đổi trực tiếp.</h2></div>
+      <div class="rich-text">
+        <p>Mình đề xuất chi phí sau khi hai bên hiểu tính chất, độ phức tạp, nguồn lực và thời gian của dự án. Hai bên thống nhất phần việc, chi phí bên thứ ba, mốc thanh toán và tiêu chí nghiệm thu trước khi bắt đầu.</p>
+        <p>Doanh nghiệp nhỏ, cơ sở lưu trú, đội ngũ giáo dục, nông trại và dự án cộng đồng có thể bắt đầu bằng một việc cụ thể đang gây tốn thời gian hoặc khó phối hợp.</p>
+        <a href={paths.partnership} class="text-link">Tìm hiểu cách đồng hành</a>
+      </div>
+    </div>
+  </section>
+  <section class="container page-section">
+    <div class="section-heading">
+      <h2>Một phạm vi hợp tác được hình thành ra sao?</h2>
+      <p>Mình dùng một tình huống giả định về đội lễ tân phải xác nhận lại thông tin đặt phòng qua nhiều kênh.</p>
+    </div>
+    <div class="accordion">
+      <details><summary>Khảo sát một ca làm việc</summary><p>Đi qua một lượt nhận và bàn giao đặt phòng cùng lễ tân. Ghi thông tin nào bị hỏi lại và người cần nó ở bước tiếp theo. Hai bên nhận một mô tả vấn đề có thể đối chiếu ngay trên ca làm.</p></details>
+      <details><summary>Thử một thay đổi nhỏ</summary><p>Thống nhất mẫu bàn giao và thử trên một loại phòng. Quan sát số lượt phải đọc lại tin nhắn và hỏi người trực về bước mới. Kết quả cho biết có thể giữ mẫu, sửa quy ước hay cần thử tích hợp.</p></details>
+      <details><summary>Chốt cách nghiệm thu và bàn giao</summary><p>Người tiếp quản tự xác nhận thông tin, sửa một trường hợp sai và chỉ ra nơi xem hướng dẫn. Hai bên hẹn thời điểm đọc lại ghi nhận trước khi quyết định mở rộng.</p></details>
+    </div>
+    <p class="actions"><a class="button button--outline" href={paths.scopeExample}>Xem phạm vi hợp tác mẫu</a><a class="text-link" href={paths.insights + 'dieu-dang-xay-trong-thoi-ai/'}>Đọc cách mình chọn việc đáng xây</a></p>
+  </section>
+  <ContactBand title="Kể mình nghe việc đầu tiên bạn muốn gỡ" text="Một ví dụ nhỏ từ tuần vừa qua là đủ để hai bên bắt đầu."/>
 </Base>
+
 <style>
-.offer-card { display: flex; flex-direction: column; align-items: start; }
-.offer-card .text-link { margin-top: auto; }
-.offer-card .offer-price { margin-block: .03rem .65rem; font: 750 clamp(1.18rem, 2.2vw, 1.72rem)/1.25 var(--heading); color: var(--plum-deep); }
-.offer-card .offer-note { border-block-start: 1px solid #eddfeb; padding-block-start: .65rem; font-size: .9rem; }
-.bundle-totals { display: grid; gap: .4rem; width: 100%; margin: 0 0 .7rem; }
-.bundle-totals > div { padding: .36rem .55rem; border-radius: .55rem; background: #f4ebf5; }
-.bundle-totals dt { font-size: .77rem; color: var(--muted); }
-.bundle-totals dd { margin: 0; font-weight: 700; }
+  .service-contact { display: inline-block; margin-block-start: .85rem; }
 </style>

@@ -69,13 +69,13 @@ Xác định ai giữ quyền quản trị và truy cập nguồn dữ liệu. T
 
 <span id="phan-4"></span>
 
-Nếu một công cụ quảng bá khả năng soạn nội dung bằng AI, yêu cầu thử trên một việc công khai dễ đối chiếu. Ví dụ, tóm tắt một nội quy đã đăng và chỉ ra đoạn nguồn. Người biên tập mở tài liệu, kiểm tra tên, điều kiện và ngoại lệ. Ghi thời gian cả vòng tạo, kiểm tra và sửa. Có khi khâu viết nhanh hơn nhưng khâu xác minh kéo dài vì bản nháp thiếu nguồn.
+Nếu một công cụ quảng bá khả năng soạn nội dung bằng AI, yêu cầu thử trên một tác vụ công khai dễ đối chiếu. Ví dụ, tóm tắt một nội quy đã đăng và chỉ ra đoạn nguồn. Người biên tập mở tài liệu, kiểm tra tên, điều kiện và ngoại lệ. Ghi thời gian cả vòng tạo, kiểm tra và sửa. Có khi khâu viết nhanh hơn nhưng khâu xác minh kéo dài vì bản nháp thiếu nguồn.
 
 Định rõ kết quả nào chỉ nằm trong nháp và khi nào người có quyền được chuyển sang trạng thái duyệt. Chọn dữ liệu được phép dùng cho bước thử. Nếu nguồn đang thay đổi, cần biết tài liệu nào còn hiệu lực và ai cập nhật. Khi thử phương án mới, giữ công việc có thể làm bằng tay để nhóm vẫn hoạt động trong lúc công cụ trả lời thiếu căn cứ.
 
 ## Chọn bằng các tiêu chí có người chịu trách nhiệm
 
-Một bảng quyết định nhỏ có thể gồm bốn dòng là làm được việc, vận hành vừa sức, xuất được dữ liệu và bàn giao được. Mỗi dòng ghi người kiểm tra, việc, kết quả và điều còn hỏi. Đánh dấu những điều bắt buộc trước khi tính điểm cho sở thích. Tên công cụ chỉ cần xuất hiện ở phần đối chiếu phương án.
+Một bảng quyết định nhỏ có thể gồm bốn dòng là làm được việc, vận hành vừa sức, xuất được dữ liệu và bàn giao được. Mỗi dòng ghi người kiểm tra, tác vụ, kết quả và điều còn hỏi. Đánh dấu những điều bắt buộc trước khi tính điểm cho sở thích. Tên công cụ chỉ cần xuất hiện ở phần đối chiếu phương án.
 
 Sau khi chọn, đặt một buổi làm việc với người sẽ nhận quyền. Cho họ thực hiện việc đã dùng để so sánh và một lần sửa sai. Cuối buổi, họ nên biết gọi ai khi vấn đề vượt quyền của mình, tìm tài liệu ở đâu và thông báo thế nào nếu một bước quan trọng ngừng hoạt động. Nếu họ vẫn phải hỏi người xây ở mỗi bước, nhóm đã có yêu cầu vận hành cụ thể để xử lý trước khi mở rộng.
 

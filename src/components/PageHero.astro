@@ -1,6 +1,6 @@
 ---
 import Scene from './Scene.astro';
-import { paths, site } from '../data/site';
+import { paths } from '../data/site';
 import type { PhotoKey } from '../data/media';
 
 interface Props {
@@ -13,15 +13,7 @@ interface Props {
 }
 
 const { title, introduction, photo, pattern, parent, eyebrow } = Astro.props;
-const crumbs = [{ title: 'Trang chủ', href: paths.home }, ...(parent ? [parent] : []), { title, href: Astro.url.pathname }];
-const breadcrumb = {
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: crumbs.map(({title,href}, index) => ({
-    '@type': 'ListItem', position: index + 1, name: title, item: new URL(href, site.origin).href,
-  })),
-};
 ---
-<script type="application/ld+json" set:html={JSON.stringify(breadcrumb).replace(/</g, '\\u003c')} is:inline/>
 <section class="container inner-hero">
   <nav class="breadcrumbs" aria-label="Đường dẫn">
     <ol>

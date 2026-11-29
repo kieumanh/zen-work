@@ -1,8 +1,8 @@
 ---
 import FlowArt from './FlowArt.astro';
-import { contactLabel, paths } from '../data/site';
+import { paths } from '../data/site';
 
-const { title = 'Đội ngũ đang muốn tháo gỡ việc gì?', text = 'Kể chúng mình nghe về một việc đang vướng và điều bạn muốn thấy thay đổi.', href = paths.contact } = Astro.props;
+const { title = 'Bạn muốn kể mình nghe chuyện gì?', text = 'Bạn có thể bắt đầu bằng một việc vừa xảy ra hôm nay. Mình sẽ đọc và cùng bạn tìm bước tiếp theo.', href = paths.contact } = Astro.props;
 ---
 <section class="container contact-section">
   <div class="contact-band">
@@ -10,7 +10,7 @@ const { title = 'Đội ngũ đang muốn tháo gỡ việc gì?', text = 'Kể 
     <div class="contact-band-body">
       <h2>{title}</h2>
       <p>{text}</p>
-      <a href={href} class="button button--light">{contactLabel}</a>
+      <a href={href} class="button button--light">Viết cho Mạnh</a>
     </div>
   </div>
 </section>

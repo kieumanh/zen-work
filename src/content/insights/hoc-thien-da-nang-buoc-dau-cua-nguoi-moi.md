@@ -57,7 +57,7 @@ Mình sẽ xin người phụ trách ghi lại những câu hỏi được hỏi
 
 Với lịch, mình muốn có một chỗ làm nguồn chính. Người cập nhật sửa ở đó và các bài giới thiệu chỉ dẫn về lại nguồn. Một thông báo trong bài viết cũ có thể còn hữu ích về mặt ghi chép, nhưng ngay cạnh ngày đăng cần có đường đến lịch hiện tại. Hỏi đáp có thể giữ ngày rà soát và người phụ trách theo cách nội bộ đơn giản. Khi đổi người quản trị, người mới cần một trang hướng dẫn ngắn để biết sửa ở đâu và thử lại những liên kết nào.
 
-Mình cũng muốn làm rõ ai nhận câu hỏi sau khi khách bấm liên hệ. Một đường dẫn hoạt động về mặt kỹ thuật vẫn có thể đưa người mới đến một hộp thư ít người theo dõi. Mình sẽ cùng người phụ trách xác nhận kênh chính, thời điểm thường có người xem và một phương án khi họ vắng mặt. Trong bài tập, một thành viên thử gửi câu hỏi đã thống nhất, người còn lại mở hộp thư được dùng để tiếp nhận và kiểm tra xem họ đủ hoàn cảnh trả lời hay chưa. Nếu cần thêm một trường, mình sẽ hỏi nó giúp cộng đồng phản hồi tốt hơn ra sao trước khi đưa vào biểu mẫu.
+Mình cũng muốn làm rõ ai nhận câu hỏi sau khi khách bấm liên hệ. Một đường dẫn hoạt động về mặt kỹ thuật vẫn có thể đưa người mới đến một hộp thư ít người theo dõi. Mình sẽ cùng người phụ trách xác nhận kênh chính, thời điểm thường có người xem và một phương án khi họ vắng mặt. Trong bài tập, một thành viên thử gửi câu hỏi đã thống nhất, người còn lại mở hộp thư được dùng để tiếp nhận và kiểm tra xem họ đủ ngữ cảnh trả lời hay chưa. Nếu cần thêm một trường, mình sẽ hỏi nó giúp cộng đồng phản hồi tốt hơn ra sao trước khi đưa vào biểu mẫu.
 
 <figure class="insight-example insight-example--schedule" data-story-motion>
   <figcaption>Hai trang dẫn về cùng một lịch thực hành</figcaption>

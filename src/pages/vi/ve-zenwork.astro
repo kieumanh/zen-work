@@ -3,8 +3,7 @@ import { journey } from '../../data/journey';
 import { portfolioProjects } from '../../data/projects';
 import Icon from '../../components/Icon.astro';
 import EcosystemMap from '../../components/EcosystemMap.astro';
-import TeamSection from '../../components/TeamSection.astro';
-import { insightAuthor } from '../../data/author';
+import { insightAuthor, managerPortrait } from '../../data/author';
 
 const projectMilestones = [...portfolioProjects].sort((a, b) => a.milestone.date.localeCompare(b.milestone.date));
 import Base from '../../layouts/Base.astro';
@@ -14,28 +13,16 @@ import Scene from '../../components/Scene.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { site, paths, manifesto, ecosystemHref } from '../../data/site';
 import ValueExplorer from '../../components/ValueExplorer.astro';
-const people = {
-  '@context': 'https://schema.org',
-  '@graph': [{ '@type': 'Person', name: 'Hương Thiền', url: site.origin + paths.about + '#doi-ngu' },
-    { '@type': 'Person', name: 'Kiều Mạnh', url: site.origin + paths.about + '#kieu-manh', sameAs: insightAuthor.portfolio }],
-};
 ---
-<Base structuredData={people} title="Về Zenwork" description="Creative Zen là triết lý sáng tạo từ sự tỉnh thức. Tìm hiểu tuyên ngôn, bảy trụ cột vận hành và vai trò của Zenwork trong Hương Thiền Nature.">
-  <PageHero title="Về Zenwork" introduction="Zenwork có hai người. Chúng mình cùng bạn nhìn lại việc đang vướng, thử cách làm vừa sức và bàn giao để đội ngũ có thể tự làm tiếp." photo="stillness" pattern="orbit" eyebrow="Creative Zen">
-    <a class="text-link" href={ecosystemHref}>Khám phá hệ sinh thái Zenwork <Icon name="arrow" size={17}/></a>
+<Base title="Mạnh và Hương Thiền" description="Kiều Mạnh kể về phần việc của mình và cách Hương Thiền chăm sóc đời sống tinh thần của những dự án hai người cùng làm.">
+  <PageHero title="Mạnh và Hương Thiền" introduction="Mình là Kiều Mạnh, người viết cuốn sổ này. Bạn sẽ gặp cả Hương Thiền trong những trang mình kể về lý do hai đứa chọn làm một việc, hoặc quyết định dừng lại." photo="stillness">
+    <a class="text-link" href={ecosystemHref}>Xem những phần việc nối với nhau ra sao →</a>
   </PageHero>
-  <TeamSection full/>
   <section class="container page-section editorial-split">
-    <div>
-      <p class="eyebrow">Triết lý Creative Zen</p>
-      <h2>Tâm tĩnh lặng.<br/>Công nghệ có ý nghĩa.</h2>
-      <p class="english-phrase" lang="en">Quiet Mind. Meaningful Technology.</p>
-    </div>
-    <div class="rich-text">
-      <p>Chúng mình bắt đầu bằng việc nghe hết câu chuyện. Nếu bạn muốn thêm một nút, chúng mình hỏi ngay trước lúc bấm nút việc gì đang xảy ra. Đôi khi chỉ cần giao rõ ai là người nhận việc ở bước sau.</p>
-      <p>Khi chưa chắc, chúng mình đem một cách làm nhỏ vào ngày làm việc thật. Người trực tiếp dùng thử, kể lại chỗ dễ hoặc khó, rồi hai bên cùng quyết định.</p>
-      <p>Giá trị tiếp tục sau ngày bàn giao. Khi người vận hành có thể sửa một lỗi nhỏ, cập nhật thông tin và giải thích lựa chọn cho người mới, dự án đã để lại năng lực cho đội ngũ.</p>
-    </div>
+    <div><p class="eyebrow">Chuyện hai đứa mình</p><h2>Ai vẽ đường đi? Ai nhắc nhìn lại bước chân?</h2></div>
+    <div class="rich-text"><p><strong>Phần của mình là tìm hướng và xây dựng.</strong> Mình ngồi với người sẽ dùng website, nghe họ kể một ngày làm việc, rồi thử vẽ lại trên giấy. Có việc cần viết phần mềm. Có việc chỉ cần đổi tên một mục để người đọc hiểu ngay.</p>
+    <p><strong>Hương Thiền chăm phần năng lượng tâm linh của dự án.</strong> Trong cách hai đứa nhìn về nghiệp quả, mỗi ý định, lời nói và việc làm đều gieo một hạt. Trước một lời hứa với cộng đồng, Hương giúp mình dừng lại và tự hỏi mình đang gieo điều gì, ai sẽ chăm phần việc này về sau.</p>
+    <p>Tỉnh thức đi vào công việc từ những câu hỏi nhỏ như vậy. Khi mình mải nghĩ đến ngày ra mắt, một câu hỏi về người phải cập nhật trang mỗi tuần có thể khiến mình giản lược cả bản vẽ.</p></div>
   </section>
   <section class="container page-section manifesto-section">
     <div class="manifesto">
@@ -49,11 +36,6 @@ const people = {
       </div>
     </div>
   </section>
-  <section class="container page-section customer-split">
-    <h2>Có khi điều cần nhất là bớt đi.</h2>
-    <div class="rich-text"><p>Một phần mềm có thể giúp. Một cách bàn giao rõ ràng hơn, hoặc bỏ một lượt chép lại, đôi khi đã đủ. Chúng mình có mặt để cùng bạn nhận ra việc đáng làm và gìn giữ điều đang có ích.</p>
-    <a class="text-link" href={paths.solutions + 'don-gian-cong-viec/'}>Xem cách bớt việc lặp</a></div>
-  </section>
   <ValueExplorer/>
   <EcosystemMap/>
   <section class="container page-section home-philosophy">
@@ -61,7 +43,7 @@ const people = {
     <div class="split-copy">
       <p class="eyebrow">Hương Thiền Nature</p>
       <h2>Một vai trò trong hệ sinh thái lớn hơn.</h2>
-      <p>Hương Thiền Nature theo đuổi lối sống tỉnh thức và nuôi dưỡng tri thức, con người, thiên nhiên. Zenwork làm phần truyền thông và công cụ giúp hệ sinh thái vận hành. Với các đối tác, chúng mình chọn những việc hai bên có thể làm tốt hơn khi cùng làm.</p>
+      <p>Hương Thiền Nature theo đuổi lối sống tỉnh thức và nuôi dưỡng tri thức, con người, thiên nhiên. Ở Zenwork, mình phụ trách định hướng truyền thông và công nghệ vận hành trong hệ sinh thái, đồng thời cùng đối tác thử những giải pháp phù hợp với công việc của họ.</p>
       <div class="actions">
         <a class="text-link" href={site.parent}>Hương Thiền Nature</a>
         <a class="text-link" href={paths.brand}>Nhận diện Flow Arc</a>
@@ -71,7 +53,11 @@ const people = {
   <section id="kieu-manh" class="manager-section page-section">
     <div class="container manager-layout">
       <header class="manager-intro">
-        <p class="eyebrow">Hành trình của Mạnh</p>
+        <figure class="manager-photo">
+          <img {...managerPortrait} loading="lazy" decoding="async"/>
+          <figcaption>Kiều Xuân Mạnh bên biển</figcaption>
+        </figure>
+        <p class="eyebrow">Người viết nhật ký</p>
         <h2>{insightAuthor.fullName}</h2>
         <p>Mình đến với thiết kế giải pháp qua truyền thông giáo dục, xây dựng website và tổ chức những buổi thực hành thiền. Cả ba đều cần hiểu người đối diện đang tìm gì và họ có thể tự làm được đến đâu.</p>
         <p>Ở Zenwork, mình cùng người vận hành tìm ra bước đang gây khó, phác thảo cách làm, rồi theo sát quá trình thử và bàn giao. Nhờ kinh nghiệm viết nội dung, mình chú ý đến từng dòng chữ để người dùng biết đang ở đâu và có thể làm gì tiếp theo.</p>
