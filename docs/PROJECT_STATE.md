@@ -1,9 +1,11 @@
-# Zenwork v1.6.1
+# Zenwork v1.7.0
 
-Zenwork là website tiếng Việt của Kiều Mạnh về hoạch định chiến lược, thiết kế giải pháp và ứng dụng công nghệ. Trang chủ dẫn từ hai vấn đề mẫu đến hồ sơ và dịch vụ liên quan. Phạm vi hợp tác mẫu ở `/vi/pham-vi-hop-tac-mau/`.
+Zenwork giúp doanh nghiệp nhìn ra việc đang vướng, chọn cách thử và bàn giao để đội ngũ tự làm được. Hương Thiền phụ trách dữ liệu, công cụ và việc bên trong. Kiều Mạnh trao đổi với khách, định hướng và chăm phần người dùng nhìn thấy.
 
-Góc nhìn có 14 bài trong ba lối đọc, gồm năm nhật ký dự án. Sáu bài mới nhất có ảnh Pixabay và sơ đồ động trong thân bài. Nội dung nằm trong `src/content/insights/`. Hồ sơ và nguồn đối chiếu nằm trong `src/data/projects.ts`. Đường dẫn công khai dùng tiền tố `/vi/`. Góc nhìn và hồ sơ có liên kết hai chiều.
+Trang chủ dẫn đến tám giải pháp theo vấn đề, năm lĩnh vực, hồ sơ dự án, bảng giá và cách đồng hành. Dữ liệu gói ở `src/data/offers.ts`, hướng giải quyết ở `src/data/solutions.ts`, dữ liệu hồ sơ ở `src/data/projects.ts` và `src/data/cases.ts`. Hình ảnh và nhận diện vẫn theo Creative Zen và Flow Arc.
 
-Astro xuất trang tĩnh cho Cloudflare Pages. Worker nhận Liên hệ và bình luận. Cloudflare Turnstile xác minh lượt gửi. Resend chuyển thư yêu cầu, thư xác nhận và thư kiểm duyệt. D1 lưu bình luận, thời điểm duyệt và mã tiếp nhận để giữ lượt gửi nhất quán khi thử lại.
+Góc nhìn có 20 bài, trong đó có năm nhật ký dự án và sáu bài mới của lần nâng cấp này. Các bài lưu tại `src/content/insights/`. Trang `/vi/tai-lieu-mau/` có mười mô tả và bản chữ tải về. Tìm kiếm dùng chỉ mục tĩnh, tải khi có nhu cầu.
 
-Tên miền production là `https://zenwork.io.vn`. Hướng dẫn phát hành và điểm kiểm tra nằm ở `docs/DEPLOYMENT.md` và `docs/TESTING.md`.
+Business Clarity tính theo quy tắc tại trình duyệt. Câu trả lời và kết quả nằm trên thiết bị. Khi người dùng chọn gửi kèm, chỉ tóm tắt điểm đi qua biểu mẫu Liên hệ. Tùy chọn thống kê website mặc định tắt. Xem `docs/DEPLOYMENT.md` để biết cách đặt nguồn đếm lượt.
+
+Website tĩnh dùng Astro và Cloudflare Pages. Worker nhận lời nhắn và bình luận, dùng Turnstile, Resend và D1 theo cấu hình hiện có. Bản này dùng nguyên schema bình luận và dùng một bảng riêng để đếm lượt theo ngày. Hướng dẫn vận hành tại `docs/DEPLOYMENT.md`, tiêu chí kiểm thử tại `docs/TESTING.md`. [Cổng đối tác](PARTNER_SPACE.md) đang ở dạng mẫu và đặc tả.

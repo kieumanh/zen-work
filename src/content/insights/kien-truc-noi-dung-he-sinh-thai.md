@@ -53,7 +53,7 @@ Khi rà dọn website, lập danh sách những nơi đang nói cùng một đi�
 
 Một người đến thẳng một bài từ công cụ tìm kiếm có thể chưa biết website còn phần nào liên quan. Sau mỗi bài, đặt một đường đọc có lý do. Một bài về quan sát hơi thở có thể dẫn tới hướng dẫn chuẩn bị cho lần tập đầu, hoặc một bài nói kỹ hơn về điều người đọc vừa gặp. Dùng một câu chỉ ra bài kế giúp họ làm gì. Hai liên kết tốt thường dễ chọn hơn một danh sách dài chỉ ghi tiêu đề.
 
-Đặt tên chủ đề đủ rộng để có bài mới và đủ cụ thể để người đọc đoán được nội dung. Thử phân một nhóm bài vào các chủ đề trước khi đưa nhãn ra ngoài. Nếu một bài thuộc nhiều nhóm, chọn nhóm chính cho lối đọc phổ biến nhất. Dùng liên kết theo ngữ cảnh để nối phần giao nhau. Người biên tập có thể rà lại mỗi khi chủ đề có nhiều bài mà người đọc hiếm gặp được bài bắt đầu.
+Đặt tên chủ đề đủ rộng để có bài mới và đủ cụ thể để người đọc đoán được nội dung. Thử phân một nhóm bài vào các chủ đề trước khi đưa nhãn ra ngoài. Nếu một bài thuộc nhiều nhóm, chọn nhóm chính cho lối đọc phổ biến nhất. Dùng liên kết theo hoàn cảnh để nối phần giao nhau. Người biên tập có thể rà lại mỗi khi chủ đề có nhiều bài mà người đọc hiếm gặp được bài bắt đầu.
 
 Hành trình đọc trở nên hữu ích khi người xem quay lại nhiều lần với mục tiêu dài hơn. Bắt đầu bằng mục lục, URL đi thẳng vào phần quan trọng và bài tiếp theo. Khi có quan sát cho thấy người đọc thường quên đang ở đâu, mới thử lưu tiến trình trên thiết bị hoặc cho họ chủ động đánh dấu. Dữ liệu riêng tư và thời gian bảo trì cũng thuộc phạm vi quyết định.
 
@@ -65,7 +65,7 @@ Mỗi trang chính nên có một người có quyền sửa và một nhịp r�
 
 ## Kiểm tra lối đi bằng một câu hỏi thật
 
-Cho người mới đường dẫn trang chủ và một yêu cầu cụ thể, ví dụ tìm buổi dành cho người chưa từng tập hoặc tìm cách ghé vườn. Hỏi họ sẽ vào đâu và xem họ làm. Ghi điểm dừng, từ gây nghi ngờ và thông tin họ nêu ra để xác nhận đã tìm đúng. Sau đó đưa cùng tác vụ cho người thường xuyên dùng website để thấy sự khác biệt hai nhóm.
+Cho người mới đường dẫn trang chủ và một yêu cầu cụ thể, ví dụ tìm buổi dành cho người chưa từng tập hoặc tìm cách ghé vườn. Hỏi họ sẽ vào đâu và xem họ làm. Ghi điểm dừng, từ gây nghi ngờ và thông tin họ nêu ra để xác nhận đã tìm đúng. Sau đó đưa cùng việc cho người thường xuyên dùng website để thấy sự khác biệt hai nhóm.
 
 Hẹn rà nội dung sau khi đổi nhãn hoặc cấu trúc. Kiểm tra lượt hỏi lại và một số đường dẫn từ bài cũ, xem người đọc có về đúng nơi và còn tìm được nội dung họ từng lưu hay không. Tổ chức nội dung thành công khi mỗi phần giúp người đọc hiểu vị trí của mình trong hệ sinh thái và biết một việc tiếp theo vừa với nhu cầu.
 

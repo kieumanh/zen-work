@@ -67,7 +67,7 @@ Nếu dấu hiệu tốt và phần việc phát sinh vừa sức, giữ thay đ
 
 ## Viết kết quả sao cho người đọc hiểu phạm vi
 
-Một báo cáo gọn có thể gồm điều đã đổi, khoảng thời gian quan sát, nguồn và quyết định. Thay vì viết “trải nghiệm tốt hơn”, mô tả tác vụ đã thử và cách biết người đọc tìm đúng. Khi kết quả đến từ nhóm nhỏ hoặc có yếu tố thời vụ, ghi điều đó cạnh dòng kết quả. Giữ ví dụ có liên quan rồi bỏ chi tiết cá nhân.
+Một báo cáo gọn có thể gồm điều đã đổi, khoảng thời gian quan sát, nguồn và quyết định. Thay vì viết “trải nghiệm tốt hơn”, mô tả việc đã thử và cách biết người đọc tìm đúng. Khi kết quả đến từ nhóm nhỏ hoặc có yếu tố thời vụ, ghi điều đó cạnh dòng kết quả. Giữ ví dụ có liên quan rồi bỏ chi tiết cá nhân.
 
 Bản ghi cũng nên cho biết nhóm sẽ làm gì với điều đã học. Một số thay đổi như cách gọi tên một mục giúp trang hiện tại dễ dùng và gợi ý cách đặt nhãn ở nơi khác. Hãy thử lại ở bối cảnh thứ hai trước khi áp dụng rộng. Mỗi lần rà soát có thể biến thành một trang ngắn để người mới hiểu cách đội ra quyết định.
 
@@ -78,6 +78,8 @@ Giả sử thời gian xử lý trung bình giảm sau khi thay mẫu tiếp nh�
 Mình đối chiếu bằng hai tín hiệu là thời gian hoàn thành và số trường hợp phải xử lý lại. Nếu chỉ đo thời gian, việc chuyển nhanh sang trạng thái hoàn tất có thể làm đẹp báo cáo trước khi người dùng thực sự nhận được kết quả. Nếu chỉ đếm lỗi, nhóm dễ kéo dài thời gian kiểm tra mà chưa biết lợi ích đạt ở đâu. Ghi rõ lúc nào một việc được tính là hoàn thành, ai ghi nhận và dữ liệu nào đang thiếu. Sau đó so với tình trạng ban đầu bằng cùng định nghĩa.
 
 Trong buổi nhìn lại, thống nhất điều cần giữ và một phần cần thử tiếp. Ví dụ giữ mẫu cho các yêu cầu thường gặp, thử bổ sung lối xử lý cho khách đến muộn và đo lại sau hai tuần. Khi có một người phụ trách cùng ngày xem lại, số liệu trở thành căn cứ ra quyết định cho vòng sau.
+
+Khi muốn biết tác dụng kinh doanh, mình đặt số tính năng sang một bên và xem một việc khách thật sự làm. Ví dụ khách tìm được giờ phù hợp, gửi yêu cầu đủ thông tin rồi được trả lời. Cùng xem thêm công đội ngũ bỏ ra và khả năng họ giữ được cách đó. [Đọc cách chọn điều cần đo](/vi/dong-hanh/#do-gia-tri).
 
 ## Thử trong công việc
 

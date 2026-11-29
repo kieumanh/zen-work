@@ -7,16 +7,16 @@ import Icon from '../../../components/Icon.astro';
 import { paths, ecosystemHref } from '../../../data/site';
 
 const capabilities = [
-  ['compass', 'Strategy', 'Định hướng chiến lược', 'Chọn vấn đề ưu tiên, người cần phục vụ và lộ trình phù hợp với nguồn lực hiện có.'],
-  ['spark', 'Brand', 'Thiết kế thương hiệu', 'Chuyển định vị thành nhận diện, lời giới thiệu và trải nghiệm nhất quán ở các điểm chạm.'],
-  ['layers', 'Media', 'Nội dung & truyền thông', 'Xác định người đọc cần gì, chọn kênh và thiết kế quy trình để đội ngũ duy trì việc xuất bản.'],
-  ['network', 'Technology', 'Sản phẩm số & tích hợp', 'Nối dữ liệu và công cụ theo luồng công việc, tính cả chi phí và năng lực bảo trì.'],
-  ['eye', 'Intelligence', 'AI & tự động hóa', 'Chọn việc phù hợp để tự động hóa, chuẩn bị nguồn và phân công người kiểm tra đầu ra.'],
-  ['leaf', 'Labs', 'Thử nghiệm & học hỏi', 'Thử một giả định trong phạm vi nhỏ, ghi lại kết quả và quyết định giữ, sửa hoặc dừng.'],
+  ['compass', 'Hướng đi', 'Chọn việc đáng làm', 'Biết ai cần mình và điều gì nên làm trước với thời gian, người và tiền đang có.'],
+  ['spark', 'Thương hiệu', 'Thiết kế thương hiệu', 'Giúp khách nhận ra bạn qua hình ảnh, lời giới thiệu và cách phục vụ.'],
+  ['layers', 'Nội dung', 'Nội dung & truyền thông', 'Xác định người đọc cần gì, chọn kênh và thiết kế quy trình để đội ngũ duy trì việc xuất bản.'],
+  ['network', 'Công cụ', 'Sản phẩm số & tích hợp', 'Nối những nơi đang làm chung một việc, tính cả tiền và công để giữ nó chạy.'],
+  ['eye', 'AI', 'AI & tự động hóa', 'Chọn việc AI có thể giúp, nguồn được phép dùng và người xem lại kết quả.'],
+  ['leaf', 'Thử nghiệm', 'Thử nghiệm & học hỏi', 'Thử một giả định trong phạm vi nhỏ, ghi lại kết quả và quyết định giữ, sửa hoặc dừng.'],
 ] as const;
 ---
 <Base title="Năng lực" description="Ba trụ cột Zenwork gồm hoạch định chiến lược, thiết kế giải pháp và ứng dụng công nghệ.">
-  <PageHero title="Năng lực Zenwork" introduction="Mình dùng chiến lược để chọn việc cần làm, thiết kế để phác cách làm và công nghệ để đưa giải pháp vào thử." photo="horizon" pattern="orbit"/>
+  <PageHero title="Năng lực Zenwork" introduction="Chúng mình cùng bạn chọn việc đáng làm, vẽ ra một cách thử rồi mới chọn công cụ." photo="horizon" pattern="orbit"/>
   <section id="ba-tru-cot" class="container page-section">
     <div class="section-heading"><h2>Ba trụ cột</h2><p>Chọn một hành tinh để khám phá cách Chiến lược, Thiết kế và Công nghệ cùng tạo giá trị.</p></div>
     <PillarOrbit/>
@@ -24,14 +24,14 @@ const capabilities = [
   </section>
   <section class="page-section section-tint">
     <div class="container">
-      <div class="section-heading"><h2>Các năng lực có thể kết hợp</h2><p>Chọn phần việc dự án đang thiếu để ghép thành một phạm vi hợp tác phù hợp.</p></div>
+      <div class="section-heading"><h2>Bạn có thể chọn phần phù hợp</h2><p>Có thể cùng làm một phần nhỏ hoặc kết hợp vài phần theo điều bạn cần.</p></div>
       <dl class="capability-grid">
         {capabilities.map(([icon, tag, name, text]) => <div class="capability-card">
           <dt><span class="pillar-icon"><Icon name={icon} size={21}/></span><span class="eyebrow">{tag}</span><strong>{name}</strong></dt>
           <dd>{text}</dd>
         </div>)}
       </dl>
-      <div class="actions"><a class="text-link" href={paths.labs}>Tìm hiểu Labs</a><a class="text-link" href={paths.services}>Xem cách hợp tác</a></div>
+      <div class="actions"><a class="text-link" href={paths.labs}>Xem công cụ miễn phí</a><a class="text-link" href={paths.services}>Xem cách hợp tác</a></div>
     </div>
   </section>
   <ContactBand/>

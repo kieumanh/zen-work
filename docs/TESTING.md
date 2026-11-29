@@ -13,3 +13,9 @@
 Mời năm người thật làm độc lập hai việc. Người làm theo tình huống việc dồn ở khâu duyệt tìm đầu ra mẫu và cách trao đổi. Người làm theo tình huống nội dung phân tán tìm hồ sơ và nơi cần bắt đầu. Ghi số lần chọn, phần gây nhầm và lời họ dùng để mô tả đầu ra. Mục tiêu thử là ít nhất bốn người hoàn thành mà không cần gợi ý trong tối đa ba lần chọn.
 
 Hằng tháng, đối chiếu số lượt đọc hồ sơ, lượt mở Liên hệ nếu có dữ liệu tổng hợp sẵn và số yêu cầu phù hợp được xác nhận bằng tay. Với lượng truy cập thấp, đọc cả số lượt tuyệt đối. Dữ liệu mô phỏng phục vụ kiểm thử kỹ thuật, còn kết quả từ người thật dùng để quyết định có mở rộng hành trình.
+
+## Kiểm tra v1.7.0
+
+Chạy `npm run check`, `npm run build` và `npm test`. Bộ kiểm tra bổ sung xác nhận giá, số câu, quy tắc chấm điểm thiếu dữ liệu, tìm kiếm, liên kết sitemap, tính nhất quán khi lưu và kiểm duyệt bình luận, bảng đếm cộng dồn và nội dung gửi qua Resend mô phỏng.
+
+Kiểm tra trên trình duyệt ở 360, 390, 768, 1024, 1440 và 1920 px. Dùng menu bằng phím và thử tắt JavaScript ở màn hình nhỏ. Mở bảng giá và vòng tròn, tìm “ten mien”, tải một tài liệu giả định. Tự đánh giá thiếu câu, điền đủ, lưu, tải lại, so với lần đã lưu, xem bản in và xóa. Từ kết quả sang Liên hệ, thử cả khi bỏ trống và khi đồng ý gửi kèm, với dịch vụ xác minh và email giả lập. Thử tùy chọn thống kê mặc định tắt và khi bạn bật. Hướng dẫn dành cho buổi thử với khách thật ở [USABILITY.md](USABILITY.md).

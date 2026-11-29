@@ -117,6 +117,62 @@ export const photos = {
     "source": "https://pixabay.com/photos/bud-pruning-shears-gardening-2133490/",
     "width": 1280,
     "height": 853
+  },
+  "businessTable": {
+    "file": "business-table",
+    "alt": "Một nhóm người ghi chép quanh bàn gỗ có máy tính và cà phê.",
+    "source": "https://pixabay.com/photos/startup-start-up-people-593344/",
+    "width": 1280,
+    "height": 854
+  },
+  "meetingNotes": {
+    "file": "meeting-notes",
+    "alt": "Bàn làm việc có sổ, bút và cà phê trong một buổi trao đổi.",
+    "source": "https://pixabay.com/photos/startup-meeting-brainstorming-594090/",
+    "width": 1280,
+    "height": 854
+  },
+  "draftingPlan": {
+    "file": "drafting-plan",
+    "alt": "Một bản vẽ giấy, thước thẳng và bút chì trên bàn.",
+    "source": "https://pixabay.com/photos/plan-drawing-architecture-planning-5370032/",
+    "width": 1280,
+    "height": 854
+  },
+  "shopSign": {
+    "file": "shop-sign",
+    "alt": "Tấm biển giờ đóng cửa trên cửa kính của một cửa hàng.",
+    "source": "https://pixabay.com/photos/sign-close-symbol-signing-1549650/",
+    "width": 1280,
+    "height": 854
+  },
+  "costNotes": {
+    "file": "cost-notes",
+    "alt": "Sổ, đồng hồ và giấy tính chi phí ở góc bàn.",
+    "source": "https://pixabay.com/photos/pen-books-paper-document-office-4850075/",
+    "width": 1280,
+    "height": 854
+  },
+  "makerDesk": {
+    "file": "maker-desk",
+    "alt": "Bàn tay đang ghi trên bản vẽ cạnh máy tính.",
+    "source": "https://pixabay.com/photos/blueprints-entrepreneur-hands-1837238/",
+    "width": 1280,
+    "height": 854
+  },
+  "editorDesk": {
+    "file": "editor-desk",
+    "alt": "Bút chì và các quyển sổ được mở cạnh máy tính.",
+    "source": "https://pixabay.com/photos/work-write-journal-office-desk-3015484/",
+    "width": 1280,
+    "height": 854
+  },
+  "materialNotes": {
+    "file": "material-notes",
+    "alt": "Những cuốn sổ và bút màu trên mặt bàn gỗ sẫm.",
+    "source": "https://pixabay.com/photos/pencils-clips-colour-pencils-1280558/",
+    "width": 1280,
+    "height": 854
   }
 } as const;
 

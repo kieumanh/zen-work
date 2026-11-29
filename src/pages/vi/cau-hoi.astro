@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { paths } from '../../data/site';
+import { faq } from '../../data/faq';
+---
+<Base title="Câu hỏi thường gặp" description="Tìm câu trả lời về ai làm việc với bạn, chi phí, thời gian, dữ liệu, AI, bàn giao và cách dừng hợp tác với Zenwork.">
+  <PageHero title="Câu hỏi thường gặp" introduction="Tìm theo điều bạn muốn biết, từ chi phí đến cách lấy lại dữ liệu và đổi người hỗ trợ." photo="materialNotes" pattern="grid" parent={{ title:'Đồng hành', href: paths.partnership }}/>
+  <section class="container page-section">
+    <div id="faq-filter" hidden>
+      <label class="customer-input" for="faq-search">Tìm trong các câu hỏi<input type="search" id="faq-search" maxlength="100" autocomplete="off" placeholder="Ví dụ: tên miền, bàn giao..." /></label>
+      <p role="status" id="faq-status"></p>
+    </div>
+    <nav class="customer-nav" aria-label="Nhóm câu hỏi">{faq.map(group => <a href={'#' + group.id}>{group.title}</a>)}</nav>
+    <div class="faq-list">
+      {faq.map(group => <section class="faq-group" id={group.id}>
+        <h2>{group.title}</h2><div class="accordion">{group.items.map(([question, answer], index) =>
+          <details id={group.id + '-' + (index + 1)}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+      </section>)}
+    </div>
+  </section>
+  <ContactBand title="Bạn còn một câu hỏi riêng?"/>
+</Base>
+<style>
+#faq-filter { max-width: 39rem; margin-block-end: .9rem; }
+#faq-status { color: var(--muted); min-height: 1.4em; margin: .4rem 0; font-size: .87rem; }
+.faq-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem clamp(1rem,4vw,2.3rem); }
+.faq-group { min-width: 0; }
+.faq-group h2 { font-size: clamp(1.2rem,2.3vw,1.75rem); }
+@media(max-width:49rem) { .faq-list { grid-template-columns: 1fr; } }
+</style>
+<script>
+import { normalizeSearch } from '../../data/search';
+const box = document.querySelector<HTMLInputElement>('#faq-search');
+const filter = document.querySelector<HTMLElement>('#faq-filter');
+const status = document.querySelector('#faq-status');
+const groups = [...document.querySelectorAll<HTMLElement>('.faq-group')].map(section => ({
+  section, items: [...section.querySelectorAll('details')].map(node => ({node, text:normalizeSearch(node.textContent ?? '')})),
+}));
+if (box && filter && status) {
+  filter.hidden = false;
+  box.addEventListener('input', () => {
+    const text = normalizeSearch(box.value);
+    const words = text ? text.split(' ') : [];
+    let count = 0;
+    for (const {section,items} of groups) {
+      for (const {node,text} of items) {
+        node.hidden = !words.every(word => text.includes(word));
+        if (!node.hidden) count += 1;
+      }
+      section.hidden = items.every(item => item.node.hidden);
+    }
+    status.textContent = text ? (count ? 'Tìm thấy ' + count + ' câu hỏi.' : 'Chưa tìm thấy câu phù hợp. Thử một từ ngắn hơn.') : '';
+  });
+}
+function openDeepLink() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+openDeepLink();
+window.addEventListener('hashchange', openDeepLink);
+</script>

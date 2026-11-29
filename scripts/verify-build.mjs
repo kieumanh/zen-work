@@ -65,6 +65,7 @@ for (const mandatory of ['_headers', '_redirects', 'robots.txt', 'favicon.ico'])
 const editorialFiles = (await readdir('src/content/insights')).filter(name => name.endsWith('.md'));
 const growthPath = '/vi/insights/doanh-nghiep-phat-trien-that-su-can-gi/';
 assert(documents.get('/vi/insights/')?.includes('href="' + growthPath + '"'), 'Thiếu bài mới trong Góc nhìn');
+const newEssays = new Set(['so-hoa-bot-viec','tu-huong-di-den-viec-lam','chi-phi-sau-ban-giao','giu-ban-sac-khi-phat-trien','hai-nguoi-cung-mot-cong-viec','phat-trien-nhu-mot-he-sinh-thai']);
 const usedSharePhotos = new Set();
 const projectStories = new Set();
 for (const file of editorialFiles) {
@@ -76,11 +77,12 @@ for (const file of editorialFiles) {
   usedSharePhotos.add(sharePhoto);
   await checkAsset(new URL(sharePhoto), articlePath);
   const project = frontmatter.match(/^project: "([^"]+)"/m)?.[1];
-  if (project || articlePath === growthPath) {
+  const newEssay = newEssays.delete(file.replace(/\.md$/, ''));
+  if (project || articlePath === growthPath || newEssay) {
     const prose = body.replace(/<figure\b[\s\S]*?<\/figure>/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
     const words = prose.match(/\p{L}[\p{L}\p{M}\p{N}’-]*/gu)?.length ?? 0;
     assert(words >= 1500 && words <= 2000, articlePath + ' có ' + words + ' chữ');
-    assert(/<figure class="insight-inline-photo">[\s\S]*?pixabay\.com\/photos\/[\s\S]*?<\/figure>/.test(html), articlePath + ' thiếu ảnh Pixabay trong thân bài');
+    if (!newEssay) assert(/<figure class="insight-inline-photo">[\s\S]*?pixabay\.com\/photos\/[\s\S]*?<\/figure>/.test(html), articlePath + ' thiếu ảnh Pixabay trong thân bài');
     assert(/<figure class="insight-example [^"]+" data-story-motion/.test(html), articlePath + ' thiếu minh họa động trong thân bài');
   }
   if (!project) continue;
@@ -89,5 +91,8 @@ for (const file of editorialFiles) {
   assert(profile?.includes(articlePath) && html.includes('/vi/du-an/' + project + '/'));
   projectStories.add(project);
 }
+assert.equal(newEssays.size, 0, 'Cần đủ sáu bài mới');
+assert.equal(listed.filter(path => /^\/vi\/giai-phap\/[^/]+\/$/.test(path)).length, 8);
+assert.equal(listed.filter(path => /^\/vi\/linh-vuc\/[^/]+\/$/.test(path)).length, 5);
 assert.equal(projectStories.size, 5, 'Cần năm nhật ký dự án có liên kết hai chiều');
 console.log('Đã kiểm tra ' + files.length + ' tệp HTML, ' + listed.length + ' trang sitemap và ' + references + ' liên kết hoặc tài sản nội bộ.');

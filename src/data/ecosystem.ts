@@ -4,19 +4,19 @@ export const ecosystemPillars = [
   {
     id: 'thuong-hieu', label: 'Thương hiệu', title: 'Thương hiệu & website', icon: 'spark',
     purpose: 'Giúp người mới hiểu Zenwork giải bài toán gì, cách làm việc ra sao và khi nào nên tìm đến.',
-    priority: 'Làm rõ định vị, cập nhật hồ sơ năng lực và giữ một lối liên hệ dễ tìm từ mọi trang.',
+    priority: 'Nói rõ mình giúp ai, cập nhật hồ sơ năng lực và giữ một lối liên hệ dễ tìm từ mọi trang.',
     href: paths.brand, link: 'Xem nhận diện Zenwork',
   },
   {
     id: 'tiep-nhan', label: 'Tiếp nhận', title: 'Tiếp nhận dự án', icon: 'message',
     purpose: 'Biến một lời nhắn ban đầu thành cuộc trao đổi có bối cảnh và mục tiêu cụ thể.',
-    priority: 'Dùng câu hỏi ngắn về điểm nghẽn, người chịu ảnh hưởng và kết quả mong muốn. Cùng khách xác định bước khảo sát phù hợp.',
+    priority: 'Dùng câu hỏi ngắn về việc đang vướng, người chịu ảnh hưởng và kết quả mong muốn. Cùng khách xác định bước khảo sát phù hợp.',
     href: paths.contact, link: 'Trao đổi nhu cầu',
   },
   {
     id: 'phuong-phap', label: 'Phương pháp', title: 'Phương pháp triển khai', icon: 'compass',
     purpose: 'Tạo một cách làm chung để đội ngũ đi từ quan sát vấn đề đến thử, đo và bàn giao giải pháp.',
-    priority: 'Chuẩn hóa mẫu khảo sát, tiêu chí chọn công cụ, kế hoạch thử và tài liệu tiếp quản để dùng lại qua nhiều dự án.',
+    priority: 'Chuẩn bị câu hỏi dùng chung, tiêu chí chọn công cụ, kế hoạch thử và tài liệu tiếp quản để dùng lại qua nhiều dự án.',
     href: paths.method, link: 'Xem phương pháp',
   },
   {
@@ -47,6 +47,6 @@ export const ecosystemPillars = [
 
 export const ecosystemPriorities = [
   ['Làm chắc nền tảng', 'Website, tiếp nhận dự án và phương pháp dùng chung.'],
-  ['Tích lũy bằng chứng', 'Xây hồ sơ dự án từ thực tế, rồi chuyển bài học thành nội dung hữu ích.'],
-  ['Duy trì giá trị', 'Hẹn nhịp cải tiến sau bàn giao và mở rộng hợp tác theo nhu cầu thực.'],
+  ['Ghi lại việc đã làm', 'Xây hồ sơ dự án từ thực tế, rồi chuyển bài học thành nội dung hữu ích.'],
+  ['Giữ điều có ích', 'Hẹn lúc xem lại sau bàn giao và mở rộng hợp tác theo nhu cầu thực.'],
 ] as const;

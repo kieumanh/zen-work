@@ -3,15 +3,24 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import ContactBand from '../../components/ContactBand.astro';
-import { method } from '../../data/method';
+import { paths } from '../../data/site';
+import { bookingExample, method } from '../../data/method';
 ---
 <Base title="Phương pháp" description="Sáu bước Zenwork Method từ thấu hiểu, hoạch định, thiết kế, triển khai đến kiểm chứng và cải tiến.">
-  <PageHero title="Phương pháp Zenwork" introduction="Mình đi qua sáu bước từ một tình huống thực tế đến giải pháp có thể thử, đo và chuyển giao. Điều học được ở vòng trước giúp mình chọn việc cho vòng sau." photo="horizon" pattern="orbit"/>
+  <PageHero title="Phương pháp Zenwork" introduction="Chúng mình đi từ một việc đang vướng đến một cách làm bạn có thể thử và tự tiếp quản. Nếu hiểu sai ở bước trước, hai bên quay lại để sửa." photo="horizon" pattern="orbit"/>
   <section class="container page-section">
     <div class="section-heading">
-      <h2>Mỗi bước có đầu ra và cách kiểm chứng.</h2>
+      <h2>Mỗi bước trả lời một câu hỏi.</h2>
       <p>Đọc theo thứ tự hoặc chọn bước bạn đang thực hiện.</p>
     </div>
+    <figure class="method-cycle">
+      <svg width="320" height="150" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+        <path d="M28 74c0-37 32-56 72-56 67 0 64 114 125 114 40 0 67-22 67-58 0-36-27-56-67-56-61 0-58 114-125 114-40 0-72-21-72-58Z" class="cycle-track" fill="none" stroke="#a879ae" stroke-width="2.4"/>
+        <path d="M28 74c0-37 32-56 72-56 67 0 64 114 125 114 40 0 67-22 67-58 0-36-27-56-67-56-61 0-58 114-125 114-40 0-72-21-72-58Z" class="cycle-signal" fill="none" stroke="#7b4982" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <figcaption>Điều bạn thấy khi dùng thử có thể đưa hai bên về bước tìm hiểu hoặc thiết kế.</figcaption>
+    </figure>
+    <p class="customer-callout"><strong>Tình huống giả định</strong> Một cơ sở lưu trú cần giao ca rõ khi khách đổi giờ đến. Xem cách cùng làm qua từng bước bên dưới.</p>
     <nav class="anchor-nav method-anchors" aria-label="Sáu bước của Zenwork">
       {method.map((step, index) => <a href={'#' + step.key}>{index + 1}. {step.label}</a>)}
     </nav>
@@ -24,11 +33,20 @@ import { method } from '../../data/method';
             <h3>{step.label}</h3>
             <p class="method-question">{step.question}</p>
             <dl class="method-facts">
-              <div><dt>Đầu vào</dt><dd>{step.input}</dd></div>
-              <div><dt>Thực hiện</dt><dd>{step.action}</dd></div>
-              <div class="method-outcome"><dt>Đầu ra</dt><dd>{step.output}</dd></div>
-              <div><dt>Tiêu chí nghiệm thu</dt><dd>{step.acceptance}</dd></div>
+              <div><dt>Bắt đầu với</dt><dd>{step.input}</dd></div>
+              <div><dt>Cách làm</dt><dd>{step.action}</dd></div>
+              <div class="method-outcome"><dt>Điều bạn nhận được</dt><dd>{step.output}</dd></div>
+              <div><dt>Cách cùng kiểm tra</dt><dd>{step.acceptance}</dd></div>
             </dl>
+            <details class="method-example"><summary>Xem tình huống giao ca</summary>
+              <p>{bookingExample[index].sample}</p>
+              <dl class="method-facts">
+                <div><dt>Zenwork làm</dt><dd>{bookingExample[index].zenwork}</dd></div>
+                <div><dt>Bạn tham gia</dt><dd>{bookingExample[index].partner}</dd></div>
+                <div><dt>Điều dễ vướng</dt><dd>{bookingExample[index].risk}</dd></div>
+                <div><dt>Quyết định tiếp theo</dt><dd>{bookingExample[index].next}</dd></div>
+              </dl>
+            </details>
           </article>
         </li>
       ))}
@@ -38,10 +56,23 @@ import { method } from '../../data/method';
     <div class="container editorial-split">
       <h2>Đo điều có ích cho người sử dụng.</h2>
       <div class="rich-text">
-        <p>Mình cùng đội ngũ ghi tình trạng ban đầu trước thử nghiệm. Tùy bài toán, có thể ghi số bước thao tác, số lỗi, thời gian tiết kiệm, tỷ lệ hoàn thành, mức hài lòng hoặc khả năng tự vận hành.</p>
-        <p>Mình xem cả chi phí bảo trì và độ tin cậy trong cùng cuộc đánh giá. Một giải pháp có giá trị khi lợi ích quan sát được đủ rõ để quyết định bước tiếp theo.</p>
+        <p>Hai bên ghi lại công việc trước khi đổi. Có thể chọn số lần phải hỏi lại, số thao tác, thời gian người dùng cần hoặc phần đội ngũ đã tự làm được.</p>
+        <p>Khi xem lại, tính thêm công duy trì và độ tin cậy để biết có đáng làm tiếp. <a href={paths.partnership + '#do-gia-tri'}>Xem cách đo và bàn giao.</a></p>
       </div>
     </div>
   </section>
   <ContactBand/>
 </Base>
+
+<style>
+.method-cycle { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.7rem; padding:.75rem 1rem; background:#f5eaf5; border-radius:1rem; margin:0 0 .95rem; }
+.method-cycle svg { max-width:min(100%,20rem); height:auto; }
+.method-cycle figcaption { flex:1 1 16rem; color:var(--plum-deep); }
+.cycle-signal { stroke-dasharray:12 650; }
+.method-example { border-top:1px solid #eadce9; padding-top:.55rem; margin-top:.7rem; }
+.method-example summary { color:var(--plum); cursor:pointer; font-weight:700; min-height:2.75rem; padding-block:.4rem; }
+@media (prefers-reduced-motion:no-preference) {
+  :global(html:not([data-motion="paused"])) .cycle-signal { animation: cycle-run 8s linear 2; }
+  @keyframes cycle-run { to { stroke-dashoffset: -662; } }
+}
+</style>

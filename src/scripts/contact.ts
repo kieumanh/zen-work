@@ -1,4 +1,6 @@
 import { loadTurnstile } from './turnstile';
+import { recordMetric } from './metrics';
+import { clarityAreas, clarityShareStorage, readClarityShare, type ClarityShare } from '../data/clarity';
 
 const form = document.querySelector<HTMLFormElement>('#project-form');
 const status = document.querySelector<HTMLElement>('#contact-status');
@@ -9,7 +11,20 @@ const caption = submit?.querySelector('span');
 
 if (form && status && challenge && retry && submit && caption) {
   const topic = form.querySelector<HTMLSelectElement>('select[name="topic"]');
-  const service = new URLSearchParams(location.search).get('dich-vu');
+  const params = new URLSearchParams(location.search);
+  const service = params.get('dich-vu');
+  const clarityBox = document.querySelector<HTMLElement>('#contact-clarity');
+  const scoreLine = document.querySelector('#contact-clarity-summary');
+  let shared: ClarityShare | undefined;
+  if (params.get('tu-danh-gia') === '1' && clarityBox && scoreLine) {
+    try { shared = readClarityShare(JSON.parse(sessionStorage.getItem(clarityShareStorage) ?? 'null')); } catch { /* Optional. */ }
+    if (shared) {
+      const {scores} = shared;
+      scoreLine.textContent = clarityAreas.map((area,index) => scores[index] === null ? '' : area.title + ' ' + scores[index] + '/100')
+        .filter(Boolean).join(' · ');
+      clarityBox.hidden = false;
+    }
+  }
   const matchingOption = Array.from(topic?.options ?? []).find(option => option.dataset.service === service);
   if (matchingOption) {
     matchingOption.defaultSelected = true;
@@ -28,7 +43,7 @@ if (form && status && challenge && retry && submit && caption) {
 
   const prepareVerification = async () => {
     retry.hidden = true;
-    notice('Đang chuẩn bị xác minh lượt gửi.', 'verify');
+    notice('Đang chuẩn bị để bạn gửi lời nhắn.', 'verify');
     try {
       if (resetChallenge) {
         resetChallenge();
@@ -56,7 +71,7 @@ if (form && status && challenge && retry && submit && caption) {
           submit.disabled = true;
           if (!pending) {
             retry.hidden = false;
-            notice('Đã hết thời gian xác minh. Có thể thử lại ngay bên dưới.', 'error');
+            notice('Đã hết thời gian chờ. Bạn có thể thử xác minh lại bên dưới.', 'error');
           }
         },
         'error-callback'() {
@@ -86,15 +101,20 @@ if (form && status && challenge && retry && submit && caption) {
     notice('Đang chuyển yêu cầu tới Zenwork.');
     const submittedId = requestId;
     const data = new FormData(form);
-    const fields = ['name', 'email', 'organization', 'topic', 'description', 'scope'];
+    const fields = ['name', 'email', 'organization', 'topic', 'description', 'sector', 'desired', 'resources', 'when', 'budget'];
+    const sendClarity = data.has('shareClarity') && shared !== undefined;
     const contact = Object.fromEntries(fields.map(name => [name, String(data.get(name) ?? '')]));
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...contact, token, requestId: submittedId }),
+        body: JSON.stringify({ ...contact, ...(sendClarity && {clarity:shared}), token, requestId: submittedId }),
         signal: AbortSignal.timeout(20000),
       });
+      if (response.status === 429) {
+        notice('Bạn vừa gửi nhiều lượt. Đợi một chút rồi thử lại. Lời nhắn vẫn còn ở đây.', 'error');
+        return;
+      }
       const result = await response.json();
       if (!response.ok || !result.reference) {
         const reference = typeof result.reference === 'string' ? ' Mã trao đổi ' + result.reference + '.' : '';
@@ -105,9 +125,15 @@ if (form && status && challenge && retry && submit && caption) {
       }
       if (requestId === submittedId) {
         form.reset();
+        if (sendClarity && clarityBox) {
+          try { sessionStorage.removeItem(clarityShareStorage); } catch { /* Optional. */ }
+          shared = undefined;
+          clarityBox.hidden = true;
+        }
         requestId = crypto.randomUUID();
       }
-      notice('Mình đã nhận yêu cầu ' + result.reference + '. Hãy kiểm tra email xác nhận.', 'success');
+      recordMetric('contact_sent');
+      notice('Zenwork đã nhận lời nhắn ' + result.reference + '. Bạn có thể mở email xác nhận để bổ sung thông tin.', 'success');
     } catch {
       notice('Kết nối gián đoạn. Nội dung vẫn còn trong mẫu để thử lại.', 'error');
     } finally {
