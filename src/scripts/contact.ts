@@ -7,6 +7,14 @@ const submit = form?.querySelector<HTMLButtonElement>('button[type=submit]');
 const caption = submit?.querySelector('span');
 
 if (form && status && challenge && submit && caption) {
+  const topic = form.querySelector<HTMLSelectElement>('select[name="topic"]');
+  const service = new URLSearchParams(location.search).get('dich-vu');
+  const matchingOption = Array.from(topic?.options ?? []).find(option => option.dataset.service === service);
+  if (matchingOption) {
+    matchingOption.defaultSelected = true;
+    matchingOption.selected = true;
+  }
+
   let token = '';
   let pending = false;
   let requestId = crypto.randomUUID();

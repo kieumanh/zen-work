@@ -14,5 +14,6 @@ Tài liệu Cloudflare: https://developers.cloudflare.com/pages/get-started/dire
 ## Bình luận Góc nhìn
 
 - Chạy `migrations/0001-comments.sql` trên database D1 dành riêng cho bình luận, rồi gắn binding `COMMENTS_DB` trong môi trường production trước khi tạo deployment. Giữ nguyên các biến Resend và Turnstile của trang Liên hệ.
+- Áp dụng `migrations/0002-comment-submissions.sql` trước khi triển khai phiên bản có chống gửi trùng. Migration thêm bảng tiếp nhận và giữ nguyên bình luận đã có. Khi quay lại bản v1.5.0, có thể giữ bảng mới để dùng khi triển khai lại.
 - Bình luận mới gửi thư kiểm duyệt đến support@zenwork.io.vn. Ba liên kết mở đúng bình luận và thao tác. Liên kết có hiệu lực bảy ngày, chỉ cấp quyền với bình luận được chỉ định và được bỏ khỏi URL sau khi mở trang. Không chuyển tiếp thư có liên kết kiểm duyệt.
 - Nội dung chỉ xuất hiện công khai sau khi duyệt hoặc khi quản trị viên chủ động đăng phản hồi. Bình luận đã xóa sẽ mất cùng phản hồi. Bản sao trong thư kiểm duyệt được quản lý tại hộp thư.

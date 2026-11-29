@@ -193,6 +193,9 @@ export default {
 
 const commentPageSize = 20;
 const week = 7 * 24 * 60 * 60 * 1000;
+// Leave a margin before Resend's 24-hour idempotency window ends.
+const notificationRetryWindow = 23 * 60 * 60 * 1000;
+const commentRequestId = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const articlePath = slug => '/vi/insights/' + slug + '/';
 const validArticle = slug => typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+){1,14}$/.test(slug) && slug.length <= 100;
 const commentColumns = 'id, name, body, created_at, approved_at, reply';
@@ -201,8 +204,14 @@ function hex(bytes) {
   return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-async function moderatorHash(token) {
-  return hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token))));
+async function sha256(value) {
+  return hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))));
+}
+
+async function commentModerationToken(id, secret) {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode('zenwork:moderate-comment:v1:' + id))));
 }
 
 async function sendModerationEmail(comment, token, key) {
@@ -230,11 +239,12 @@ async function sendModerationEmail(comment, token, key) {
 }
 
 async function postComment(data, request, env) {
-  const { article, token } = data ?? {};
+  const { article, token, requestId = crypto.randomUUID() } = data ?? {};
   const name = typeof data?.name === 'string' ? data.name.trim() : '';
   const body = typeof data?.body === 'string' ? data.body.trim() : '';
   if (!validArticle(article) || !name || name.length > 60 || /[\r\n]/.test(name) ||
-      body.length < 3 || body.length > 1600 || typeof token !== 'string' || !token || token.length > 2048) {
+      body.length < 3 || body.length > 1600 || typeof token !== 'string' || !token || token.length > 2048 ||
+      typeof requestId !== 'string' || !commentRequestId.test(requestId)) {
     return respond({ error: 'invalid' }, 400);
   }
   if (!env.TURNSTILE_SECRET_KEY || !env.SUPPORT_RESEND_API_KEY) return respond({ error: 'unavailable' }, 503);
@@ -245,17 +255,33 @@ async function postComment(data, request, env) {
   if (page.status !== 200) return respond({ error: 'invalid' }, 400);
 
   const id = crypto.randomUUID();
-  const key = hex(crypto.getRandomValues(new Uint8Array(32)));
+  const key = await commentModerationToken(id, env.TURNSTILE_SECRET_KEY);
+  const fingerprint = await sha256(JSON.stringify([article, name, body]));
   const now = Date.now();
   const db = env.COMMENTS_DB;
-  await db.prepare(`INSERT INTO article_comments (id, article, name, body, created_at, moderator_hash, moderator_expires)
-    VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(id, article, name, body, now, await moderatorHash(key), now + week).run();
-  try {
-    await sendModerationEmail({ id, article, name, body }, key, env.SUPPORT_RESEND_API_KEY);
-  } catch (error) {
-    await db.prepare('DELETE FROM article_comments WHERE id = ? AND approved_at IS NULL').bind(id).run();
-    throw error;
+  const [, , receiptResult] = await db.batch([
+    db.prepare(`INSERT INTO comment_submissions (request_id, comment_id, fingerprint, created_at)
+      VALUES (?, ?, ?, ?) ON CONFLICT (request_id) DO NOTHING`).bind(requestId, id, fingerprint, now),
+    db.prepare(`INSERT INTO article_comments (id, article, name, body, created_at, moderator_hash, moderator_expires)
+      SELECT comment_id, ?, ?, ?, created_at, ?, ? FROM comment_submissions WHERE request_id = ? AND comment_id = ?`)
+      .bind(article, name, body, await sha256(key), now + week, requestId, id),
+    db.prepare(`SELECT s.comment_id, s.fingerprint, s.created_at, s.notified_at, c.moderator_hash
+      FROM comment_submissions s LEFT JOIN article_comments c ON c.id = s.comment_id WHERE s.request_id = ?`).bind(requestId),
+  ]);
+  const receipt = receiptResult.results[0];
+  if (receipt.fingerprint !== fingerprint) return respond({ error: 'submission_conflict' }, 409);
+  if (receipt.notified_at !== null || !receipt.moderator_hash) return respond({ status: 'pending' }, 201);
+  if (Date.now() - receipt.created_at >= notificationRetryWindow) return respond({ error: 'submission_expired' }, 410);
+
+  const moderatorToken = receipt.comment_id === id ? key
+    : await commentModerationToken(receipt.comment_id, env.TURNSTILE_SECRET_KEY);
+  if (await sha256(moderatorToken) !== receipt.moderator_hash) {
+    // The verification secret changed after the original attempt.
+    return respond({ error: 'submission_expired' }, 410);
   }
+  await sendModerationEmail({ id: receipt.comment_id, article, name, body }, moderatorToken, env.SUPPORT_RESEND_API_KEY);
+  await db.prepare('UPDATE comment_submissions SET notified_at = COALESCE(notified_at, ?) WHERE request_id = ?')
+    .bind(Date.now(), requestId).run();
   return respond({ status: 'pending' }, 201);
 }
 
@@ -265,7 +291,7 @@ async function moderateComment(data, db) {
     !/^[a-f0-9]{64}$/.test(token) || !validArticle(article)) return respond({ error: 'invalid' }, 400);
   const scope = 'id = ? AND article = ? AND moderator_hash = ? AND moderator_expires > ?';
   const now = Date.now();
-  const args = [id, article, await moderatorHash(token), now];
+  const args = [id, article, await sha256(token), now];
   let result;
   if (action === 'inspect') {
     result = await db.prepare(`SELECT ${commentColumns} FROM article_comments WHERE ${scope}`).bind(...args).first();

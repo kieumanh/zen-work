@@ -94,6 +94,7 @@ if (slug) {
       const widget = await loadTurnstile();
       let token = '';
       let busy = false;
+      let submission: { name: string; body: string; requestId: string } | undefined;
       const waitingText = status.textContent;
       const id = widget.render(challenge, {
         sitekey: siteKey,
@@ -123,17 +124,26 @@ if (slug) {
           status.textContent = 'Hãy điền tên hiển thị và ít nhất 3 ký tự cho bình luận.';
           return;
         }
+        if (submission?.name !== name || submission?.body !== body) {
+          submission = { name, body, requestId: crypto.randomUUID() };
+        }
         busy = true;
         submit.disabled = true;
         status.textContent = 'Đang gửi bình luận…';
         try {
-          await post('/api/comments', { name, body, token });
-          form.reset();
+          await post('/api/comments', { ...submission, token });
+          const current = new FormData(form);
+          if (String(current.get('name') ?? '').trim() === name && String(current.get('body') ?? '').trim() === body) {
+            form.reset();
+          }
+          submission = undefined;
           delete status.dataset.error;
           status.textContent = 'Zenwork đã nhận bình luận. Nội dung sẽ xuất hiện sau khi được duyệt.';
-        } catch {
+        } catch (error) {
           status.dataset.error = '';
-          status.textContent = 'Chưa gửi được bình luận. Nội dung vẫn còn trong biểu mẫu để bạn thử lại.';
+          status.textContent = error instanceof Error && error.message === '410'
+            ? 'Chưa xác nhận được bình luận này. Bạn có thể liên hệ Zenwork để kiểm tra. Nội dung vẫn còn trong biểu mẫu.'
+            : 'Chưa gửi được bình luận. Nội dung vẫn còn trong biểu mẫu để bạn thử lại.';
         } finally {
           busy = false;
           token = '';
