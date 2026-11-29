@@ -6,7 +6,7 @@ journey: "thu-giai-phap"
 project: "so-no-an-tam"
 takeaway: "Mình lấy lịch sử thanh toán làm căn cứ cho tổng số. Một kỳ có thể trả nhiều lần, một lần sửa phải đối chiếu được và màu trên thanh tiến độ cần khớp với con số."
 date: "2026-11-29"
-order: 3
+order: 4
 photo: "soNoCase"
 pattern: "grid"
 figure:
@@ -28,6 +28,11 @@ Khi xây Sổ Nợ An Tâm, mình muốn thông tin về khoản đi vay và cho
 
 Mình thử hình dung một người vừa trả hai lần cho cùng một kỳ. Họ mở ứng dụng trên điện thoại và muốn biết tiền đã ghi đúng hay chưa, kỳ này còn bao nhiêu, một tuần tới cần theo dõi ngày nào. Mình đặt ba câu hỏi ấy gần nhau. Từ phần tổng quan, người dùng có thể đi vào chi tiết, thấy lịch và các đợt đã ghi. Mỗi đợt có ngày và số tiền riêng. Khi làm rõ đường từ con số tổng tới từng dòng, ứng dụng có thể giúp họ tự kiểm tra mà ít phải tin vào một phép tính khó nhìn thấy.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/ledger-notes.webp" width="960" height="640" loading="lazy" decoding="async" alt="Một bàn tay viết lên trang sổ mở trên bàn gỗ.">
+  <figcaption>Sổ ghi chép giữ lại từng lần phát sinh. Khi đưa lên ứng dụng, lịch sử đó vẫn cần hiện rõ để đối chiếu với số dư. Nguồn <a href="https://pixabay.com/photos/arm-hand-write-planner-planning-1284248/">Pexels · Pixabay</a></figcaption>
+</figure>
+
 ## Tách khoản, kỳ thanh toán và lần phát sinh
 
 Mình dùng ba mức để suy nghĩ về dữ liệu. Một khoản ghi bối cảnh chung, số tiền và chiều giao dịch. Một kỳ cho biết mốc hẹn và phần đến hạn vào mốc đó. Một lần thanh toán ghi thời điểm và số tiền thực tế. Phân biệt được ba mức giúp mình viết lại các câu hỏi trong giao diện. Nút ghi khoản mới tạo một cam kết theo dõi. Nút ghi lần trả tác động tới danh sách giao dịch. Thông tin kỳ hiển thị số còn lại dựa trên lịch sử, để người dùng biết vì sao màu hoặc trạng thái vừa đổi.
@@ -39,6 +44,18 @@ Ví dụ giả định, kỳ này đến hạn một triệu đồng và ngườ
 Thanh tiến độ có thể giúp đọc nhanh. Trong dự án, màu xanh gắn với phần đã trả và màu cam với phần còn theo dõi. Mình đặt số và nhãn bên cạnh để thông tin vẫn rõ trên màn hình nhỏ hoặc cho người khó phân biệt màu. Câu “đã trả bao nhiêu” cần có câu trả lời nhất quán khi mở tổng quan, chi tiết và một báo cáo. Nếu một khoản được chỉnh gần giờ đến hạn, mỗi màn hình nên dùng cùng cách xác định kỳ đã trả, kỳ chưa đến hạn và kỳ cần xem lại.
 
 Một bài thử mình muốn duy trì là lập khoản thử với ba kỳ. Ghi một phần vào kỳ đầu, đóng ứng dụng, mở lại rồi kiểm tra tổng. Tiếp theo ghi nốt phần còn lại, so số tiền ở từng kỳ và các màn hình. Cuối cùng chỉnh một lần trả sai và quan sát ứng dụng giải thích thay đổi ra sao. Nên có cả ca trả đủ trong một lần, ca đến hạn sau khi trả một phần và ca chỉnh ngày. Nếu có ca thanh toán vượt kỳ, trước tiên xác định cách hệ thống ghi phần dư rồi giải thích bằng câu chữ và kiểm thử riêng.
+
+<figure class="insight-example insight-example--ledger" data-story-motion>
+  <figcaption>Đối chiếu một kỳ thanh toán giả định</figcaption>
+  <div class="example-balance">
+    <div class="example-balance-total"><span>Đến hạn kỳ này</span><strong>1.000.000 ₫</strong></div>
+    <div class="example-balance-rail" aria-hidden="true"><span></span></div>
+    <div class="example-balance-labels">
+      <div class="example-balance-paid"><span>Đã trả</span><strong>400.000 ₫</strong></div>
+      <div class="example-balance-open"><span>Còn lại</span><strong>600.000 ₫</strong></div>
+    </div>
+  </div>
+</figure>
 
 ## Làm rõ mục đích của bảng tổng quan
 

@@ -6,7 +6,7 @@ journey: "hieu-van-de"
 project: "huong-thien-nature"
 takeaway: "Mình dùng câu hỏi của người đọc để thiết kế lối vào. Mỗi trang xác định một việc chính, một đường đọc tiếp và một nơi chịu trách nhiệm cập nhật."
 date: "2026-11-29"
-order: 2
+order: 3
 photo: "huongThienCase"
 pattern: "flow"
 figure:
@@ -34,11 +34,29 @@ Trên website công khai, mình có thể nhìn thấy các phần hệ sinh th�
 
 Mình sẽ giữ bản đồ hệ sinh thái cho nhu cầu nhìn tổng thể, đồng thời có một lối đi dạng danh sách cho màn hình nhỏ và người tắt chuyển động. Một nhánh trên bản đồ cần tên dễ hiểu, lời mô tả một câu và liên kết tới hành động chính. Nếu một nhánh đang thử nghiệm, lời giới thiệu cần nói rõ phần nào đang có, phần nào còn đang xây. Một lựa chọn chưa mở có thể dẫn tới bản ghi tiến độ khi tài liệu đó có ích cho người đọc. Khi thiếu thông tin có thể dùng, mình sẽ chờ cập nhật rồi mới đưa nhánh ấy vào lối đi chính.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/library-hall.webp" width="960" height="587" loading="lazy" decoding="async" alt="Nhiều tầng kệ gỗ cao trong một thư viện, với hàng sách xếp kín.">
+  <figcaption>Khi thư viện đã lớn, người đọc cần tìm được cuốn sách tiếp theo từ chính điều họ đang muốn hiểu. Nguồn <a href="https://pixabay.com/photos/library-books-architecture-interior-1834222/">Pexels · Pixabay</a></figcaption>
+</figure>
+
 ## Đặt mối liên hệ ở cạnh nội dung đang đọc
 
 Một bài tản văn về quan sát thiên nhiên có thể dẫn tới bài thực hành nhìn lại một ngày hoặc tới câu chuyện một người làm vườn. Liên kết hữu ích nhất ở ngay sau đoạn gợi ra câu hỏi liên quan. Mình ưu tiên một hoặc hai bài cùng mạch đọc để người xem biết lý do mở. Ví dụ, người đã đọc về việc dừng lại trước khi phản ứng có thể muốn thử một bài tập ngắn, còn người tìm nguồn trích dẫn cần một đường tới bài gốc.
 
 Khi thư viện lớn dần, mình đề xuất vài lối đọc dựa trên việc người xem đang muốn học. Chẳng hạn, một lối dành cho người mới, một lối dành cho người đang duy trì thực hành và một lối dành cho người quan tâm đến con người, đất và cộng đồng. Bài có thể xuất hiện ở nhiều lối nếu thật sự có lý do. Trên từng lối, mình sẽ đọc thứ tự từ đầu đến cuối, xem bài trước có chuẩn bị được điều bài sau cần hay không. Sau đó mới cân nhắc lưu vị trí đọc trên thiết bị nếu người đọc thường xuyên có nhu cầu quay lại.
+
+<figure class="insight-example insight-example--library" data-story-motion>
+  <figcaption>Những lối đọc có thể mở ra từ một bài tản văn</figcaption>
+  <div class="example-fork">
+    <strong class="example-node example-node--hub">Bài tản văn</strong>
+    <ul class="example-links" role="list">
+      <li class="example-node">Thử một bài tập</li>
+      <li class="example-node">Đọc bài cùng chủ đề</li>
+      <li class="example-node">Xem lịch thực hành</li>
+    </ul>
+  </div>
+  <p class="example-note">Chọn lối đi theo câu hỏi mà đoạn văn vừa gợi lên.</p>
+</figure>
 
 ## Giữ một nguồn đúng cho thông tin hay đổi
 

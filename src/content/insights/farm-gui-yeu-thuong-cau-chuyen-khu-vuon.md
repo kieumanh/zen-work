@@ -6,7 +6,7 @@ journey: "van-hanh-ban-giao"
 project: "gui-yeu-thuong-vao-dat"
 takeaway: "Mình kể từ người làm vườn và việc họ đang làm. Ảnh thật, ngày ghi nhận và thông tin ghé thăm còn hiệu lực giúp câu chuyện đi tới một hành động thiết thực."
 date: "2026-11-29"
-order: 5
+order: 6
 photo: "farmCase"
 pattern: "layers"
 figure:
@@ -34,11 +34,25 @@ Mình thích bắt đầu từ một quan sát đủ cụ thể. Chẳng hạn, 
 
 Nếu chỉ viết rằng vườn thuận tự nhiên, người mới có thể hiểu theo nhiều cách. Một đoạn mô tả việc chủ vườn làm, lý do họ chọn cách đó và điều còn muốn kiểm chứng cho người đọc thêm căn cứ. Mình sẽ ghi ngày và phạm vi với những thay đổi quan trọng. Một khu vườn có chỗ dốc, chỗ giữ nước và nhiều loài cây khác nhau. Một quan sát ở một luống có thể hữu ích khi đọc kèm điều kiện của luống đó. Cách kể ấy mở ra câu hỏi cho người học thay vì biến câu chuyện thành quy tắc áp dụng cho mọi nơi.
 
+<figure class="insight-example insight-example--farm" data-story-motion>
+  <figcaption>Một ghi chép giả định sau khi đi dọc lối vườn</figcaption>
+  <dl class="example-field-notes">
+    <div><dt>Quan sát</dt><dd>Một bên lối đi phủ lá, bên kia có đất lộ ra.</dd></div>
+    <div><dt>Điều kiện lúc ghi</dt><dd>Cùng một lối đi, trước cơn mưa.</dd></div>
+    <div><dt>Câu hỏi tiếp theo</dt><dd>Sau mưa, nước đọng hay rút ở mỗi bên?</dd></div>
+  </dl>
+</figure>
+
 ## Phân biệt ảnh ghi chép và ảnh minh họa
 
 Ảnh thực tế là một phần quan trọng của website dự án. Mình muốn đi từ ảnh toàn cảnh để người đọc nhận ra không gian, rồi dùng ảnh gần để xem một hành động như phủ gốc hay quan sát mặt đất. Một chú thích ngắn có thể nói ảnh chụp lúc nào, đang thấy gì và vì sao ảnh nằm cạnh đoạn này. Người đọc ở xa sẽ dễ hình dung hơn, còn người từng ghé có thể nhận ra ký ức của mình về một nơi cụ thể.
 
-Ảnh Pixabay ở đầu bài đọc này minh họa các luống rau. Nó không phải ảnh tư liệu của khu vườn Lê Lam Sơn. Mình gắn đường dẫn nguồn để người đọc phân biệt được hai tư liệu. Trên trang dự án, mình ưu tiên ảnh có quyền sử dụng rõ, xin phép khi có người xuất hiện và viết mô tả ảnh có ích cho người không nhìn thấy. Khi dùng hình động, mình đặt nó để diễn giải trình tự tìm hiểu, đọc câu chuyện, xem ghi chép rồi mở thông tin ghé. Trên thiết bị giảm chuyển động, trình tự vẫn đọc được bằng chữ.
+Hai ảnh minh họa từ Pixabay lần lượt cho thấy luống rau và một góc quan sát cây non. Ảnh tư liệu của khu vườn Lê Lam Sơn có trong hồ sơ dự án. Trên trang dự án, mình ưu tiên ảnh có quyền sử dụng rõ, xin phép khi có người xuất hiện và viết mô tả ảnh có ích cho người không nhìn thấy. Khi dùng hình động, mình đặt nó để diễn giải trình tự tìm hiểu, đọc câu chuyện, xem ghi chép rồi mở thông tin ghé. Trên thiết bị giảm chuyển động, trình tự vẫn đọc được bằng chữ.
+
+<figure class="insight-inline-photo">
+  <img src="/images/insights/garden-seedlings.webp" width="960" height="643" loading="lazy" decoding="async" alt="Một bàn tay đỡ cây non mọc trên nền đất tối.">
+  <figcaption>Ảnh minh họa quan sát cây non và mặt đất ở cự ly gần. Nguồn <a href="https://pixabay.com/photos/soil-hands-earth-agriculture-1795902/">sara-kangas · Pixabay</a></figcaption>
+</figure>
 
 ## Chia lối đọc theo điều người ghé đang muốn biết
 

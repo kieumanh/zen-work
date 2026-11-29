@@ -63,6 +63,8 @@ for (const mandatory of ['_headers', '_redirects', 'robots.txt', 'favicon.ico'])
 }
 
 const editorialFiles = (await readdir('src/content/insights')).filter(name => name.endsWith('.md'));
+const growthPath = '/vi/insights/doanh-nghiep-phat-trien-that-su-can-gi/';
+assert(documents.get('/vi/insights/')?.includes('href="' + growthPath + '"'), 'Thiếu bài mới trong Góc nhìn');
 const usedSharePhotos = new Set();
 const projectStories = new Set();
 for (const file of editorialFiles) {
@@ -74,10 +76,15 @@ for (const file of editorialFiles) {
   usedSharePhotos.add(sharePhoto);
   await checkAsset(new URL(sharePhoto), articlePath);
   const project = frontmatter.match(/^project: "([^"]+)"/m)?.[1];
+  if (project || articlePath === growthPath) {
+    const prose = body.replace(/<figure\b[\s\S]*?<\/figure>/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+    const words = prose.match(/\p{L}[\p{L}\p{M}\p{N}’-]*/gu)?.length ?? 0;
+    assert(words >= 1500 && words <= 2000, articlePath + ' có ' + words + ' chữ');
+    assert(/<figure class="insight-inline-photo">[\s\S]*?pixabay\.com\/photos\/[\s\S]*?<\/figure>/.test(html), articlePath + ' thiếu ảnh Pixabay trong thân bài');
+    assert(/<figure class="insight-example [^"]+" data-story-motion/.test(html), articlePath + ' thiếu minh họa động trong thân bài');
+  }
   if (!project) continue;
-  const words = body.match(/\p{L}[\p{L}\p{M}\p{N}’-]*/gu)?.length ?? 0;
-  assert(words > 1500 && words <= 2000, articlePath + ' có ' + words + ' chữ');
-  assert(html.includes('data-story-motion') && html.includes('pixabay.com/photos/'));
+  assert(html.includes('class="story-motion"'), articlePath + ' thiếu phần tóm tắt dự án');
   const profile = documents.get('/vi/du-an/' + project + '/');
   assert(profile?.includes(articlePath) && html.includes('/vi/du-an/' + project + '/'));
   projectStories.add(project);
