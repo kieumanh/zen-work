@@ -1,9 +1,9 @@
 ---
 import FlowArt from './FlowArt.astro';
 import { getPhotos, type PhotoKey } from '../data/media';
-import { getLanguage, translate } from '../i18n/language';
+import { languageOfPath, translate } from '../i18n/language';
 
-const lang = getLanguage(Astro.params.lang);
+const lang = languageOfPath(Astro.url.pathname);
 const t = translate(lang);
 const photos = getPhotos(lang);
 
