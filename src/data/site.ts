@@ -4,7 +4,7 @@ export const site = {
   name: 'Zenwork',
   origin: 'https://zenwork.io.vn',
   version: '1.6.1',
-  releaseDate: '2026-11-29',
+  releaseDate: '2026-11-30',
   email: 'support@zenwork.io.vn',
   phone: '0388000680',
   phoneLink: 'tel:+84388000680',
