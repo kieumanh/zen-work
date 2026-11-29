@@ -6,7 +6,7 @@ journey: "thu-giai-phap"
 project: "kanban-zen-studio"
 takeaway: "Mình giữ một nhiệm vụ xuyên qua bảng, lịch và timeline. Khi một việc đứng lại, mình ưu tiên làm rõ người xử lý và bước tiếp theo."
 date: "2026-11-29"
-order: 4
+order: 5
 photo: "kanbanCase"
 pattern: "grid"
 figure:
@@ -34,6 +34,11 @@ Mình thường dùng một bài viết mẫu để thử luồng. Ban đầu c�
 
 Một thẻ hữu ích vừa đủ ngắn để đọc trên bảng, vẫn có chỗ giữ việc quan trọng. Mình muốn tên thẻ nói được kết quả, chẳng hạn “Duyệt bài giới thiệu khu vườn” giúp hình dung đầu ra tốt hơn “Việc trang chủ”. Trong mô tả có thể ghi phiên bản cần duyệt, một câu hỏi chính và người quyết định. Checklist giữ những việc nhỏ bên trong nhiệm vụ lớn. Mình sẽ tránh tạo một thẻ riêng cho mọi thao tác trừ khi nó có người sở hữu hoặc hạn bàn giao riêng cần theo dõi.
 
+<figure class="insight-inline-photo">
+  <img src="/images/insights/kanban-wall.webp" width="960" height="640" loading="lazy" decoding="async" alt="Các mẩu giấy ghi chú nhiều màu xếp sát nhau trên tường.">
+  <figcaption>Một bảng dày ghi chú giúp tập hợp nhiều ý tưởng. Để làm việc tiếp, mỗi thẻ cần cho biết bước đang vướng. Nguồn <a href="https://pixabay.com/photos/sticky-notes-note-notice-board-1284667/">Pexels · Pixabay</a></figcaption>
+</figure>
+
 ## Thêm góc nhìn khi nó trả lời một câu khác
 
 Bảng giúp thấy chỗ việc đang dồn. Lịch giúp thấy hai mốc va vào nhau. Timeline có thể làm rõ trật tự và Gantt hữu ích nếu các phần phụ thuộc tiến độ của nhau. Một dự án mới chỉ có vài việc có thể dùng bảng và lịch là đủ. Khi nhiều dự án cùng chạy, mình thêm cách chuyển nhanh giữa dự án và giữ bối cảnh thẻ thuộc về đâu. Chuyển góc nhìn nên giúp ra một quyết định, chẳng hạn dời một hạn, chốt người duyệt hoặc thu hẹp phạm vi tuần.
@@ -45,6 +50,24 @@ Mình đề xuất một cách thử rất đơn giản. Tạo hai việc có ng
 Một cột “Đang làm” có thể chứa việc đang thực hiện và cả việc đã gửi đi nhưng đang chờ phản hồi. Nếu cả hai cùng nằm im, người dùng khó nhìn ra việc cần gỡ. Mình sẽ thử dùng một nhãn hoặc trạng thái chờ đủ rõ trong phạm vi của một nhóm. Trên thẻ đang chờ có ba dữ kiện đơn giản là ai có thể mở đường, còn thiếu điều gì và khi nào hỏi lại. Trong buổi xem bảng, người phụ trách nhìn thẻ và quyết định gỡ chỗ chờ hay chọn một việc thật sự có thể làm tiếp.
 
 Với nhóm có nhiều việc mở cùng lúc, mình sẽ thử giới hạn công việc đang dở trong một tuần. Số giới hạn cần hợp với người thực sự tham gia. Khi bảng đã đầy, cả nhóm xem những gì có thể hoàn tất hoặc thu nhỏ trước khi nhận thêm. Mình sẽ đo số thẻ nằm ở bước chờ quá lâu và số việc qua được cột hoàn thành. Hai con số dùng để quan sát, không đem chấm người. Nên đọc kèm vài ví dụ, vì một việc có thể chậm do phải đợi dữ liệu chứ không phải người làm thiếu chủ động.
+
+<figure class="insight-example insight-example--kanban" data-story-motion>
+  <figcaption>Bàn giao một bản nháp để người duyệt biết việc cần làm</figcaption>
+  <div class="example-board">
+    <div class="example-column">
+      <strong>Đang làm</strong>
+      <div class="example-ticket">Biên tập bài giới thiệu khu vườn</div>
+    </div>
+    <span class="example-handoff" aria-hidden="true">→</span>
+    <div class="example-column">
+      <strong>Chờ duyệt</strong>
+      <div class="example-ticket">
+        <span>Kiểm tra phần lịch ghé</span>
+        <small>Người duyệt nội dung · Hỏi lại thứ Sáu</small>
+      </div>
+    </div>
+  </div>
+</figure>
 
 ## Giữ rõ quyết định khi dùng trên nhiều thiết bị
 

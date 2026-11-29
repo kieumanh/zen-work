@@ -13,6 +13,7 @@ import { getInsights, readingMinutes } from '../../../data/insights';
 import { paths } from '../../../data/site';
 import { photos } from '../../../data/media';
 import { portfolioProjects } from '../../../data/projects';
+import '../../../styles/insight-examples.css';
 
 export async function getStaticPaths() {
   return (await getInsights()).map(entry => ({ params: { slug: entry.id }, props: { entry } }));
@@ -83,6 +84,8 @@ const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', da
     </div>
   </section>
 </Base>
+
+<script src="../../../scripts/insight-motion.ts"></script>
 
 <style>
   .reading-layout { grid-template-columns: minmax(13rem, .33fr) minmax(0, 1fr); }

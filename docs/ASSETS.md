@@ -54,3 +54,14 @@ Mỗi bài có thêm một ảnh Pixabay đặt cạnh nội dung liên quan, gh
 - Farm Gửi yêu thương vào đất dùng [ảnh luống rau trong khung gỗ](https://pixabay.com/photos/garden-vegetables-cultivation-5440802/).
 
 Ảnh Pixabay là minh họa chủ đề. Ảnh và biểu trưng tư liệu nằm tại hồ sơ từng dự án. Trình tự minh họa động dùng `ProjectStoryMotion.astro` với văn bản đọc được khi giảm chuyển động.
+
+## Ảnh trong thân bài Góc nhìn v1.6.1
+
+- Học Thiền Đà Nẵng · [Thực hành theo nhóm bên hồ](https://pixabay.com/photos/yoga-meditation-nature-relaxation-402634/) · relaxnow
+- Hương Thiền Nature · [Không gian thư viện](https://pixabay.com/photos/library-books-architecture-interior-1834222/) · Pexels
+- Sổ Nợ An Tâm · [Bàn tay ghi vào sổ](https://pixabay.com/photos/arm-hand-write-planner-planning-1284248/) · Pexels
+- Kanban Zen Studio · [Giấy ghi chú nhiều màu](https://pixabay.com/photos/sticky-notes-note-notice-board-1284667/) · Pexels
+- Farm Gửi yêu thương vào đất · [Quan sát cây non sát mặt đất](https://pixabay.com/photos/soil-hands-earth-agriculture-1795902/) · sara-kangas
+- Doanh nghiệp phát triển thật sự cần gì? · [Ảnh bìa tỉa nhánh](https://pixabay.com/photos/bud-pruning-shears-gardening-2133490/) · andreas160578 và [ảnh họp với thẻ tình huống](https://pixabay.com/photos/workshop-note-seminar-training-679524/) · ChristianeFriedemann
+
+Các sơ đồ đặt trong Markdown để gắn với đoạn văn liên quan. `insight-examples.css` và `insight-motion.ts` điều khiển chuyển động. Sơ đồ có bố cục tĩnh đọc được từ đầu.

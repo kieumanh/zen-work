@@ -1,5 +1,11 @@
 # Thay đổi Zenwork
 
+## 1.6.1 — 29/11/2026
+
+- Đặt ảnh Pixabay và sơ đồ động cạnh ví dụ trong thân năm nhật ký dự án.
+- Xuất bản bài “Doanh nghiệp phát triển thật sự cần gì? Sáng tạo cái mới, loại bỏ cái cũ hay cả hai?” trong lối đọc Hiểu vấn đề.
+- Minh họa tự chạy một lượt khi cuộn đến và có nút phát lại. Nội dung sơ đồ vẫn đọc được khi giảm chuyển động.
+
 ## 1.6.0 — 29/11/2026
 
 - Biên tập giọng kể ngôi “mình” và thêm năm nhật ký về những dự án Kiều Mạnh đã xây dựng. Mỗi nhật ký có ảnh Pixabay và minh họa động theo bài.

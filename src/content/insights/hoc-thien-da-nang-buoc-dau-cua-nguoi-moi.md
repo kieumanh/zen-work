@@ -6,7 +6,7 @@ journey: "hieu-van-de"
 project: "hoc-thien-da-nang"
 takeaway: "Mình đặt thông tin giúp người mới quyết định ngay trên đường vào, rồi dùng hỏi đáp và một lượt thử trên điện thoại để kiểm tra xem đường đó có thông suốt."
 date: "2026-11-29"
-order: 1
+order: 2
 photo: "hocThienCase"
 pattern: "orbit"
 figure:
@@ -42,9 +42,14 @@ Một ví dụ thiết kế mình muốn thử là dựng mục “Lần đầu 
 
 ## Dùng ảnh thật để làm rõ trải nghiệm
 
-Ảnh nhóm thực hành giúp người ở xa hình dung một hoạt động cộng đồng cụ thể hơn. Người mới có thể quan sát không gian, cách mọi người ngồi và khoảng cách giữa các chỗ. Mình muốn mỗi ảnh tư liệu có chú thích vừa đủ để biết hoạt động và bối cảnh. Ảnh minh họa trong bài viết này lấy từ Pixabay và chỉ gợi cảm giác tĩnh lặng. Website cộng đồng có vai trò riêng khi dùng ảnh của hoạt động thật và nên hỏi phép khi ảnh có thể nhận diện người tham gia.
+Ảnh nhóm thực hành giúp người ở xa hình dung một hoạt động cộng đồng cụ thể hơn. Người mới có thể quan sát không gian, cách mọi người ngồi và khoảng cách giữa các chỗ. Mình muốn mỗi ảnh tư liệu có chú thích vừa đủ để biết hoạt động và bối cảnh. Hai ảnh Pixabay trong bài gợi hình dung về không gian thực hành. Website cộng đồng có vai trò riêng khi dùng ảnh của hoạt động thật và nên hỏi phép khi ảnh có thể nhận diện người tham gia.
 
 Trên mạng chậm, một ảnh quá nặng có thể làm việc đọc hướng dẫn khó hơn. Mình sẽ thử mở trang bằng điện thoại, cuộn đến chỗ cần đọc và xem có lúc nào phải chờ ảnh mới hiểu trang đang nói gì. Các thông tin như cách chuẩn bị hay liên hệ nên ở dạng văn bản có thể tìm, phóng to và sao chép. Nếu còn thời gian, mình sẽ đọc trang ở chế độ chữ lớn. Nếu người xem phải kéo ngang để đọc giờ hoặc địa điểm, chỉnh lại phần ấy có giá trị hơn chỉnh thêm hiệu ứng.
+
+<figure class="insight-inline-photo">
+  <img src="/images/insights/practice-dock.webp" width="920" height="690" loading="lazy" decoding="async" alt="Một nhóm ngồi quay mặt về phía hồ trên sàn gỗ, trước hàng cây.">
+  <figcaption>Một khung cảnh thực hành theo nhóm để hình dung cách ảnh có thể giới thiệu không gian. Nguồn <a href="https://pixabay.com/photos/yoga-meditation-nature-relaxation-402634/">relaxnow · Pixabay</a></figcaption>
+</figure>
 
 ## Biến câu hỏi lặp thành một việc có thể sửa
 
@@ -53,6 +58,18 @@ Mình sẽ xin người phụ trách ghi lại những câu hỏi được hỏi
 Với lịch, mình muốn có một chỗ làm nguồn chính. Người cập nhật sửa ở đó và các bài giới thiệu chỉ dẫn về lại nguồn. Một thông báo trong bài viết cũ có thể còn hữu ích về mặt ghi chép, nhưng ngay cạnh ngày đăng cần có đường đến lịch hiện tại. Hỏi đáp có thể giữ ngày rà soát và người phụ trách theo cách nội bộ đơn giản. Khi đổi người quản trị, người mới cần một trang hướng dẫn ngắn để biết sửa ở đâu và thử lại những liên kết nào.
 
 Mình cũng muốn làm rõ ai nhận câu hỏi sau khi khách bấm liên hệ. Một đường dẫn hoạt động về mặt kỹ thuật vẫn có thể đưa người mới đến một hộp thư ít người theo dõi. Mình sẽ cùng người phụ trách xác nhận kênh chính, thời điểm thường có người xem và một phương án khi họ vắng mặt. Trong bài tập, một thành viên thử gửi câu hỏi đã thống nhất, người còn lại mở hộp thư được dùng để tiếp nhận và kiểm tra xem họ đủ ngữ cảnh trả lời hay chưa. Nếu cần thêm một trường, mình sẽ hỏi nó giúp cộng đồng phản hồi tốt hơn ra sao trước khi đưa vào biểu mẫu.
+
+<figure class="insight-example insight-example--schedule" data-story-motion>
+  <figcaption>Hai trang dẫn về cùng một lịch thực hành</figcaption>
+  <div class="example-fork">
+    <strong class="example-node example-node--hub">Lịch hiện hành</strong>
+    <ul class="example-links" role="list">
+      <li class="example-node">Bài giới thiệu</li>
+      <li class="example-node">Trang hỏi đáp</li>
+    </ul>
+  </div>
+  <p class="example-note">Người phụ trách cập nhật lịch một lần. Bài giới thiệu và trang hỏi đáp cùng đặt đường dẫn về lịch đó.</p>
+</figure>
 
 ## Đo bằng một lượt tìm hiểu thật đơn giản
 

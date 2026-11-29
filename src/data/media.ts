@@ -110,6 +110,13 @@ export const photos = {
     "source": "https://pixabay.com/photos/garden-vegetables-cultivation-5440802/",
     "width": 1280,
     "height": 854
+  },
+  "growthPruning": {
+    "file": "growth-pruning",
+    "alt": "Bàn tay cầm kéo tỉa một nhánh cây dưới bầu trời xanh",
+    "source": "https://pixabay.com/photos/bud-pruning-shears-gardening-2133490/",
+    "width": 1280,
+    "height": 853
   }
 } as const;
 
