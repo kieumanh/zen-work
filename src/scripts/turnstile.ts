@@ -12,16 +12,32 @@ type TurnstileWidget = {
   reset(id: string): void;
 };
 
+let loading: Promise<TurnstileWidget> | undefined;
+const currentWidget = () => (window as Window & { turnstile?: TurnstileWidget }).turnstile;
 
-export async function loadTurnstile() {
-    await new Promise<void>((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      script.onload = () => resolve();
-      script.onerror = () => reject(new Error('Widget unavailable'));
-      document.head.append(script);
-    });
-    const widget = (window as Window & { turnstile?: TurnstileWidget }).turnstile;
-    if (!widget) throw new Error('Widget unavailable');
-    return widget;
+export function loadTurnstile() {
+  const loaded = currentWidget();
+  if (loaded) return Promise.resolve(loaded);
+  loading ??= new Promise<TurnstileWidget>((resolve, reject) => {
+    const script = document.createElement('script');
+    const fail = () => {
+      clearTimeout(timeout);
+      script.remove();
+      reject(new Error('Widget unavailable'));
+    };
+    const timeout = window.setTimeout(fail, 10000);
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.onload = () => {
+      const widget = currentWidget();
+      if (!widget) return fail();
+      clearTimeout(timeout);
+      resolve(widget);
+    };
+    script.onerror = fail;
+    document.head.append(script);
+  }).catch(error => {
+    loading = undefined;
+    throw error;
+  });
+  return loading;
 }

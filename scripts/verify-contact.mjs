@@ -18,10 +18,13 @@ assert.equal((await post({ ...form, email: 'a@b.test,c@d.test' })).status, 400);
 
 const sends = [];
 let passed = false;
+let turnstileStatus = 200;
+let resentStatus = 200;
+let deliveryData = { data: [{ id: 'inquiry' }, { id: 'receipt' }] };
 globalThis.fetch = async (url, request) => {
   if (url.includes('/siteverify')) {
     assert.equal(request.body.get('secret'), env.TURNSTILE_SECRET_KEY);
-    return Response.json({ success: passed, action: 'contact', hostname: 'zenwork.io.vn' });
+    return Response.json({ success: passed, action: 'contact', hostname: 'zenwork.io.vn' }, { status: turnstileStatus });
   }
   assert.equal(url, 'https://api.resend.com/emails/batch');
   const [inquiry, receipt] = JSON.parse(request.body);
@@ -36,7 +39,7 @@ globalThis.fetch = async (url, request) => {
   assert.deepEqual(receipt.to, [form.email]);
   assert(!receipt.text.includes(form.description));
   sends.push(request.headers['Idempotency-Key']);
-  return Response.json({ data: [{ id: 'inquiry' }, { id: 'receipt' }] });
+  return Response.json(deliveryData, { status: resentStatus });
 };
 
 assert.equal((await post()).status, 422);
@@ -47,4 +50,33 @@ assert.equal(first.status, 200);
 const retry = await post({ ...form, token: 'new-test-token' });
 assert.deepEqual(await retry.json(), await first.json());
 assert.equal(sends[0], sends[1]);
-console.log('Đã kiểm tra xác minh lượt gửi, chống gửi chéo, nội dung email và khóa gửi lại.');
+
+const outputLog = console.error;
+const logs = [];
+console.error = line => logs.push(JSON.parse(line));
+try {
+  turnstileStatus = 503;
+  const challenge = await post();
+  assert.equal(challenge.status, 502);
+  assert.equal((await challenge.json()).error, 'challenge_unavailable');
+  assert.equal(sends.length, 2);
+  turnstileStatus = 200;
+  resentStatus = 429;
+  const email = await post();
+  assert.equal(email.status, 502);
+  const reference = (await email.json()).reference;
+  assert.match(reference, /^[A-F0-9]{10}$/);
+  resentStatus = 200;
+  deliveryData = { data: [{ id: 'incomplete' }] };
+  assert.equal((await post()).status, 502);
+  assert.deepEqual(logs.map(log => [log.stage, log.upstreamStatus, log.reference]), [
+    ['turnstile', 503, reference],
+    ['resend_contact', 429, reference],
+    ['resend_contact_response', 200, reference],
+  ]);
+  assert(!JSON.stringify(logs).includes(form.email));
+  assert(!JSON.stringify(logs).includes(form.token));
+} finally {
+  console.error = outputLog;
+}
+console.log('Liên hệ: đạt xác minh, nội dung email, gửi lại và ghi mã đối chiếu khi dịch vụ gặp lỗi.');

@@ -1,5 +1,12 @@
 # Thay đổi Zenwork
 
+## 1.6.0 — 29/11/2026
+
+- Biên tập giọng kể ngôi “mình” và thêm năm nhật ký về những dự án Kiều Mạnh đã xây dựng. Mỗi nhật ký có ảnh Pixabay và minh họa động theo bài.
+- Tổ chức Góc nhìn theo ba lối đọc. Làm rõ đầu ra hồ sơ, luồng từ lựa chọn dịch vụ đến liên hệ và thêm trang phạm vi hợp tác mẫu.
+- Bổ sung mục lục gọn và cách xem hệ sinh thái bằng danh sách trên điện thoại. Biểu mẫu có thể điền trong khi xác minh tải.
+- Giữ một bình luận và một thư kiểm duyệt cho mỗi lượt gửi lại. Phân trang theo mốc đã đọc và ghi sự cố gửi thư bằng mã đối chiếu.
+
 ## 1.5.0 — 28/11/2026
 
 - Công bố bảy trụ cột vận hành Zenwork và thứ tự ưu tiên trong sơ đồ tương tác.

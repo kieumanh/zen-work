@@ -1,8 +1,9 @@
 ---
 title: "Khi việc xây dựng trở nên dễ hơn, điều gì đáng xây?"
-description: "Từ một lời đề nghị làm phần mềm đến quyết định đầu tư có căn cứ, qua ví dụ về quy trình xác nhận đặt phòng."
-takeaway: "Thử thay đổi nhỏ nhất có thể giải quyết điểm nghẽn quan sát được. Quyết định đầu tư sau khi nhìn thấy lợi ích, chi phí duy trì và người chịu trách nhiệm."
+description: "Mình dùng tình huống xác nhận đặt phòng để chỉ ra khi nào nên sửa một bước bàn giao và khi nào đáng đầu tư vào phần mềm."
+takeaway: "Mình thử thay đổi nhỏ có thể đo được. Quyết định đầu tư dựa trên lợi ích quan sát được, chi phí duy trì và người chịu trách nhiệm."
 category: "Chiến lược"
+journey: "hieu-van-de"
 date: "2026-11-28"
 order: 1
 photo: "studio"
@@ -21,6 +22,9 @@ figure:
       text: "Đặt trách nhiệm vận hành trước quyết định mở rộng."
 related: ["nghe-truoc-khi-thiet-ke", "chon-cong-nghe-phu-hop", "do-gia-tri-sau-phat-hanh"]
 ---
+
+Khi ai đó mang đến một ý tưởng làm phần mềm, mình thường hỏi lần gần nhất vấn đề đã xảy ra và ai phải làm thêm một vòng vì nó. Bài này dùng một ca lễ tân giả định để đi từ câu hỏi đó đến lựa chọn đầu tư. Mình lấy bối cảnh lưu trú làm ví dụ để người đọc có thể diễn tập, đối chiếu đầu ra và bàn con số của chính đội mình. [Xem mẫu phạm vi hợp tác](/vi/pham-vi-hop-tac-mau/).
+
 
 Một nhóm lưu trú nhỏ nhận khách qua điện thoại, tin nhắn và một nền tảng đặt phòng. Cuối ca, lễ tân chuyển thông tin vào bảng chung. Khi khách đến sớm, người trực mới phải đọc lại một đoạn trao đổi dài để biết phòng nào đã sẵn sàng. Chủ cơ sở nghĩ đến một ứng dụng gom mọi thứ vào cùng chỗ. Người thiết kế có thể dựng ngay vài màn hình đẹp để minh họa. Quyết định đáng giá hơn nằm ở việc hiểu chính xác chỗ nào đang làm mất công và ai phải gánh công đó.
 
@@ -85,6 +89,6 @@ Việc chưa xây thêm cũng là một quyết định thiết kế. Hãy trao 
 
 <span id="thu-ngay"></span>
 
-Dành nửa giờ xem lại một việc khiến đội ngũ phải làm hai lần. Nhờ người làm chỉ cho bạn tác vụ trên màn hình hoặc trên giấy. Ghi lại bước trước lúc mắc, hệ quả ở bước sau và cách họ đang xử lý tạm. Sau đó chọn một thay đổi có thể áp dụng trong một ca hoặc một tuần.
+Mình dành nửa giờ xem lại một việc đội ngũ phải làm hai lần. Mình nhờ người trực tiếp làm chỉ cho mình bước ngay trước lúc mắc, điều ca sau nhận được và cách xử lý tạm họ đang dùng. Sau đó mình chọn thay đổi có thể thử trong một ca hoặc một tuần.
 
-Viết tiêu chí bằng câu quan sát được. Ví dụ, ca tiếp theo xác nhận được giờ đến mà vẫn tìm được ghi chú đặc biệt trong một lần mở. Hẹn một giờ xem lại, hỏi người nhận bàn giao tự làm trước mặt bạn và ghi một quyết định. Mẫu thử vừa đủ sẽ xác định được việc tiếp theo đáng làm bao nhiêu và vì sao.
+Với ví dụ đặt phòng, mục tiêu mình ghi là người nhận ca tìm được giờ đến và ghi chú đặc biệt trong một lượt mở. Mình hẹn thời điểm xem lại, quan sát người nhận tự thực hiện và ghi quyết định giữ, sửa hoặc dừng cùng lý do. Đó là đầu ra mình muốn có trước khi bàn việc tích hợp.

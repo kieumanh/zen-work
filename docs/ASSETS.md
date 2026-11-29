@@ -44,3 +44,13 @@ Mỗi bài có thêm một ảnh Pixabay đặt cạnh nội dung liên quan, gh
 - [kien-truc-noi-dung-he-sinh-thai](https://pixabay.com/photos/library-books-shelves-bookshelf-2684238/) · RHMLMarketing
 - [kanban-de-nhin-thay-diem-nghen](https://pixabay.com/photos/whiteboard-kanban-work-work-process-4054377/) · geralt
 - [do-gia-tri-sau-phat-hanh](https://pixabay.com/photos/chart-graph-finance-financial-data-2779119/) · Goumbik
+
+## Ảnh trong năm nhật ký dự án v1.6.0
+
+- Học Thiền Đà Nẵng dùng [cảnh đá và nền cát](https://pixabay.com/photos/japanese-park-meditation-zen-5153535/).
+- Hương Thiền Nature dùng [ảnh lật trang sổ](https://pixabay.com/photos/notebook-paper-journal-writing-pen-9141471/).
+- Sổ Nợ An Tâm dùng [ảnh máy tính và hóa đơn](https://pixabay.com/photos/finance-money-business-receipts-8206242/).
+- Kanban Zen Studio dùng [ảnh bảng và giấy ghi chú](https://pixabay.com/photos/board-pens-sticky-notes-workshop-2209239/).
+- Farm Gửi yêu thương vào đất dùng [ảnh luống rau trong khung gỗ](https://pixabay.com/photos/garden-vegetables-cultivation-5440802/).
+
+Ảnh Pixabay là minh họa chủ đề. Ảnh và biểu trưng tư liệu nằm tại hồ sơ từng dự án. Trình tự minh họa động dùng `ProjectStoryMotion.astro` với văn bản đọc được khi giảm chuyển động.

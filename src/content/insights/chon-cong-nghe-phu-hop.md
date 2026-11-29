@@ -1,8 +1,9 @@
 ---
 title: "Chọn công nghệ đội ngũ có thể làm chủ"
-description: "Dùng tác vụ thật, chi phí vận hành và thử nghiệm xuất dữ liệu để chọn công cụ vừa với đội ngũ."
-takeaway: "Đưa các công cụ vào cùng một tác vụ. Quan sát cả lần đầu sử dụng, cách xử lý ngoại lệ và khả năng mang dữ liệu sang hệ thống khác."
+description: "Mình thử các công cụ bằng cùng một việc, tính chi phí duy trì và kiểm tra đường xuất dữ liệu trước khi chọn."
+takeaway: "Mình nhìn cả lần đầu thao tác, cách xử lý ngoại lệ và việc mang dữ liệu đi. Cùng một tác vụ cho phép so sánh công bằng."
 category: "Công nghệ"
+journey: "thu-giai-phap"
 date: "2026-11-28"
 order: 3
 photo: "fern"
@@ -21,6 +22,9 @@ figure:
       text: "Người nhận tự thao tác với quyền và hướng dẫn sẽ được cấp."
 related: ["ban-giao-de-doi-ngu-tu-van-hanh", "ai-co-nguoi-chiu-trach-nhiem", "dieu-dang-xay-trong-thoi-ai"]
 ---
+
+Khi xây một công cụ như Sổ Nợ An Tâm, mình ưu tiên dữ liệu và cách đối chiếu từng kỳ trước khi chọn thứ để tối ưu. Với một dự án khác, mình có thể bắt đầu bằng công cụ sẵn có nếu nó giữ được lịch sử và người vận hành tự làm được việc. Dưới đây là cách mình chuẩn bị phép thử. [Đọc nhật ký Sổ Nợ An Tâm](/vi/insights/so-no-an-tam-doi-chieu-tung-ky/).
+
 
 Trong một buổi demo, một công cụ quản lý nội dung có thể trông rất dễ dùng. Người giới thiệu chuẩn bị sẵn dữ liệu, biết nút nào ở đâu và luôn đăng nhập bằng tài khoản có đủ quyền. Ba tuần sau ngày áp dụng, người viết gặp một việc bình thường hơn nhiều. Bài cũ cần sửa gấp, ảnh nằm trên máy của người nghỉ phép và quyền xuất bản thuộc tài khoản họ chưa dùng bao giờ. Quyết định chọn công nghệ cần dựa trên những phút như thế.
 
@@ -57,7 +61,7 @@ Viết ít nhất hai kịch bản đi cùng dự toán. Kịch bản đầu gi�
 
 Trong bản thử, chọn vài mục có liên kết, tiêu đề tiếng Việt, thời gian, ảnh và một trạng thái duyệt. Xuất dữ liệu rồi mở bằng một công cụ khác. Kiểm tra nội dung có còn dễ đọc, ảnh có thể tải, định danh bài có đi theo và mối liên hệ giữa các mục có bị mất không. Tệp mở được là bước đầu. Có thể đặt lại thông tin đúng chỗ mới cho biết công chuyển đổi lớn đến đâu.
 
-Một lần nhập thử vào khu vực thử nghiệm giúp thấy công việc còn lại. Bạn sẽ phải ghép ảnh theo tên, giữ đường dẫn cũ hay thống nhất lại ngày xuất bản? Người nhập có thể nhận ra mục lệch mà không cần lật từng trang? Ghi kết quả với đúng phạm vi thử. Mười mục đơn giản chưa thay mặt được toàn bộ lịch sử, nhưng đủ để chỉ ra điểm cần xem trước khi quyết định.
+Một lần nhập thử vào khu vực thử nghiệm giúp thấy công việc còn lại. Mình kiểm tra xem cần ghép ảnh theo tên, giữ đường dẫn cũ hay thống nhất lại ngày xuất bản. Người nhập có thể nhận ra mục lệch mà không cần lật từng trang? Ghi kết quả với đúng phạm vi thử. Mười mục đơn giản chưa thay mặt được toàn bộ lịch sử, nhưng đủ để chỉ ra điểm cần xem trước khi quyết định.
 
 Xác định ai giữ quyền quản trị và truy cập nguồn dữ liệu. Tài khoản đứng tên cá nhân có thể thích hợp trong buổi dựng bản nháp. Khi đi vào vận hành, quyền khôi phục và tiếp nhận công việc cần thuộc về người hoặc tổ chức được phân công. Ghi đường dẫn tới bản sao và để người nhận mở thử bằng quyền thực tế.
 
@@ -87,6 +91,6 @@ Cuối cùng, hãy giữ một bản xuất đại diện và hướng dẫn ng�
 
 <span id="thu-ngay"></span>
 
-Viết một nhiệm vụ gồm hành động, dữ liệu thử và điều kiện hoàn thành. Cho hai người dùng thật thực hiện trên công cụ đang cân nhắc. Sau đó thử xuất ba bản ghi có ảnh và chữ tiếng Việt, mở tệp xuất trên môi trường khác và xem một lỗi có thể nhận ra thế nào.
+Mình viết một nhiệm vụ gồm hành động, dữ liệu mẫu và dấu hiệu hoàn thành. Mình mời hai người trực tiếp làm thử trên từng công cụ, rồi xuất ba bản ghi có ảnh và chữ tiếng Việt để mở ở nơi khác. Mình dành một lượt cho trường hợp có dữ liệu thiếu hoặc đường dẫn ảnh đổi để biết lỗi dễ thấy đến đâu.
 
-Ghi phần đã chắc, phần còn phụ thuộc vào nhà cung cấp và ai có thể xử lý trong nhóm. Đặt lịch xem lại sau một chu kỳ sử dụng. Khi quy trình đổi, quay về nhiệm vụ ban đầu để biết vì sao mình chọn công cụ đó và thiết kế phép thử mới phù hợp hơn.
+Sau đó mình ghi điều đã chắc, phần phụ thuộc vào nhà cung cấp và ai sẽ tiếp quản bên nội bộ. Mình chọn ngày đánh giá lại. Nếu quy trình đổi, nhiệm vụ thử ban đầu giúp mình nhớ lý do đã chọn công cụ và thiết kế phép thử mới.

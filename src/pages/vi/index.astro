@@ -9,19 +9,42 @@ import MethodBoard from '../../components/MethodBoard.astro';
 import ProjectCards from '../../components/ProjectCards.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { site, paths } from '../../data/site';
+
+const startingPoints = [
+  { project: 'kanban-zen-studio', service: 'kham-pha', icon: 'layers', title: 'Công việc thường dồn ở bước duyệt', detail: 'Mình sẽ đi theo một việc đang chờ để tìm người xử lý, thông tin còn thiếu và thời điểm cần xem lại.', output: 'Bản mô tả điểm nghẽn và một cách thử trong tuần.' },
+  { project: 'huong-thien-nature', service: 'thiet-ke', icon: 'network', title: 'Nội dung nằm ở quá nhiều nơi', detail: 'Mình sẽ xem người đọc đang cố tìm gì, rồi chọn nguồn để đội ngũ cập nhật lịch, bài viết và hướng dẫn nhất quán.', output: 'Một bản đồ lối đọc và luồng biên tập mẫu.' },
+] as const;
 ---
 <Base title={site.name} description="Zenwork giúp doanh nghiệp và hệ sinh thái Hương Thiền Nature hoạch định chiến lược, thiết kế giải pháp và triển khai công nghệ phù hợp.">
   <section class="container home-hero creative-hero">
     <div class="home-hero-copy">
       <p class="eyebrow">Hoạch định chiến lược · Thiết kế giải pháp</p>
       <h1>Hiểu điều cần đổi.<span>Xây điều đáng làm.</span></h1>
-      <p class="lead">Zenwork cùng đội ngũ của bạn tìm điểm nghẽn trong công việc, thử cách tháo gỡ và đưa giải pháp vào vận hành.</p>
+      <p class="lead">Mình là Kiều Mạnh. Tại Zenwork, mình cùng đội ngũ tìm chỗ công việc đang vướng, thử cách tháo gỡ và đưa giải pháp vào vận hành.</p>
       <div class="actions">
         <a class="button button--primary" href={paths.contact}>Trao đổi về dự án</a>
         <a class="button button--outline" href={paths.projects}>Xem dự án đã xây dựng</a>
       </div>
     </div>
     <Scene photo="dam-chieu" pattern="flow" eager credit class="hero-landscape"/>
+  </section>
+
+  <section class="container page-section" aria-labelledby="starting-points-title">
+    <div class="section-heading"><h2 id="starting-points-title">Đội ngũ đang vướng ở đâu?</h2></div>
+    <div class="starting-points">
+      {startingPoints.map(point => (
+        <article>
+          <span class="pillar-icon"><Icon name={point.icon}/></span>
+          <h3>{point.title}</h3>
+          <p>{point.detail}</p>
+          <p class="starting-output"><strong>Đầu ra có thể thử</strong> {point.output}</p>
+          <div class="actions">
+            <a class="button button--outline" href={paths.projects + point.project + '/'}>Xem cách mình giải quyết</a>
+            <a class="text-link" href={paths.services + '#' + point.service}>Xem phạm vi dịch vụ</a>
+          </div>
+        </article>
+      ))}
+    </div>
   </section>
 
   <section class="container premise">
@@ -59,7 +82,7 @@ import { site, paths } from '../../data/site';
     <div class="split-copy">
       <p class="eyebrow">Dịch vụ</p>
       <h2>Thiết kế giải pháp.<br/>Cố vấn triển khai.</h2>
-      <p>Từ làm rõ bài toán đến nghiệm thu, Zenwork có thể thiết kế phương án, đồng hành cùng đội ngũ thực hiện và chuyển giao để bạn tự vận hành.</p>
+      <p>Từ làm rõ bài toán đến nghiệm thu, mình cùng đội ngũ thiết kế phương án, thử trong công việc và bàn giao để người tiếp nhận có thể tự vận hành.</p>
       <ul class="check-list">
         <li><Icon name="check" size={21}/> Khảo sát, định hướng và nguyên mẫu.</li>
         <li><Icon name="check" size={21}/> Cố vấn công nghệ, triển khai và đo hiệu quả.</li>
@@ -79,7 +102,7 @@ import { site, paths } from '../../data/site';
         <a class="text-link" href={paths.projects}>Xem hồ sơ dự án</a>
       </div>
       <ProjectCards/>
-      <p class="ecosystem-note">Zenwork phụ trách chiến lược truyền thông và công nghệ vận hành trong hệ sinh thái <a href={site.parent}>Hương Thiền Nature</a>.</p>
+      <p class="ecosystem-note">Mình phụ trách chiến lược truyền thông và công nghệ vận hành trong hệ sinh thái <a href={site.parent}>Hương Thiền Nature</a> qua Zenwork.</p>
     </div>
   </section>
 
@@ -105,3 +128,12 @@ import { site, paths } from '../../data/site';
 
   <ContactBand/>
 </Base>
+
+<style>
+  .starting-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .starting-points article { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; border: 1px solid var(--border); border-radius: 1.4rem; padding: clamp(1rem, 3vw, 1.75rem); background: #fffcf8; }
+  .starting-points h3, .starting-points p { margin: 0; }
+  .starting-output strong { color: var(--plum-deep); display: block; }
+  .starting-points .actions { margin-top: auto; padding-top: .35rem; }
+  @media (max-width: 48rem) { .starting-points { grid-template-columns: 1fr; } }
+</style>

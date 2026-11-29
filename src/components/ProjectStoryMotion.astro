@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+
+type Step = { heading: string; text: string };
+interface Props { title: string; steps: Step[]; project: string; }
+const { title, steps, project } = Astro.props;
+const sequences = {
+  'hoc-thien-da-nang': ['compass', 'waves', 'message'],
+  'huong-thien-nature': ['compass', 'leaf', 'network'],
+  'so-no-an-tam': ['layers', 'plus', 'check'],
+  'kanban-zen-studio': ['layers', 'eye', 'check'],
+  'gui-yeu-thuong-vao-dat': ['leaf', 'eye', 'compass'],
+} as const;
+const icons = sequences[project as keyof typeof sequences] ?? sequences['kanban-zen-studio'];
+---
+<figure class="story-motion" data-project={project} data-story-motion>
+  <figcaption>{title}</figcaption>
+  <ol class="story-steps">
+    {steps.map((step, index) => (
+      <li>
+        <span class="story-step-icon" aria-hidden="true"><Icon name={icons[index] ?? 'check'}/></span>
+        <strong>{step.heading}</strong>
+        <span>{step.text}</span>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-play', '');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: .35 });
+    document.querySelectorAll('[data-story-motion]').forEach(figure => observer.observe(figure));
+  }
+</script>
+
+<style>
+  .story-motion { --accent: #6e4b7c; --halo: #d1a6dc95; margin: 1.55rem 0 2.2rem; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid #ddccdf; border-radius: 1.35rem; background: linear-gradient(137deg, #f1e7f4, #fffaf0 56%, #e9f0ea); }
+  .story-motion[data-project="so-no-an-tam"] { --accent: #935325; --halo: #e9a65b85; }
+  .story-motion[data-project="gui-yeu-thuong-vao-dat"] { --accent: #2d6450; --halo: #8fc5aa97; }
+  figcaption { color: var(--plum-deep); font-family: var(--heading); font-size: 1.06rem; font-weight: 700; margin-bottom: 1rem; }
+  .story-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; list-style: none; padding: 0; margin: 0; }
+  .story-steps li { position: relative; margin: 0; display: grid; align-content: start; justify-items: start; gap: .36rem; background: #fffdf9; color: #3c3345; border: 1px solid #e7dae8; border-radius: .9rem; padding: .85rem; line-height: 1.55; font-size: .88rem; }
+  .story-steps li:nth-child(2) { --step-delay: .63s; }
+  .story-steps li:nth-child(3) { --step-delay: 1.26s; }
+  .story-step-icon { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; background: #f3edf5; color: var(--accent); border-radius: 50%; margin-bottom: .23rem; }
+  [data-play] .story-step-icon { animation: story-pulse .85s ease-out var(--step-delay, 0s) both; }
+  @keyframes story-pulse { 0%,100% { box-shadow: 0 0 0 0 transparent; transform: translateY(0); } 42% { box-shadow: 0 0 0 .45rem var(--halo); transform: translateY(-3px); } }
+  @media (max-width: 41rem) {
+    .story-steps { grid-template-columns: 1fr; gap: .55rem; }
+    .story-steps li { grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: .7rem; }
+    .story-step-icon { grid-row: span 2; margin: 0; }
+    .story-steps li > :last-child { grid-column: 2; }
+  }
+  :global(html[data-motion="paused"]) [data-play] .story-step-icon { animation: none; }
+  @media (prefers-reduced-motion: reduce), print { [data-play] .story-step-icon { animation: none; } }
+</style>

@@ -16,6 +16,41 @@ function respond(body, status = 200) {
   });
 }
 
+const jsonRequest = request => request.headers.get('Content-Type')?.split(';', 1)[0].trim().toLowerCase() === 'application/json';
+
+class IntegrationFailure extends Error {
+  constructor(stage, status = null) {
+    super(stage);
+    this.stage = stage;
+    this.status = status;
+  }
+}
+
+function logFailure(operation, reference, error) {
+  console.error(JSON.stringify({
+    event: 'zenwork_backend_failure',
+    operation,
+    reference,
+    stage: error instanceof IntegrationFailure ? error.stage : 'worker',
+    upstreamStatus: error instanceof IntegrationFailure ? error.status : null,
+  }));
+}
+
+async function integrationJson(stage, url, options) {
+  let response;
+  try {
+    response = await fetch(url, options);
+  } catch {
+    throw new IntegrationFailure(stage);
+  }
+  if (!response.ok) throw new IntegrationFailure(stage, response.status);
+  try {
+    return await response.json();
+  } catch {
+    throw new IntegrationFailure(stage, response.status);
+  }
+}
+
 async function readRequest(request) {
   const reader = request.body?.getReader();
   if (!reader) throw new Error('Body missing');
@@ -56,12 +91,10 @@ function contactFields(data) {
 async function challengePassed(token, secret, ip, action = 'contact') {
   const body = new URLSearchParams({ secret, response: token });
   if (ip) body.set('remoteip', ip);
-  const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+  const result = await integrationJson('turnstile', 'https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST', body, signal: AbortSignal.timeout(6500),
   });
-  if (!response.ok) throw new Error('Validation unavailable');
-  const result = await response.json();
-  return result.success === true && result.action === action
+  return result?.success === true && result.action === action
     && result.hostname === new URL(origin).hostname;
 }
 
@@ -94,12 +127,7 @@ function contactRow(label, value) {
   </td></tr>`;
 }
 
-async function sendContact(fields, key) {
-  const { token, requestId, ...contact } = fields;
-  const encoded = new TextEncoder().encode(JSON.stringify([requestId, contact]));
-  const digest = await crypto.subtle.digest('SHA-256', encoded);
-  const fingerprint = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-  const reference = fingerprint.slice(0, 10).toUpperCase();
+async function sendContact(contact, key, fingerprint, reference) {
   const subject = 'Zenwork · Yêu cầu dự án ' + reference;
   const text = [
     'Tên: ' + contact.name,
@@ -127,23 +155,23 @@ async function sendContact(fields, key) {
     <p style="margin:20px 0 0;color:#625767;font-size:14px">Trả lời thư này để phản hồi trực tiếp cho khách hàng.</p>`);
   const receiptHtml = emailLayout('ĐÃ TIẾP NHẬN', 'Cảm ơn bạn đã liên hệ',
     `<p style="margin:0 0 16px">Chào ${escapeHtml(contact.name)},</p>
-    <p style="margin:0 0 18px">Zenwork đã tiếp nhận yêu cầu của bạn và sẽ phản hồi qua email.</p>
+    <p style="margin:0 0 18px">Mình đã nhận được yêu cầu và sẽ phản hồi qua email để làm rõ bước tiếp theo.</p>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;background:#f7eff8;border-radius:10px">
     <tr><td style="padding:16px"><p style="margin:0 0 4px;font-size:13px;color:#746279">Mã trao đổi</p>
     <strong style="font-size:20px;letter-spacing:1px;color:#4e2d60">${reference}</strong></td></tr></table>
     <p style="margin:20px 0 0">Bạn có thể trả lời thư này để bổ sung thông tin về dự án.</p>
-    <p style="margin:20px 0 0">Thân mến,<br><strong>Zenwork</strong></p>`);
+    <p style="margin:20px 0 0">Thân mến,<br><strong>Kiều Mạnh · Zenwork</strong></p>`);
   const emailBatch = [
     { from: sender, to: [inbox], reply_to: contact.email, subject, text, html: inquiryHtml },
     {
       from: sender, to: [contact.email], reply_to: inbox,
       subject: 'Zenwork đã tiếp nhận yêu cầu ' + reference,
       html: receiptHtml,
-      text: 'Zenwork đã tiếp nhận yêu cầu gửi từ biểu mẫu Liên hệ.\n\nMã trao đổi: ' + reference + '\n\n'
-        + 'Đội ngũ Zenwork sẽ phản hồi qua email. Bạn có thể trả lời thư này để bổ sung thông tin về yêu cầu.\n\nZenwork',
+      text: 'Mình đã nhận được yêu cầu gửi từ biểu mẫu Liên hệ.\n\nMã trao đổi: ' + reference + '\n\n'
+        + 'Mình sẽ phản hồi qua email để làm rõ bước tiếp theo. Bạn có thể trả lời thư này để bổ sung thông tin.\n\nKiều Mạnh · Zenwork',
     },
   ];
-  const delivery = await fetch('https://api.resend.com/emails/batch', {
+  const result = await integrationJson('resend_contact', 'https://api.resend.com/emails/batch', {
     method: 'POST',
     headers: {
       Authorization: 'Bearer ' + key,
@@ -153,10 +181,9 @@ async function sendContact(fields, key) {
     body: JSON.stringify(emailBatch),
     signal: AbortSignal.timeout(9500),
   });
-  if (!delivery.ok) throw new Error('Email unavailable');
-  const result = await delivery.json();
-  if (result.data?.length !== emailBatch.length || !result.data.every(email => email.id)) throw new Error('Delivery not accepted');
-  return reference;
+  if (!Array.isArray(result?.data) || result.data.length !== emailBatch.length || !result.data.every(email => email?.id)) {
+    throw new IntegrationFailure('resend_contact_response', 200);
+  }
 }
 
 export default {
@@ -170,7 +197,7 @@ export default {
     if (request.method === 'GET') return respond({ siteKey: env.TURNSTILE_SITE_KEY });
     if (request.method !== 'POST') return respond({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== origin) return respond({ error: 'origin' }, 403);
-    if (!request.headers.get('Content-Type')?.startsWith('application/json')) return respond({ error: 'invalid' }, 415);
+    if (!jsonRequest(request)) return respond({ error: 'invalid' }, 415);
 
     let fields;
     try {
@@ -180,13 +207,17 @@ export default {
     }
     if (!fields) return respond({ error: 'invalid' }, 400);
 
+    const { token, requestId, ...contact } = fields;
+    const fingerprint = await sha256(JSON.stringify([requestId, contact]));
+    const reference = fingerprint.slice(0, 10).toUpperCase();
     try {
-      const valid = await challengePassed(fields.token, env.TURNSTILE_SECRET_KEY, request.headers.get('CF-Connecting-IP'));
+      const valid = await challengePassed(token, env.TURNSTILE_SECRET_KEY, request.headers.get('CF-Connecting-IP'));
       if (!valid) return respond({ error: 'challenge' }, 422);
-      const reference = await sendContact(fields, env.SUPPORT_RESEND_API_KEY);
+      await sendContact(contact, env.SUPPORT_RESEND_API_KEY, fingerprint, reference);
       return respond({ reference });
-    } catch {
-      return respond({ error: 'delivery' }, 502);
+    } catch (error) {
+      logFailure('contact', reference, error);
+      return respond({ error: error instanceof IntegrationFailure && error.stage === 'turnstile' ? 'challenge_unavailable' : 'delivery', reference }, 502);
     }
   },
 };
@@ -196,6 +227,7 @@ const week = 7 * 24 * 60 * 60 * 1000;
 // Leave a margin before Resend's 24-hour idempotency window ends.
 const notificationRetryWindow = 23 * 60 * 60 * 1000;
 const commentRequestId = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+const commentCursor = /^(\d{1,15})\.([a-f0-9-]{36})$/;
 const articlePath = slug => '/vi/insights/' + slug + '/';
 const validArticle = slug => typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+){1,14}$/.test(slug) && slug.length <= 100;
 const commentColumns = 'id, name, body, created_at, approved_at, reply';
@@ -228,14 +260,14 @@ async function sendModerationEmail(comment, token, key) {
     <p>${guidance}</p><p>${buttons}</p>`);
   const text = ['Bình luận mới: ' + origin + articlePath(comment.article), comment.name, comment.body, guidance,
     ...options.map(([action, label]) => label + ': ' + link(action))].join('\n\n');
-  const response = await fetch('https://api.resend.com/emails', {
+  const result = await integrationJson('resend_moderation', 'https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json',
       'Idempotency-Key': 'zenwork-comment-' + comment.id },
     body: JSON.stringify({ from: sender, to: [inbox], subject: 'Zenwork · Bình luận chờ duyệt', html, text }),
     signal: AbortSignal.timeout(8500),
   });
-  if (!response.ok || !(await response.json()).id) throw new Error('Moderation email unavailable');
+  if (!result?.id) throw new IntegrationFailure('resend_moderation_response', 200);
 }
 
 async function postComment(data, request, env) {
@@ -315,29 +347,46 @@ async function moderateComment(data, db) {
 async function routeComments(request, env, url) {
   if (url.origin !== origin || !env.COMMENTS_DB) return respond({ error: 'unavailable' }, 503);
   const moderation = url.pathname.endsWith('/moderate');
+  let reference = null;
   try {
     if (request.method === 'GET' && !moderation) {
       const article = url.searchParams.get('article');
+      const cursorValue = url.searchParams.get('cursor');
+      const cursor = cursorValue !== null ? commentCursor.exec(cursorValue) : null;
       const offset = Number(url.searchParams.get('offset') ?? '0');
-      if (!validArticle(article) || !Number.isInteger(offset) || offset < 0 || offset > 100_000) {
+      if (!validArticle(article) || (cursorValue !== null && (!cursor || url.searchParams.has('offset'))) ||
+        !Number.isInteger(offset) || offset < 0 || offset > 100_000) {
         return respond({ error: 'invalid' }, 400);
       }
-      const { results } = await env.COMMENTS_DB.prepare(`SELECT ${commentColumns} FROM article_comments
-        WHERE article = ? AND approved_at IS NOT NULL ORDER BY approved_at DESC, id DESC LIMIT ? OFFSET ?`)
-        .bind(article, commentPageSize + 1, offset).all();
+      const columns = `SELECT ${commentColumns} FROM article_comments WHERE article = ? AND approved_at IS NOT NULL`;
+      const order = 'ORDER BY approved_at DESC, id DESC LIMIT ?';
+      const page = cursor
+        ? env.COMMENTS_DB.prepare(`${columns} AND (approved_at, id) < (?, ?) ${order}`)
+          .bind(article, Number(cursor[1]), cursor[2], commentPageSize + 1)
+        : env.COMMENTS_DB.prepare(`${columns} ${order} OFFSET ?`)
+          .bind(article, commentPageSize + 1, offset);
+      const { results } = await page.all();
+      const hasMore = results.length > commentPageSize;
+      const last = hasMore ? results[commentPageSize - 1] : null;
       return respond({
         comments: results.slice(0, commentPageSize),
-        next: results.length > commentPageSize ? offset + commentPageSize : null,
+        next: hasMore && !cursor ? offset + commentPageSize : null,
+        nextCursor: last ? last.approved_at + '.' + last.id : null,
         siteKey: env.TURNSTILE_SITE_KEY ?? null,
       });
     }
     if (request.method !== 'POST') return respond({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== origin) return respond({ error: 'origin' }, 403);
-    if (!request.headers.get('Content-Type')?.startsWith('application/json')) return respond({ error: 'invalid' }, 415);
+    if (!jsonRequest(request)) return respond({ error: 'invalid' }, 415);
     const data = await readRequest(request).catch(() => null);
     if (!data) return respond({ error: 'invalid' }, 400);
+    if (!moderation && typeof data === 'object') {
+      if (data.requestId === undefined) data.requestId = crypto.randomUUID();
+      if (typeof data.requestId === 'string' && commentRequestId.test(data.requestId)) reference = data.requestId;
+    }
     return moderation ? await moderateComment(data, env.COMMENTS_DB) : await postComment(data, request, env);
-  } catch {
+  } catch (error) {
+    logFailure(moderation ? 'moderate_comment' : request.method === 'GET' ? 'list_comments' : 'submit_comment', reference, error);
     return respond({ error: 'unavailable' }, 502);
   }
 }

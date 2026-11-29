@@ -75,6 +75,41 @@ export const photos = {
     "source": "https://pixabay.com/photos/lake-mountains-sunset-dusk-water-192990/",
     "width": 1280,
     "height": 856
+  },
+  "hocThienCase": {
+    "file": "hoc-thien-case",
+    "alt": "Những viên đá nằm trên nền cát được cào thành đường cong trong một khu vườn thiền",
+    "source": "https://pixabay.com/photos/japanese-park-meditation-zen-5153535/",
+    "width": 1280,
+    "height": 854
+  },
+  "huongThienCase": {
+    "file": "huong-thien-case",
+    "alt": "Bàn tay đang lật một trang sổ mở với cây bút đặt gần bên",
+    "source": "https://pixabay.com/photos/notebook-paper-journal-writing-pen-9141471/",
+    "width": 1280,
+    "height": 854
+  },
+  "soNoCase": {
+    "file": "so-no-case",
+    "alt": "Máy tính cầm tay đặt trên các tờ hóa đơn dùng để đối chiếu",
+    "source": "https://pixabay.com/photos/finance-money-business-receipts-8206242/",
+    "width": 1280,
+    "height": 854
+  },
+  "kanbanCase": {
+    "file": "kanban-case",
+    "alt": "Bảng trắng với giấy ghi chú nhiều màu và bút trong một buổi làm việc",
+    "source": "https://pixabay.com/photos/board-pens-sticky-notes-workshop-2209239/",
+    "width": 1280,
+    "height": 854
+  },
+  "farmCase": {
+    "file": "farm-case",
+    "alt": "Những luống rau xanh trong khung gỗ của một khu vườn minh họa",
+    "source": "https://pixabay.com/photos/garden-vegetables-cultivation-5440802/",
+    "width": 1280,
+    "height": 854
   }
 } as const;
 

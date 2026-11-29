@@ -2,13 +2,12 @@
 import Scene from './Scene.astro';
 import { getInsights, readingMinutes } from '../data/insights';
 import { paths } from '../data/site';
+import type { CollectionEntry } from 'astro:content';
 
-interface Props { related?: readonly string[]; limit?: number; headingLevel?: 2 | 3; }
-const { related, limit, headingLevel = 3 } = Astro.props;
-const articles = await getInsights();
-const selection = related
-  ? related.flatMap(id => articles.filter(article => article.id === id))
-  : articles;
+interface Props { entries?: CollectionEntry<'insights'>[]; related?: readonly string[]; limit?: number; headingLevel?: 2 | 3; }
+const { entries, related, limit, headingLevel = 3 } = Astro.props;
+const articles = entries ?? await getInsights();
+const selection = related ? related.flatMap(id => articles.filter(article => article.id === id)) : articles;
 const CardHeading = headingLevel === 2 ? 'h2' : 'h3';
 ---
 <div class="editorial-grid">

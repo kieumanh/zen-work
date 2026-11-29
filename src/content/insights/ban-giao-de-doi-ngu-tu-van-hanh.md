@@ -1,8 +1,9 @@
 ---
 title: "Bàn giao để đội ngũ thực sự tự vận hành"
-description: "Thiết kế một buổi nghiệm thu qua nhiệm vụ thật, quyền hạn rõ và cách xử lý tình huống sai."
-takeaway: "Nghiệm thu bằng việc người tiếp quản tự thực hiện một nhiệm vụ thật, xử lý một lỗi thường gặp và biết tìm hỗ trợ khi vượt quyền."
+description: "Mình dùng việc thật để bàn giao, từ cấp quyền, xử lý một lỗi thường gặp đến khôi phục một thay đổi."
+takeaway: "Mình nghiệm thu khi người tiếp quản tự làm được một việc thường gặp, xử lý được lỗi trong quyền hạn và biết tìm ai khi cần hỗ trợ."
 category: "Vận hành"
+journey: "van-hanh-ban-giao"
 date: "2026-11-28"
 order: 4
 photo: "forest"
@@ -21,6 +22,9 @@ figure:
       text: "Ghi những vấn đề cần xem sau chu kỳ vận hành đầu tiên."
 related: ["chon-cong-nghe-phu-hop", "do-gia-tri-sau-phat-hanh", "kanban-de-nhin-thay-diem-nghen"]
 ---
+
+Khi xây website giới thiệu khu vườn Lê Lam Sơn, mình thấy “xong website” và “người ở vườn cập nhật được thông tin” là hai thời điểm khác nhau. Một nguyên mẫu có thể chạy tốt trong tay người làm. Mình muốn dành buổi bàn giao để người tiếp nhận thử sửa thông tin ghé thăm, kiểm tra trên điện thoại và biết chỗ quay về bản trước. [Đọc nhật ký xây website nông trại](/vi/insights/farm-gui-yeu-thuong-cau-chuyen-khu-vuon/).
+
 
 Một website được đưa lên, đội xây dựng gửi thông tin truy cập cùng tài liệu hướng dẫn. Mọi người vui vì sản phẩm đã mở được trên điện thoại. Vài hôm sau có thay đổi giờ lớp. Người trực tìm đúng bài nhưng thấy thiếu quyền duyệt, còn người có quyền đang đi xa. Bản hướng dẫn nêu cách sửa trong một màn hình cũ. Cuối cùng họ quay lại nhắn người đã xây website. Ngày bàn giao kết thúc từ lâu, công việc bàn giao vẫn đang tiếp diễn.
 
@@ -77,6 +81,6 @@ Trong biên bản, ghi nhận cả phần đã tự làm được lẫn phần v
 
 ## Thử trong công việc
 
-Chọn một tác vụ thường và một sai sót có thể tạo trong bản thử. Viết tên người làm, quyền họ cần, tiêu chí kiểm tra và địa chỉ tài liệu. Mời người nhận thực hiện khi người xây chỉ quan sát. Cuối buổi, nhờ họ bổ sung một dòng hướng dẫn bằng cách họ thường nói.
+Mình chọn một tác vụ thường và một sai sót có thể tạo trong bản thử. Mình ghi tên người làm, quyền họ cần, tiêu chí kiểm tra và nơi mở hướng dẫn. Khi quan sát người tiếp quản thực hiện, mình chỉ hỏi vì sao họ chọn bước vừa làm. Cuối buổi, mình nhờ người ấy viết thêm một dòng hướng dẫn bằng từ họ thường dùng.
 
-Ghi lại vướng mắc theo thứ tự cần sửa. Đặt lịch kiểm tra sau một tuần hoặc sau lần sử dụng tiếp theo. Một dấu hiệu tốt là người nhận biết tự kiểm tra kết quả và giải thích được lúc nào cần nhờ thêm người.
+Mình ghi các vướng mắc theo thứ tự cần sửa và hẹn ngày xem lại. Mỗi vướng mắc có một người chịu trách nhiệm và một việc để thử lại. Dấu hiệu mình tìm là người nhận tự kiểm tra được kết quả và biết tìm ai nếu gặp việc vượt quyền.

@@ -7,9 +7,12 @@ import InsightFigure from '../../../components/InsightFigure.astro';
 import ArticleComments from '../../../components/ArticleComments.astro';
 import { insightAuthor, managerPortrait } from '../../../data/author';
 import InsightMotion from '../../../components/InsightMotion.astro';
-import { insightMotion } from '../../../data/insight-media';
+import ProjectStoryMotion from '../../../components/ProjectStoryMotion.astro';
+import { insightMotion, insightSharePhotos } from '../../../data/insight-media';
 import { getInsights, readingMinutes } from '../../../data/insights';
 import { paths } from '../../../data/site';
+import { photos } from '../../../data/media';
+import { portfolioProjects } from '../../../data/projects';
 
 export async function getStaticPaths() {
   return (await getInsights()).map(entry => ({ params: { slug: entry.id }, props: { entry } }));
@@ -18,29 +21,45 @@ interface Props { entry: CollectionEntry<'insights'>; }
 const { entry } = Astro.props;
 const article = entry.data;
 const motionArt = insightMotion[entry.id];
+const portrait = photos[article.photo];
+const sharePhoto = insightSharePhotos[entry.id] ?? { src: '/images/' + portrait.file + '-1280.webp', width: portrait.width, height: portrait.height, alt: portrait.alt };
+const project = portfolioProjects.find(item => item.slug === article.project);
 const { Content, headings } = await render(entry);
+const toc = [...headings.filter(heading => heading.depth === 2).map(heading => [heading.slug, heading.text]), ['binh-luan', 'Bình luận']];
 const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'long' }).format(new Date(article.date));
 ---
-<Base title={article.title} description={article.description} socialType="article">
+<Base title={article.title} description={article.description} socialType="article" socialImage={sharePhoto}>
   <PageHero title={article.title} introduction={article.description} photo={article.photo} pattern={article.pattern} eyebrow={article.category} parent={{ title: 'Góc nhìn', href: paths.insights }}>
     <p class="article-meta"><a href="#tac-gia" rel="author">{insightAuthor.name}</a> <span aria-hidden="true">·</span> <time datetime={article.date}>{date}</time> <span aria-hidden="true">·</span> {readingMinutes(entry)} phút đọc</p>
   </PageHero>
   <article class="container page-section article-layout reading-layout">
     <aside class="article-aside">
-      <nav class="anchor-nav anchor-nav--vertical reading-index" aria-label="Mục lục bài viết">
+      <nav class="anchor-nav anchor-nav--vertical reading-index reading-index--wide" aria-label="Mục lục bài viết">
         <b>Trong bài viết</b>
-        {headings.filter(heading => heading.depth === 2).map(heading => <a href={'#' + heading.slug}>{heading.text}</a>)}
-        <a href="#binh-luan">Bình luận</a>
+        {toc.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
       </nav>
+      <details class="reading-index reading-index--compact">
+        <summary>Mục lục bài viết</summary>
+        <nav class="anchor-nav anchor-nav--vertical" aria-label="Mục lục bài viết">
+          {toc.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
+        </nav>
+      </details>
     </aside>
     <div class="article-body rich-text reading-body">
       <div class="reading-takeaway">
         <b>Điểm chính</b>
         <p>{article.takeaway}</p>
       </div>
-      <InsightFigure figure={article.figure} pattern={article.pattern}/>
+      {project ? <ProjectStoryMotion title={article.figure.title} steps={article.figure.items} project={project.slug}/>
+        : <InsightFigure figure={article.figure} pattern={article.pattern}/>}
       <Content/>
       {motionArt && <InsightMotion art={motionArt}/>}
+      {project && (
+        <aside class="reading-takeaway" aria-label="Hồ sơ dự án">
+          <b>Xem hồ sơ và tư liệu dự án</b>
+          <p><a href={paths.projects + project.slug + '/'}>{project.name}</a> · <a href={project.milestone.source.href}>{project.milestone.source.label}</a></p>
+        </aside>
+      )}
       <section id="tac-gia" class="article-author" aria-labelledby="author-name">
         <img {...managerPortrait} loading="lazy" decoding="async"/>
         <div>
@@ -71,6 +90,9 @@ const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', da
   .reading-index b { display: block; padding-bottom: .44rem; color: var(--plum-deep); }
   .reading-index { max-height: calc(100dvh - 9rem); overflow-y: auto; }
   .reading-index a { white-space: normal; }
+  .reading-index--compact { display: none; }
+  .reading-index--compact summary { color: var(--plum-deep); font-weight: 700; cursor: pointer; }
+  .reading-index--compact nav { margin-block-start: .65rem; }
   .article-meta a { color: var(--plum); font-weight: 700; }
   .reading-takeaway { padding: clamp(1rem, 3vw, 1.55rem); margin-bottom: 1.25rem; border-inline-start: 4px solid #966299; border-radius: 0 1rem 1rem 0; background: #f5e9f4; color: #492b54; }
   .reading-takeaway p { margin: .35rem 0 0; line-height: 1.65; }
@@ -86,7 +108,6 @@ const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', da
   .article-author .actions { font-size: .92rem; }
   @media (max-width: 32rem) {
     .article-author { grid-template-columns: 1fr; }
-    .reading-layout .reading-index { display: grid; max-height: none; overflow: visible; }
   }
   .reading-body { max-width: min(100%, 47rem); min-width: 0; }
   .reading-body :global(p), .reading-body :global(li) { max-width: 71ch; }
@@ -97,7 +118,7 @@ const date = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', da
   @media (max-width: 52rem) {
     .reading-layout { grid-template-columns: 1fr; }
     .reading-layout .article-aside { position: static; }
-    .reading-index { display: flex; align-items: start; gap: .4rem; flex-wrap: wrap; }
-    .reading-index b { flex-basis: 100%; }
+    .reading-index--wide { display: none; }
+    .reading-index--compact { display: block; max-height: none; }
   }
 </style>

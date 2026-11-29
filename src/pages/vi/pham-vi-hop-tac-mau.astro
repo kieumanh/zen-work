@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { contactForService, paths } from '../../data/site';
+
+const roles = [
+  ['Đội lễ tân', 'Mang một tình huống bàn giao gần đây đã ẩn dữ liệu khách và thử ghi theo mẫu ở một ca. Ghi lại lần phải hỏi người ca trước.'],
+  ['Kiều Mạnh · Zenwork', 'Mình khảo sát luồng hiện tại, phác mẫu, cùng xem kết quả và đề xuất giữ, sửa hoặc mở rộng.'],
+  ['Quản lý cơ sở', 'Chọn người chịu trách nhiệm và chốt tiêu chí nghiệm thu. Sau thử nghiệm, quản lý quyết định có tiếp tục và ai cập nhật mẫu.'],
+];
+---
+<Base title="Phạm vi hợp tác mẫu" description="Mẫu một vòng khảo sát và thử bàn giao ca lễ tân, gồm đầu ra, vai trò, tiêu chí đo và cách quyết định có mở rộng.">
+  <PageHero title="Phạm vi hợp tác mẫu" introduction="Mình dùng một tình huống giả định ở cơ sở lưu trú để minh họa cách hai bên thống nhất việc cần làm, chi phí và điểm dừng trước khi bắt đầu." parent={{ title: 'Đồng hành', href: paths.partnership }} photo="lake" pattern="grid">
+    <button type="button" class="button button--outline" data-print-scope hidden>In hoặc lưu PDF</button>
+  </PageHero>
+  <article class="container page-section scope-sheet rich-text">
+    <section aria-labelledby="scope-problem">
+      <h2 id="scope-problem">Bàn giao một ca trực</h2>
+      <p>Người nhận ca thường phải đọc lại tin nhắn để biết lượt đặt nào đã chốt, lượt nào còn chờ và ai cần xử lý. Mình đề xuất khảo sát một ca, thử trên một loại phòng và dùng kênh nội bộ sẵn có. Phạm vi thử gồm các lượt đặt mà hai ca cùng cần theo dõi.</p>
+    </section>
+
+    <section aria-labelledby="scope-output">
+      <h2 id="scope-output">Đầu ra để mang vào cuộc họp</h2>
+      <ul>
+        <li>Một sơ đồ bàn giao hiện tại có đánh dấu chỗ thường phải hỏi lại.</li>
+        <li>Một mẫu bàn giao với mã đặt phòng, tình trạng xác nhận và người xử lý tiếp. Chỉ điền dữ liệu mẫu hoặc dùng mã nội bộ đã thống nhất.</li>
+        <li>Một bản ghi kết quả cho biết lượt thử đã giúp gì, điều gì vẫn vướng và quyết định của quản lý.</li>
+      </ul>
+      <p class="sample-entry"><strong>Một dòng minh họa</strong><br/>Mã P-014 · Chờ xác nhận giờ đến · Ca chiều kiểm tra trước khi giao ca.</p>
+    </section>
+
+    <section aria-labelledby="scope-roles">
+      <h2 id="scope-roles">Ai tham gia và ai tiếp quản</h2>
+      <dl class="scope-roles">
+        {roles.map(([role, work]) => <div><dt>{role}</dt><dd>{work}</dd></div>)}
+      </dl>
+      <p>Cơ sở giữ quyền quản trị và dữ liệu. Nếu cần đối tác kỹ thuật, người đó chỉ dùng thông tin cần cho phạm vi đã thống nhất.</p>
+    </section>
+
+    <section aria-labelledby="scope-acceptance">
+      <h2 id="scope-acceptance">Nghiệm thu và quyết định tiếp theo</h2>
+      <p>Mình cùng đội ngũ đếm số lượt phải hỏi lại trong hai ca có điều kiện tương đương. Người nhận ca sẽ đọc mẫu một lượt, giải thích được việc đang chờ và tự cập nhật một trường hợp. Hai bên ghi nhận số lượng lượt đặt đi kèm để đọc kết quả trong đúng bối cảnh.</p>
+      <p>Giữ mẫu khi người nhận ca dùng được và có người cập nhật. Sửa hoặc dừng thử khi người nhận vẫn cần hỏi lại hoặc việc nhập thêm tốn công hơn mức có ích. Chỉ mở sang loại phòng khác hoặc tích hợp hệ thống khi đã biết điểm nào cần tự động hóa.</p>
+    </section>
+
+    <section aria-labelledby="scope-cost">
+      <h2 id="scope-cost">Những điều ảnh hưởng đến chi phí</h2>
+      <p>Số kênh đặt phòng, chất lượng dữ liệu, thời gian người trực có thể tham gia và phần đào tạo đều ảnh hưởng công sức. Sau khảo sát, mình sẽ ghi riêng phần việc của hai bên, chi phí của công cụ nếu có và mốc thanh toán theo đầu ra sẽ nghiệm thu.</p>
+    </section>
+  </article>
+  <div class="scope-contact">
+    <ContactBand title="Bắt đầu từ một ca làm việc" text="Kể mình nghe thông tin gì thường bị hỏi lại và ai tiếp nhận việc đó." href={contactForService('kham-pha')}/>
+  </div>
+</Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-print-scope]');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => print());
+  }
+</script>
+
+<style>
+  .scope-sheet { max-width: 52rem; margin-inline: auto; }
+  .scope-sheet section + section { margin-top: 1.85rem; padding-top: 1.55rem; border-top: 1px solid var(--border); }
+  .scope-roles { display: grid; gap: .6rem; margin-block: .8rem; }
+  .scope-roles > div, .sample-entry { padding: .8rem 1rem; background: #f6eef7; border-radius: .9rem; }
+  .scope-roles dt { color: var(--plum-deep); font-weight: 700; }
+  .scope-roles dd { margin: .3rem 0 0; }
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(.skip-link), :global(.page-hero .scene), .scope-contact, [data-print-scope] { display: none !important; }
+    .scope-sheet { max-width: none; padding: 0; }
+    .scope-sheet section { break-inside: avoid; }
+  }
+</style>

@@ -145,4 +145,24 @@ db.prepare('UPDATE comment_submissions SET created_at = 0 WHERE request_id = ?')
 emailFails = false;
 assert.equal((await api(base, old)).statusCode, 410);
 assert.equal(delivered.size, 4);
-console.log('Comments: moderation, retries, simultaneous submissions, deletion and expired notification retries verified.');
+
+const pagingArticle = 'phan-trang-kiem-thu';
+const pagingPath = base + '?article=' + pagingArticle;
+const sampleIds = Array.from({ length: 23 }, () => crypto.randomUUID()).sort().reverse();
+const insert = db.prepare(`INSERT INTO article_comments (id, article, name, body, created_at, approved_at, moderator_hash, moderator_expires)
+  VALUES (?, ?, 'Tên thử', 'Nội dung thử', 1000, ?, 'test', 999999)`);
+for (const id of sampleIds) insert.run(id, pagingArticle, 1000);
+insert.run(crypto.randomUUID(), pagingArticle, null);
+
+const firstPage = await api(pagingPath);
+assert.deepEqual(firstPage.comments.map(comment => comment.id), sampleIds.slice(0, 20));
+assert.equal(firstPage.next, 20);
+assert.equal((await api(pagingPath + '&offset=20')).comments.length, 3);
+insert.run(crypto.randomUUID(), pagingArticle, 2000);
+db.prepare('DELETE FROM article_comments WHERE id IN (?, ?)').run(sampleIds[0], sampleIds[19]);
+const secondPage = await api(pagingPath + '&cursor=' + encodeURIComponent(firstPage.nextCursor));
+assert.deepEqual(secondPage.comments.map(comment => comment.id), sampleIds.slice(20));
+assert.equal(secondPage.nextCursor, null);
+assert.equal((await api(pagingPath + '&cursor=invalid')).statusCode, 400);
+assert.equal((await api(pagingPath + '&offset=20&cursor=' + firstPage.nextCursor)).statusCode, 400);
+console.log('Bình luận: đạt kiểm duyệt, gửi lại, gửi đồng thời và phân trang khi có mục vừa duyệt hoặc xóa.');

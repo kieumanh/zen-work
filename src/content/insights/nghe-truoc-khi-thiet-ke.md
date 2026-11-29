@@ -1,8 +1,9 @@
 ---
 title: "Lắng nghe trước khi thiết kế giải pháp"
-description: "Một cách phỏng vấn và quan sát để biến yêu cầu chung thành điều đội ngũ có thể kiểm chứng."
-takeaway: "Bắt đầu bằng một tình huống vừa xảy ra. Tách việc đã thấy khỏi cách mình lý giải rồi mời người làm xác nhận trước khi thiết kế."
+description: "Mình phỏng vấn và quan sát một tình huống thật để biến lời đề nghị chung thành câu hỏi có thể kiểm chứng."
+takeaway: "Mình chọn một lần cụ thể, tách điều đã thấy khỏi cách mình hiểu và mời người trực tiếp làm xác nhận trước khi đặt giải pháp."
 category: "Thiết kế"
+journey: "hieu-van-de"
 date: "2026-11-28"
 order: 2
 photo: "stillness"
@@ -22,6 +23,9 @@ figure:
 related: ["dieu-dang-xay-trong-thoi-ai", "kien-truc-noi-dung-he-sinh-thai", "kanban-de-nhin-thay-diem-nghen"]
 ---
 
+Khi làm website Học Thiền Đà Nẵng, mình đặt mình vào vị trí người mới đang cố hiểu cộng đồng và tìm bước tiếp theo. Tình huống lịch sinh hoạt trong bài là bài tập giả định để thực hành cách nghe, từ câu hỏi về lần gần nhất đến nguyên mẫu nhẹ. [Đọc nhật ký Học Thiền Đà Nẵng](/vi/insights/hoc-thien-da-nang-buoc-dau-cua-nguoi-moi/).
+
+
 “Học viên hay nhắn hỏi lịch. Làm thêm một mục Lịch trên website được không?” Yêu cầu này có thể mở đầu một buổi thiết kế cho lớp thực hành nhỏ. Lịch mới có thể giúp. Cũng có thể lịch đã nằm đúng chỗ và người đọc vẫn chưa biết buổi nào dành cho người mới. Hai tình huống nhìn giống nhau trong hộp thư hỗ trợ, nhưng dẫn tới hai thiết kế khác nhau. Chất lượng buổi lắng nghe nằm ở chỗ tìm được tín hiệu giúp phân biệt chúng.
 
 ## Hỏi về một việc họ vừa làm
@@ -32,7 +36,7 @@ related: ["dieu-dang-xay-trong-thoi-ai", "kien-truc-noi-dung-he-sinh-thai", "kan
 
 Người vận hành cũng cần được nghe. Chọn một buổi đã công bố, xem người phụ trách lấy lịch từ đâu và thông báo đổi giờ thế nào. Nếu thông tin đổi trong nhóm chat trước khi website cập nhật, xếp chỗ cho lịch mới sẽ chỉ giúp một phần. Cách công bố có thể cần quy ước ai sửa, ở đâu và với trạng thái nào.
 
-Đừng hỏi “bạn có muốn lịch đẹp và tiện hơn không”. Câu hỏi ấy rất dễ được đồng ý. Hỏi về lựa chọn thật giữa hai buổi hoặc lý do họ liên hệ giúp họ nhớ đến điều có ích cho mình. Sau đó để lại vài giây yên lặng. Nhiều người cần thấy cuộc trao đổi đủ an toàn mới kể họ từng hiểu sai chữ nào hoặc ngại hỏi lại vì sợ mất thời gian của người khác.
+Đừng hỏi “mình có thể sửa lịch thế nào để dễ lựa chọn hơn?”. Câu hỏi ấy rất dễ được đồng ý. Hỏi về lựa chọn thật giữa hai buổi hoặc lý do họ liên hệ giúp họ nhớ đến điều có ích cho mình. Sau đó để lại vài giây yên lặng. Nhiều người cần thấy cuộc trao đổi đủ an toàn mới kể họ từng hiểu sai chữ nào hoặc ngại hỏi lại vì sợ mất thời gian của người khác.
 
 <figure class="insight-inline-photo">
   <img src="/images/insights/nghe-truoc-khi-thiet-ke-photo.webp" width="1024" height="682" alt="Một người đang viết ghi chú bên bàn họp." loading="lazy" decoding="async"/>
@@ -75,7 +79,7 @@ Giữ cách ghi ấy khi dự án chuyển sang thiết kế giao diện. Nếu 
 
 ## Khi hai người kể về cùng một sự cố theo hai cách
 
-Người tiếp nhận có thể nói hồ sơ đã đủ, trong khi người kiểm tra cho rằng thiếu thông tin. Nếu ghi ngay “hai bên phối hợp kém”, bạn có một nhận xét khó đem đi thử. Hãy chọn một hồ sơ cụ thể và hỏi từng người họ nhìn màn hình nào, thấy trạng thái nào và dựa vào đâu để chuyển hồ sơ. Có thể một bên dùng “đã nhận” để nói đã có tin nhắn, còn bên kia hiểu là đã đủ giấy tờ. Mỗi lời kể có lý trong phần việc của họ.
+Người tiếp nhận có thể nói hồ sơ đã đủ, trong khi người kiểm tra cho rằng thiếu thông tin. Nếu ghi ngay “hai bên phối hợp kém”, mình sẽ có một nhận xét khó đem đi thử. Hãy chọn một hồ sơ cụ thể và hỏi từng người họ nhìn màn hình nào, thấy trạng thái nào và dựa vào đâu để chuyển hồ sơ. Có thể một bên dùng “đã nhận” để nói đã có tin nhắn, còn bên kia hiểu là đã đủ giấy tờ. Mỗi lời kể có lý trong phần việc của họ.
 
 Khi trả lại điều đã nghe, hãy dùng các giao điểm có thể cùng kiểm tra: “Ở bước này, hồ sơ được chuyển đi khi có tin nhắn đầu tiên. Người kiểm tra cần cả hai giấy tờ trước khi xử lý. Hai bên có thể phân biệt hai thời điểm ấy bằng cách nào?” Nếu cuộc họp có người quản lý, cho người trực tiếp thực hiện thời gian chỉnh bản mô tả trước hoặc góp ý riêng. Họ có thể biết những ngoại lệ chỉ xuất hiện vào giờ cao điểm.
 
@@ -85,6 +89,6 @@ Khi trả lại điều đã nghe, hãy dùng các giao điểm có thể cùng 
 
 <span id="thu-ngay"></span>
 
-Chọn một yêu cầu bạn nhận gần đây. Mời một người chịu ảnh hưởng kể lần gần nhất họ vướng. Chuẩn bị ba câu hỏi về tình huống, một chỗ ghi điều quan sát được và một chỗ ghi giả định. Dùng năm phút cuối để đọc lại bản tóm tắt cho họ sửa.
+Mình chọn một yêu cầu vừa nhận và mời một người chịu ảnh hưởng kể về lần gần nhất họ vướng. Trước buổi nghe, mình chuẩn bị ba câu hỏi và dành hai cột để ghi điều quan sát được cùng giả định. Năm phút cuối, mình đọc lại bản tóm tắt để họ bổ sung hoặc sửa.
 
-Trước khi hẹn buổi tiếp theo, viết một thay đổi nhẹ có thể thử qua dữ liệu giả định hoặc nguyên mẫu. Ghi điều gì khiến bạn đổi ý nếu quan sát được. Nếu người dùng cho thấy trở ngại nằm trước chỗ bạn định sửa, theo họ về đúng điểm vướng rồi đặt lại câu hỏi. Bạn vừa thu được dữ liệu tốt nhất để bắt đầu cầm bút thiết kế.
+Sau buổi, mình ghi một thay đổi nhỏ có thể minh họa bằng dữ liệu giả hoặc nguyên mẫu. Mình ghi trước dấu hiệu có thể khiến mình đổi ý. Nếu người dùng cho thấy trở ngại nằm ở bước sớm hơn, mình đi lại các thao tác với họ rồi đặt lại câu hỏi thiết kế.

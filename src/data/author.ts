@@ -9,6 +9,6 @@ export const insightAuthor = {
   name: 'Kiều Mạnh',
   fullName: 'Kiều Xuân Mạnh',
   role: 'Quản lý dự án tại Zenwork',
-  bio: 'Mạnh làm việc ở giao điểm của truyền thông giáo dục, thiết kế và công nghệ. Tại Zenwork, anh quan sát cách đội ngũ làm việc, cùng thử giải pháp trong phạm vi nhỏ và chuẩn bị để người nhận có thể tự vận hành sau bàn giao.',
+  bio: 'Mình là Kiều Mạnh. Mình kết hợp kinh nghiệm truyền thông giáo dục, thiết kế và công nghệ để cùng đội ngũ tìm chỗ đang vướng, thử một cách làm và bàn giao sao cho người nhận có thể tự vận hành.',
   portfolio: 'https://kieumanh.github.io/Portfolio/',
 } as const;

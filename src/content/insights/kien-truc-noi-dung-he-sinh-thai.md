@@ -1,8 +1,9 @@
 ---
 title: "Tổ chức nội dung khi một hệ sinh thái lớn dần"
-description: "Dùng việc người đọc muốn làm, nội dung chuẩn và người phụ trách để kết nối câu chuyện, khóa học và tài nguyên."
-takeaway: "Xây lối vào từ việc người đọc muốn làm. Với thông tin thay đổi như lịch, điều kiện tham gia và bộ nhận diện, chọn một nguồn chuẩn và một người cập nhật."
+description: "Mình nối câu chuyện, bài đọc và hoạt động bằng câu hỏi người xem đang cần trả lời. Một nguồn chính giữ thông tin hay thay đổi."
+takeaway: "Mình bắt đầu từ việc người đọc muốn làm. Lịch, điều kiện tham gia và tài liệu nhận diện cần một nguồn chính có người cập nhật."
 category: "Thương hiệu"
+journey: "hieu-van-de"
 date: "2026-11-28"
 order: 6
 photo: "field"
@@ -21,6 +22,9 @@ figure:
       text: "Mỗi thông tin thay đổi theo thời gian có một nơi chuẩn và một người cập nhật."
 related: ["nghe-truoc-khi-thiet-ke", "ban-giao-de-doi-ngu-tu-van-hanh", "do-gia-tri-sau-phat-hanh"]
 ---
+
+Khi đồng phát triển nền tảng Hương Thiền Nature, mình nhìn website qua một liên kết người đọc nhận được giữa ngày. Từ trang đang mở, họ cần biết đang đọc gì, ai cập nhật và đi đâu tiếp. Bài này giải thích cách mình tạo cấu trúc từ những câu hỏi nhỏ ấy. [Đọc nhật ký xây lối vào Hương Thiền Nature](/vi/insights/huong-thien-nature-loi-vao-he-sinh-thai/).
+
 
 Ngày đầu, một website cộng đồng có thể chỉ cần trang giới thiệu và một mục bài viết. Sau một thời gian, nhóm có thêm chương trình thực hành, câu chuyện của người xây dựng, sản phẩm và tài liệu đọc. Bên trong, mọi người đều biết mỗi phần đến từ đâu. Người mới lại mất công đoán “Gợi ý”, “Khám phá” và “Tài nguyên” khác nhau thế nào. Nội dung nhiều tự nó có ích. Công việc thiết kế là sắp xếp để người đọc biết mình nên dừng ở đâu và có thể đi tiếp thế nào.
 
@@ -75,6 +79,6 @@ Việc dọn đường cũng cần đi từ phía người biên tập. Với m�
 
 ## Thử trong công việc
 
-Chọn mười đường dẫn trong website và ghi việc người đọc muốn làm tương ứng. Khoanh trang có nhiều mục đích hoặc không rõ ai cập nhật. Chọn một hướng đơn giản, chẳng hạn đưa giờ đã xác nhận về một nguồn và viết mô tả rõ cho hai mục dễ nhầm.
+Mình lấy mười đường dẫn và ghi việc người đọc muốn làm ở từng nơi. Trên sơ đồ, mình đánh dấu trang có nhiều mục đích hoặc chưa có người cập nhật. Mình chọn một thay đổi nhỏ có thể chạy thử, chẳng hạn đưa giờ đã xác nhận về một nguồn và đổi tên hai mục dễ nhầm.
 
-Nhờ một người chưa biết website sử dụng đường dẫn mới. Giữ ghi chép ngắn về nơi họ bấm, điều họ đang kiểm tra và câu họ vẫn phải hỏi. Dùng chính những câu đó để quyết định nội dung nào cần sửa trước.
+Mình gửi một đường dẫn sâu cho người chưa biết website và nhờ họ tìm hoạt động hiện hành. Mình ghi nơi họ bấm, câu hỏi họ đang kiểm tra và điều họ phải hỏi lại. Câu hỏi lặp trở thành căn cứ để mình chọn nội dung cần sửa trước.

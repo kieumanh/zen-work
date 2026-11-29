@@ -22,7 +22,8 @@ if (slug) {
   const submit = form.querySelector<HTMLButtonElement>('button')!;
   const dateLabel = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh' });
   let siteKey: string | null = null;
-  let next: number | null = null;
+  let next: string | number | null = null;
+  let loadVersion = 0;
 
   function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
     const element = document.createElement(tag);
@@ -46,28 +47,34 @@ if (slug) {
     return card;
   }
 
-  async function refreshComments(offset = 0) {
+  async function refreshComments(cursor: string | number | null = null) {
+    const currentLoad = ++loadVersion;
+    const params = new URLSearchParams({ article });
+    if (typeof cursor === 'string') params.set('cursor', cursor);
+    if (typeof cursor === 'number') params.set('offset', String(cursor));
     more.disabled = true;
     try {
-      const response = await fetch('/api/comments?' + new URLSearchParams({ article, offset: String(offset) }),
+      const response = await fetch('/api/comments?' + params,
         { signal: AbortSignal.timeout(9000) });
       if (!response.ok) throw new Error('Comments unavailable');
-      const payload: { comments: Comment[]; next: number | null; siteKey: string | null } = await response.json();
-      if (!offset) list.replaceChildren();
+      const payload: { comments: Comment[]; next: number | null; nextCursor?: string | null; siteKey: string | null } = await response.json();
+      if (currentLoad !== loadVersion) return;
+      if (cursor === null) list.replaceChildren();
       for (const comment of payload.comments) {
         if (!document.getElementById('binh-luan-' + comment.id)) list.append(commentCard(comment, true));
       }
       siteKey = payload.siteKey;
       compose.hidden = !siteKey;
-      next = payload.next;
+      next = payload.nextCursor ?? payload.next ?? null;
       more.hidden = next === null;
       listStatus.textContent = list.children.length ? '' : 'Chưa có bình luận được duyệt.';
       delete listStatus.dataset.error;
     } catch {
+      if (currentLoad !== loadVersion) return;
       listStatus.dataset.error = '';
       listStatus.textContent = 'Chưa thể tải bình luận. Bạn có thể tải lại trang để thử lại.';
     } finally {
-      more.disabled = false;
+      if (currentLoad === loadVersion) more.disabled = false;
     }
   }
 
@@ -138,7 +145,7 @@ if (slug) {
           }
           submission = undefined;
           delete status.dataset.error;
-          status.textContent = 'Zenwork đã nhận bình luận. Nội dung sẽ xuất hiện sau khi được duyệt.';
+          status.textContent = 'Mình đã nhận bình luận. Nội dung sẽ xuất hiện sau khi được duyệt.';
         } catch (error) {
           status.dataset.error = '';
           status.textContent = error instanceof Error && error.message === '410'
