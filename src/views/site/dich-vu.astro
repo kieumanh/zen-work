@@ -11,32 +11,40 @@ const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const { services } = getMethodContent(lang);
 const paths = getPaths(lang);
-const contactForService = (id: string) => serviceContact(lang, id);
+const talkLabel = t('Trao đổi với mình', 'Talk to me');
 ---
 <Base title={t('Dịch vụ', 'Services')} description={t('Mình là Kiều Mạnh. Mình có thể cùng bạn tìm chỗ đang vướng, thử một cách làm và giúp đội ngũ tiếp quản.', 'I\'m Kiều Mạnh. I can help you pinpoint a problem, try a practical change and get your team ready to take over.')}>
   <PageHero title={t('Mình có thể giúp bạn việc gì?', 'What can I help you with?')} introduction={t('Mình bắt đầu bằng cách nghe bạn kể về một ngày làm việc thật. Rồi mình cùng bạn chọn việc cần gỡ và thử một cách vừa sức.', 'I start by listening to what a real day at work looks like for you. Then we pick one problem and try a change you can manage.')} photo="studio" pattern="grid">
-    <div class="actions"><a href={paths.contact} class="button button--primary">{t('Kể mình nghe về dự án', 'Tell me about your project')}</a><a href="#pham-vi" class="text-link">{t('Xem những việc mình có thể làm', 'See what I can help with')}</a></div>
+    <div class="actions"><a href={paths.contact} class="button button--primary">{t('Kể mình nghe về dự án', 'Tell me about your project')}</a><a href="#pham-vi" class="text-link">{t('Xem các dịch vụ', 'See the services')}</a></div>
   </PageHero>
-  <section class="container page-section" id="pham-vi">
-    <div class="section-heading">
-      <h2>{t('Bạn có thể bắt đầu từ đâu?', 'Where could you start?')}</h2>
-      <p>{t('Có nhóm cần một buổi để tìm chỗ vướng. Có nhóm đã biết cần gì và muốn thử một bản mẫu hoặc có người cùng xem lại khi làm.', 'Some teams need a session to find what is holding them up. Others know what they need and want to try a prototype or have someone review the work along the way.')}</p>
+  <section class="container page-section service-catalog" id="pham-vi" aria-labelledby="services-heading">
+    <div class="service-heading">
+      <h2 id="services-heading">{t('Bạn cần mình giúp phần nào?', 'Where do you need a hand?')}</h2>
+      <p>{t('Bạn có thể bắt đầu ở bất kỳ bước nào, tùy vào việc đội ngũ đang cần.', 'Start with the kind of help your team needs right now.')}</p>
     </div>
-    <div class="service-list">
+    <div class="service-grid">
       {services.map(service => (
-        <article class="service-item" id={service.id}>
-          <div class="service-title">
-            <span class="pillar-icon"><Icon name={service.icon}/></span>
-            <p class="eyebrow">{service.category}</p>
-            <h3>{service.title}</h3>
-            <p>{service.who}</p>
-            <a class="text-link service-contact" href={contactForService(service.id)} aria-label={t('Trao đổi với mình về ', 'Talk to me about ') + service.title}>{t('Hỏi mình về phần này', 'Ask me about this')}</a>
-          </div>
-          <dl class="service-detail">
-            <div><dt>{t('Việc mình làm', 'What I\'ll do')}</dt><dd>{service.work}</dd></div>
-            <div class="service-outcome"><dt>{t('Bạn nhận được', 'What you\'ll get')}</dt><dd>{service.output}</dd></div>
-            <div><dt>{t('Cùng xem kết quả', 'How we\'ll check it together')}</dt><dd>{service.acceptance}</dd></div>
+        <article class="service-card" id={service.id} aria-labelledby={service.id + '-title'}>
+          <header class="service-card-head">
+            <span class="pillar-icon"><Icon name={service.icon} size={22}/></span>
+            <div>
+              <p class="service-category">{service.category}</p>
+              <h3 id={service.id + '-title'}>{service.title}</h3>
+            </div>
+          </header>
+          <p class="service-fit">{service.who}</p>
+          <dl class="service-outcome">
+            <dt>{t('Bạn nhận được', 'What you\'ll get')}</dt>
+            <dd>{service.output}</dd>
           </dl>
+          <a class="button button--outline service-cta" href={serviceContact(lang, service.id)} aria-label={talkLabel + t(' về ', ' about ') + service.category}>{talkLabel}</a>
+          <details class="service-process">
+            <summary>{t('Cách mình làm và kiểm tra', 'How we work and check progress')}</summary>
+            <dl class="service-facts">
+              <div><dt>{t('Việc mình làm', 'What I\'ll do')}</dt><dd>{service.work}</dd></div>
+              <div><dt>{t('Cùng xem kết quả', 'How we\'ll check it together')}</dt><dd>{service.acceptance}</dd></div>
+            </dl>
+          </details>
         </article>
       ))}
     </div>
@@ -67,5 +75,123 @@ const contactForService = (id: string) => serviceContact(lang, id);
 </Base>
 
 <style>
-  .service-contact { display: inline-block; margin-block-start: .85rem; }
+  .service-catalog {
+    padding-block-start: clamp(2rem, 4vw, 4.25rem);
+  }
+  .service-heading {
+    max-inline-size: 42rem;
+    margin-block-end: clamp(1.2rem, 2.8vw, 2.2rem);
+  }
+  .service-heading h2 { margin-block-end: .36em; color: var(--plum-deep); text-wrap: wrap; }
+  .service-heading p { margin: 0; color: var(--muted); }
+
+  .service-grid {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.6rem);
+  }
+  .service-card {
+    --service-accent: #225f57;
+    --service-tint: #edf6f2;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    min-inline-size: 0;
+    padding: clamp(1rem, 2.8vw, 1.9rem);
+    border: 1px solid var(--border);
+    border-radius: var(--round);
+    background: var(--paper);
+    box-shadow: 0 .35rem 1.25rem #4c2d500b;
+  }
+  #thiet-ke { --service-accent: #63406f; --service-tint: #f5edf8; }
+  #co-van { --service-accent: #2c5771; --service-tint: #edf5fa; }
+  #van-hanh { --service-accent: #764726; --service-tint: #fbf1e8; }
+  .service-card:target { border-color: var(--service-accent); }
+  .service-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+  }
+  .service-card-head .pillar-icon {
+    flex: none;
+    inline-size: 2.8rem;
+    block-size: 2.8rem;
+    background: var(--service-tint);
+    color: var(--service-accent);
+  }
+  .service-category {
+    margin: 0 0 .18rem;
+    color: var(--service-accent);
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: .045em;
+  }
+  .service-card h3 {
+    margin: 0;
+    color: var(--plum-deep);
+    font-size: clamp(1.18rem, 2.2vw, 1.57rem);
+    line-height: 1.3;
+    text-wrap: wrap;
+  }
+  .service-fit { margin: 0; color: var(--muted); line-height: 1.6; }
+  .service-outcome {
+    margin: auto 0 0;
+    padding: .85rem 1rem;
+    border-radius: .85rem;
+    background: var(--service-tint);
+    line-height: 1.58;
+  }
+  .service-card dt { margin-block-end: .18rem; font-weight: 700; }
+  .service-card dd { margin: 0; }
+  .service-outcome dt { color: var(--service-accent); }
+
+  .service-cta {
+    align-self: flex-start;
+    min-block-size: 2.75rem;
+    padding: .55rem 1rem;
+    border-color: #d2b8d5;
+    background: #f7edf8;
+    color: var(--plum-deep);
+  }
+  .service-cta:hover { background: #efdef2; }
+  .service-process {
+    margin-block-start: -.05rem;
+    border-block-start: 1px solid var(--border);
+  }
+  .service-process summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-block-size: 2.75rem;
+    padding: .48rem .18rem;
+    list-style: none;
+    color: var(--plum);
+    font-size: .925rem;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+  .service-process summary::-webkit-details-marker { display: none; }
+  .service-process summary::after {
+    content: '';
+    flex: none;
+    inline-size: .48rem;
+    block-size: .48rem;
+    margin: -.2rem .22rem 0 0;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .service-process[open] summary::after { margin-block-start: .2rem; transform: rotate(225deg); }
+  .service-process summary:hover { color: var(--plum-deep); }
+  .service-facts { display: grid; gap: .75rem; margin: .45rem 0 0; line-height: 1.6; }
+  .service-facts dd { color: var(--muted); }
+
+  @media (min-width: 48rem) {
+    .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .service-grid:has(.service-process[open]) { align-items: start; }
+  }
+  @media (max-width: 40rem) {
+    .service-cta { align-self: stretch; }
+  }
 </style>

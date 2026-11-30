@@ -206,13 +206,8 @@ html[data-motion="paused"] .accordion details, html[data-motion="paused"] .accor
 .capability-card dt strong { display: block; font: 700 1.17rem/1.38 var(--heading); color: var(--plum-deep); }
 .capability-card dd { margin: .5rem 0 0; color: var(--muted); }
 
-.service-item { gap: clamp(1.2rem, 4vw, 3.4rem); border-color: #e8dbe7; box-shadow: 0 .4rem 1.2rem #4c2d5009; }
-.service-title h3 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); color: var(--plum-deep); }
-.service-title p:last-child { margin-bottom: 0; }
-.service-detail { display: grid; gap: .6rem; }
-.service-detail > div, .service-detail > div + div { margin: 0; padding: .75rem .95rem; border: 0; border-radius: .85rem; background: #faf6f8; }
-.service-detail > .service-outcome, .method-facts > .method-outcome { background: #f5e9f7; }
-.service-detail dt, .method-facts dt { color: #4b2a57; }
+.method-facts > .method-outcome { background: #f5e9f7; }
+.method-facts dt { color: #4b2a57; }
 .method-anchors a { min-height: 2.75rem; background: #fffaf7; border-color: #dcc9df; color: #5b3867; }
 .method-anchors a:hover, .method-anchors a:focus-visible { background: #f2e3f3; }
 .method-timeline .timeline-content { border-color: #e6d8e6; }

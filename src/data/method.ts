@@ -56,28 +56,28 @@ export function getMethodContent(lang: Language) {
 
   const services = [
     {
-      id: 'kham-pha', topic: 'Khảo sát & định hướng', title: t('Tìm chỗ đang vướng', 'Find what\'s stuck'), category: 'Discovery', icon: 'eye',
+      id: 'kham-pha', topic: 'Khảo sát & định hướng', title: t('Tìm chỗ đang vướng', 'Find what\'s stuck'), category: t('Khảo sát', 'Discovery'), icon: 'eye',
       who: t('Bạn thấy việc hay dừng hoặc phải làm lại nhưng chưa biết vì sao.', 'A task keeps stopping or getting repeated and you want to understand why.'),
       work: t('Mình nghe người trực tiếp làm, xem một lượt công việc và cùng bạn chọn điều cần thay đổi.', 'I listen to the people doing it, watch one pass and decide with you what to change.'),
       output: t('Một ghi chép về cách làm hiện nay, việc cần gỡ trước và bước tiếp theo.', 'A note on how the work goes today, what to fix first and what to do next.'),
       acceptance: t('Mình và bạn có thể chỉ vào cùng một ví dụ để nói chỗ vướng và cách biết đã gỡ được.', 'We can point to the same example and explain what\'s stuck and how we\'ll know we\'ve helped.'),
     },
     {
-      id: 'thiet-ke', topic: 'Thiết kế giải pháp', title: t('Vẽ một cách giải quyết', 'Sketch a way forward'), category: 'Strategy & Solution Design', icon: 'layers',
+      id: 'thiet-ke', topic: 'Thiết kế giải pháp', title: t('Vẽ một cách giải quyết', 'Sketch a way forward'), category: t('Thiết kế giải pháp', 'Solution design'), icon: 'layers',
       who: t('Bạn đã biết mình muốn điều gì thay đổi và cần một cách làm vừa với nhóm.', 'You know what you\'d like to change and need an approach your team can manage.'),
       work: t('Mình vẽ các bước, dữ liệu hoặc bản thử. Cùng bạn so cách làm và công duy trì.', 'I sketch the process, data or prototype, and compare options and maintenance effort with you.'),
       output: t('Một bản thiết kế, một bản thử nếu cần và các mốc để đưa vào dùng.', 'A design, a prototype if useful and milestones for putting it into use.'),
       acceptance: t('Người trong nhóm tự đi qua được việc chính và có căn cứ chung để chọn.', 'Someone on the team can go through the main task and use agreed criteria to choose an option.'),
     },
     {
-      id: 'co-van', topic: 'Cố vấn xây dựng & triển khai', title: t('Cùng đưa vào dùng', 'Help put it to work'), category: 'Implementation Advisory', icon: 'network',
-      who: t('Bạn có đội ngũ hoặc đối tác đang xây và cần một người cùng xem tiến độ, lựa chọn và chất lượng.', 'You have a team or partner building the solution and want help reviewing progress, choices and quality.'),
+      id: 'co-van', topic: 'Cố vấn xây dựng & triển khai', title: t('Cùng đưa vào dùng', 'Help put it to work'), category: t('Cố vấn triển khai', 'Implementation advice'), icon: 'network',
+      who: t('Nhóm bạn đang triển khai và muốn có người cùng xem tiến độ, góp ý khi cần.', 'Your team is building a solution and could use a second pair of eyes along the way.'),
       work: t('Mình cùng nhóm xem công cụ, chia việc theo mốc, thử từng phần và hỗ trợ phần đã thống nhất.', 'I review the tools with the team, split work into milestones, try each part and help with what we agreed.'),
       output: t('Danh sách cần kiểm tra, ghi chép lựa chọn, hướng dẫn bàn giao và kết quả thử.', 'A checklist, notes on decisions, handover instructions and trial results.'),
       acceptance: t('Việc chính chạy được và người nhận có thể tự tiếp quản.', 'The main tasks work and the next person can take over.'),
     },
     {
-      id: 'van-hanh', topic: 'Đồng hành vận hành & cải tiến', title: t('Cùng chăm sau bàn giao', 'Keep improving after handover'), category: 'Long-term Partnership', icon: 'leaf',
+      id: 'van-hanh', topic: 'Đồng hành vận hành & cải tiến', title: t('Cùng chăm sau bàn giao', 'Keep improving after handover'), category: t('Đồng hành vận hành', 'Ongoing support'), icon: 'leaf',
       who: t('Bạn đã đưa cách làm vào dùng và muốn cải thiện từ phản hồi thật.', 'You\'ve put the change into use and want to improve it from real feedback.'),
       work: t('Mình cùng nhóm xem lại định kỳ, chọn phần cần sửa và hướng dẫn người trực tiếp dùng.', 'I review it regularly with the team, decide what to improve and show the people using it how.'),
       output: t('Danh sách việc tiếp theo, hướng dẫn đã sửa và ngày cùng xem lại.', 'A list of next tasks, updated instructions and a time to review them together.'),
