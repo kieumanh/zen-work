@@ -1,6 +1,6 @@
 ---
-title: "Dùng Kanban để nhìn thấy điểm nghẽn"
-description: "Mình dùng bảng Kanban để tìm việc đang chờ, giới hạn công việc dở dang và chọn cách giúp một thẻ tiến lên."
+title: "Mình đọc bảng Kanban để tìm việc đang chờ"
+description: "Mình nhìn lý do chờ, người có thể giúp và phần việc nên xong trước khi cả nhóm nhận thêm."
 takeaway: "Mình ghi rõ vì sao công việc đang dừng, ai có thể gỡ và khi nào xem lại. Bảng giúp nhóm chọn việc nên hoàn thành trước."
 category: "Vận hành"
 journey: "van-hanh-ban-giao"

@@ -1,33 +1,31 @@
-const menuButton = document.querySelector<HTMLElement>('#menu-toggle');
-const navigation = document.querySelector<HTMLDetailsElement>('#mobile-navigation');
-const mobileNavigation = matchMedia('(max-width: 1090px)');
+import { getLanguage, translate } from '../i18n/language';
 
-document.documentElement.classList.add('js');
+const lang = getLanguage(document.documentElement.lang);
+const t = translate(lang);
+
+const menuButton = document.querySelector<HTMLButtonElement>('#menu-toggle');
+const navigation = document.querySelector<HTMLElement>('#site-nav');
+const mobileNavigation = matchMedia('(max-width: 960px)');
+
 if (menuButton && navigation) {
-  const reflectMenu = () => menuButton.setAttribute('aria-expanded', String(navigation.open));
   const closeMenu = (restoreFocus = false) => {
-    navigation.open = false;
-    reflectMenu();
+    menuButton.setAttribute('aria-expanded', 'false');
+    navigation.classList.remove('is-open');
     if (restoreFocus) menuButton.focus();
   };
-  reflectMenu();
-  navigation.addEventListener('toggle', reflectMenu);
+  document.documentElement.classList.add('js');
+  menuButton.addEventListener('click', () => {
+    const open = menuButton.getAttribute('aria-expanded') !== 'true';
+    menuButton.setAttribute('aria-expanded', String(open));
+    navigation.classList.toggle('is-open', open);
+  });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && navigation.open) closeMenu(true);
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true);
   });
   navigation.addEventListener('click', event => {
     if (event.target instanceof Element && event.target.closest('a')) closeMenu();
   });
   mobileNavigation.addEventListener('change', () => closeMenu());
-}
-
-if ('IntersectionObserver' in window) {
-  const visibleArt = new IntersectionObserver(entries => {
-    entries.forEach(entry => entry.target.toggleAttribute('data-art-visible',entry.isIntersecting));
-  });
-  window.addEventListener('load', () => {
-    document.querySelectorAll('.flow-art').forEach(art=>visibleArt.observe(art));
-  }, {once:true});
 }
 
 const motionButton = document.querySelector<HTMLButtonElement>('#motion-toggle');
@@ -43,7 +41,7 @@ if (motionButton && motionLabel) {
     const disabled = reduced || paused;
     document.documentElement.dataset.motion = disabled ? 'paused' : 'active';
     motionButton.disabled = reduced;
-    motionLabel.textContent = reduced ? 'Chuyển động đã giảm' : paused ? 'Bật chuyển động' : 'Dừng chuyển động';
+    motionLabel.textContent = reduced ? t('Đã giảm chuyển động', 'Reduced motion is on') : paused ? t('Bật chuyển động', 'Resume motion') : t('Dừng chuyển động', 'Pause motion');
   };
   updateMotion();
   motionButton.hidden = false;

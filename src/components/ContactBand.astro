@@ -1,8 +1,13 @@
 ---
 import FlowArt from './FlowArt.astro';
-import { contactLabel, paths } from '../data/site';
+import { getLanguage, translate } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
 
-const { title = 'Đội ngũ đang muốn tháo gỡ việc gì?', text = 'Kể chúng mình nghe về một việc đang vướng và điều bạn muốn thấy thay đổi.', href = paths.contact } = Astro.props;
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const paths = getPaths(lang);
+
+const { title = t('Bạn đang có việc gì muốn gỡ?', 'Is there something you\'d like to untangle?'), text = t('Bạn có thể kể từ một việc vừa xảy ra và điều bạn đã thử. Mình muốn hiểu công việc của bạn trước.', 'Start with something that happened recently and what you\'ve already tried. I\'d like to understand your work first.'), href = paths.contact } = Astro.props;
 ---
 <section class="container contact-section">
   <div class="contact-band">
@@ -10,7 +15,7 @@ const { title = 'Đội ngũ đang muốn tháo gỡ việc gì?', text = 'Kể 
     <div class="contact-band-body">
       <h2>{title}</h2>
       <p>{text}</p>
-      <a href={href} class="button button--light">{contactLabel}</a>
+      <a href={href} class="button button--light">{t('Kể mình nghe', 'Tell me about it')}</a>
     </div>
   </div>
 </section>

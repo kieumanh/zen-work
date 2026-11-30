@@ -1,13 +1,14 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { photos } from './data/media';
-import { portfolioProjects } from './data/projects';
+import { getPhotos } from './data/media';
+import { getProjects } from './data/projects';
 import { readingPathIds } from './data/reading-paths';
 
-const insights = defineCollection({
-  loader: glob({ base: './src/content/insights', pattern: '*.md' }),
-  schema: z.object({
+const photos = getPhotos('vi');
+const { portfolioProjects } = getProjects('vi');
+
+const article = z.object({
     title: z.string(),
     description: z.string(),
     category: z.string(),
@@ -25,7 +26,15 @@ const insights = defineCollection({
       items: z.array(z.object({ heading: z.string(), text: z.string() })).min(2).max(4),
     }),
     related: z.array(z.string()),
-  }),
 });
 
-export const collections = { insights };
+const insights = defineCollection({
+  loader: glob({ base: './src/content/insights', pattern: '*.md' }),
+  schema: article,
+});
+const insightsEn = defineCollection({
+  loader: glob({ base: './src/content/insights/en', pattern: '*.md' }),
+  schema: article,
+});
+
+export const collections = { insights, insightsEn };

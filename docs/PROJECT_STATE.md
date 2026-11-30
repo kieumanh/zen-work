@@ -1,11 +1,9 @@
-# Zenwork v1.7.0
+# Zenwork v1.6.1
 
-Zenwork giúp doanh nghiệp nhìn ra việc đang vướng, chọn cách thử và bàn giao để đội ngũ tự làm được. Hương Thiền phụ trách dữ liệu, công cụ và việc bên trong. Kiều Mạnh trao đổi với khách, định hướng và chăm phần người dùng nhìn thấy.
+Zenwork là nhật ký thiết kế giải pháp của Kiều Mạnh. Trang chủ viết từ những việc khách hàng và đối tác thường gặp. Các trang khác ghi cách mình nghe, thử một thay đổi, xem kết quả và bàn giao. Trang tiếng Anh dùng cùng bố cục và tài sản Creative Zen với bản tiếng Việt.
 
-Trang chủ dẫn đến tám giải pháp theo vấn đề, năm lĩnh vực, hồ sơ dự án, bảng giá và cách đồng hành. Dữ liệu gói ở `src/data/offers.ts`, hướng giải quyết ở `src/data/solutions.ts`, dữ liệu hồ sơ ở `src/data/projects.ts` và `src/data/cases.ts`. Hình ảnh và nhận diện vẫn theo Creative Zen và Flow Arc.
+Nhật ký có 14 bài ở mỗi ngôn ngữ, gồm năm bài kể về dự án. Mỗi bài dùng một định danh chung trong hai bản. `/vi/insights/` và `/en/journal/` có liên kết về đúng hồ sơ theo ngôn ngữ. Cẩm nang Living Zen có bản đọc tiếng Anh. Tài liệu tải về thuộc bộ nhận diện gốc.
 
-Góc nhìn có 20 bài, trong đó có năm nhật ký dự án và sáu bài mới của lần nâng cấp này. Các bài lưu tại `src/content/insights/`. Trang `/vi/tai-lieu-mau/` có mười mô tả và bản chữ tải về. Tìm kiếm dùng chỉ mục tĩnh, tải khi có nhu cầu.
+Astro xuất trang tĩnh cho Cloudflare Pages. Worker nhận Liên hệ và bình luận. Cloudflare Turnstile xác minh lượt gửi. Resend chuyển thư yêu cầu, thư xác nhận và thư kiểm duyệt. D1 lưu bình luận, thời điểm duyệt và mã tiếp nhận để giữ lượt gửi nhất quán khi thử lại.
 
-Business Clarity tính theo quy tắc tại trình duyệt. Câu trả lời và kết quả nằm trên thiết bị. Khi người dùng chọn gửi kèm, chỉ tóm tắt điểm đi qua biểu mẫu Liên hệ. Tùy chọn thống kê website mặc định tắt. Xem `docs/DEPLOYMENT.md` để biết cách đặt nguồn đếm lượt.
-
-Website tĩnh dùng Astro và Cloudflare Pages. Worker nhận lời nhắn và bình luận, dùng Turnstile, Resend và D1 theo cấu hình hiện có. Bản này dùng nguyên schema bình luận và dùng một bảng riêng để đếm lượt theo ngày. Hướng dẫn vận hành tại `docs/DEPLOYMENT.md`, tiêu chí kiểm thử tại `docs/TESTING.md`. [Cổng đối tác](PARTNER_SPACE.md) đang ở dạng mẫu và đặc tả.
+Tên miền production là `https://zenwork.io.vn`. Hướng dẫn phát hành và điểm kiểm tra nằm ở `docs/DEPLOYMENT.md` và `docs/TESTING.md`.

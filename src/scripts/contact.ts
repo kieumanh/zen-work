@@ -1,6 +1,9 @@
+import { getLanguage, translate } from '../i18n/language';
+import { getPaths, serviceContact } from '../i18n/paths';
 import { loadTurnstile } from './turnstile';
-import { recordMetric } from './metrics';
-import { clarityAreas, clarityShareStorage, readClarityShare, type ClarityShare } from '../data/clarity';
+
+const lang = getLanguage(document.documentElement.lang);
+const t = translate(lang);
 
 const form = document.querySelector<HTMLFormElement>('#project-form');
 const status = document.querySelector<HTMLElement>('#contact-status');
@@ -11,25 +14,23 @@ const caption = submit?.querySelector('span');
 
 if (form && status && challenge && retry && submit && caption) {
   const topic = form.querySelector<HTMLSelectElement>('select[name="topic"]');
-  const params = new URLSearchParams(location.search);
-  const service = params.get('dich-vu');
-  const clarityBox = document.querySelector<HTMLElement>('#contact-clarity');
-  const scoreLine = document.querySelector('#contact-clarity-summary');
-  let shared: ClarityShare | undefined;
-  if (params.get('tu-danh-gia') === '1' && clarityBox && scoreLine) {
-    try { shared = readClarityShare(JSON.parse(sessionStorage.getItem(clarityShareStorage) ?? 'null')); } catch { /* Optional. */ }
-    if (shared) {
-      const {scores} = shared;
-      scoreLine.textContent = clarityAreas.map((area,index) => scores[index] === null ? '' : area.title + ' ' + scores[index] + '/100')
-        .filter(Boolean).join(' · ');
-      clarityBox.hidden = false;
-    }
-  }
+  const service = new URLSearchParams(location.search).get('dich-vu');
   const matchingOption = Array.from(topic?.options ?? []).find(option => option.dataset.service === service);
+  const languageLinks = document.querySelectorAll<HTMLAnchorElement>('.language-link');
+  const updateLanguageLinks = (selectedService?: string) => {
+    for (const link of languageLinks) {
+      const destinationLanguage = getLanguage(link.hreflang);
+      link.href = selectedService
+        ? serviceContact(destinationLanguage, selectedService)
+        : getPaths(destinationLanguage).contact;
+    }
+  };
   if (matchingOption) {
     matchingOption.defaultSelected = true;
     matchingOption.selected = true;
+    updateLanguageLinks(matchingOption.dataset.service);
   }
+  topic?.addEventListener('change', () => updateLanguageLinks(topic.selectedOptions[0]?.dataset.service));
 
   let token = '';
   let pending = false;
@@ -43,7 +44,7 @@ if (form && status && challenge && retry && submit && caption) {
 
   const prepareVerification = async () => {
     retry.hidden = true;
-    notice('Đang chuẩn bị để bạn gửi lời nhắn.', 'verify');
+    notice(t('Mình đang chuẩn bị xác minh lượt gửi.', 'Getting the verification ready.'), 'verify');
     try {
       if (resetChallenge) {
         resetChallenge();
@@ -57,7 +58,7 @@ if (form && status && challenge && retry && submit && caption) {
       const id = widget.render(challenge, {
         sitekey: siteKey,
         action: 'contact',
-        language: 'vi',
+        language: lang,
         appearance: 'interaction-only',
         size: challenge.clientWidth < 305 ? 'compact' : 'flexible',
         callback(value) {
@@ -71,7 +72,7 @@ if (form && status && challenge && retry && submit && caption) {
           submit.disabled = true;
           if (!pending) {
             retry.hidden = false;
-            notice('Đã hết thời gian chờ. Bạn có thể thử xác minh lại bên dưới.', 'error');
+            notice(t('Đã hết thời gian xác minh. Bạn có thể thử lại bên dưới.', 'Verification expired. Try again below.'), 'error');
           }
         },
         'error-callback'() {
@@ -79,14 +80,14 @@ if (form && status && challenge && retry && submit && caption) {
           submit.disabled = true;
           if (!pending) {
             retry.hidden = false;
-            notice('Chưa xác minh được lượt gửi. Có thể thử lại hoặc chọn email hay Zalo.', 'error');
+            notice(t('Chưa xác minh được. Bạn có thể thử lại hoặc nhắn mình qua email hay Zalo.', 'Verification didn\'t go through. Try again or reach me by email or Zalo.'), 'error');
           }
         },
       });
       resetChallenge = () => widget.reset(id);
     } catch {
       retry.hidden = false;
-      notice('Chưa tải được xác minh. Có thể thử lại hoặc chọn email hay Zalo.', 'error');
+      notice(t('Chưa mở được phần xác minh. Bạn có thể thử lại hoặc nhắn mình qua email hay Zalo.', 'Verification couldn\'t load. Try again or reach me by email or Zalo.'), 'error');
     }
   };
 
@@ -97,49 +98,39 @@ if (form && status && challenge && retry && submit && caption) {
     if (pending || !token) return;
     pending = true;
     submit.disabled = true;
-    caption.textContent = 'Đang gửi…';
-    notice('Đang chuyển yêu cầu tới Zenwork.');
+    caption.textContent = t('Đang gửi…', 'Sending…');
+    notice(t('Đang gửi lời nhắn cho mình.', 'Sending your message.'));
     const submittedId = requestId;
     const data = new FormData(form);
-    const fields = ['name', 'email', 'organization', 'topic', 'description', 'sector', 'desired', 'resources', 'when', 'budget'];
-    const sendClarity = data.has('shareClarity') && shared !== undefined;
+    const fields = ['name', 'email', 'organization', 'topic', 'description', 'scope'];
     const contact = Object.fromEntries(fields.map(name => [name, String(data.get(name) ?? '')]));
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...contact, ...(sendClarity && {clarity:shared}), token, requestId: submittedId }),
+        body: JSON.stringify({ ...contact, language: lang, token, requestId: submittedId }),
         signal: AbortSignal.timeout(20000),
       });
-      if (response.status === 429) {
-        notice('Bạn vừa gửi nhiều lượt. Đợi một chút rồi thử lại. Lời nhắn vẫn còn ở đây.', 'error');
-        return;
-      }
       const result = await response.json();
       if (!response.ok || !result.reference) {
-        const reference = typeof result.reference === 'string' ? ' Mã trao đổi ' + result.reference + '.' : '';
+        const reference = typeof result.reference === 'string' ? t(' Mã trao đổi ', ' Reference ') + result.reference + '.' : '';
         notice(result.error === 'invalid'
-          ? 'Hãy kiểm tra các trường bắt buộc và địa chỉ email.'
-          : 'Chưa xác nhận được lượt gửi. Nội dung vẫn còn trong mẫu để thử lại.' + reference, 'error');
+          ? t('Hãy kiểm tra các trường bắt buộc và địa chỉ email.', 'Check the required fields and your email address.')
+          : t('Mình chưa xác nhận được lượt gửi. Lời nhắn vẫn ở đây để bạn thử lại.', 'I couldn\'t confirm delivery. Your message is still here so you can try again.') + reference, 'error');
         return;
       }
       if (requestId === submittedId) {
         form.reset();
-        if (sendClarity && clarityBox) {
-          try { sessionStorage.removeItem(clarityShareStorage); } catch { /* Optional. */ }
-          shared = undefined;
-          clarityBox.hidden = true;
-        }
+        updateLanguageLinks(matchingOption?.dataset.service);
         requestId = crypto.randomUUID();
       }
-      recordMetric('contact_sent');
-      notice('Zenwork đã nhận lời nhắn ' + result.reference + '. Bạn có thể mở email xác nhận để bổ sung thông tin.', 'success');
+      notice(t('Mình đã nhận lời nhắn ', 'I received your message ') + result.reference + t('. Bạn xem thư xác nhận trong email nhé.', '. Look for a confirmation in your inbox.'), 'success');
     } catch {
-      notice('Kết nối gián đoạn. Nội dung vẫn còn trong mẫu để thử lại.', 'error');
+      notice(t('Kết nối vừa gián đoạn. Lời nhắn vẫn ở đây để bạn gửi lại.', 'The connection dropped. Your message is still here so you can try again.'), 'error');
     } finally {
       pending = false;
       token = '';
-      caption.textContent = 'Gửi yêu cầu';
+      caption.textContent = t('Gửi lời nhắn', 'Send message');
       resetChallenge?.();
     }
   });

@@ -1,0 +1,66 @@
+---
+import About from '../../views/site/ve-zenwork.astro';
+import Approach from '../../views/site/nang-luc/index.astro';
+import Brand from '../../views/site/nhan-dien-thuong-hieu.astro';
+import Contact from '../../views/site/lien-he.astro';
+import Home from '../../views/site/index.astro';
+import Journal from '../../views/site/insights/index.astro';
+import JournalEntry from '../../views/site/insights/entry.astro';
+import LivingZen from '../../views/site/du-an/huong-thien-nature/cam-nang-living-zen.astro';
+import Method from '../../views/site/phuong-phap.astro';
+import Partnership from '../../views/site/dong-hanh.astro';
+import Pillar from '../../views/site/nang-luc/detail.astro';
+import Privacy from '../../views/site/quyen-rieng-tu.astro';
+import Project from '../../views/site/du-an/detail.astro';
+import Projects from '../../views/site/du-an/index.astro';
+import ScopeExample from '../../views/site/pham-vi-hop-tac-mau.astro';
+import Services from '../../views/site/dich-vu.astro';
+import Versions from '../../views/site/phien-ban.astro';
+import { getInsights } from '../../data/insights';
+import { getProjects } from '../../data/projects';
+import { getSiteContent } from '../../data/site';
+import { languages } from '../../i18n/language';
+import { getPaths, guidePath } from '../../i18n/paths';
+
+const pages = {
+  about: About, capabilities: Approach, brand: Brand, contact: Contact, home: Home, insights: Journal,
+  method: Method, partnership: Partnership, privacy: Privacy, projects: Projects, scopeExample: ScopeExample,
+  services: Services, versions: Versions,
+};
+
+export async function getStaticPaths() {
+  return (await Promise.all(languages.map(async lang => {
+    const paths = getPaths(lang);
+    const params = (url: string) => ({ lang, path: url.slice(4, -1) || undefined });
+    const { pillars } = getSiteContent(lang);
+    const { projects } = getProjects(lang);
+    return [
+      ...Object.entries(paths).map(([name, url]) => ({
+        params: params(url),
+        props: { page: name as keyof typeof pages },
+      })),
+      { params: params(guidePath(lang)), props: { page: 'guide' as const } },
+      ...pillars.map(pillar => ({
+        params: params(paths.capabilities + pillar.slug + '/'),
+        props: { page: 'pillar' as const, pillar },
+      })),
+      ...projects.map(project => ({
+        params: params(paths.projects + project.slug + '/'),
+        props: { page: 'project' as const, project },
+      })),
+      ...(await getInsights(lang)).map(entry => ({
+        params: params(paths.insights + entry.id + '/'),
+        props: { page: 'entry' as const, entry },
+      })),
+    ];
+  }))).flat();
+}
+
+const props = Astro.props;
+const Page = props.page in pages ? pages[props.page as keyof typeof pages] : undefined;
+---
+{props.page === 'entry' && <JournalEntry entry={props.entry}/>}
+{props.page === 'pillar' && <Pillar pillar={props.pillar}/>}
+{props.page === 'project' && <Project project={props.project}/>}
+{props.page === 'guide' && <LivingZen/>}
+{Page && <Page/>}

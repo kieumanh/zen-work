@@ -1,3 +1,6 @@
+import { getLanguage, translate } from '../i18n/language';
+
+const t = translate(getLanguage(document.documentElement.lang));
 const figures = document.querySelectorAll<HTMLElement>('[data-story-motion]');
 
 if (figures.length && 'IntersectionObserver' in window) {
@@ -17,7 +20,7 @@ for (const figure of figures) {
   const replay = document.createElement('button');
   replay.type = 'button';
   replay.className = 'insight-example-replay';
-  replay.textContent = 'Phát lại minh họa';
+  replay.textContent = t('Phát lại minh họa', 'Replay illustration');
   replay.addEventListener('click', () => {
     figure.removeAttribute('data-play');
     // Apply the reset before restarting the CSS animations.

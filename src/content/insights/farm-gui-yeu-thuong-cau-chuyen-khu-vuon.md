@@ -1,6 +1,6 @@
 ---
-title: "Farm Gửi yêu thương vào đất và cách kể chuyện bằng việc thật"
-description: "Mình xây website để người ở xa hiểu thêm về khu vườn Lê Lam Sơn, nhìn thấy công việc chăm đất và biết chuẩn bị gì trước khi ghé."
+title: "Mình đưa chuyện khu vườn Lê Lam Sơn lên website như thế nào"
+description: "Mình kể cách dùng ảnh thật và việc chăm đất để người ở xa hiểu khu vườn và biết chuẩn bị gì trước khi ghé."
 category: "Nhật ký dự án"
 journey: "van-hanh-ban-giao"
 project: "gui-yeu-thuong-vao-dat"

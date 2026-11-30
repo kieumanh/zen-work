@@ -1,20 +1,26 @@
 ---
 import Icon from './Icon.astro';
-import { ecosystemPillars, ecosystemPriorities } from '../data/ecosystem';
-import { paths } from '../data/site';
+import { getEcosystem } from '../data/ecosystem';
+import { getLanguage, translate } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const { ecosystemPillars, ecosystemPriorities } = getEcosystem(lang);
+const paths = getPaths(lang);
 ---
 <section class="page-section ecosystem-section" id="he-sinh-thai" aria-labelledby="ecosystem-title" data-ecosystem>
   <div class="container">
     <div class="section-heading ecosystem-heading">
       <div>
-        <p class="eyebrow">Từ năng lực đến vận hành</p>
-        <h2 id="ecosystem-title">Bảy trụ cột của hệ sinh thái Zenwork</h2>
+        <p class="eyebrow">{t('Cách mình chăm những việc đã xây', 'How I look after the work')}</p>
+        <h2 id="ecosystem-title">{t('Bảy việc mình làm để Zenwork vận hành', 'Seven things that keep Zenwork running')}</h2>
       </div>
-      <p>Chúng mình dùng <a href={paths.capabilities + '#ba-tru-cot'}>Chiến lược, Thiết kế và Công nghệ</a> để tìm điều đáng làm. Bảy phần dưới đây giúp công việc chạy được và có người giữ sau bàn giao.</p>
+      <p>{t('Mình dùng', 'I bring together')} <a href={paths.capabilities + '#ba-tru-cot'}>{t('chiến lược, thiết kế và công nghệ', 'strategy, design and technology')}</a> {t('để tìm cách giải quyết. Đây là bảy việc mình cần chăm để cách làm ấy đi vào thực tế và tiếp tục có ích sau bàn giao.', 'to work through a problem. These are the seven parts I tend so the work makes it into everyday use and stays useful after handover.')}</p>
     </div>
 
     <div class="ecosystem-layout">
-      <div class="ecosystem-map" role="group" aria-label="Sơ đồ bảy trụ cột quanh Zenwork">
+      <div class="ecosystem-map" role="group" aria-label={t('Sơ đồ bảy trụ cột quanh Zenwork', 'Diagram of the seven areas around Zenwork')}>
         <span class="ecosystem-ring" aria-hidden="true"></span>
         <span class="ecosystem-ring ecosystem-ring--inner" aria-hidden="true"></span>
         {ecosystemPillars.map((pillar, index) => (
@@ -36,8 +42,8 @@ import { paths } from '../data/site';
       </div>
       <div class="ecosystem-explorer">
         <details class="ecosystem-list">
-          <summary>Xem bảy trụ cột dạng danh sách</summary>
-          <nav aria-label="Danh sách trụ cột">
+          <summary>{t('Xem danh sách bảy việc', 'See all seven areas')}</summary>
+          <nav aria-label={t('Danh sách trụ cột', 'List of the seven areas')}>
             {ecosystemPillars.map(pillar => (
               <a href={'#he-sinh-thai-' + pillar.id} data-eco-select={pillar.id} data-eco-list
                 aria-controls={'he-sinh-thai-' + pillar.id}>
@@ -46,14 +52,14 @@ import { paths } from '../data/site';
             ))}
           </nav>
         </details>
-        <p class="ecosystem-instruction" hidden data-eco-instruction>Chọn một trụ cột trên sơ đồ để xem nội dung cần xây.</p>
+        <p class="ecosystem-instruction" hidden data-eco-instruction>{t('Chọn một mục trên sơ đồ để xem mình làm gì ở đó.', 'Choose an area on the diagram to see what I do there.')}</p>
         <div class="ecosystem-panels" data-eco-panels>
           {ecosystemPillars.map(pillar => (
             <article class="ecosystem-panel" id={'he-sinh-thai-' + pillar.id} data-eco-panel={pillar.id}>
               <h3>{pillar.title}</h3>
               <p>{pillar.purpose}</p>
               <div class="ecosystem-priority">
-                <strong>Việc ưu tiên</strong>
+                <strong>{t('Việc mình làm trước', 'What I do first')}</strong>
                 <p>{pillar.priority}</p>
               </div>
               <a href={pillar.href} class="text-link">{pillar.link} <Icon name="arrow" size={17}/></a>
@@ -64,7 +70,7 @@ import { paths } from '../data/site';
     </div>
 
     <div class="ecosystem-roadmap">
-      <h3>Thứ tự đề xuất</h3>
+      <h3>{t('Mình bắt đầu từ đâu', 'Where I start')}</h3>
       <ol>
         {ecosystemPriorities.map(([title, text]) => (
           <li><strong>{title}</strong><span>{text}</span></li>

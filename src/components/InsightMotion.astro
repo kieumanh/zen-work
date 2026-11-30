@@ -1,5 +1,10 @@
 ---
 import type { MotionScene } from '../data/insight-media';
+import { getLanguage, translate } from '../i18n/language';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+
 interface Props { art: MotionScene; }
 const { art } = Astro.props;
 ---
@@ -13,7 +18,7 @@ const { art } = Astro.props;
       <span class="motion-mark ambient"></span>
     </div>
   </div>
-  <figcaption><strong>{art.caption}</strong><span>Minh họa động · Zenwork</span></figcaption>
+  <figcaption><strong>{art.caption}</strong><span>{t('Minh họa động · Zenwork', 'Animated illustration · Zenwork')}</span></figcaption>
 </figure>
 
 <style>

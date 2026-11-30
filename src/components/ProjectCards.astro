@@ -1,7 +1,12 @@
 ---
 import ProjectCover from "./ProjectCover.astro";
-import { portfolioProjects } from '../data/projects';
-import { paths } from '../data/site';
+import { getProjects } from '../data/projects';
+import { getLanguage } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const { portfolioProjects } = getProjects(lang);
+const paths = getPaths(lang);
 
 interface Props { headingLevel?: 2 | 3; }
 const { headingLevel = 3 } = Astro.props;

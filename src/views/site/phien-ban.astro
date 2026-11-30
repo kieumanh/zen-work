@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import { getLanguage, translate } from '../../i18n/language';
+import { getPaths } from '../../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const paths = getPaths(lang);
+
+const releases = [
+  {
+    version: 'v' + site.version, title: t('Nhật ký song ngữ', 'Bilingual journal'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'spark',
+    notes: [t('Mình viết lại Zenwork theo giọng nhật ký và mở bản đọc tiếng Anh.', 'I rewrote Zenwork in a journal voice and published an English edition.'), t('Mình thêm ảnh Pixabay và sơ đồ động trong năm bài kể về các dự án.', 'I added Pixabay photos and animated diagrams inside five project stories.'), t('Mình viết về lúc nên xây thêm, lúc nên bỏ bớt và cách thử cả hai.', 'I wrote about when to build something new, when to take something away and how to try both.')],
+  },
+  {
+    version: 'v1.6.0', title: t('Nhật ký dự án và cách hợp tác', 'Project journals and working together'), date: '2026-11-29', state: t('Nội dung & hợp tác', 'Content and collaboration'), icon: 'layers',
+    notes: [t('Mình kể bằng ngôi “mình” và thêm năm bài về các dự án, có nguồn ảnh và minh họa động.', 'I switched to first-person writing and added five project entries with credited images and animated examples.'), t('Mình nối các câu chuyện với phần bàn giao, hồ sơ dự án và một mẫu hợp tác.', 'I linked the stories to handover details, project profiles and an example scope.'), t('Mình giữ phần việc đã chọn khi mở biểu mẫu và cải thiện cách gửi lại, tải thêm bình luận.', 'I kept the selected service when opening the form and improved comment retries and pagination.')],
+  },
+  {
+    version: 'v1.5.0', title: t('Hệ sinh thái Zenwork và ảnh bài viết', 'Zenwork\'s ecosystem and article illustrations'), date: '2026-11-28', state: t('Hệ sinh thái', 'Ecosystem'), icon: 'network',
+    notes: [t('Mình vẽ bảy việc giúp Zenwork vận hành thành một sơ đồ tương tác ở trang giới thiệu.', 'I turned the seven parts of the work into an interactive diagram on the About page.'), t('Mình thêm ảnh Pixabay và minh họa động cho tám bài, rồi dùng cùng chân dung tác giả trên các mốc dự án.', 'I added Pixabay photos and animations to eight entries and used the same author portrait across the timeline.')],
+  },
+  {
+    version: 'v1.4.4', title: t('Làm rõ cách mình dùng công nghệ', 'Making my technology approach clearer'), date: '2026-11-28', state: t('Giao diện', 'Design'), icon: 'network',
+    notes: [t('Mình gom phần việc, bàn giao và ví dụ lên cùng trang Ứng dụng công nghệ.', 'I organized what I do, what I hand over and an example on the technology page.')],
+  },
+  {
+    version: 'v1.4.3', title: t('Ba việc quanh quỹ đạo Zenwork', 'Three areas on the Zenwork orbit'), date: '2026-11-28', state: t('Giao diện', 'Design'), icon: 'compass',
+    notes: [t('Mình đặt Chiến lược, Thiết kế và Công nghệ trên một quỹ đạo. Bạn có thể chọn từng hành tinh để xem mình làm gì.', 'I put Strategy, Design and Technology on an orbit. Select a planet to see what I do there.')],
+  },
+  {
+    version: 'v1.4.2', title: t('Bài viết, bình luận và cách đọc', 'Entries, comments and reading'), date: '2026-11-28', state: t('Giao diện & nội dung', 'Design and content'), icon: 'message',
+    notes: [t('Mình sửa tám bài, thêm ảnh có nguồn, minh họa động và giới thiệu người viết.', 'I edited eight entries and added credited images, animations and an author profile.'), t('Mình thêm bình luận dưới bài và duyệt qua email.', 'I added comments under entries and email moderation.'), t('Mình làm rõ menu, các trang giới thiệu, dịch vụ, phương pháp, timeline và chân trang.', 'I made the menu, introductions, services, method, timeline and footer easier to follow.')],
+  },
+  {
+    version: 'v1.3.3', title: t('Thư trả lời từ Zenwork', 'Emails from Zenwork'), date: '2026-11-28', state: t('Liên hệ', 'Contact'), icon: 'mail',
+    notes: [t('Mình viết lại thư gửi khách và thư báo có yêu cầu mới, đồng thời dọn gọn trang liên hệ.', 'I rewrote the confirmation and inquiry notification and simplified the contact page.')],
+  },
+  {
+    version: 'v1.3.2', title: t('Địa chỉ liên hệ Zenwork', 'Zenwork\'s contact address'), date: '2026-11-28', state: t('Liên hệ', 'Contact'), icon: 'mail',
+    notes: [t('Cập nhật địa chỉ nhận và gửi thư thành support@zenwork.io.vn.', 'The sending and receiving address became support@zenwork.io.vn.')],
+  },
+  {
+    version: 'v1.3.1', title: t('Gửi lời nhắn từ website', 'Messages from the website'), date: '2026-11-28', state: t('Liên hệ', 'Contact'), icon: 'mail',
+    notes: [t('Mình nối biểu mẫu với Resend để nhận lời nhắn và gửi xác nhận về email của bạn.', 'I connected the form to Resend so I could receive messages and send confirmations to your email.')],
+  },
+  {
+    version: 'v1.3.0', title: t('Creative Zen, bài viết và cẩm nang Living Zen', 'Creative Zen, articles and the Living Zen guide'), date: '2026-11-28', state: t('Giao diện & nội dung', 'Design and content'), icon: 'spark',
+    notes: [
+      t('Mình làm mới giao diện Creative Zen và thêm ví dụ mở được cho tám giá trị.', 'I refreshed the Creative Zen interface and added expandable examples for eight values.'),
+      t('Mình đăng tám bài dài có ảnh, sơ đồ, mục lục và bộ lọc chủ đề.', 'I published eight long entries with images, diagrams, contents and topic filters.'),
+      t('Mình đưa trọn cẩm nang Living Zen lên web và cập nhật ảnh tác giả.', 'I put the full Living Zen guide on the web and updated the author portrait.'),
+    ],
+  },
+  {
+    version: 'v1.2.0', title: t('Hành trình xây dựng dự án', 'The projects timeline'), date: '2026-11-28', state: t('Hồ sơ dự án', 'Projects'), icon: 'layers',
+    notes: [t('Mình ghi mốc của năm dự án, kèm ảnh, nhận diện và đường dẫn để bạn tự xem.', 'I recorded milestones for five projects, with images, brand details and links you can follow.')],
+  },
+  {
+    version: 'v1.1.0', title: t('Sắc ấm và hành trình Kiều Mạnh', 'Warmer colors and Kiều Mạnh\'s story'), date: '2026-11-28', state: t('Cập nhật giao diện', 'Design update'), icon: 'waves',
+    notes: [t('Mình đưa tím, cam và vàng kim vào giao diện.', 'I brought purple, orange and gold into the interface.'), t('Mình thêm chân dung và những mốc trong hành trình làm việc.', 'I added a portrait and milestones from my work.')],
+  },
+  {
+    version: 'v1.0.0', title: 'Website Zenwork', date: '2026-11-28', state: t('Ra mắt', 'Launch'), icon: 'spark',
+    notes: [
+      t('Mình công bố Creative Zen, ba phần công việc và sáu bước mình dùng trong dự án.', 'I introduced Creative Zen, three areas of work and the six steps I use on projects.'),
+      t('Mình giới thiệu cách giúp khách hàng tìm giải pháp, chọn công cụ và đưa vào dùng.', 'I explained how I could help clients find a solution, choose tools and put it to work.'),
+      t('Mình mở hồ sơ dự án, Góc nhìn, Labs và các kênh liên hệ.', 'I opened the project profiles, articles, Labs and ways to get in touch.'),
+      t('Mình công bố hướng dẫn Flow Arc, bộ tệp nhận diện và nút tùy chọn chuyển động.', 'I published the Flow Arc guidelines, brand assets and motion control.'),
+    ],
+  },
+  {
+    version: 'v0.2.0', title: t('Ghi chép trước khi xây', 'Notes before building'), date: '2026-11-28', state: t('Mốc định hướng', 'Planning milestone'), icon: 'layers',
+    notes: [t('Mình vạch nội dung, cách khách đi qua website, cách dùng ảnh, nhịp chuyển động và yêu cầu kỹ thuật.', 'I outlined the content, visitor paths, image use, motion and technical requirements.')],
+  },
+  {
+    version: 'v1.0', title: t('Bộ nhận diện Creative Zen', 'Creative Zen brand identity'), date: '2026-11-28', state: t('Tài liệu thương hiệu', 'Brand documents'), icon: 'waves',
+    notes: [t('Mình chọn Concept A Flow Arc, bảng màu Adaptive Spectrum và bốn nhóm họa tiết Clear Flow.', 'I chose Flow Arc Concept A, the Adaptive Spectrum palette and four Clear Flow pattern families.')],
+  },
+] as const;
+---
+<Base title={t('Lịch sử phiên bản', 'Release history')} description={t('Mình ghi lại các mốc của Zenwork, từ nhận diện Flow Arc đến từng lần cập nhật website.', 'I record Zenwork\'s milestones, from the Flow Arc identity to each site update.')}>
+  <PageHero title={t('Lịch sử phiên bản', 'Release history')} introduction={t('Mình giữ lại các mốc để bạn xem Zenwork đã thay đổi ra sao qua từng lần làm.', 'I keep these notes so you can see how Zenwork changed over time.')} photo="horizon" pattern="layers">
+    <span class="state-tag">Website v{site.version}</span>
+  </PageHero>
+  <section class="container page-section version-section">
+    <div class="section-heading"><h2>{t('Cuốn sổ đã thay đổi ra sao', 'How the site changed')}</h2></div>
+    <ol class="timeline version-timeline">
+      {releases.map(release => (
+        <li>
+          <div class="timeline-point"><Icon name={release.icon} size={20}/></div>
+          <article class="timeline-content">
+            <time datetime={release.date}>{release.date.split('-').reverse().join('/')}</time>
+            <p class="eyebrow">{release.version} · {release.state}</p>
+            <h3>{release.title}</h3>
+            <ul>{release.notes.map(note => <li>{note}</li>)}</ul>
+          </article>
+        </li>
+      ))}
+    </ol>
+    <a class="text-link" href={paths.brand}>{t('Xem bộ nhận diện hiện hành', 'See the current brand guide')}</a>
+  </section>
+</Base>

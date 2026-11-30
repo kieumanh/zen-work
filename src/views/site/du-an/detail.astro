@@ -1,0 +1,139 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ProjectCover from '../../../components/ProjectCover.astro';
+import Scene from '../../../components/Scene.astro';
+import ContactBand from '../../../components/ContactBand.astro';
+import { livingZenGuide, type ProjectEntry } from '../../../data/projects';
+
+import { getInsights } from '../../../data/insights';
+import { getLanguage, translate } from '../../../i18n/language';
+import { getPaths, serviceContact } from '../../../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const paths = getPaths(lang);
+const contactForService = (id: string) => serviceContact(lang, id);
+
+interface Props { project: ProjectEntry; }
+const { project } = Astro.props;
+const profile = 'brand' in project ? project : undefined;
+const decisions = profile && 'decisions' in profile ? profile.decisions : undefined;
+const journal = (await getInsights(lang)).find(entry => entry.data.project === project.slug);
+---
+<Base title={project.name} description={project.introduction}>
+  <PageHero title={project.name} introduction={project.introduction} photo={project.photo} pattern={project.pattern} eyebrow={project.field} parent={{ title: t('Dự án', 'Projects'), href: paths.projects }}>
+    <p class="state-tag">{project.status}</p>
+    {profile?.brand.reference && <div class="actions"><a class="button button--outline" href={profile.brand.reference.href}>{profile.brand.reference.label}</a></div>}
+    <Fragment slot="visual">
+      {profile ? <ProjectCover cover={profile.cover} pattern={project.pattern} eager/> : <Scene photo={project.photo} pattern={project.pattern} eager credit/>}
+    </Fragment>
+  </PageHero>
+  <section class="container page-section article-layout">
+    <aside class="article-aside">
+      <nav aria-label={t('Mục lục dự án', 'Project contents')} class="anchor-nav anchor-nav--vertical">
+        {profile && <a href="#thoi-gian">{t('Mốc thực hiện', 'Project dates')}</a>}
+        <a href="#boi-canh">{t('Chuyện lúc bắt đầu', 'Where it started')}</a>
+        <a href="#giai-phap">{t('Cách mình giải quyết', 'What I tried')}</a>
+        <a href="#vai-tro">{t('Phần mình phụ trách', 'My part')}</a>
+        {decisions && <a href="#quyet-dinh">{t('Điều mình chọn và việc đã làm', 'What I chose and built')}</a>}
+        {profile && <a href="#gia-tri-su-dung">{t('Khi đưa vào dùng', 'In everyday use')}</a>}
+        {profile && <a href="#nhan-dien">{t('Hồ sơ nhận diện', 'Visual identity')}</a>}
+        <a href="#bang-chung">{t('Xem phần công khai', 'What\'s public')}</a>
+      </nav>
+    </aside>
+    <div class="article-body rich-text">
+      {profile && (
+        <section id="thoi-gian">
+          <h2>{t('Mốc thực hiện', 'Project dates')}</h2>
+          <p><strong><time datetime={profile.milestone.date}>{profile.milestone.label}</time></strong><br/>{profile.milestone.note}</p>
+          <p><a href={profile.milestone.source.href}>{profile.milestone.source.label} ↗</a></p>
+        </section>
+      )}
+      <section id="boi-canh"><h2>{t('Chuyện lúc bắt đầu', 'Where it started')}</h2><p>{project.context}</p></section>
+      <section id="giai-phap"><h2>{t('Cách mình giải quyết', 'What I tried')}</h2><p>{project.solution}</p></section>
+      <section id="vai-tro"><h2>{t('Phần mình phụ trách', 'My part')}</h2><p>{project.role}</p></section>
+      {decisions && (
+        <section id="quyet-dinh" class="project-value">
+          <h2>{t('Điều mình chọn và việc đã làm', 'What I chose and built')}</h2>
+          <dl class="project-decisions">
+            <div><dt>{t('Vì sao mình chọn cách này', 'Why I chose this')}</dt><dd>{decisions.method}</dd></div>
+            <div><dt>{t('Phần đã làm', 'What I built')}</dt><dd>{decisions.deliverable}</dd></div>
+            <div><dt>{t('Cách bạn có thể kiểm tra', 'How you can check')}</dt><dd>{decisions.verify}</dd></div>
+          </dl>
+        </section>
+      )}
+      {profile && (
+        <section id="gia-tri-su-dung" class="project-value">
+          <h2>{t('Khi đưa vào dùng', 'In everyday use')}</h2>
+          <p>{profile.impact.value}</p>
+          <div class="accordion"><details>
+            <summary>{t('Tự thử một lượt', 'Try it yourself')}</summary>
+            <p>{profile.impact.check}</p>
+          </details></div>
+        </section>
+      )}
+      {profile && (
+        <section id="nhan-dien" class="project-brand">
+          <h2>{t('Nhận diện của dự án', 'The project\'s visual identity')}</h2>
+          {profile.brand.reference ? <p>{t('Mình ghi lại phần này từ cẩm nang nhận diện của dự án.', 'These notes come from the project\'s brand guide.')}</p> : <p>{t('Đây là nhận diện đang dùng trên website và ảnh giới thiệu.', 'This is the identity used on the website and in its cover art.')}</p>}
+          <div class="project-brand-top">
+            <div class="project-brand-logo">
+              <img src={'/images/projects/' + profile.brand.logo} width="100" height="100" alt={t('Biểu trưng ', 'Logo for ') + profile.name} loading="lazy"/>
+            </div>
+            <div>
+              <h3>{t('Biểu trưng và phong cách', 'Logo and style')}</h3>
+              <p>{profile.brand.concept}</p>
+            </div>
+          </div>
+          <h3>{t('Màu sắc', 'Colors')}</h3>
+          <ul class="project-swatches">
+            {profile.brand.colors.map(([name, hex]) => (
+              <li>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill={hex} stroke="#6a5764" stroke-opacity=".4"/></svg>
+                <span>{name} <code>{hex}</code></span>
+              </li>
+            ))}
+          </ul>
+          <h3>{t('Kiểu chữ', 'Type')}</h3>
+          <p>{profile.brand.typography}</p>
+          {profile.brand.reference && <div class="actions">
+            <a class="button button--primary" href={profile.brand.reference.href}>{profile.brand.reference.label}</a>
+            <a class="text-link" href={livingZenGuide.pdf}>{t('Mở PDF gốc ↗', 'Open original PDF ↗')}</a>
+          </div>}
+        </section>
+      )}
+      <section id="bang-chung"><h2>{t('Phần bạn có thể xem', 'What you can see')}</h2><p>{project.evidence}</p></section>
+      {journal && <p><a class="text-link" href={paths.insights + journal.id + '/'}>{t('Đọc nhật ký', 'Read the journal entry on')} {project.name}</a></p>}
+      <div class="actions">
+        <a class="button button--primary" href={project.href}>{project.slug === 'zenwork' ? t('Xem bộ nhận diện', 'See the brand guide') : t('Mở website dự án ↗', 'Open project website ↗')}</a>
+        {profile?.alternate && <a class="text-link" href={profile.alternate.href}>{profile.alternate.label} ↗</a>}
+        <a class="text-link" href={paths.projects + '#hanh-trinh-du-an'}>{t('Về hành trình dự án', 'Back to the project timeline')}</a>
+      </div>
+    </div>
+  </section>
+  {decisions ? <ContactBand title={t('Bạn cũng gặp việc tương tự?', 'Have you run into something similar?')} text={t('Mình có thể cùng bạn nhìn lại một việc cụ thể và tìm cách thử nhỏ nhất.', 'We can look at one real task together and find the smallest change worth trying.')} href={contactForService(decisions.service)}/>
+    : <ContactBand/>}
+</Base>
+
+<style>
+  .project-value { padding: clamp(1rem, 3vw, 2rem); background: #f8eef9; border-radius: .75rem 1.55rem 1.55rem; }
+  .project-decisions { display: grid; gap: .9rem; margin-bottom: 0; }
+  .project-decisions dt { font-weight: 700; color: var(--plum-deep); }
+  .project-decisions dd { margin: .2rem 0 0; }
+  #giai-phap { scroll-margin-top: 7rem; }
+  .project-brand {
+    background: linear-gradient(130deg,#f7eef9,#fff8ed);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem 1.5rem 1.5rem .6rem;
+    padding: clamp(1rem, 3vw, 2.15rem);
+  }
+  .project-brand h3 { font-size: 1.13rem; }
+  .project-brand-top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-block: 1.2rem; }
+  .project-brand-top > div:last-child { flex: 1 1 14rem; }
+  .project-brand-logo { width: 7rem; aspect-ratio: 1; display: grid; place-items: center; border-radius: 1.1rem; background: #fff; border: 1px solid var(--border); }
+  .project-brand-logo img { width: 5rem; height: 5rem; object-fit: contain; }
+  .project-swatches { display: flex; flex-wrap: wrap; gap: .6rem 1rem; list-style: none; padding: 0; }
+  .project-swatches li { display: flex; align-items: center; gap: .45rem; margin-bottom: 0; }
+  .project-swatches code { color: var(--muted); font-size: .85em; }
+</style>

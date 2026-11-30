@@ -1,6 +1,6 @@
 ---
-title: "Sổ Nợ An Tâm và cách mình làm rõ từng kỳ trả"
-description: "Mình lần theo từng giao dịch để thiết kế lịch trả, phần còn lại và cách đối chiếu khi một khoản được trả nhiều lần."
+title: "Sổ Nợ An Tâm: một kỳ trả nhiều lần thì còn bao nhiêu?"
+description: "Mình đi từ từng lần trả để thiết kế cách đọc lịch, xem số còn lại và kiểm tra khi phải sửa một giao dịch."
 category: "Nhật ký dự án"
 journey: "thu-giai-phap"
 project: "so-no-an-tam"
@@ -73,7 +73,7 @@ Việc đổi hướng một giao dịch cũng đáng thử riêng. Mình sẽ t
 
 ## Chọn một vòng cải tiến có thể nghiệm thu
 
-Nếu chỉ chọn một việc tiếp theo, mình sẽ rà lại con đường từ bảng tổng quan đến một kỳ trả dở. Trên điện thoại, người dùng cần thấy khoản nào đến hạn, mở chi tiết và tự đọc lại lần đã ghi gần nhất. Sau đó họ có thể thực hiện một giao dịch giả, đối chiếu tổng và giải thích con số mới. Mình sẽ ghi những điểm họ đọc nhầm, chỗ cần thêm một câu chỉ dẫn và số thao tác họ phải quay lại. Một màn hình được cải tiến khi các việc đó trở nên rõ hơn với người dùng thử.
+Nếu chỉ chọn một việc tiếp theo, mình sẽ rà lại con đường từ bảng tổng quan đến một kỳ trả dở. Trên điện thoại, người dùng cần thấy khoản nào đến hạn, mở chi tiết và tự đọc lại lần đã ghi gần nhất. Sau đó họ có thể thực hiện một giao dịch giả, đối chiếu tổng và giải thích con số mới. Mình sẽ ghi những điểm họ đọc nhầm, chỗ cần thêm một câu chỉ dẫn và số thao tác họ phải quay lại. Một màn hình được cải tiến khi các tác vụ đó trở nên rõ hơn với người dùng thử.
 
 Mình cũng muốn ghi riêng các hồi quy về dữ liệu. Mỗi lần sửa cách cộng số, lọc hoặc hiển thị kỳ cần chạy lại cùng một bộ tình huống trước khi công bố. Điều khiến mình an tâm nhất là khi một người có thể kiểm tra số bằng lịch sử thay vì hỏi người xây ứng dụng. Hồ sơ dự án giới thiệu được cấu trúc theo dõi khoản và tiến độ. Các ví dụ kiểm thử trong bài là cách mình đề xuất để tiếp tục nâng độ tin cậy của sản phẩm trong thực tế.
 

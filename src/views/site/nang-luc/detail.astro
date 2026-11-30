@@ -1,0 +1,42 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import TechnologyCapability from '../../../components/TechnologyCapability.astro';
+import ContactBand from '../../../components/ContactBand.astro';
+import { type Pillar } from '../../../data/site';
+import { getLanguage, translate } from '../../../i18n/language';
+import { getPaths } from '../../../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const paths = getPaths(lang);
+
+interface Props { pillar: Pillar; }
+const { pillar } = Astro.props;
+---
+<Base title={pillar.title} description={pillar.summary}>
+  {pillar.slug === 'cong-nghe' ? <TechnologyCapability pillar={pillar}/> : <>
+  <PageHero title={pillar.title} introduction={pillar.summary} photo={pillar.photo} pattern={pillar.pattern} eyebrow={pillar.tag} parent={{ title: t('Cách mình làm', 'How I work'), href: paths.capabilities }}/>
+  <section class="container page-section editorial-split">
+    <h2>{pillar.question}</h2>
+    <p class="lead">{pillar.problem}</p>
+  </section>
+  <section class="page-section section-tint">
+    <div class="container">
+      <div class="section-heading"><h2>{t('Những việc mình làm', 'What I do')}</h2></div>
+      <div class="detail-grid">
+        {pillar.work.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="container page-section editorial-split">
+    <div><p class="eyebrow">{t('Phần bàn giao', 'What I hand over')}</p><h2>{t('Bạn mang gì về?', 'What do you take away?')}</h2></div>
+    <div class="rich-text">
+      <p>{pillar.output}</p>
+      <div class="example-box"><h3>{t('Ví dụ', 'Example')}</h3><p>{pillar.example}</p></div>
+      <a class="text-link" href={paths.services + '#' + pillar.service}>{t('Xem dịch vụ phù hợp', 'See the relevant service')}</a>
+    </div>
+  </section>
+  <ContactBand/>
+  </>}
+</Base>

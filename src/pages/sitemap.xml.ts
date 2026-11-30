@@ -1,21 +1,31 @@
-import { paths, pillars, site } from '../data/site';
+import { site, getSiteContent } from '../data/site';
 import { getInsights } from '../data/insights';
-import { livingZenGuide, projects } from '../data/projects';
+import { getProjects } from '../data/projects';
+import { languages, type Language } from '../i18n/language';
+import { getPaths, guidePath, localPath } from '../i18n/paths';
 
-import { sectors, sectorHref, solutions, solutionHref } from '../data/solutions';
-
-export async function GET() {
-  const articles = await getInsights();
-  const entries = [
-    ...Object.values(paths),
-    livingZenGuide.path,
-    ...solutions.map(guide => solutionHref(guide.id)),
-    ...sectors.map(sector => sectorHref(sector.id)),
+async function locations(lang: Language) {
+  const paths = getPaths(lang);
+  const { pillars } = getSiteContent(lang);
+  const { projects } = getProjects(lang);
+  return [
+    ...Object.values(paths), guidePath(lang),
     ...pillars.map(pillar => paths.capabilities + pillar.slug + '/'),
     ...projects.map(project => paths.projects + project.slug + '/'),
-    ...articles.map(article => paths.insights + article.id + '/'),
+    ...(await getInsights(lang)).map(article => paths.insights + article.id + '/'),
   ];
-  const locations = entries.map(path => '<url><loc>' + new URL(path, site.origin).href + '</loc></url>').join('\n');
-  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + locations + '\n</urlset>\n';
+}
+
+const absolute = (path: string) => new URL(path, site.origin).href;
+
+export async function GET() {
+  const all = (await Promise.all(languages.map(locations))).flat();
+  const entries = all.map(path => {
+    const alternates = languages.map(lang => '<xhtml:link rel="alternate" hreflang="' + lang + '" href="' + absolute(localPath(path, lang)) + '"/>');
+    return '<url><loc>' + absolute(path) + '</loc>' + alternates.join('') + '</url>';
+  });
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    + entries.join('\n') + '\n</urlset>\n';
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
 }

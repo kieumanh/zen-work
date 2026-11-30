@@ -1,4 +1,8 @@
+import { getLanguage, translate } from '../i18n/language';
 import { loadTurnstile } from './turnstile';
+
+const lang = getLanguage(document.documentElement.lang);
+const t = translate(lang);
 
 interface Comment {
   id: string;
@@ -20,7 +24,7 @@ if (slug) {
   const status = document.querySelector<HTMLElement>('#comment-submit-status')!;
   const challenge = document.querySelector<HTMLElement>('#comment-verify')!;
   const submit = form.querySelector<HTMLButtonElement>('button')!;
-  const dateLabel = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh' });
+  const dateLabel = new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-GB', { dateStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh' });
   let siteKey: string | null = null;
   let next: string | number | null = null;
   let loadVersion = 0;
@@ -67,12 +71,12 @@ if (slug) {
       compose.hidden = !siteKey;
       next = payload.nextCursor ?? payload.next ?? null;
       more.hidden = next === null;
-      listStatus.textContent = list.children.length ? '' : 'Chưa có bình luận được duyệt.';
+      listStatus.textContent = list.children.length ? '' : t('Chưa có bình luận công khai.', 'There are no published comments yet.');
       delete listStatus.dataset.error;
     } catch {
       if (currentLoad !== loadVersion) return;
       listStatus.dataset.error = '';
-      listStatus.textContent = 'Chưa thể tải bình luận. Bạn có thể tải lại trang để thử lại.';
+      listStatus.textContent = t('Chưa mở được bình luận. Bạn có thể tải lại trang.', 'Comments couldn\'t load. You can reload the page to try again.');
     } finally {
       if (currentLoad === loadVersion) more.disabled = false;
     }
@@ -96,7 +100,7 @@ if (slug) {
   compose.addEventListener('toggle', async () => {
     if (!compose.open || !siteKey || widgetStarted) return;
     widgetStarted = true;
-    status.textContent = 'Đang chuẩn bị xác minh lượt gửi.';
+    status.textContent = t('Mình đang chuẩn bị xác minh lượt gửi.', 'Getting verification ready.');
     try {
       const widget = await loadTurnstile();
       let token = '';
@@ -106,7 +110,7 @@ if (slug) {
       const id = widget.render(challenge, {
         sitekey: siteKey,
         action: 'comment',
-        language: 'vi',
+        language: lang,
         size: challenge.clientWidth < 305 ? 'compact' : 'flexible',
         appearance: 'interaction-only',
         callback(value) {
@@ -118,7 +122,7 @@ if (slug) {
         'error-callback'() {
           token = '';
           submit.disabled = true;
-          status.textContent = 'Chưa xác minh được lượt gửi. Hãy tải lại trang để thử lại.';
+          status.textContent = t('Chưa xác minh được. Bạn có thể tải lại trang để thử.', 'Verification didn\'t go through. Reload the page to try again.');
         },
       });
       form.addEventListener('submit', async event => {
@@ -128,7 +132,7 @@ if (slug) {
         const name = String(values.get('name') ?? '').trim();
         const body = String(values.get('body') ?? '').trim();
         if (!name || body.length < 3) {
-          status.textContent = 'Hãy điền tên hiển thị và ít nhất 3 ký tự cho bình luận.';
+          status.textContent = t('Bạn điền tên hiển thị và viết ít nhất 3 ký tự nhé.', 'Enter a display name and write at least 3 characters.');
           return;
         }
         if (submission?.name !== name || submission?.body !== body) {
@@ -136,7 +140,7 @@ if (slug) {
         }
         busy = true;
         submit.disabled = true;
-        status.textContent = 'Đang gửi bình luận…';
+        status.textContent = t('Đang gửi bình luận…', 'Sending your comment…');
         try {
           await post('/api/comments', { ...submission, token });
           const current = new FormData(form);
@@ -145,12 +149,12 @@ if (slug) {
           }
           submission = undefined;
           delete status.dataset.error;
-          status.textContent = 'Mình đã nhận bình luận. Nội dung sẽ xuất hiện sau khi được duyệt.';
+          status.textContent = t('Mình đã nhận lời bạn viết. Bình luận sẽ hiện sau khi được duyệt.', 'I\'ve received your comment. It will appear after I\'ve reviewed it.');
         } catch (error) {
           status.dataset.error = '';
           status.textContent = error instanceof Error && error.message === '410'
-            ? 'Chưa xác nhận được bình luận này. Bạn có thể liên hệ Zenwork để kiểm tra. Nội dung vẫn còn trong biểu mẫu.'
-            : 'Chưa gửi được bình luận. Nội dung vẫn còn trong biểu mẫu để bạn thử lại.';
+            ? t('Mình chưa xác nhận được lượt gửi này. Bạn có thể nhắn Zenwork để hỏi. Bình luận vẫn còn trong mẫu.', 'I couldn\'t confirm this submission. Contact Zenwork to check it. Your comment is still in the form.')
+            : t('Chưa gửi được. Lời bạn viết vẫn ở đây để thử lại.', 'It didn\'t go through. Your comment is still here so you can try again.');
         } finally {
           busy = false;
           token = '';
@@ -159,7 +163,7 @@ if (slug) {
       });
     } catch {
       widgetStarted = false;
-      status.textContent = 'Chưa tải được xác minh. Hãy đóng rồi mở lại biểu mẫu để thử lại.';
+      status.textContent = t('Chưa mở được phần xác minh. Bạn đóng rồi mở lại ô bình luận nhé.', 'Verification couldn\'t load. Close and reopen the comment form to try again.');
     }
   });
 
@@ -185,7 +189,7 @@ if (slug) {
     admin.hidden = false;
     adminTitle.focus({ preventScroll: true });
     admin.scrollIntoView({ block: 'start' });
-    adminStatus.textContent = 'Đang kiểm tra liên kết từ email…';
+    adminStatus.textContent = t('Đang kiểm tra liên kết từ email…', 'Checking the email link…');
     cancel.addEventListener('click', () => {
       admin.hidden = true;
       document.querySelector<HTMLElement>('#comments-title')?.scrollIntoView({ block: 'start' });
@@ -193,14 +197,14 @@ if (slug) {
     });
     void request('inspect').then(({ comment }: { comment: Comment }) => {
       preview.replaceChildren(commentCard(comment));
-      adminStatus.textContent = comment.approved_at ? 'Bình luận đang hiển thị công khai.' : 'Bình luận đang chờ duyệt.';
+      adminStatus.textContent = comment.approved_at ? t('Bình luận đã hiện công khai.', 'This comment is public.') : t('Bình luận đang chờ duyệt.', 'This comment is awaiting review.');
       instruction.textContent = {
-        approve: 'Xác nhận duyệt để tên và nội dung xuất hiện dưới bài viết.',
-        delete: 'Xác nhận xóa vĩnh viễn bình luận này cùng phản hồi của Zenwork nếu có.',
-        reply: comment.approved_at ? 'Lưu để đăng phản hồi dưới bình luận.' : 'Lưu để công khai cả bình luận và phản hồi của bạn.',
+        approve: t('Duyệt để tên và bình luận xuất hiện dưới bài viết.', 'Approve to publish the name and comment under this entry.'),
+        delete: t('Xác nhận xóa vĩnh viễn bình luận này cùng phản hồi của Zenwork nếu có.', 'Confirm that you want to permanently delete this comment and any reply.'),
+        reply: comment.approved_at ? t('Lưu để phản hồi xuất hiện dưới bình luận.', 'Save to publish the reply.') : t('Lưu để công khai cả bình luận và phản hồi của bạn.', 'Save to publish both the comment and your reply.'),
       }[action];
-      adminTitle.textContent = { approve: 'Duyệt bình luận', delete: 'Xóa bình luận', reply: 'Phản hồi với vai trò Zenwork' }[action];
-      confirmButton.textContent = { approve: 'Duyệt và công khai', delete: 'Xác nhận xóa', reply: 'Đăng phản hồi' }[action];
+      adminTitle.textContent = { approve: t('Duyệt bình luận', 'Approve comment'), delete: t('Xóa bình luận', 'Delete comment'), reply: t('Phản hồi từ Zenwork', 'Reply as Zenwork') }[action];
+      confirmButton.textContent = { approve: t('Duyệt và công khai', 'Approve and publish'), delete: t('Xác nhận xóa', 'Confirm deletion'), reply: t('Đăng phản hồi', 'Publish reply') }[action];
       replyField.hidden = action !== 'reply';
       reply.required = action === 'reply';
       if (action === 'reply') reply.value = comment.reply ?? '';
@@ -213,7 +217,7 @@ if (slug) {
           await request(action, reply.value);
           delete adminStatus.dataset.error;
           adminStatus.textContent = {
-            approve: 'Đã duyệt và công khai bình luận.', delete: 'Đã xóa bình luận.', reply: 'Đã đăng phản hồi của Zenwork.',
+            approve: t('Bình luận đã được duyệt.', 'Comment approved and published.'), delete: t('Đã xóa bình luận.', 'Comment deleted.'), reply: t('Đã đăng phản hồi của Zenwork.', 'Zenwork\'s reply is public.'),
           }[action];
           confirmation.hidden = true;
           preview.replaceChildren();
@@ -222,8 +226,8 @@ if (slug) {
         } catch (error) {
           adminStatus.dataset.error = '';
           adminStatus.textContent = error instanceof Error && error.message === '404'
-            ? 'Liên kết đã hết hạn hoặc bình luận đã bị xóa.'
-            : 'Chưa lưu được thao tác. Hãy thử lại.';
+            ? t('Liên kết đã hết hạn hoặc bình luận đã bị xóa.', 'The link expired or the comment was deleted.')
+            : t('Chưa lưu được. Bạn thử lại nhé.', 'That couldn\'t be saved. Try again.');
         } finally {
           confirmButton.disabled = false;
         }
@@ -231,8 +235,8 @@ if (slug) {
     }).catch(error => {
       adminStatus.dataset.error = '';
       adminStatus.textContent = error instanceof Error && error.message === '404'
-        ? 'Liên kết đã hết hạn hoặc bình luận đã bị xóa.'
-        : 'Chưa xác minh được liên kết. Hãy mở lại từ email để thử lại.';
+        ? t('Liên kết đã hết hạn hoặc bình luận đã bị xóa.', 'The link expired or the comment was deleted.')
+        : t('Chưa xác minh được liên kết. Bạn mở lại từ email để thử nhé.', 'I couldn\'t verify the link. Open it again from the email to retry.');
     });
   }
 }

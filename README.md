@@ -1,6 +1,6 @@
 # Zenwork.io.vn
 
-Zenwork là studio hoạch định chiến lược, thiết kế giải pháp và triển khai công nghệ trong hệ sinh thái Hương Thiền Nature. Website tiếng Việt dùng nhận diện Creative Zen và biểu tượng Flow Arc.
+Zenwork là nhật ký của Kiều Mạnh về cách cùng khách hàng và đối tác tìm giải pháp cho công việc. Bản tiếng Việt ở `/vi/` và bản tiếng Anh ở `/en/` cùng dùng giao diện Creative Zen và biểu tượng Flow Arc.
 
 ## Chạy trong môi trường phát triển
 
@@ -20,15 +20,16 @@ Astro xuất trang tĩnh vào `dist/`. `npm run preview` phục vụ bản đã 
 
 | Nội dung | Nơi lưu |
 | --- | --- |
+| Đường dẫn và cặp ngôn ngữ | `src/i18n/paths.ts` |
 | Tên, thông điệp, liên hệ và điều hướng | `src/data/site.ts` |
-| Cách làm, giá và đồng hành | `src/data/method.ts`, `src/data/offers.ts`, `src/data/partnership.ts` |
-| Giải pháp, FAQ, công cụ tự đánh giá | `src/data/solutions.ts`, `src/data/faq.ts`, `src/data/clarity.ts` |
+| Phương pháp và dịch vụ | `src/data/method.ts` |
 | Hồ sơ dự án | `src/data/projects.ts` |
-| Góc nhìn | `src/content/insights/` |
-| Labs | `src/data/editorial.ts` |
-| Cẩm nang Living Zen | `src/content/brand/living-zen.md` |
+| Nhật ký | `src/content/insights/` và `src/content/insights/en/` |
+| Cẩm nang Living Zen | `src/content/brand/living-zen.md` và `living-zen.en.md` cùng thư mục |
 | Logo, màu, kiểu chữ, họa tiết | `src/data/brand.ts`, `src/styles/global.css`, `public/brand/` |
-| Mốc phát triển website | `src/pages/vi/phien-ban.astro`, `CHANGELOG.md` |
+| Mốc phát triển website | `src/views/site/phien-ban.astro`, `CHANGELOG.md` |
 | Nguồn ảnh, triển khai, bàn giao | `docs/` |
+
+Hai bản dùng chung mẫu trang trong `src/views/site/`. Khi thêm bài nhật ký, tạo hai tệp Markdown cùng tên. Tên tệp là định danh chung của bình luận.
 
 Trang nhận diện công khai nằm tại `/vi/nhan-dien-thuong-hieu/`. Xem `docs/DESIGN_SYSTEM.md` để cập nhật đồng bộ tài sản và timeline. Mẫu liên hệ gửi yêu cầu qua Pages Functions và Resend. Cấu hình các khóa ở Cloudflare Pages theo hướng dẫn triển khai.

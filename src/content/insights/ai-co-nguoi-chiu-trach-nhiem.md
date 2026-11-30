@@ -1,6 +1,6 @@
 ---
-title: "Đưa AI vào quy trình có người chịu trách nhiệm"
-description: "Mình chọn một việc có nguồn đối chiếu để thử AI, rồi ghi rõ vai trò của người duyệt và lúc cần chuyển câu hỏi khỏi hệ thống."
+title: "Mình thử AI ở việc có người đọc lại"
+description: "Mình chọn một câu hỏi có nguồn rõ, cho AI viết nháp rồi cùng người duyệt thử cả lúc câu trả lời còn thiếu."
 takeaway: "Mình giao cho AI một việc có thể kiểm tra. Phần thiết kế cần ghi nguồn hiện hành, người xử lý ca ngoài phạm vi và dấu hiệu dừng thử."
 category: "AI ứng dụng"
 journey: "thu-giai-phap"
@@ -61,15 +61,9 @@ Thử cả trường hợp trợ lý trả lời “chưa có thông tin trong t
 
 Một luồng có người duyệt sẽ hoạt động khi việc kiểm tra vừa với thời gian và quyền của họ. Đặt nguồn cạnh câu nháp, cho phép mở nhanh đúng đoạn, để người duyệt chỉnh lại và biết khi nào chuyển cho người khác. Nếu phải đi qua nhiều màn hình mà vẫn thiếu thông tin, người trực sẽ có xu hướng trả lời theo trí nhớ hoặc gửi bản nháp khi đang vội.
 
-Với nội dung có ảnh hưởng lớn đến lịch, điều kiện hoặc chi phí, thống nhất ai xác nhận cuối cùng và ai tiếp nhận khi người ấy vắng. Đừng biến vai trò người duyệt thành một dòng tên trong tài liệu. Cần cho người đó thử phát hiện và sửa một lỗi ngay trước mặt nhóm. Họ cần hiểu việc đủ rõ để chỉ ra phần chưa chắc và đủ quyền để giữ bản nháp lại.
+Với nội dung có ảnh hưởng lớn đến lịch, điều kiện hoặc chi phí, thống nhất ai xác nhận cuối cùng và ai tiếp nhận khi người ấy vắng. Đừng biến vai trò người duyệt thành một dòng tên trong tài liệu. Cần cho người đó thử phát hiện và sửa một lỗi ngay trước mặt nhóm. Họ phải đủ ngữ cảnh để gọi ra phần chưa chắc và đủ quyền để giữ bản nháp lại.
 
 Ghi nhận phản hồi với thông tin tối thiểu phục vụ cải tiến. Một mục có thể gồm nhóm câu hỏi, câu trả lời sai ở đâu, nguồn đã dùng và quyết định xử lý. Người phụ trách nguồn xem lỗi lặp lại để biết cần chuẩn hóa tài liệu, thu hẹp nhiệm vụ hay đổi cách đưa nháp cho người trực.
-
-## Khi để người làm là lựa chọn nhẹ hơn
-
-Mình thường dừng một nhịp trước khi bật AI. Trước giờ mở cửa, người trực cần giờ mới nhất và được phép nói dữ kiện nào? Nếu một trang lịch đúng hoặc một mẫu trả lời đã đủ, cho người trực thử cách đó trước. Khi thông tin chưa rõ hoặc việc có ảnh hưởng lớn đến khách, hãy giao người đủ quyền hỏi thêm và quyết định. Sự bình tĩnh ở đây có thể rất cụ thể: mở nguồn, đọc chậm một lượt và giữ quyền đổi ý khi dữ kiện chưa đủ.
-
-[Xem cách chọn việc phù hợp để thử AI](/vi/giai-phap/dung-ai-vua-du/).
 
 ## Quyết định giữ, thu hẹp hay mở rộng
 
@@ -87,6 +81,6 @@ Khi báo cáo, hãy ghi điều kiện tạo ra kết quả: phiên bản nguồ
 
 ## Thử trong công việc
 
-Mình chọn mười câu có đáp án trong tài liệu công khai và hai câu thiếu thông tin. Mình nhờ người duyệt đi hết cả hai lượt, một lượt theo quy trình hiện tại và một lượt dùng bản nháp có nguồn. Khi bấm giờ, mình tính đến lúc người duyệt xác nhận xong. Với câu thiếu căn cứ, mình thử chuyển cho đúng người và xem họ đã nhận đủ hoàn cảnh hay chưa.
+Mình chọn mười câu có đáp án trong tài liệu công khai và hai câu thiếu thông tin. Mình nhờ người duyệt đi hết cả hai lượt, một lượt theo quy trình hiện tại và một lượt dùng bản nháp có nguồn. Khi bấm giờ, mình tính đến lúc người duyệt xác nhận xong. Với câu thiếu căn cứ, mình thử chuyển cho đúng người và xem họ đã nhận đủ ngữ cảnh hay chưa.
 
 Cuối buổi, mình chốt nhóm được dùng bản thử, việc cần con người trả lời trực tiếp và ai xem lại nguồn khi thông tin đổi. Mình chỉ mở rộng khi cả người dùng lẫn người duyệt giải thích được luồng này bằng lời của họ.

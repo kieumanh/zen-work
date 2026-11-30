@@ -1,6 +1,6 @@
 {
   "name": "zenwork",
-  "version": "1.7.0",
+  "version": "1.6.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node scripts/verify-build.mjs && node scripts/verify-contact.mjs && node scripts/verify-comments.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/verify-experience.mjs"
+    "test": "node scripts/verify-build.mjs && node scripts/verify-contact.mjs && node scripts/verify-comments.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.8",

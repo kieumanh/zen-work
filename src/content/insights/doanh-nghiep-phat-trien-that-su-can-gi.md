@@ -1,6 +1,6 @@
 ---
-title: "Doanh nghiệp phát triển thật sự cần gì? Sáng tạo cái mới, loại bỏ cái cũ hay cả hai?"
-description: "Mình dùng một ca bàn giao và ba câu hỏi thực tế để chọn việc nên tạo thêm, phần nên bỏ và cách thử cả hai mà đội ngũ vẫn vận hành được."
+title: "Muốn làm tốt hơn, mình nên thêm gì và bớt gì?"
+description: "Mình theo một ca giao ca để xem việc nào cần thêm, việc nào có thể bỏ và cách thử cả hai mà lễ tân vẫn làm việc bình thường."
 category: "Chiến lược"
 journey: "hieu-van-de"
 takeaway: "Mình chọn từ điểm nghẽn đang cản trở khách hàng và đội ngũ. Có lúc cần tạo một năng lực mới, có lúc chỉ cần gỡ bớt việc. Khi hai thay đổi phụ thuộc nhau, mình thử chúng trong cùng một phạm vi nhỏ."
@@ -71,16 +71,12 @@ Trước buổi họp, mình xin người phụ trách mang một tình huống 
 
 Mình ghi lựa chọn bằng một câu có thể kiểm tra. “Thử một danh sách chung để ca sau tự tìm được các lượt chưa chốt trong một lần mở” cho biết vì sao thử và khi nào xem kết quả. Cùng lúc, mình ghi việc cần giữ như xác nhận lại khi thông tin thay đổi và nơi xem lịch sử. Mỗi lựa chọn có một người chịu trách nhiệm và ngày đọc lại. Cuộc họp kết thúc bằng một việc có thể bắt đầu trong phạm vi đã thống nhất.
 
-Nếu hai phương án đều có ích, mình ưu tiên việc sửa đúng chỗ đang vướng và dễ quay lại nếu lần thử chưa đạt. Nếu hai phương án còn thiếu bằng chứng, mình dành một hoặc hai lượt quan sát nữa. Xây thêm một tháng cũng là một quyết định cần đầu vào. Một thử nghiệm nhỏ giúp người quản lý trình bày lý do đầu tư và biết phần nào có thể giao người khác tiếp quản về sau.
+Nếu hai phương án đều có ích, mình ưu tiên việc gỡ đúng chỗ việc hay dừng với ít công phối hợp hơn và có thể quay lại khi thử chưa đạt. Nếu hai phương án còn thiếu bằng chứng, mình dành một hoặc hai lượt quan sát nữa. Xây thêm một tháng cũng là một quyết định cần đầu vào. Một thử nghiệm nhỏ giúp người quản lý trình bày lý do đầu tư và biết phần nào có thể giao người khác tiếp quản về sau.
 
 <figure class="insight-inline-photo">
   <img src="/images/insights/growth-workshop.webp" width="920" height="690" loading="lazy" decoding="async" alt="Bàn tay cầm các thẻ màu bên cạnh những nhóm ghi chú trên bảng.">
   <figcaption>Thẻ tình huống giúp cả nhóm đi lại công việc vừa xảy ra và chọn một việc có thể thử ngay. Nguồn <a href="https://pixabay.com/photos/workshop-note-seminar-training-679524/">ChristianeFriedemann · Pixabay</a></figcaption>
 </figure>
-
-## Dừng một cách làm cũng cần có ngày và người nhận
-
-Một nhóm có thể quyết định dừng một bản thử khi tới ngày xem lại mà người trực vẫn mất công hơn hoặc khách dễ nhầm. Hãy chốt ngày ngừng dùng, ai báo cho người liên quan và dữ liệu nào cần giữ. Trong ví dụ giao ca, mọi người cần biết ca nào quay lại bảng cũ, nơi tìm những trạng thái còn dang dở và ai xác nhận đã chuyển đủ. Giữ một bản ghi ngắn về điều học được. Nếu sau này nhóm quay lại ý tưởng, họ biết mình cần thay phần nào và đỡ thử lại đúng cách đã tốn công.
 
 ## Thử trong hai tuần, rồi chốt một quyết định
 

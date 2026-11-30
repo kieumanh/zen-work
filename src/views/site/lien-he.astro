@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { getMethodContent } from '../../data/method';
+import { site } from '../../data/site';
+import { getLanguage, translate } from '../../i18n/language';
+import { getPaths } from '../../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const { services } = getMethodContent(lang);
+const paths = getPaths(lang);
+
+const channels = [
+  { label: 'Email', value: site.email, href: 'mailto:' + site.email, icon: 'mail' },
+  { label: t('Điện thoại', 'Phone'), value: site.phone, href: site.phoneLink, icon: 'phone' },
+  { label: 'Zalo', value: t('Nhắn qua Zalo', 'Message me on Zalo'), href: site.zalo, icon: 'message' },
+] as const;
+---
+<Base title={t('Viết cho mình', 'Write to me')} description={t('Kể Kiều Mạnh nghe về việc bạn đang vướng qua biểu mẫu, support@zenwork.io.vn, điện thoại hoặc Zalo 0388000680.', 'Tell Kiều Mạnh what you\'re working through using the form, support@zenwork.io.vn, phone or Zalo at 0388000680.')}>
+  <PageHero title={t('Kể mình nghe về việc của bạn', 'Tell me about your work')} introduction={t('Bạn có thể kể từ một việc vừa xảy ra, ai đang làm và bạn muốn điều gì dễ hơn.', 'Start with something that happened recently, who\'s doing the work and what you\'d like to make easier.')} photo="lake" pattern="flow"/>
+  <section class="container page-section contact-layout">
+    <div>
+      <h2>{t('Chọn cách liên hệ', 'Choose how to reach me')}</h2>
+      <div class="contact-channels">
+        {channels.map(channel => (
+          <a class="channel" href={channel.href}>
+            <span class="pillar-icon"><Icon name={channel.icon} size={20}/></span>
+            <span><span class="channel-label">{channel.label}</span><strong>{channel.value}</strong></span>
+          </a>
+        ))}
+      </div>
+
+    </div>
+    <div class="contact-form-wrap" id="contact-form-section">
+      <h2>{t('Viết cho mình', 'Write to me')}</h2>
+      <p id="contact-help">{t('Mình sẽ gửi thư xác nhận tới email của bạn. Bạn có thể trả lời thư đó để kể thêm về việc đang làm.', 'I\'ll send a confirmation to your email. Reply to it if you\'d like to tell me more about the work.')}</p>
+      <form id="project-form" aria-describedby="contact-help" hidden>
+        <div class="form-row">
+          <label>{t('Tên bạn', 'Your name')} <span>{t('(bắt buộc)', '(required)')}</span><input name="name" autocomplete="name" maxlength="80" required/></label>
+          <label>Email <span>{t('(bắt buộc)', '(required)')}</span><input name="email" type="email" autocomplete="email" maxlength="120" required/></label>
+        </div>
+        <label>{t('Tổ chức hoặc dự án của bạn', 'Your organization or project')}<input name="organization" autocomplete="organization" maxlength="100"/></label>
+        <label>{t('Bạn muốn trao đổi về', 'What you\'d like to discuss')}<select name="topic">
+          {services.map(service => <option data-service={service.id} value={service.topic}>{service.title}</option>)}
+          <option data-service="other" value="Trao đổi khác">{t('Chuyện khác', 'Something else')}</option>
+        </select></label>
+        <label>{t('Việc đang vướng và điều bạn mong thay đổi', 'What\'s getting stuck and what you\'d like to change')} <span>{t('(bắt buộc)', '(required)')}</span><textarea name="description" rows="5" maxlength="1200" required></textarea></label>
+        <label>{t('Thời gian hoặc ngân sách dự kiến', 'Expected timing or budget')}<input name="scope" maxlength="120"/></label>
+        <p class="form-note">{t('Mình dùng thông tin bạn gửi để đọc và trả lời.', 'I use what you send to read and respond to your message.')} <a href={paths.privacy}>{t('Xem quyền riêng tư', 'See the privacy notice')}</a>.</p>
+        <div id="contact-challenge"></div>
+        <button class="button button--primary" type="submit" disabled><Icon name="mail" size={19}/> <span>{t('Gửi lời nhắn', 'Send message')}</span></button>
+      </form>
+      <p role="status" id="contact-status" class="contact-status">{t('Bạn cũng có thể nhắn email, Zalo hoặc gọi cho mình.', 'You can also email, call or message me on Zalo.')}</p>
+      <button type="button" class="button button--outline" id="contact-verify-again" hidden>{t('Thử xác minh lại', 'Try verification again')}</button>
+    </div>
+  </section>
+</Base>
+<style>
+  #contact-form-section { scroll-margin-top: 7rem; }
+</style>
+<script>
+  import '../../scripts/contact';
+</script>

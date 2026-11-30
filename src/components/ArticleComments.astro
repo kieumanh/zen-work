@@ -1,46 +1,52 @@
 ---
 import Icon from './Icon.astro';
-import { paths } from '../data/site';
+import { getLanguage, translate } from '../i18n/language';
+import { getPaths } from '../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const paths = getPaths(lang);
+
 const { article } = Astro.props as { article: string };
 ---
 <section id="binh-luan" class="article-comments" data-article={article} aria-labelledby="comments-title">
   <div class="comments-heading">
     <span aria-hidden="true"><Icon name="message" size={24}/></span>
     <div>
-      <h2 id="comments-title">Bình luận</h2>
-      <p>Nếu có ví dụ, câu hỏi hay góc nhìn khác, hãy chia sẻ với mình.</p>
+      <h2 id="comments-title">{t('Bình luận', 'Comments')}</h2>
+      <p>{t('Bạn từng gặp chuyện tương tự, hoặc có câu hỏi muốn trao đổi? Mình mời bạn viết ở đây.', 'Have you run into something similar, or is there a question you\'d like to discuss? I\'d love to hear from you.')}</p>
     </div>
   </div>
   <section id="comment-admin" class="comment-panel" aria-labelledby="comment-admin-title" hidden>
-    <h3 id="comment-admin-title" tabindex="-1">Kiểm duyệt bình luận</h3>
+    <h3 id="comment-admin-title" tabindex="-1">{t('Kiểm duyệt bình luận', 'Review comment')}</h3>
     <div id="comment-admin-preview"></div>
     <form id="comment-admin-form" hidden>
       <p id="comment-admin-instruction"></p>
-      <label id="comment-reply-field" hidden>Phản hồi công khai
+      <label id="comment-reply-field" hidden>{t('Phản hồi công khai', 'Public reply')}
         <textarea name="reply" rows="4" minlength="2" maxlength="1600"></textarea>
       </label>
       <div class="actions">
         <button type="submit" class="button button--primary"></button>
-        <button type="button" class="button button--outline" id="comment-admin-cancel">Đóng kiểm duyệt</button>
+        <button type="button" class="button button--outline" id="comment-admin-cancel">{t('Đóng phần duyệt', 'Close review')}</button>
       </div>
     </form>
     <p id="comment-admin-status" role="status"></p>
   </section>
   <div id="public-comments" class="comment-list"></div>
   <p id="comment-list-status" role="status"></p>
-  <button type="button" class="button button--outline" id="comments-more" hidden>Xem thêm bình luận</button>
+  <button type="button" class="button button--outline" id="comments-more" hidden>{t('Xem thêm bình luận', 'Load more comments')}</button>
   <details class="comment-panel" id="comment-compose" hidden>
-    <summary>Viết bình luận</summary>
+    <summary>{t('Viết bình luận', 'Write a comment')}</summary>
     <form id="article-comment-form">
-      <label>Tên hiển thị <input name="name" autocomplete="name" required maxlength="60"/></label>
-      <label>Bình luận <textarea name="body" required minlength="3" maxlength="1600" rows="5"></textarea></label>
-      <p class="comment-note">Mình sẽ đọc và duyệt trước khi tên và nội dung xuất hiện. Xem thêm về <a href={paths.privacy + '#binh-luan'}>quyền riêng tư</a>.</p>
+      <label>{t('Tên hiển thị', 'Display name')} <input name="name" autocomplete="name" required maxlength="60"/></label>
+      <label>{t('Bình luận', 'Comment')} <textarea name="body" required minlength="3" maxlength="1600" rows="5"></textarea></label>
+      <p class="comment-note">{t('Mình đọc trước khi đăng công khai tên và lời bạn viết. Bạn có thể xem thêm về', 'I read comments before publishing your name and what you wrote. Read more about')} <a href={paths.privacy + '#binh-luan'}>{t('quyền riêng tư', 'privacy')}</a>.</p>
       <div id="comment-verify"></div>
-      <button type="submit" class="button button--primary" disabled>Gửi bình luận</button>
+      <button type="submit" class="button button--primary" disabled>{t('Gửi bình luận', 'Send comment')}</button>
     </form>
     <p id="comment-submit-status" role="status"></p>
   </details>
-  <noscript><p>Bật JavaScript để đọc và gửi bình luận.</p></noscript>
+  <noscript><p>{t('Bật JavaScript để đọc và gửi bình luận.', 'Enable JavaScript to read and send comments.')}</p></noscript>
 </section>
 
 <script>

@@ -7,7 +7,7 @@ const origin = 'https://zenwork.io.vn';
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
 assert.equal(new Set(listed).size, listed.length, 'Sitemap có đường dẫn trùng');
-assert(listed.includes('/vi/'), 'Sitemap cần có trang chủ');
+assert(listed.includes('/vi/') && listed.includes('/en/'), 'Sitemap cần có trang chủ hai ngôn ngữ');
 
 async function htmlFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -26,7 +26,9 @@ for (const file of files) {
 }
 for (const path of listed) assert(documents.has(path), 'Sitemap trỏ đến trang chưa build: ' + path);
 assert(documents.has('/404.html'), 'Thiếu 404.html dùng cho Cloudflare Pages');
-assert.equal(listed.length, documents.size - 2, 'Sitemap cần chứa mọi trang nội dung');
+assert(documents.has('/en/404.html'), 'Thiếu trang lỗi tiếng Anh');
+assert.equal(listed.length, documents.size - 3, 'Sitemap cần chứa mọi trang nội dung');
+const publicPaths = new Set(listed);
 
 async function checkAsset(url, page) {
   const info = await stat(join(dist, decodeURIComponent(url.pathname))).catch(() => null);
@@ -34,8 +36,20 @@ async function checkAsset(url, page) {
 }
 let references = 0;
 for (const [path, html] of documents) {
-  assert(/<html[^>]+lang="vi"/.test(html), 'Thiếu lang vi tại ' + path);
-  if (path.startsWith('/vi/')) {
+  const lang = path.startsWith('/en/') ? 'en' : 'vi';
+  assert(new RegExp('<html[^>]+lang="' + lang + '"').test(html), 'Sai ngôn ngữ tại ' + path);
+  if (publicPaths.has(path)) {
+    const opposite = lang === 'en' ? 'vi' : 'en';
+    const alternateUrl = html.match(new RegExp('<link rel="alternate" hreflang="' + opposite + '" href="([^"]+)"'))?.[1];
+    assert(alternateUrl, 'Thiếu hreflang tại ' + path);
+    const alternate = new URL(alternateUrl).pathname;
+    assert(publicPaths.has(alternate) && alternate.startsWith('/' + opposite + '/'), 'Bản dịch chưa xuất bản cho ' + path);
+    assert(documents.get(alternate).includes('rel="alternate" hreflang="' + lang + '" href="' + origin + path + '"'), 'Thiếu liên kết ngược ở ' + alternate);
+    for (const className of ['language-link--wide', 'language-link--compact']) {
+      const link = html.match(new RegExp('<a[^>]+class="[^"]*' + className + '[^"]*"[^>]+href="([^"]+)"'));
+      assert.equal(link?.[1], alternate, 'Nút đổi ngôn ngữ sai ở ' + path);
+    }
+    assert(!/href="\/(?:vi\/|en\/)labs\//.test(html), 'Còn nút dẫn đến Labs ở ' + path);
     assert.equal([...html.matchAll(/<h1(?:\s[^>]*)?>/g)].length, 1, 'Cần một H1 tại ' + path);
     assert(html.includes('rel="canonical" href="' + origin + path + '"'), 'Canonical sai tại ' + path);
     assert(html.includes('meta name="description"'), 'Thiếu meta description tại ' + path);
@@ -61,38 +75,52 @@ for (const [path, html] of documents) {
 for (const mandatory of ['_headers', '_redirects', 'robots.txt', 'favicon.ico']) {
   await checkAsset(new URL('/' + mandatory, origin), '/');
 }
+const redirects = (await readFile(join(dist, '_redirects'), 'utf8')).split(/\r?\n/);
+for (const oldPath of ['/vi/labs', '/vi/labs/']) {
+  assert(redirects.includes(oldPath + ' /vi/insights/ 302'), 'Thiếu chuyển hướng từ ' + oldPath + ' về Nhật ký');
+}
 
 const editorialFiles = (await readdir('src/content/insights')).filter(name => name.endsWith('.md'));
 const growthPath = '/vi/insights/doanh-nghiep-phat-trien-that-su-can-gi/';
 assert(documents.get('/vi/insights/')?.includes('href="' + growthPath + '"'), 'Thiếu bài mới trong Góc nhìn');
-const newEssays = new Set(['so-hoa-bot-viec','tu-huong-di-den-viec-lam','chi-phi-sau-ban-giao','giu-ban-sac-khi-phat-trien','hai-nguoi-cung-mot-cong-viec','phat-trien-nhu-mot-he-sinh-thai']);
+const englishFiles = (await readdir('src/content/insights/en')).filter(name => name.endsWith('.md'));
+assert.deepEqual(englishFiles.sort(), editorialFiles.sort(), 'Mỗi bài viết cần một bản dịch cùng định danh.');
 const usedSharePhotos = new Set();
 const projectStories = new Set();
 for (const file of editorialFiles) {
   const [, frontmatter, body] = (await readFile(join('src/content/insights', file), 'utf8')).split(/^---\s*$/m);
   const articlePath = '/vi/insights/' + file.replace(/\.md$/, '') + '/';
   const html = documents.get(articlePath);
+  const enPath = articlePath.replace('/vi/insights/', '/en/journal/');
+  const enHtml = documents.get(enPath);
+  assert(enHtml, 'Thiếu bản tiếng Anh: ' + enPath);
+  assert(enHtml.includes('data-article="' + file.replace(/\.md$/, '') + '"'), 'Hai bản phải dùng chung bình luận: ' + enPath);
+  assert.equal((enHtml.match(/<figure class="insight-inline-photo">/g) ?? []).length,
+    (html.match(/<figure class="insight-inline-photo">/g) ?? []).length, 'Thiếu ảnh thân bài: ' + enPath);
   const sharePhoto = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
   assert(sharePhoto && !usedSharePhotos.has(sharePhoto), articlePath + ' cần ảnh chia sẻ riêng');
   usedSharePhotos.add(sharePhoto);
   await checkAsset(new URL(sharePhoto), articlePath);
   const project = frontmatter.match(/^project: "([^"]+)"/m)?.[1];
-  const newEssay = newEssays.delete(file.replace(/\.md$/, ''));
-  if (project || articlePath === growthPath || newEssay) {
+  if (project || articlePath === growthPath) {
     const prose = body.replace(/<figure\b[\s\S]*?<\/figure>/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
     const words = prose.match(/\p{L}[\p{L}\p{M}\p{N}’-]*/gu)?.length ?? 0;
     assert(words >= 1500 && words <= 2000, articlePath + ' có ' + words + ' chữ');
-    if (!newEssay) assert(/<figure class="insight-inline-photo">[\s\S]*?pixabay\.com\/photos\/[\s\S]*?<\/figure>/.test(html), articlePath + ' thiếu ảnh Pixabay trong thân bài');
+    assert(/<figure class="insight-inline-photo">[\s\S]*?pixabay\.com\/photos\/[\s\S]*?<\/figure>/.test(html), articlePath + ' thiếu ảnh Pixabay trong thân bài');
     assert(/<figure class="insight-example [^"]+" data-story-motion/.test(html), articlePath + ' thiếu minh họa động trong thân bài');
   }
   if (!project) continue;
   assert(html.includes('class="story-motion"'), articlePath + ' thiếu phần tóm tắt dự án');
   const profile = documents.get('/vi/du-an/' + project + '/');
   assert(profile?.includes(articlePath) && html.includes('/vi/du-an/' + project + '/'));
+  const enProfile = '/en/projects/' + project + '/';
+  assert(documents.get(enProfile)?.includes(enPath) && enHtml.includes(enProfile), 'Thiếu liên kết bài và dự án: ' + enPath);
   projectStories.add(project);
 }
-assert.equal(newEssays.size, 0, 'Cần đủ sáu bài mới');
-assert.equal(listed.filter(path => /^\/vi\/giai-phap\/[^/]+\/$/.test(path)).length, 8);
-assert.equal(listed.filter(path => /^\/vi\/linh-vuc\/[^/]+\/$/.test(path)).length, 5);
 assert.equal(projectStories.size, 5, 'Cần năm nhật ký dự án có liên kết hai chiều');
+const viGuide = documents.get('/vi/du-an/huong-thien-nature/cam-nang-living-zen/');
+const enGuide = documents.get('/en/projects/huong-thien-nature/living-zen-guide/');
+for (const pattern of [/<h[23]\b/g, /<table\b/g, /class="guide-figure"/g]) {
+  assert.equal([...viGuide.matchAll(pattern)].length, [...enGuide.matchAll(pattern)].length, 'Hai cẩm nang cần đủ phần, bảng và minh họa.');
+}
 console.log('Đã kiểm tra ' + files.length + ' tệp HTML, ' + listed.length + ' trang sitemap và ' + references + ' liên kết hoặc tài sản nội bộ.');

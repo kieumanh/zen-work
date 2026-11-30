@@ -1,13 +1,10 @@
 # Thay đổi Zenwork
 
-## 1.7.0 — 29/11/2026
+## 1.6.1 — Cập nhật ngày 30/11/2026
 
-- Đổi lối đọc sang ngôn ngữ đời thường, giới thiệu rõ vai trò của Hương Thiền và Kiều Mạnh, giữ logo và các đường dẫn từ trước.
-- Công bố giá website, ứng dụng, xây hệ sinh thái. Thêm vòng tròn bảy việc và ba đề xuất gói kết hợp.
-- Thêm tám hướng theo vấn đề, năm lĩnh vực, bảy hồ sơ có tình huống trước và sau, các mốc hợp tác 1–3 năm và mười tài liệu mẫu.
-- Mở Business Clarity với hai cách đánh giá, lưu và so kết quả trên thiết bị, in hoặc chủ động đưa tóm tắt vào mẫu liên hệ. Thêm hai bảng tính miễn phí.
-- Thêm sáu bài dài có ảnh Pixabay và sơ đồ động, mở rộng câu hỏi thường gặp và tìm kiếm có dấu hoặc không dấu.
-- Thống kê lượt sử dụng theo lựa chọn của người đọc. Mở rộng thông tin liên hệ với giới hạn và kiểm tra phía máy chủ.
+- Viết lại nội dung website thành nhật ký thiết kế giải pháp của Kiều Mạnh.
+- Thêm bản tiếng Anh cho các trang, bài nhật ký, cẩm nang Living Zen trên web và thư xác nhận liên hệ. Hai ngôn ngữ dùng chung bình luận theo bài.
+- Giữ giao diện Creative Zen và đường dẫn tiếng Việt. Nút EN/VI mở bản dịch của trang đang đọc.
 
 ## 1.6.1 — 29/11/2026
 

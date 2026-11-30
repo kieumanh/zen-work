@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { getMethodContent } from '../../data/method';
+import { getLanguage, translate } from '../../i18n/language';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const { method } = getMethodContent(lang);
+---
+<Base title={t('Phương pháp', 'Method')} description={t('Mình ghi sáu bước đã dùng, từ nghe người trực tiếp làm đến thử, đo và để họ tự làm tiếp.', 'I write down six steps, from listening to the people doing the work to testing, measuring and handing it over.')}>
+  <PageHero title={t('Sáu bước mình thường làm', 'Six steps I use')} introduction={t('Mình bắt đầu bằng một việc đang xảy ra thật. Sau khi thử, mình cùng đội ngũ xem phần nào có ích rồi chọn việc cần làm tiếp và bàn giao.', 'I start with something that actually happens. After trying a change, I sit with the team to see what helped, decide what to do next and hand over the work.')} photo="horizon" pattern="orbit"/>
+  <section class="container page-section">
+    <div class="section-heading">
+      <h2>{t('Mình làm gì ở từng bước?', 'What do I do at each step?')}</h2>
+      <p>{t('Bạn có thể đọc từ đầu hoặc chọn ngay bước mình đang làm.', 'Start at the beginning or jump to the step you\'re on.')}</p>
+    </div>
+    <nav class="anchor-nav method-anchors" aria-label={t('Sáu bước của Zenwork', 'Zenwork\'s six steps')}>
+      {method.map((step, index) => <a href={'#' + step.key}>{index + 1}. {step.label}</a>)}
+    </nav>
+    <ol class="timeline method-timeline">
+      {method.map((step, index) => (
+        <li id={step.key}>
+          <div class="timeline-point"><Icon name={step.icon} size={20}/></div>
+          <article class="timeline-content">
+            <p class="eyebrow">{t('Bước', 'Step')} {index + 1} · {step.english}</p>
+            <h3>{step.label}</h3>
+            <p class="method-question">{step.question}</p>
+            <dl class="method-facts">
+              <div><dt>{t('Cần chuẩn bị gì', 'What we need')}</dt><dd>{step.input}</dd></div>
+              <div><dt>{t('Việc mình làm', 'What I do')}</dt><dd>{step.action}</dd></div>
+              <div class="method-outcome"><dt>{t('Sau bước này', 'What we have afterward')}</dt><dd>{step.output}</dd></div>
+              <div><dt>{t('Làm sao biết đã ổn?', 'How do we know it worked?')}</dt><dd>{step.acceptance}</dd></div>
+            </dl>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="page-section section-tint">
+    <div class="container editorial-split">
+      <h2>{t('Đo việc người dùng thấy dễ hơn', 'Measure what gets easier for people')}</h2>
+      <div class="rich-text">
+        <p>{t('Trước khi thử, mình cùng đội ngũ ghi việc đang diễn ra ra sao. Tùy tình huống, mình đếm số bước, số lỗi, thời gian, số lượt làm xong hoặc hỏi người dùng xem họ có thể tự làm đến đâu.', 'Before the trial, we write down how the work goes today. Depending on the situation, I count steps, mistakes, time or completions, or ask people what they can now do on their own.')}</p>
+        <p>{t('Mình cũng xem công cụ có chạy ổn và tốn bao nhiêu công để chăm. Hai bên dựa vào những điều quan sát được để quyết định có nên làm tiếp.', 'I also check whether the tool works reliably and how much effort it takes to maintain. We use what we observed to decide whether to carry on.')}</p>
+      </div>
+    </div>
+  </section>
+  <ContactBand/>
+</Base>

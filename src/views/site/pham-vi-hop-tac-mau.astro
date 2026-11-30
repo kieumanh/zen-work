@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { getLanguage, translate } from '../../i18n/language';
+import { getPaths, serviceContact } from '../../i18n/paths';
+
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const paths = getPaths(lang);
+const contactForService = (id: string) => serviceContact(lang, id);
+
+const roles = [
+  [t('Đội lễ tân', 'Reception team'), t('Chọn một lượt giao ca gần đây, bỏ thông tin riêng của khách rồi thử ghi theo mẫu trong một ca. Ghi lại lúc phải hỏi người ca trước.', 'Bring a recent handover with guest details removed and use the template for one shift. Note when you have to ask the previous shift.')],
+  [t('Kiều Mạnh · Zenwork', 'Kiều Mạnh · Zenwork'), t('Mình xem lễ tân đang làm thế nào, vẽ mẫu, cùng đọc kết quả rồi đề xuất giữ, sửa hay thử rộng hơn.', 'I watch how reception works now, sketch the template, review the results together and suggest keeping it, changing it or trying it more widely.')],
+  [t('Quản lý cơ sở', 'Property manager'), t('Chọn người phụ trách và chốt cách kiểm tra. Sau lượt thử, quản lý quyết định có làm tiếp và ai cập nhật mẫu.', 'Pick an owner and agree on how to check the result. After the trial, the manager decides whether to continue and who updates the template.')],
+];
+---
+<Base title={t('Mẫu một lần làm việc cùng nhau', 'An example of working together')} description={t('Mình ghi lại một lượt thử giao ca lễ tân, từ ai sẽ làm gì đến cách xem lượt thử có đáng mở rộng.', 'I write out a reception handover trial, from who\'s doing what to how we\'ll decide whether it is worth expanding.')}>
+  <PageHero title={t('Mẫu một lần làm việc cùng nhau', 'An example of working together')} introduction={t('Mình lấy chuyện giao ca ở một cơ sở lưu trú làm ví dụ. Ta sẽ xem hai bên chốt phần việc, chi phí và lúc nào cần dừng để xem lại.', 'I use a handover at a place to stay as an example. It shows how both sides agree on the work, costs and when to pause and review.')} parent={{ title: t('Làm việc cùng nhau', 'Working together'), href: paths.partnership }} photo="lake" pattern="grid">
+    <button type="button" class="button button--outline" data-print-scope hidden>{t('In hoặc lưu PDF', 'Print or save as PDF')}</button>
+  </PageHero>
+  <article class="container page-section scope-sheet rich-text">
+    <section aria-labelledby="scope-problem">
+      <h2 id="scope-problem">{t('Bàn giao một ca trực', 'Handing over a shift')}</h2>
+      <p>{t('Khi nhận ca, lễ tân phải đọc lại tin nhắn để biết lượt đặt nào đã chốt, lượt nào còn chờ và ai xử lý tiếp. Mình đề xuất xem một ca rồi dùng kênh nội bộ sẵn có để thử trên một loại phòng. Chỉ đưa vào thử những lượt đặt mà cả hai ca cần biết.', 'The next shift reads through messages to see which bookings are confirmed, what is pending and who should follow up. I\'d watch one shift and use the existing internal channel to try a change for one room type. The trial only includes bookings both shifts need to know about.')}</p>
+    </section>
+
+    <section aria-labelledby="scope-output">
+      <h2 id="scope-output">{t('Những thứ mình mang vào buổi trao đổi', 'What I bring to the meeting')}</h2>
+      <ul>
+        <li>{t('Một sơ đồ giao ca hôm nay, đánh dấu chỗ mọi người hay phải hỏi lại.', 'A map of today\'s handover with the places where people usually ask again.')}</li>
+        <li>{t('Một mẫu gồm mã đặt phòng, tình trạng xác nhận và người làm tiếp. Dùng dữ liệu mẫu hoặc mã nội bộ hai bên đã thống nhất.', 'A template for the booking code, confirmation status and next person responsible. Use sample data or agreed internal codes.')}</li>
+        <li>{t('Một ghi chép về phần đã dễ hơn, phần còn vướng và việc quản lý quyết định làm tiếp.', 'A short record of what got easier, what still needs work and what the manager decides to do next.')}</li>
+      </ul>
+      <p class="sample-entry"><strong>{t('Một dòng minh họa', 'One example line')}</strong><br/>{t('Mã P-014 · Chờ xác nhận giờ đến · Ca chiều kiểm tra trước khi giao ca.', 'P-014 · Arrival time unconfirmed · Afternoon shift to check before handover.')}</p>
+    </section>
+
+    <section aria-labelledby="scope-roles">
+      <h2 id="scope-roles">{t('Ai làm và ai tiếp quản', 'Who does the work and who takes over')}</h2>
+      <dl class="scope-roles">
+        {roles.map(([role, work]) => <div><dt>{role}</dt><dd>{work}</dd></div>)}
+      </dl>
+      <p>{t('Cơ sở giữ quyền quản trị và dữ liệu. Nếu có thêm đối tác kỹ thuật, mình cùng cơ sở chốt trước thông tin họ cần để làm phần việc của họ.', 'The property keeps admin access and its data. If a technical partner joins, we agree first on which information they need for their work.')}</p>
+    </section>
+
+    <section aria-labelledby="scope-acceptance">
+      <h2 id="scope-acceptance">{t('Xem kết quả rồi quyết định', 'Review and decide what comes next')}</h2>
+      <p>{t('Mình cùng đội ngũ đếm số lượt phải hỏi lại trong hai ca tương đương. Người nhận ca đọc mẫu, nói lại việc còn chờ và tự cập nhật một trường hợp. Mình ghi cả số lượt đặt để đọc kết quả đúng bối cảnh.', 'We count repeat questions across two comparable shifts. The incoming person reads the template, explains what\'s pending and updates one booking on their own. I record the booking count as context.')}</p>
+      <p>{t('Nếu người nhận ca dùng được và có người cập nhật, mình giữ mẫu. Nếu vẫn phải hỏi nhiều hoặc nhập thêm tốn công hơn mức có ích, mình sửa hoặc dừng thử. Chỉ khi đã biết bước nào nên tự động hóa, mình mới tính mở sang loại phòng khác hay nối thêm hệ thống.', 'Keep the template if the next shift can use it and someone can maintain it. Change or stop the trial if people still ask a lot of questions or entering the data takes more effort than it saves. Once we know which step is worth automating, we can consider another room type or connecting a system.')}</p>
+    </section>
+
+    <section aria-labelledby="scope-cost">
+      <h2 id="scope-cost">{t('Những điều ảnh hưởng đến chi phí', 'What affects the price')}</h2>
+      <p>{t('Mình tính đến số kênh đặt phòng, dữ liệu đang có, thời gian lễ tân có thể tham gia và phần hướng dẫn. Sau khi xem một ca, mình ghi rõ phần ai làm, chi phí công cụ nếu có và tiền trả theo từng kết quả đã cùng kiểm tra.', 'I consider the number of booking channels, the quality of the data, how much time reception can give and the training needed. After watching a shift, I write down who does what, any tool costs and payments tied to results we\'ve checked together.')}</p>
+    </section>
+  </article>
+  <div class="scope-contact">
+    <ContactBand title={t('Bắt đầu từ một ca làm việc', 'Start with one shift')} text={t('Kể mình nghe lúc giao ca mọi người hay phải hỏi lại gì và ai phải trả lời.', 'Tell me what people often ask again at handover and who has to answer.')} href={contactForService('kham-pha')}/>
+  </div>
+</Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-print-scope]');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => print());
+  }
+</script>
+
+<style>
+  .scope-sheet { max-width: 52rem; margin-inline: auto; }
+  .scope-sheet section + section { margin-top: 1.85rem; padding-top: 1.55rem; border-top: 1px solid var(--border); }
+  .scope-roles { display: grid; gap: .6rem; margin-block: .8rem; }
+  .scope-roles > div, .sample-entry { padding: .8rem 1rem; background: #f6eef7; border-radius: .9rem; }
+  .scope-roles dt { color: var(--plum-deep); font-weight: 700; }
+  .scope-roles dd { margin: .3rem 0 0; }
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(.skip-link), :global(.page-hero .scene), .scope-contact, [data-print-scope] { display: none !important; }
+    .scope-sheet { max-width: none; padding: 0; }
+    .scope-sheet section { break-inside: avoid; }
+  }
+</style>

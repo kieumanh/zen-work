@@ -1,6 +1,11 @@
 ---
 import FlowArt from './FlowArt.astro';
-import { photos, type PhotoKey } from '../data/media';
+import { getPhotos, type PhotoKey } from '../data/media';
+import { languageOfPath, translate } from '../i18n/language';
+
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const photos = getPhotos(lang);
 
 interface Props {
   photo: PhotoKey;
@@ -21,6 +26,6 @@ const imagePath = '/images/' + image.file;
   </picture>
   <FlowArt kind={pattern}/>
   {credit && <figcaption>
-    {'source' in image ? <a href={image.source}>Ảnh minh họa · Pixabay</a> : <span class="scene-credit">{image.credit}</span>}
+    {'source' in image ? <a href={image.source}>{t('Ảnh minh họa · Pixabay', 'Illustration · Pixabay')}</a> : <span class="scene-credit">{image.credit}</span>}
   </figcaption>}
 </figure>
