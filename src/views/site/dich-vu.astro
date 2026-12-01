@@ -11,15 +11,20 @@ const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const { services } = getMethodContent(lang);
 const paths = getPaths(lang);
-const talkLabel = t('Trao đổi với mình', 'Talk to me');
+const talkLabel = t('Trao đổi với Zenwork', 'Talk to Zenwork');
+const builds = [
+  [t('Website doanh nghiệp', 'Business websites'), t('Một nơi rõ ràng để khách hiểu dịch vụ, xem nội dung và biết cách liên hệ. Chốt số trang, ngôn ngữ, nội dung, vòng chỉnh sửa, tên miền, hosting và quyền quản trị.', 'Give customers a clear place to understand the offer, find information and get in touch. Agree on pages, languages, content, review rounds, domain, hosting and access.')],
+  [t('Ứng dụng cho đội ngũ nhỏ', 'Applications for small teams'), t('Bắt đầu từ một quy trình vừa sức. Thống nhất chức năng, loại người dùng, dữ liệu, tích hợp, mức bảo mật và cách xuất dữ liệu.', 'Start with a manageable workflow. Agree on features, user roles, data, integrations, security and exports.')],
+  [t('Hệ sinh thái truyền thông và phát triển', 'Communications and growth ecosystem'), t('Kết nối thương hiệu, nội dung, chăm sóc khách và cộng đồng theo từng chặng. Chốt lịch, khối lượng, chỉ số cần xem và chi phí dịch vụ ngoài trước.', 'Connect brand, content, customer care and community in stages. Agree on the timeline, workload, measures and external costs first.')],
+];
 ---
-<Base title={t('Dịch vụ', 'Services')} description={t('Mình là Kiều Mạnh. Mình có thể cùng bạn tìm chỗ đang vướng, thử một cách làm và giúp đội ngũ tiếp quản.', 'I\'m Kiều Mạnh. I can help you pinpoint a problem, try a practical change and get your team ready to take over.')}>
-  <PageHero title={t('Mình có thể giúp bạn việc gì?', 'What can I help you with?')} introduction={t('Mình bắt đầu bằng cách nghe bạn kể về một ngày làm việc thật. Rồi mình cùng bạn chọn việc cần gỡ và thử một cách vừa sức.', 'I start by listening to what a real day at work looks like for you. Then we pick one problem and try a change you can manage.')} photo="studio" pattern="grid">
-    <div class="actions"><a href={paths.contact} class="button button--primary">{t('Kể mình nghe về dự án', 'Tell me about your project')}</a><a href="#pham-vi" class="text-link">{t('Xem các dịch vụ', 'See the services')}</a></div>
+<Base title={t('Dịch vụ', 'Services')} description={t('Chúng mình cùng bạn tìm chỗ đang vướng, thiết kế một cách làm vừa sức và giúp đội ngũ tiếp quản.', 'We help you find what is getting in the way, design a manageable solution and prepare your team to take over.')}>
+  <PageHero title={t('Bạn cần hỗ trợ việc gì?', 'Where do you need help?')} introduction={t('Kiều Mạnh là đầu mối trao đổi. Mạnh và Hương Thiền cùng xác định phần việc, người phụ trách, đầu ra và cách kiểm tra trước khi bắt đầu.', 'Kiều Mạnh is your first point of contact. Mạnh and Hương Thiền agree with you on the work, owners, deliverables and checks before starting.')} photo="studio" pattern="grid">
+    <div class="actions"><a href="#pham-vi" class="button button--primary">{t('Xem các dịch vụ', 'See the services')}</a><a href="#chi-phi" class="text-link">{t('Cách tính chi phí', 'How we price')}</a></div>
   </PageHero>
   <section class="container page-section service-catalog" id="pham-vi" aria-labelledby="services-heading">
     <div class="service-heading">
-      <h2 id="services-heading">{t('Bạn cần mình giúp phần nào?', 'Where do you need a hand?')}</h2>
+      <h2 id="services-heading">{t('Bạn có thể bắt đầu ở bất kỳ bước nào', 'Start at any stage')}</h2>
       <p>{t('Bạn có thể bắt đầu ở bất kỳ bước nào, tùy vào việc đội ngũ đang cần.', 'Start with the kind of help your team needs right now.')}</p>
     </div>
     <div class="service-grid">
@@ -39,9 +44,9 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
           </dl>
           <a class="button button--outline service-cta" href={serviceContact(lang, service.id)} aria-label={talkLabel + t(' về ', ' about ') + service.category}>{talkLabel}</a>
           <details class="service-process">
-            <summary>{t('Cách mình làm và kiểm tra', 'How we work and check progress')}</summary>
+            <summary>{t('Cách chúng mình làm và kiểm tra', 'How we work and check progress')}</summary>
             <dl class="service-facts">
-              <div><dt>{t('Việc mình làm', 'What I\'ll do')}</dt><dd>{service.work}</dd></div>
+              <div><dt>{t('Việc chúng mình làm', 'What we’ll do')}</dt><dd>{service.work}</dd></div>
               <div><dt>{t('Cùng xem kết quả', 'How we\'ll check it together')}</dt><dd>{service.acceptance}</dd></div>
             </dl>
           </details>
@@ -49,13 +54,27 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
       ))}
     </div>
   </section>
+  <section class="page-section section-tint" id="hang-muc">
+    <div class="container editorial-split">
+      <div><h2>{t('Những hạng mục có thể xây', 'What we can build')}</h2><p class="lead">{t('Bạn có thể thuê khảo sát hoặc cố vấn riêng. Hạng mục xây dựng được chốt sau khi hai bên hiểu nhu cầu.', 'Discovery and advisory can be booked separately. We agree on build work once we understand what you need.')}</p></div>
+      <div class="build-list">{builds.map(([title, description]) => <div><h3>{title}</h3><p>{description}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="container page-section editorial-split" id="chi-phi">
+    <div><h2>{t('Chi phí xây dựng và chi phí sở hữu', 'Build cost and cost of ownership')}</h2><p class="lead">{t('Chúng mình báo giá theo phạm vi đã làm rõ.', 'We price the work once the scope is clear.')}</p></div>
+    <div class="rich-text">
+      <p>{t('Chi phí ban đầu gồm khảo sát nếu có, thiết kế, công xây, số vòng chỉnh sửa và bàn giao. Đề xuất ghi lịch thực hiện, mốc thanh toán và quyền sở hữu tài sản số.', 'Initial cost covers any discovery, design, build work, review rounds and handover. The proposal records timing, payment milestones and digital asset ownership.')}</p>
+      <p>{t('Chi phí dài hạn có thể gồm gia hạn tên miền, hosting, giấy phép, thời gian vận hành, sao lưu và bảo trì. Bảo trì năm đầu, nếu có trong hợp đồng, ghi rõ phần sửa lỗi, cập nhật và hỗ trợ. Tính năng mới cần phạm vi riêng.', 'Long-term cost may include domain renewals, hosting, licences, staff time, backups and maintenance. Where first-year maintenance is agreed, it specifies fixes, updates and support. New features have a separate scope.')}</p>
+      <p>{t('Khi cần kết hợp website, ứng dụng và phát triển hệ sinh thái, hai bên so đầu ra, giới hạn hỗ trợ, chi phí định kỳ và việc nào có thể làm chung trước khi chốt gói.', 'When you need a website, an application or ecosystem work together, we compare deliverables, support limits, recurring costs and shared work before agreeing on a package.')}</p>
+      <div class="actions"><a class="text-link" href={paths.partnership + '#tai-lieu-mau'}>{t('Tải mẫu tính chi phí sở hữu', 'Get the cost-of-ownership template')}</a><a class="text-link" href={paths.scopeExample}>{t('Xem mẫu phạm vi', 'See an example scope')}</a></div>
+    </div>
+  </section>
   <section class="page-section section-tint">
     <div class="container editorial-split">
-      <div><p class="eyebrow">{t('Phần việc và chi phí', 'Work and costs')}</p><h2>{t('Mình báo giá sau khi hiểu việc', 'I quote once I understand the work')}</h2></div>
+      <div><h2>{t('Bắt đầu từ một việc có thể kiểm tra', 'Start with a task you can check')}</h2></div>
       <div class="rich-text">
-        <p>{t('Mình tính chi phí theo việc cần làm, độ phức tạp, nguồn lực và thời gian của bạn. Trước khi bắt đầu, hai bên thống nhất phần việc, tiền công cụ nếu có, mốc thanh toán và cách kiểm tra kết quả.', 'I work out the price from the tasks, complexity, resources and time available. Before we start, we agree on the work, any tool costs, when payments are due and how we\'ll check the result.')}</p>
-        <p>{t('Dù bạn làm ở một cơ sở lưu trú, trường học, nông trại, doanh nghiệp nhỏ hay dự án cộng đồng, mình có thể bắt đầu bằng một việc đang làm mất thời gian hoặc khiến mọi người khó phối hợp.', 'Whether you run a place to stay, a school, a farm, a small business or a community project, we can start with one task that takes too long or is hard to coordinate.')}</p>
-        <a href={paths.partnership} class="text-link">{t('Xem mình và bạn sẽ làm việc ra sao', 'See how we\'d work together')}</a>
+        <p>{t('Chọn một việc làm mất thời gian hoặc khiến mọi người khó phối hợp. Hai bên ghi lại cách làm hiện tại để có điểm đối chiếu sau khi thử.', 'Choose a task that takes too long or is difficult to coordinate. We record how it works today so there is something to compare after the trial.')}</p>
+        <a href={paths.partnership} class="text-link">{t('Xem cách hai bên đồng hành', 'See how we work together')}</a>
       </div>
     </div>
   </section>
@@ -71,7 +90,7 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
     </div>
     <p class="actions"><a class="button button--outline" href={paths.scopeExample}>{t('Đọc một mẫu hợp tác', 'See an example scope')}</a><a class="text-link" href={paths.insights + 'dieu-dang-xay-trong-thoi-ai/'}>{t('Đọc cách mình chọn việc đáng làm', 'Read how I choose what to work on')}</a></p>
   </section>
-  <ContactBand title={t('Mình và bạn có thể bắt đầu từ một việc', 'We can start with one task')} text={t('Kể mình nghe việc gì đang vướng, ai liên quan và khi nào bạn cần thấy điều đầu tiên thay đổi.', 'Tell me what\'s getting stuck, who\'s involved and when you need to see the first change.')}/>
+  <ContactBand/>
 </Base>
 
 <style>
@@ -84,6 +103,8 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
   }
   .service-heading h2 { margin-block-end: .36em; color: var(--plum-deep); text-wrap: wrap; }
   .service-heading p { margin: 0; color: var(--muted); }
+  .build-list > div { padding-block: .85rem; border-block-start: 1px solid var(--border); }
+  .build-list h3 { margin-block-end: .32rem; }
 
   .service-grid {
     display: grid;

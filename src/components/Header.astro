@@ -29,7 +29,7 @@ const section = path === paths.contact ? t('Liên hệ', 'Contact') : navigation
     </button>
     <nav class="site-nav" id="site-nav" aria-label={t('Điều hướng chính', 'Main navigation')}>
       {navigation.map(item => <a href={item.href} aria-current={current(item.href)}>{item.title}</a>)}
-      <a class="button button--primary header-contact" href={paths.contact} aria-current={path === paths.contact ? 'page' : undefined}>{t('Kể mình nghe', 'Let\'s talk')}</a>
+      <a class="button button--primary header-contact" href={paths.contact} aria-current={path === paths.contact ? 'page' : undefined}>{t('Liên hệ', 'Contact')}</a>
       <a class="language-link language-link--wide" href={languageHref} hreflang={otherLanguage}
         lang={otherLanguage} aria-label={languageLabel}>{otherLanguage.toUpperCase()}</a>
     </nav>

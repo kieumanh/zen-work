@@ -1,0 +1,27 @@
+---
+import { getStudio } from '../data/studio';
+import { languageOfPath, translate } from '../i18n/language';
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const { values } = getStudio(lang);
+---
+<section class="page-section section-tint" id="nam-tang-gia-tri">
+  <div class="container editorial-split studio-values">
+    <div>
+      <h2>{t('Năm tầng giá trị của Zenwork', 'Five ways the work creates value')}</h2>
+      <p class="lead">{t('Một kết quả đáng giữ bắt đầu từ việc hiểu rõ vấn đề và có người tự làm tiếp được sau bàn giao.', 'A result worth keeping starts with a clear problem and a team that can carry the work on after handover.')}</p>
+    </div>
+    <ol>
+      {values.map(value => <li><h3>{value.title}</h3><p>{value.summary}</p><a class="text-link" href={value.href}>{value.link}</a></li>)}
+    </ol>
+  </div>
+</section>
+<style>
+  .studio-values ol { margin: 0; padding-inline-start: 2.35rem; }
+  .studio-values li { padding: .85rem 0 .85rem 1rem; border-inline-start: 2px solid #d1b9d9; }
+  .studio-values li + li { margin-block-start: .32rem; }
+  .studio-values li::marker { color: var(--plum); font: 750 1.08rem var(--heading); }
+  .studio-values h3, .studio-values li p { margin-block-end: .22rem; }
+  .studio-values li p { color: var(--muted); }
+  .studio-values a { font-size: .93rem; }
+</style>

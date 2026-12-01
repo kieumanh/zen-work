@@ -14,7 +14,7 @@ const paths = getPaths(lang);
   <section class="container page-section article-layout">
     <aside class="article-aside">
       <nav class="anchor-nav anchor-nav--vertical" aria-label={t('Mục lục quyền riêng tư', 'Privacy contents')}>
-        <a href="#truy-cap">{t('Khi bạn ghé website', 'When you visit the site')}</a><a href="#lien-he">{t('Thông tin liên hệ', 'Contact information')}</a><a href="#binh-luan">{t('Bình luận bài viết', 'Comments')}</a><a href="#yeu-cau">{t('Yêu cầu xem, sửa hoặc xóa dữ liệu', 'Ask to see, correct or delete data')}</a>
+        <a href="#truy-cap">{t('Khi bạn ghé website', 'When you visit the site')}</a><a href="#thong-ke">{t('Thống kê và dữ liệu trên thiết bị', 'Usage counts and on-device data')}</a><a href="#lien-he">{t('Thông tin liên hệ', 'Contact information')}</a><a href="#binh-luan">{t('Bình luận bài viết', 'Comments')}</a><a href="#yeu-cau">{t('Yêu cầu xem, sửa hoặc xóa dữ liệu', 'Ask to see, correct or delete data')}</a>
       </nav>
     </aside>
     <div class="article-body rich-text">
@@ -22,6 +22,12 @@ const paths = getPaths(lang);
         <h2>{t('Khi bạn ghé website', 'When you visit the site')}</h2>
         <p>{t('Zenwork dùng Cloudflare để gửi trang đến trình duyệt và bảo vệ website. Cloudflare có thể xử lý địa chỉ IP và thông tin kỹ thuật của yêu cầu. Trình duyệt của bạn lưu lựa chọn bật hoặc dừng chuyển động trên thiết bị.', 'Zenwork uses Cloudflare to deliver pages to your browser and protect the site. Cloudflare may process your IP address and technical request information. Your browser stores your motion preference on the device.')}</p>
         <p>{t('Ảnh và kiểu chữ được tải từ Zenwork. Nếu bạn mở một liên kết bên ngoài, nơi đó có quy định riêng về dữ liệu.', 'Images and fonts load from Zenwork. When you follow an outside link, that service applies its own data rules.')}</p>
+      </section>
+      <section id="thong-ke">
+        <h2>{t('Thống kê và dữ liệu trên thiết bị', 'Usage counts and on-device data')}</h2>
+        <p>{t('Nếu bạn chọn chia sẻ, Zenwork đếm một số lượt xem và thao tác theo ngày và loại sự kiện. Bộ đếm không lưu nội dung biểu mẫu, câu trả lời, địa chỉ IP hay mã nhận diện cá nhân.', 'If you choose to share usage, Zenwork counts selected views and actions by day and event type. The counter stores no form text, answers, IP addresses or personal identifiers.')}</p>
+        <p>{t('Trình duyệt có thể lưu ngày ghé gần nhất để đếm một lượt quay lại theo lựa chọn này. Tự đánh giá, bài đã lưu và chỗ đọc ở trên thiết bị. Khi chọn chuyển tóm tắt hoặc đổi ngôn ngữ trong Liên hệ, dữ liệu được chuyển một lần trong cùng tab.', 'Your browser may keep the last visit date to count a return under this preference. Assessments, bookmarks and reading position stay on your device. Moving a summary or switching language in Contact uses a one-time transfer within the same tab.')}</p>
+        <div id="metrics-control" hidden><label><input type="checkbox" id="metrics-choice"/> {t('Chia sẻ số lượt sử dụng tổng hợp', 'Share anonymous usage counts')}</label><p role="status" id="metrics-status"></p></div>
       </section>
       <section id="lien-he">
         <h2>{t('Khi bạn nhắn qua biểu mẫu', 'When you use the contact form')}</h2>

@@ -21,3 +21,11 @@ Tài liệu Cloudflare: https://developers.cloudflare.com/pages/get-started/dire
 ## Đối chiếu sự cố gửi thư
 
 Worker ghi sự kiện `zenwork_backend_failure` với loại thao tác, mã đối chiếu, công đoạn và mã HTTP từ nhà cung cấp nếu có. Xem log của Functions theo thời điểm và mã người gửi nhìn thấy. Log không ghi địa chỉ email, nội dung biểu mẫu, IP hay mã kiểm duyệt. Nếu Resend chưa trả kết quả, trình duyệt có thể thử lại cùng nội dung. Worker giữ mã thư kiểm duyệt ổn định và dừng tự gửi lại sau 23 giờ để tránh gửi trùng ngoài thời hạn khóa của Resend.
+
+## Quy trình phát hành Studio
+
+- Đối chiếu commit của nhánh `main` với deployment production. Giữ nhánh khôi phục và mã deployment trước đó. Ghi mốc Time Travel của D1 trước khi thay đổi schema hoặc dữ liệu.
+- Bảng đếm `website_metric_counts` sử dụng migration `0003-website-metric-counts.sql` đã có từ v1.7.0. Khi triển khai môi trường mới, tạo bảng với migration idempotent. Kiểm tra migration của phần bình luận trên cùng cơ sở dữ liệu trước khi gắn binding.
+- Đường dẫn `/api/metrics` chỉ nhận lựa chọn sự kiện trong danh sách. WAF và giới hạn tốc độ trong Worker bảo vệ đường dẫn. Quyền riêng tư hiển thị nút tham gia mặc định tắt. Quản trị viên đọc tổng hợp qua D1 bằng quyền đã cấp.
+- Kiểm thử bốn nhóm chính trên preview và production. Mở công cụ ở cả hai ngôn ngữ, thử lưu, so sánh và xuất; theo tóm tắt vào Liên hệ; thử gửi bằng dịch vụ mô phỏng; kiểm tra chuyển hướng cũ. Turnstile production chỉ xác minh trên tên miền chính.
+- Khi cần quay lại phiên bản trước, rollback deployment Pages rồi đối chiếu commit trên GitHub. Phục hồi dữ liệu D1 là thao tác riêng. Chọn bookmark và đánh giá ảnh hưởng đến các bản ghi mới trước khi thực hiện.

@@ -15,6 +15,10 @@ import Project from '../../views/site/du-an/detail.astro';
 import Projects from '../../views/site/du-an/index.astro';
 import ScopeExample from '../../views/site/pham-vi-hop-tac-mau.astro';
 import Services from '../../views/site/dich-vu.astro';
+import Solutions from '../../views/site/giai-phap.astro';
+import Assessment from '../../views/site/assessment.astro';
+import Simulator from '../../views/site/simulator.astro';
+import Decisions from '../../views/site/decisions.astro';
 import Versions from '../../views/site/phien-ban.astro';
 import { getInsights } from '../../data/insights';
 import { getProjects } from '../../data/projects';
@@ -26,6 +30,7 @@ const pages = {
   about: About, capabilities: Approach, brand: Brand, contact: Contact, home: Home, insights: Journal,
   method: Method, partnership: Partnership, privacy: Privacy, projects: Projects, scopeExample: ScopeExample,
   services: Services, versions: Versions,
+  solutions: Solutions, simulator: Simulator, decisions: Decisions,
 };
 
 export async function getStaticPaths() {
@@ -37,7 +42,7 @@ export async function getStaticPaths() {
     return [
       ...Object.entries(paths).map(([name, url]) => ({
         params: params(url),
-        props: { page: name as keyof typeof pages },
+        props: { page: name as keyof typeof pages | 'clarity' | 'fit' },
       })),
       { params: params(guidePath(lang)), props: { page: 'guide' as const } },
       ...pillars.map(pillar => ({
@@ -63,4 +68,6 @@ const Page = props.page in pages ? pages[props.page as keyof typeof pages] : und
 {props.page === 'pillar' && <Pillar pillar={props.pillar}/>}
 {props.page === 'project' && <Project project={props.project}/>}
 {props.page === 'guide' && <LivingZen/>}
-{Page && <Page/>}
+{props.page === 'clarity' || props.page === 'fit'
+  ? <Assessment kind={props.page}/>
+  : Page && <Page/>}

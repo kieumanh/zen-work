@@ -10,6 +10,8 @@ import PageHero from '../../components/PageHero.astro';
 import FlowArt from '../../components/FlowArt.astro';
 import Scene from '../../components/Scene.astro';
 import ContactBand from '../../components/ContactBand.astro';
+import StudioTeam from '../../components/StudioTeam.astro';
+import { getStudio } from '../../data/studio';
 import { getSiteContent, site } from '../../data/site';
 import ValueExplorer from '../../components/ValueExplorer.astro';
 import { getLanguage, translate } from '../../i18n/language';
@@ -23,13 +25,15 @@ const { insightAuthor, managerPortrait } = getAuthor(lang);
 const { manifesto } = getSiteContent(lang);
 const paths = getPaths(lang);
 const ecosystemHref = ecosystemLink(lang);
+const studio = getStudio(lang);
 
 const projectMilestones = [...portfolioProjects].sort((a, b) => a.milestone.date.localeCompare(b.milestone.date));
 ---
-<Base title={t('Về mình và Zenwork', 'About me and Zenwork')} description={t('Mình là Kiều Mạnh. Ở đây mình kể vì sao viết Zenwork, điều mình muốn giữ khi làm việc và vai trò của Zenwork trong Hương Thiền Nature.', 'I\'m Kiều Mạnh. Here\'s why I write Zenwork, what I try to hold on to in my work and where Zenwork fits in Hương Thiền Nature.')}>
-  <PageHero title={t('Về mình và cuốn sổ này', 'About me and this journal')} introduction={t('Zenwork là cuốn sổ mình dùng để kể lại những lần cùng khách hàng, đối tác và cộng đồng gỡ một việc khó. Có chuyện bắt đầu bằng một trang web, có chuyện chỉ cần sửa cách ghi hoặc bàn giao.', 'Zenwork is where I record the times I\'ve worked through a hard task with a client, partner or community. Some stories start with a website. Others begin with a change to how people record or hand something over.')} photo="stillness" pattern="orbit" eyebrow="Creative Zen">
-    <a class="text-link" href={ecosystemHref}>{t('Xem bảy việc giúp Zenwork vận hành', 'See the seven areas that keep Zenwork running')} <Icon name="arrow" size={17}/></a>
+<Base title={t('Về Zenwork', 'About Zenwork')} description={studio.introduction}>
+  <PageHero title={t('Studio của Hương Thiền và Kiều Mạnh', 'A studio run by Hương Thiền and Kiều Mạnh')} introduction={studio.introduction} photo="stillness" pattern="orbit" eyebrow="Creative Zen">
+    <a class="text-link" href="#doi-ngu">{t('Xem hai người phụ trách những gì', 'See who does what')}</a>
   </PageHero>
+  <StudioTeam/>
   <section class="container page-section editorial-split">
     <div>
       <p class="eyebrow">{t('Triết lý Creative Zen', 'Creative Zen')}</p>
@@ -60,11 +64,12 @@ const projectMilestones = [...portfolioProjects].sort((a, b) => a.milestone.date
     <Scene photo="field" pattern="layers"/>
     <div class="split-copy">
       <p class="eyebrow">Hương Thiền Nature</p>
-      <h2>{t('Phần việc của mình và Hương Thiền', 'My part and Hương Thiền\'s')}</h2>
-      <p>{t('Mình tìm hướng đi và phụ trách xây dựng, từ truyền thông đến công cụ vận hành. Hương Thiền chăm phần đời sống tinh thần. Qua góc nhìn nghiệp quả, Hương cùng mình nhìn lại ý định và điều mỗi lời hứa hay lựa chọn sẽ để lại cho người khác. Hương Thiền Nature là nơi hai đứa cùng thực hành lối sống tỉnh thức, học hỏi và sống gần thiên nhiên.', 'I help choose a direction and do the building, from communications to the tools people work with. Hương Thiền tends to the spiritual side. Through our understanding of karma, she helps me look at our intentions and what each promise or decision may leave for others. Hương Thiền Nature is where we practice living with attention, learning and staying close to nature.')}</p>
+      <h2>{t('Zenwork trong hệ sinh thái Hương Thiền Nature', 'Zenwork within Hương Thiền Nature')}</h2>
+      <p>{t('Hương Thiền Nature là nơi chúng mình thực hành lối sống tỉnh thức và gần thiên nhiên, đồng thời thử những giải pháp phục vụ hoạt động của cộng đồng. Kiều Mạnh ghi lại các quyết định và bài học đã có căn cứ trong Nhật ký.', 'Hương Thiền Nature is where we practise mindful living close to nature and try solutions that support the community. Kiều Mạnh records documented decisions and lessons in the journal.')}</p>
       <div class="actions">
         <a class="text-link" href={site.parent}>Hương Thiền Nature</a>
         <a class="text-link" href={paths.brand}>{t('Nhận diện Flow Arc', 'Flow Arc identity')}</a>
+        <a class="text-link" href={ecosystemHref}>{t('Xem hệ sinh thái', 'Explore the ecosystem')}</a>
       </div>
     </div>
   </section>

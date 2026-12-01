@@ -3,8 +3,8 @@ import { getPaths, ecosystemLink } from '../i18n/paths';
 export const site = {
   name: 'Zenwork',
   origin: 'https://zenwork.io.vn',
-  version: '1.6.1',
-  releaseDate: '2026-11-30',
+  version: '1.8.0',
+  releaseDate: '2026-12-01',
   email: 'support@zenwork.io.vn',
   phone: '0388000680',
   phoneLink: 'tel:+84388000680',
@@ -16,19 +16,20 @@ export function getSiteContent(lang: Language) {
   const t = translate(lang);
   const paths = getPaths(lang);
   const ecosystemHref = ecosystemLink(lang);
-  const slogan = t('Ghi lại từng cách làm đã thử.', 'Notes from the work, one thing at a time.');
+  const slogan = t('Sáng trong tư duy. Tạo giá trị thực.', 'Clear thinking. Meaningful outcomes.');
   const navigation = [
-    { title: t('Về mình', 'About'), href: paths.about },
-    { title: t('Cách mình làm', 'Approach'), href: paths.capabilities },
-    { title: t('Dịch vụ', 'Services'), href: paths.services },
-    { title: t('Phương pháp', 'Method'), href: paths.method },
+    { title: t('Giải pháp', 'Solutions'), href: paths.solutions },
     { title: t('Dự án', 'Projects'), href: paths.projects },
+    { title: t('Dịch vụ', 'Services'), href: paths.services },
+    { title: t('Đồng hành', 'Working together'), href: paths.partnership },
     { title: t('Nhật ký', 'Journal'), href: paths.insights },
+    { title: t('Về Zenwork', 'About'), href: paths.about },
   ] as const;
 
   const footerResources = [
     { title: t('Hệ sinh thái Zenwork', 'Zenwork ecosystem'), href: ecosystemHref },
-    { title: t('Làm việc cùng nhau', 'Working together'), href: paths.partnership },
+    { title: t('Năng lực', 'Capabilities'), href: paths.capabilities },
+    { title: t('Phương pháp', 'Method'), href: paths.method },
     { title: t('Mẫu một lần hợp tác', 'Example scope'), href: paths.scopeExample },
     { title: t('Lịch sử phiên bản', 'Release history'), href: paths.versions },
     { title: t('Nhận diện Zenwork', 'Brand identity'), href: paths.brand },

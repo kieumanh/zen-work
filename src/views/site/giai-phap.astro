@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getSolutions } from '../../data/solutions';
+import { getLanguage, translate } from '../../i18n/language';
+import { getPaths } from '../../i18n/paths';
+const lang = getLanguage(Astro.params.lang);
+const t = translate(lang);
+const paths = getPaths(lang);
+const { needs, sectors } = getSolutions(lang);
+const tools = [
+  [paths.clarity, 'Business Clarity', t('Cần nhìn lại doanh nghiệp và chọn việc ưu tiên.', 'Review the business and choose a priority.')],
+  [paths.fit, 'Project Fit', t('Muốn xem hai bên đã sẵn sàng hợp tác ở mức nào.', 'See whether both sides have enough in place to work together.')],
+  [paths.simulator, 'Solution Simulator', t('Muốn xem một cách làm vận hành ra sao trước khi đầu tư.', 'See what an approach would look like before investing.')],
+];
+---
+<Base title={t('Giải pháp', 'Solutions')} description={t('Tìm theo việc đang vướng, khám phá câu hỏi cần làm rõ và dùng công cụ định hướng của Zenwork.', 'Start with the task that is getting stuck, explore questions to ask and use Zenwork’s tools to choose a direction.')}>
+  <PageHero title={t('Bắt đầu từ vấn đề bạn đang gặp', 'Start with the problem you face')} introduction={t('Website, ứng dụng hay AI đều có thể là một phần của cách làm. Trước khi chọn, hãy nhìn kỹ việc nào cần thay đổi và ai sẽ sử dụng.', 'A website, application or AI may be part of the solution. First consider what needs to change and who will use it.')} photo="horizon" pattern="flow">
+    <div class="actions"><a class="button button--primary" href="#nhu-cau">{t('Tìm theo nhu cầu', 'Find a starting point')}</a><a class="text-link" href="#linh-vuc">{t('Xem theo lĩnh vực', 'Explore by field')}</a></div>
+  </PageHero>
+  <section class="container page-section editorial-split" id="nhu-cau">
+    <div><h2>{t('Nhu cầu phía sau điều bạn muốn xây', 'The need behind what you want to build')}</h2><p class="lead">{t('Chọn một tình huống. Các ví dụ là giả thuyết để đặt câu hỏi trước khi đầu tư.', 'Choose a situation. These examples are hypotheses to help you ask better questions before investing.')}</p></div>
+    <div class="accordion solution-needs">
+      {needs.map(need => <details id={need.id}><summary>{need.request}</summary><div><p>{need.hypothesis}</p><ul>{need.questions.map(question => <li>{question}</li>)}</ul><a class="text-link" href={need.destination}>{t('Xem một bước có thể thử', 'See a possible next step')}</a></div></details>)}
+    </div>
+  </section>
+  <section class="page-section section-tint" id="linh-vuc">
+    <div class="container">
+      <div class="section-heading"><h2>{t('Tìm theo lĩnh vực', 'Explore by field')}</h2><p>{t('Hồ sơ cho thấy việc đã làm và phần còn cần kiểm chứng. Tình huống lưu trú là ví dụ.', 'The records show what was built and what needs further evidence. The hospitality scenario is illustrative.')}</p></div>
+      <ul class="solution-sectors">{sectors.map(([title, detail, href]) => <li><h3>{title}</h3><p>{detail}</p><a class="text-link" href={href}>{t('Xem hồ sơ liên quan', 'See the related record')}</a></li>)}</ul>
+      <p class="lead">{t('Hệ thống lớn, tài chính và hạ tầng có yêu cầu an toàn đặc biệt cần đánh giá chuyên môn, nguồn lực và trách nhiệm riêng trước khi bàn phạm vi.', 'Large systems, finance and safety-critical infrastructure need a separate review of expertise, resources and responsibilities before we discuss scope.')}</p>
+    </div>
+  </section>
+  <section class="container page-section" id="cong-cu">
+    <div class="section-heading"><h2>{t('Công cụ để tự tìm hiểu', 'Tools to explore on your own')}</h2></div>
+    <ul class="solution-sectors">{tools.map(([href, name, detail]) => <li><h3><a href={href}>{name}</a></h3><p>{detail}</p></li>)}</ul>
+    <div class="actions"><a class="text-link" href={paths.insights + '#lo-trinh-doc'}>{t('Đọc theo chủ đề trong Nhật ký', 'Read by topic in the journal')}</a><a class="text-link" href={paths.contact}>{t('Trao đổi về một việc cụ thể', 'Discuss a specific task')}</a></div>
+  </section>
+</Base>
+<style>
+  .solution-needs details > div { padding: .1rem .8rem 1rem; }
+  .solution-needs p { padding: 0; margin-bottom: .5rem; }
+  .solution-needs ul { padding-inline-start: 1.2rem; }
+  .solution-sectors { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.7rem; }
+  .solution-sectors li { padding-block: 1rem; border-block-start: 1px solid var(--border); }
+  .solution-sectors li p { color: var(--muted); }
+  @media (max-width: 51rem) { .solution-sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 36rem) { .solution-sectors { grid-template-columns: 1fr; gap: .5rem; } }
+</style>

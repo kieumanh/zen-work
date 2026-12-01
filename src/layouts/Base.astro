@@ -19,8 +19,8 @@ interface Props {
 }
 
 const { title, description, noindex = false, socialType = 'website',
-  socialImage = { src: '/brand/zenwork-og.jpg', width: 1200, height: 630, alt: t('Zenwork · Nhật ký thiết kế giải pháp của Kiều Mạnh', 'Zenwork · Kiều Mạnh\'s solution design journal') } } = Astro.props;
-const pageTitle = title === site.name ? title + ' — ' + t('Nhật ký thiết kế giải pháp của Kiều Mạnh', 'Kiều Mạnh’s solution design journal') : title + ' | ' + site.name;
+  socialImage = { src: '/brand/zenwork-og.jpg', width: 1200, height: 630, alt: t('Nhận diện Zenwork Creative Zen', 'Zenwork Creative Zen brand identity') } } = Astro.props;
+const pageTitle = title === site.name ? title + ' — ' + t('Studio chiến lược và công nghệ', 'Boutique Strategic & Technology Studio') : title + ' | ' + site.name;
 const otherLanguage = lang === 'vi' ? 'en' : 'vi';
 const locale = lang === 'vi' ? 'vi_VN' : 'en_GB';
 const altLocale = lang === 'vi' ? 'en_GB' : 'vi_VN';
@@ -28,11 +28,11 @@ const alternate = new URL(localPath(Astro.url.pathname, otherLanguage), site.ori
 const canonical = new URL(Astro.url.pathname, site.origin).href;
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Blog',
+  '@type': 'Organization',
   name: site.name,
   url: canonical,
-  inLanguage: lang,
-  author: { '@type': 'Person', name: 'Kiều Mạnh', url: new URL(localPath('/vi/ve-zenwork/#kieu-manh', lang), site.origin).href },
+  logo: site.origin + '/brand/zenwork-horizontal.svg',
+  description,
 };
 ---
 <!doctype html>
@@ -75,6 +75,7 @@ const schema = {
     <Footer/>
     <script>
       import '../scripts/site';
+      import '../scripts/metrics';
     </script>
   </body>
 </html>
