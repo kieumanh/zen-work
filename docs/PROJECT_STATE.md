@@ -1,6 +1,8 @@
-# Zenwork v1.6.1
+# Zenwork v1.6.2
 
 Zenwork là nhật ký thiết kế giải pháp của Kiều Mạnh. Trang chủ viết từ những việc khách hàng và đối tác thường gặp. Các trang khác ghi cách mình nghe, thử một thay đổi, xem kết quả và bàn giao. Trang tiếng Anh dùng cùng bố cục và tài sản Creative Zen với bản tiếng Việt.
+
+Sáu tình huống trên trang chủ dẫn tới hồ sơ công khai. Dịch vụ có các khoản cần dự trù và phạm vi hợp tác mẫu. Kiều Mạnh tiếp nhận và thiết kế giải pháp. Hương Thiền phụ trách dữ liệu, tích hợp và kỹ thuật bàn giao. Cả hai vai trò được giới thiệu cạnh biểu mẫu.
 
 Nhật ký có 14 bài ở mỗi ngôn ngữ, gồm năm bài kể về dự án. Mỗi bài dùng một định danh chung trong hai bản. `/vi/insights/` và `/en/journal/` có liên kết về đúng hồ sơ theo ngôn ngữ. Cẩm nang Living Zen có bản đọc tiếng Anh. Tài liệu tải về thuộc bộ nhận diện gốc.
 

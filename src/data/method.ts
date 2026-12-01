@@ -86,3 +86,24 @@ export function getMethodContent(lang: Language) {
   ] as const;
   return { method, services };
 }
+
+export function getCostScopes(lang: Language) {
+  const t = translate(lang);
+  return [
+    {
+      title: t('Website doanh nghiệp', 'Business website'),
+      scope: t('Số trang và ngôn ngữ, phần nhận diện, nội dung bên nào chuẩn bị và ai sẽ cập nhật.', 'Page and language count, visual identity, who prepares the content and who will update it.'),
+      ongoing: t('Gia hạn tên miền, hosting và thời hạn bảo trì được ghi riêng trong báo giá.', 'The quote lists domain renewals, hosting and the maintenance term separately.'),
+    },
+    {
+      title: t('Ứng dụng vận hành', 'Business operations app'),
+      scope: t('Việc cần làm trên ứng dụng, nhóm người dùng, quyền truy cập và hệ thống cần kết nối.', 'Tasks the app should support, user groups, access rights and systems to connect.'),
+      ongoing: t('Dự trù hạ tầng, phần mềm bên thứ ba nếu có và người xử lý khi cần cập nhật.', 'Plan for infrastructure, any third-party software and who will handle updates.'),
+    },
+    {
+      title: t('Truyền thông & chăm sóc khách hàng', 'Communications & customer care'),
+      scope: t('Kênh cần chăm, lượng nội dung, công việc của mỗi bên và các mốc xem lại kết quả.', 'Channels, volume of content, responsibilities on each side and when to review the results.'),
+      ongoing: t('Thống nhất khoản chi theo tháng và các chi phí công cụ hoặc sản xuất nội dung theo phạm vi.', 'Agree on monthly costs and any tool or content production expenses for the planned work.'),
+    },
+  ] as const;
+}

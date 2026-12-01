@@ -8,7 +8,7 @@ import { getPaths, serviceContact } from '../../i18n/paths';
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
-const contactForService = (id: string) => serviceContact(lang, id);
+const handoverContact = serviceContact(lang, 'kham-pha', 'giao-ca');
 
 const roles = [
   [t('Đội lễ tân', 'Reception team'), t('Chọn một lượt giao ca gần đây, bỏ thông tin riêng của khách rồi thử ghi theo mẫu trong một ca. Ghi lại lúc phải hỏi người ca trước.', 'Bring a recent handover with guest details removed and use the template for one shift. Note when you have to ask the previous shift.')],
@@ -56,7 +56,7 @@ const roles = [
     </section>
   </article>
   <div class="scope-contact">
-    <ContactBand title={t('Bắt đầu từ một ca làm việc', 'Start with one shift')} text={t('Kể mình nghe lúc giao ca mọi người hay phải hỏi lại gì và ai phải trả lời.', 'Tell me what people often ask again at handover and who has to answer.')} href={contactForService('kham-pha')}/>
+    <ContactBand title={t('Bắt đầu từ một ca làm việc', 'Start with one shift')} text={t('Kể mình nghe lúc giao ca mọi người hay phải hỏi lại gì và ai phải trả lời.', 'Tell me what people often ask again at handover and who has to answer.')} href={handoverContact} label={t('Trao đổi về việc giao ca bên bạn', 'Talk about your shift handovers')}/>
   </div>
 </Base>
 

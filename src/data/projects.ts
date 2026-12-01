@@ -7,6 +7,13 @@ export const livingZenGuide = {
   source: 'https://github.com/kieumanh/huong-thien-nature-web/tree/main/brand',
 } as const;
 
+export const kanbanBoard = {
+  src: '/images/projects/kanban-board-demo.jpg',
+  width: 1348,
+  height: 926,
+  application: 'https://kanban.huongthiennature.com/',
+} as const;
+
 type Reference = { label: string; href: string };
 
 export type Project = {
@@ -143,7 +150,7 @@ export function getProjects(lang: Language) {
       photo: 'studio',
       pattern: 'grid',
       status: t('Ứng dụng công khai', 'Public app'),
-      href: 'https://kanban.huongthiennature.com/',
+      href: kanbanBoard.application,
       introduction: t('Một chỗ để lên kế hoạch bằng Kanban, Timeline, Lịch và Gantt, cùng ghi chú và danh sách việc nhỏ bên trong.', 'One place to plan work with Kanban, timeline, calendar and Gantt views, plus notes and checklists.'),
       context: t('Có lúc ý tưởng ở một chỗ, người nhận việc ở chỗ khác và hạn hẹn nằm trong lịch. Mỗi lần hỏi tiến độ lại phải ghép chúng lại.', 'Ideas can live in one place, assignments in another and deadlines on a calendar. Every progress check means putting the picture back together.'),
       solution: t('Mình dùng tab để chuyển dự án, cho một việc xuất hiện trên bảng và lịch, rồi để ghi chú trong cùng chỗ làm việc.', 'I use tabs to switch projects, show a task on both the board and calendar and keep notes in the same workspace.'),

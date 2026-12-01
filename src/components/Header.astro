@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { getSiteContent } from '../data/site';
 import { languageOfPath, translate } from '../i18n/language';
-import { getPaths, localPath } from '../i18n/paths';
+import { contactForm, getPaths, localPath } from '../i18n/paths';
 
 const lang = languageOfPath(Astro.url.pathname);
 const t = translate(lang);
@@ -13,7 +13,10 @@ const path = Astro.url.pathname;
 const otherLanguage = lang === 'vi' ? 'en' : 'vi';
 const languageHref = localPath(path, otherLanguage);
 const languageLabel = lang === 'vi' ? 'English' : 'Tiếng Việt';
-const current = (href: string) => path === href ? 'page' : path.startsWith(href) ? 'location' : undefined;
+const current = (href: string) => {
+  if (path === href) return 'page';
+  if (path.startsWith(href) || (href === paths.capabilities && path === paths.method)) return 'location';
+};
 const section = path === paths.contact ? t('Liên hệ', 'Contact') : navigation.find(item => current(item.href))?.title;
 ---
 <header class="site-header">
@@ -29,7 +32,7 @@ const section = path === paths.contact ? t('Liên hệ', 'Contact') : navigation
     </button>
     <nav class="site-nav" id="site-nav" aria-label={t('Điều hướng chính', 'Main navigation')}>
       {navigation.map(item => <a href={item.href} aria-current={current(item.href)}>{item.title}</a>)}
-      <a class="button button--primary header-contact" href={paths.contact} aria-current={path === paths.contact ? 'page' : undefined}>{t('Kể mình nghe', 'Let\'s talk')}</a>
+      <a class="button button--primary header-contact" href={contactForm(lang)} aria-current={path === paths.contact ? 'page' : undefined}>{t('Kể mình nghe', 'Let\'s talk')}</a>
       <a class="language-link language-link--wide" href={languageHref} hreflang={otherLanguage}
         lang={otherLanguage} aria-label={languageLabel}>{otherLanguage.toUpperCase()}</a>
     </nav>
@@ -55,8 +58,12 @@ const section = path === paths.contact ? t('Liên hệ', 'Contact') : navigation
   .header-inner .language-link--compact { display: none; }
 
   @media (max-width: 960px) {
+    :global(.js) .header-inner { flex-wrap: nowrap; gap: clamp(.35rem, 1.5vw, 1rem); }
     .header-inner .language-link--wide { display: none; }
     .header-inner .language-link--compact { display: inline-grid; margin-inline-start: auto; }
-    .header-inner .menu-toggle { max-width: min(9rem, 37%); }
+    .header-inner .menu-toggle { min-width: 0; max-width: min(9rem, 37%); }
+  }
+  @media (max-width: 430px) {
+    .header-inner .wordmark img { width: clamp(6.8rem, 32vw, 8.4rem); }
   }
 </style>

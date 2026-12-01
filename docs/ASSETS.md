@@ -23,6 +23,7 @@ Giấy phép: https://pixabay.com/service/license-summary/
 - Hương Thiền Nature dùng [ảnh chia sẻ tiếng Việt](https://huongthiennature.com/media/social/huong-thien-nature-vi.jpg) và [logo nền xanh](https://huongthiennature.com/media/huong-thien-logo-forest.webp).
 - Sổ Nợ An Tâm dùng [ảnh chia sẻ của ứng dụng](https://so-no-an-tam.huongthiennature.com/social-preview-v1610.jpg) và favicon trên trang đăng nhập.
 - Kanban Zen Studio dùng [ảnh chia sẻ của ứng dụng](https://kanban.huongthiennature.com/og-kanban.png) và favicon trên trang chủ.
+- `kanban-board-demo.jpg` là ảnh chụp bảng Kanban Zen Studio v1.1.6, dùng dữ liệu minh họa có sẵn trong ứng dụng.
 - Farm Gửi yêu thương vào đất dùng [ảnh chia sẻ của farm](https://guiyeuthuongvaodat.com/assets/farm-share-v291.jpg) và [biểu trưng của farm](https://guiyeuthuongvaodat.com/assets/logo.svg).
 
 ## Ảnh và minh họa v1.3.0

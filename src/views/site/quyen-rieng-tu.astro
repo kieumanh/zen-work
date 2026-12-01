@@ -22,6 +22,11 @@ const paths = getPaths(lang);
         <h2>{t('Khi bạn ghé website', 'When you visit the site')}</h2>
         <p>{t('Zenwork dùng Cloudflare để gửi trang đến trình duyệt và bảo vệ website. Cloudflare có thể xử lý địa chỉ IP và thông tin kỹ thuật của yêu cầu. Trình duyệt của bạn lưu lựa chọn bật hoặc dừng chuyển động trên thiết bị.', 'Zenwork uses Cloudflare to deliver pages to your browser and protect the site. Cloudflare may process your IP address and technical request information. Your browser stores your motion preference on the device.')}</p>
         <p>{t('Ảnh và kiểu chữ được tải từ Zenwork. Nếu bạn mở một liên kết bên ngoài, nơi đó có quy định riêng về dữ liệu.', 'Images and fonts load from Zenwork. When you follow an outside link, that service applies its own data rules.')}</p>
+        <p>{t('Khi bạn chọn chia sẻ thống kê, Zenwork đếm các lượt truy cập, mở hồ sơ, bấm Zalo và sử dụng biểu mẫu theo ngày. Trình duyệt ghi tạm loại sự kiện trong tab để tránh đếm lặp. Dữ liệu gửi chỉ gồm loại sự kiện.', 'If you share usage data, Zenwork tallies visits, project views, Zalo clicks and form use by day. Your browser holds event types temporarily in the tab to avoid double counting. Only the event type is sent.')}</p>
+        <div id="metrics-control" hidden>
+          <label><input type="checkbox" id="metrics-choice"/> {t('Chia sẻ thống kê sử dụng với Zenwork', 'Share usage counts with Zenwork')}</label>
+          <span id="metrics-status" role="status"></span>
+        </div>
       </section>
       <section id="lien-he">
         <h2>{t('Khi bạn nhắn qua biểu mẫu', 'When you use the contact form')}</h2>
@@ -41,3 +46,9 @@ const paths = getPaths(lang);
     </div>
   </section>
 </Base>
+<style>
+  #metrics-control { padding: .75rem 1rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--paper); }
+  #metrics-control label { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; cursor: pointer; }
+  #metrics-choice { inline-size: 1.1rem; block-size: 1.1rem; flex: none; accent-color: var(--plum); }
+  #metrics-status { display: block; color: var(--muted); font-size: .875rem; }
+</style>

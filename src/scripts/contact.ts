@@ -7,46 +7,88 @@ const t = translate(lang);
 
 const form = document.querySelector<HTMLFormElement>('#project-form');
 const status = document.querySelector<HTMLElement>('#contact-status');
+const verification = document.querySelector<HTMLElement>('#contact-verification');
 const challenge = document.querySelector<HTMLElement>('#contact-challenge');
 const retry = document.querySelector<HTMLButtonElement>('#contact-verify-again');
 const submit = form?.querySelector<HTMLButtonElement>('button[type=submit]');
 const caption = submit?.querySelector('span');
 
-if (form && status && challenge && retry && submit && caption) {
+if (form && status && verification && challenge && retry && submit && caption) {
   const topic = form.querySelector<HTMLSelectElement>('select[name="topic"]');
-  const service = new URLSearchParams(location.search).get('dich-vu');
+  const params = new URLSearchParams(location.search);
+  const service = params.get('dich-vu');
+  const example = service === 'kham-pha' && params.get('tinh-huong') === 'giao-ca' ? 'giao-ca' : undefined;
   const matchingOption = Array.from(topic?.options ?? []).find(option => option.dataset.service === service);
   const languageLinks = document.querySelectorAll<HTMLAnchorElement>('.language-link');
-  const updateLanguageLinks = (selectedService?: string) => {
+  const selectedTopic = document.querySelector<HTMLElement>('#contact-topic');
+  const selectedTopicLabel = selectedTopic?.querySelector('strong');
+  const exampleHint = document.querySelector<HTMLElement>('#contact-context');
+  const updateSelection = (option?: HTMLOptionElement) => {
+    const selectedService = option?.dataset.service;
+    const selectedExample = selectedService === service ? example : undefined;
     for (const link of languageLinks) {
       const destinationLanguage = getLanguage(link.hreflang);
       link.href = selectedService
-        ? serviceContact(destinationLanguage, selectedService)
+        ? serviceContact(destinationLanguage, selectedService, selectedExample)
         : getPaths(destinationLanguage).contact;
     }
+    if (selectedTopic && selectedTopicLabel) {
+      selectedTopicLabel.textContent = option?.text ?? '';
+      selectedTopic.hidden = !option;
+    }
+    if (exampleHint) exampleHint.hidden = !selectedExample;
   };
   if (matchingOption) {
     matchingOption.defaultSelected = true;
     matchingOption.selected = true;
-    updateLanguageLinks(matchingOption.dataset.service);
+    updateSelection(matchingOption);
   }
-  topic?.addEventListener('change', () => updateLanguageLinks(topic.selectedOptions[0]?.dataset.service));
+  topic?.addEventListener('change', () => updateSelection(topic.selectedOptions[0]));
 
   let token = '';
   let pending = false;
   let requestId = crypto.randomUUID();
   let resetChallenge: (() => void) | undefined;
+  let verificationTimer: number | undefined;
 
   const notice = (message: string, kind = 'info') => {
     status.textContent = message;
     status.dataset.kind = kind;
   };
 
-  const prepareVerification = async () => {
+  const verificationNotice = (message: string, kind = 'info') => {
+    verification.textContent = message;
+    verification.dataset.kind = kind;
+  };
+  const verificationFailed = (message: string, expired = false) => {
+    window.clearTimeout(verificationTimer);
+    token = '';
+    submit.disabled = true;
+    if (pending) return;
+    retry.hidden = false;
+    verificationNotice(message, 'error');
+    if (!expired) form.dispatchEvent(new Event('zenwork:verification-error'));
+  };
+  const couldNotVerify = () => verificationFailed(t(
+    'Chưa xác minh được lượt gửi. Thử lại hoặc nhắn mình qua Zalo. Nội dung bạn nhập vẫn còn ở đây.',
+    'We couldn’t verify this submission. Try again or message me on Zalo. What you typed is still here.',
+  ));
+  const watchVerification = () => {
+    window.clearTimeout(verificationTimer);
+    verificationTimer = window.setTimeout(() => verificationFailed(t(
+      'Xác minh đang mất nhiều thời gian. Bạn có thể thử lại hoặc nhắn mình qua Zalo.',
+      'Verification is taking longer than expected. You can try again or message me on Zalo.',
+    )), 12000);
+  };
+
+  const prepareVerification = async (announce = true) => {
     retry.hidden = true;
-    notice(t('Mình đang chuẩn bị xác minh lượt gửi.', 'Getting the verification ready.'), 'verify');
+    token = '';
+    submit.disabled = true;
+    verificationNotice(announce ? t('Đang xác minh lượt gửi…', 'Preparing verification…') : '');
     try {
       if (resetChallenge) {
+        watchVerification();
         resetChallenge();
         return;
       }
@@ -55,6 +97,7 @@ if (form && status && challenge && retry && submit && caption) {
       const { siteKey } = await config.json();
       if (typeof siteKey !== 'string' || !siteKey) throw new Error('Widget missing');
       const widget = await loadTurnstile();
+      watchVerification();
       const id = widget.render(challenge, {
         sitekey: siteKey,
         action: 'contact',
@@ -62,32 +105,27 @@ if (form && status && challenge && retry && submit && caption) {
         appearance: 'interaction-only',
         size: challenge.clientWidth < 305 ? 'compact' : 'flexible',
         callback(value) {
+          window.clearTimeout(verificationTimer);
           token = value;
           submit.disabled = pending;
           retry.hidden = true;
-          if (status.dataset.kind === 'verify') notice('');
+          verificationNotice('');
         },
         'expired-callback'() {
-          token = '';
-          submit.disabled = true;
-          if (!pending) {
-            retry.hidden = false;
-            notice(t('Đã hết thời gian xác minh. Bạn có thể thử lại bên dưới.', 'Verification expired. Try again below.'), 'error');
-          }
+          verificationFailed(t('Phiên xác minh đã hết hạn. Hãy thử xác minh lại.', 'Verification expired. Please try again.'), true);
         },
-        'error-callback'() {
-          token = '';
-          submit.disabled = true;
-          if (!pending) {
-            retry.hidden = false;
-            notice(t('Chưa xác minh được. Bạn có thể thử lại hoặc nhắn mình qua email hay Zalo.', 'Verification didn\'t go through. Try again or reach me by email or Zalo.'), 'error');
-          }
+        'before-interactive-callback'() {
+          window.clearTimeout(verificationTimer);
+          verificationNotice(t('Bạn có thể hoàn tất xác minh ngay bên trên.', 'You can finish verification just above.'));
         },
+        'error-callback': couldNotVerify,
+        'timeout-callback': couldNotVerify,
+        'unsupported-callback': couldNotVerify,
       });
       resetChallenge = () => widget.reset(id);
     } catch {
-      retry.hidden = false;
-      notice(t('Chưa mở được phần xác minh. Bạn có thể thử lại hoặc nhắn mình qua email hay Zalo.', 'Verification couldn\'t load. Try again or reach me by email or Zalo.'), 'error');
+      resetChallenge = undefined;
+      couldNotVerify();
     }
   };
 
@@ -101,6 +139,7 @@ if (form && status && challenge && retry && submit && caption) {
     caption.textContent = t('Đang gửi…', 'Sending…');
     notice(t('Đang gửi lời nhắn cho mình.', 'Sending your message.'));
     const submittedId = requestId;
+    let sent = false;
     const data = new FormData(form);
     const fields = ['name', 'email', 'organization', 'topic', 'description', 'scope'];
     const contact = Object.fromEntries(fields.map(name => [name, String(data.get(name) ?? '')]));
@@ -113,6 +152,9 @@ if (form && status && challenge && retry && submit && caption) {
       });
       const result = await response.json();
       if (!response.ok || !result.reference) {
+        if (result.error === 'challenge' || result.error === 'challenge_unavailable') {
+          form.dispatchEvent(new Event('zenwork:verification-error'));
+        }
         const reference = typeof result.reference === 'string' ? t(' Mã trao đổi ', ' Reference ') + result.reference + '.' : '';
         notice(result.error === 'invalid'
           ? t('Hãy kiểm tra các trường bắt buộc và địa chỉ email.', 'Check the required fields and your email address.')
@@ -121,17 +163,18 @@ if (form && status && challenge && retry && submit && caption) {
       }
       if (requestId === submittedId) {
         form.reset();
-        updateLanguageLinks(matchingOption?.dataset.service);
+        updateSelection(matchingOption);
         requestId = crypto.randomUUID();
       }
+      sent = true;
+      form.dispatchEvent(new Event('zenwork:contact-sent'));
       notice(t('Mình đã nhận lời nhắn ', 'I received your message ') + result.reference + t('. Bạn xem thư xác nhận trong email nhé.', '. Look for a confirmation in your inbox.'), 'success');
     } catch {
       notice(t('Kết nối vừa gián đoạn. Lời nhắn vẫn ở đây để bạn gửi lại.', 'The connection dropped. Your message is still here so you can try again.'), 'error');
     } finally {
       pending = false;
-      token = '';
       caption.textContent = t('Gửi lời nhắn', 'Send message');
-      resetChallenge?.();
+      void prepareVerification(!sent);
     }
   });
   form.hidden = false;

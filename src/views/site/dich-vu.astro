@@ -3,19 +3,20 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import ContactBand from '../../components/ContactBand.astro';
-import { getMethodContent } from '../../data/method';
+import { getCostScopes, getMethodContent } from '../../data/method';
 import { getLanguage, translate } from '../../i18n/language';
-import { getPaths, serviceContact } from '../../i18n/paths';
+import { contactForm, getPaths, serviceContact } from '../../i18n/paths';
 
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const { services } = getMethodContent(lang);
+const costScopes = getCostScopes(lang);
 const paths = getPaths(lang);
 const talkLabel = t('Trao đổi với mình', 'Talk to me');
 ---
 <Base title={t('Dịch vụ', 'Services')} description={t('Mình là Kiều Mạnh. Mình có thể cùng bạn tìm chỗ đang vướng, thử một cách làm và giúp đội ngũ tiếp quản.', 'I\'m Kiều Mạnh. I can help you pinpoint a problem, try a practical change and get your team ready to take over.')}>
   <PageHero title={t('Mình có thể giúp bạn việc gì?', 'What can I help you with?')} introduction={t('Mình bắt đầu bằng cách nghe bạn kể về một ngày làm việc thật. Rồi mình cùng bạn chọn việc cần gỡ và thử một cách vừa sức.', 'I start by listening to what a real day at work looks like for you. Then we pick one problem and try a change you can manage.')} photo="studio" pattern="grid">
-    <div class="actions"><a href={paths.contact} class="button button--primary">{t('Kể mình nghe về dự án', 'Tell me about your project')}</a><a href="#pham-vi" class="text-link">{t('Xem các dịch vụ', 'See the services')}</a></div>
+    <div class="actions"><a href={contactForm(lang)} class="button button--primary">{t('Kể mình nghe việc đang vướng', 'Tell me where you’re stuck')}</a><a href="#pham-vi" class="text-link">{t('Xem các dịch vụ', 'See the services')}</a></div>
   </PageHero>
   <section class="container page-section service-catalog" id="pham-vi" aria-labelledby="services-heading">
     <div class="service-heading">
@@ -49,27 +50,41 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
       ))}
     </div>
   </section>
-  <section class="page-section section-tint">
-    <div class="container editorial-split">
-      <div><p class="eyebrow">{t('Phần việc và chi phí', 'Work and costs')}</p><h2>{t('Mình báo giá sau khi hiểu việc', 'I quote once I understand the work')}</h2></div>
-      <div class="rich-text">
-        <p>{t('Mình tính chi phí theo việc cần làm, độ phức tạp, nguồn lực và thời gian của bạn. Trước khi bắt đầu, hai bên thống nhất phần việc, tiền công cụ nếu có, mốc thanh toán và cách kiểm tra kết quả.', 'I work out the price from the tasks, complexity, resources and time available. Before we start, we agree on the work, any tool costs, when payments are due and how we\'ll check the result.')}</p>
-        <p>{t('Dù bạn làm ở một cơ sở lưu trú, trường học, nông trại, doanh nghiệp nhỏ hay dự án cộng đồng, mình có thể bắt đầu bằng một việc đang làm mất thời gian hoặc khiến mọi người khó phối hợp.', 'Whether you run a place to stay, a school, a farm, a small business or a community project, we can start with one task that takes too long or is hard to coordinate.')}</p>
-        <a href={paths.partnership} class="text-link">{t('Xem mình và bạn sẽ làm việc ra sao', 'See how we\'d work together')}</a>
+  <section class="page-section section-tint" id="chi-phi" aria-labelledby="costs-heading">
+    <div class="container">
+      <div class="service-heading">
+        <h2 id="costs-heading">{t('Chi phí & phạm vi', 'Costs & scope')}</h2>
+        <p>{t('Để mình báo giá, bạn có thể gửi việc cần gỡ, công cụ đang dùng và thời điểm muốn bắt đầu. Hai bên sẽ chốt đầu ra, khoản chi định kỳ nếu có, mốc thanh toán và cách kiểm tra trước khi làm.', 'To get a quote, share what you need to solve, the tools you use and when you’d like to start. We’ll agree on deliverables, any ongoing costs, payment milestones and how we’ll check the work before starting.')}</p>
+      </div>
+      <div class="cost-grid">
+        {costScopes.map(item => (
+          <article>
+            <h3>{item.title}</h3>
+            <dl>
+              <div><dt>{t('Để xác định phạm vi', 'To define the scope')}</dt><dd>{item.scope}</dd></div>
+              <div><dt>{t('Khoản cần dự trù', 'Costs to plan for')}</dt><dd>{item.ongoing}</dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
+      <div class="actions">
+        <a class="button button--outline" href={paths.scopeExample}>{t('Xem một phạm vi hợp tác mẫu', 'See an example scope')}</a>
+        <a href={paths.partnership} class="text-link">{t('Xem mình và bạn sẽ làm việc ra sao', 'See how we’d work together')}</a>
       </div>
     </div>
   </section>
   <section class="container page-section">
     <div class="section-heading">
       <h2>{t('Nếu lễ tân cứ phải hỏi lại thì sao?', 'What if reception keeps asking the same questions?')}</h2>
-      <p>{t('Mình lấy ví dụ một cơ sở lưu trú nhận đặt phòng từ nhiều kênh. Đến lúc giao ca, lễ tân phải xác nhận lại những thông tin đã có.', 'Imagine a place that takes bookings through several channels. At shift change, reception has to confirm details that someone has already collected.')}</p>
+      <p>{t('Ví dụ minh họa ở một cơ sở lưu trú nhận đặt phòng từ nhiều kênh.', 'An example from an accommodation property taking bookings through several channels.')}</p>
     </div>
+    <p class="handover-example">{t('Bạn có thể bắt đầu bằng một lần giao ca gần đây. Đầu ra đầu tiên gồm sơ đồ giao ca hiện tại và một mẫu để thử trong một ca.', 'Start with a recent handover. The first deliverables would be a map of the current handover and a template to try on one shift.')}</p>
     <div class="accordion">
       <details><summary>{t('Xem một ca làm việc', 'Watch one shift')}</summary><p>{t('Mình đi cùng lễ tân qua một lượt nhận đặt phòng và giao ca. Mình ghi lại thông tin nào phải hỏi lại và ai sẽ cần nó. Cuối lượt, hai bên có một ghi chép để cùng kiểm tra ngay trong ca.', 'I follow one booking through reception and handover. I note which details people ask for again and who needs them. By the end, we have a note both sides can check during the shift.')}</p></details>
       <details><summary>{t('Thử một thay đổi nhỏ', 'Try one small change')}</summary><p>{t('Mình cùng lễ tân làm một mẫu giao ca và thử với một loại phòng. Sau ca, mình hỏi người trực thấy có dễ hơn không và đếm số lần họ phải tìm lại tin nhắn. Từ đó mình biết nên giữ mẫu, sửa cách ghi hay nối thêm công cụ.', 'We make one handover template and try it with one room type. After the shift, I ask the person on duty what got easier and count how often they had to dig through messages. That tells us whether to keep the template, change how we record things or connect another tool.')}</p></details>
       <details><summary>{t('Để người nhận ca tự thử', 'Let the next shift try it')}</summary><p>{t('Người tiếp quản tự xác nhận thông tin, sửa một lượt bị sai và tìm chỗ xem hướng dẫn. Hai bên hẹn ngày xem lại những gì đã ghi trước khi quyết định mở rộng.', 'The next person confirms a booking, corrects a mistake and finds the instructions on their own. We set a date to review what happened before deciding whether to expand the trial.')}</p></details>
     </div>
-    <p class="actions"><a class="button button--outline" href={paths.scopeExample}>{t('Đọc một mẫu hợp tác', 'See an example scope')}</a><a class="text-link" href={paths.insights + 'dieu-dang-xay-trong-thoi-ai/'}>{t('Đọc cách mình chọn việc đáng làm', 'Read how I choose what to work on')}</a></p>
+    <p class="actions"><a class="button button--primary" href={serviceContact(lang, 'kham-pha', 'giao-ca')}>{t('Trao đổi về việc giao ca bên bạn', 'Talk about your shift handovers')}</a><a class="text-link" href={paths.scopeExample + '#scope-output'}>{t('Xem mẫu đầu ra', 'See the example deliverables')}</a></p>
   </section>
   <ContactBand title={t('Mình và bạn có thể bắt đầu từ một việc', 'We can start with one task')} text={t('Kể mình nghe việc gì đang vướng, ai liên quan và khi nào bạn cần thấy điều đầu tiên thay đổi.', 'Tell me what\'s getting stuck, who\'s involved and when you need to see the first change.')}/>
 </Base>
@@ -84,6 +99,13 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
   }
   .service-heading h2 { margin-block-end: .36em; color: var(--plum-deep); text-wrap: wrap; }
   .service-heading p { margin: 0; color: var(--muted); }
+  .cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+  .cost-grid article { padding: clamp(1rem, 2.4vw, 1.5rem); border: 1px solid var(--border); border-radius: 1.1rem; background: var(--paper); }
+  .cost-grid h3 { font-size: 1.18rem; }
+  .cost-grid dl { display: grid; gap: .75rem; }
+  .cost-grid dt { color: var(--plum-deep); font-weight: 700; }
+  .cost-grid dd { margin: .24rem 0 0; color: var(--muted); }
+  .handover-example { max-width: 68ch; }
 
   .service-grid {
     display: grid;

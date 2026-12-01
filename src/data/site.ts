@@ -3,8 +3,8 @@ import { getPaths, ecosystemLink } from '../i18n/paths';
 export const site = {
   name: 'Zenwork',
   origin: 'https://zenwork.io.vn',
-  version: '1.6.1',
-  releaseDate: '2026-11-30',
+  version: '1.6.2',
+  releaseDate: '2026-12-02',
   email: 'support@zenwork.io.vn',
   phone: '0388000680',
   phoneLink: 'tel:+84388000680',
@@ -18,12 +18,12 @@ export function getSiteContent(lang: Language) {
   const ecosystemHref = ecosystemLink(lang);
   const slogan = t('Ghi lại từng cách làm đã thử.', 'Notes from the work, one thing at a time.');
   const navigation = [
-    { title: t('Về mình', 'About'), href: paths.about },
-    { title: t('Cách mình làm', 'Approach'), href: paths.capabilities },
-    { title: t('Dịch vụ', 'Services'), href: paths.services },
-    { title: t('Phương pháp', 'Method'), href: paths.method },
+    { title: t('Cách làm việc', 'How we work'), href: paths.capabilities },
     { title: t('Dự án', 'Projects'), href: paths.projects },
+    { title: t('Dịch vụ', 'Services'), href: paths.services },
+    { title: t('Chi phí & phạm vi', 'Costs & scope'), href: paths.services + '#chi-phi' },
     { title: t('Nhật ký', 'Journal'), href: paths.insights },
+    { title: t('Về mình', 'About'), href: paths.about },
   ] as const;
 
   const footerResources = [

@@ -1,5 +1,12 @@
 # Thay đổi Zenwork
 
+## 1.6.2 — 02/12/2026
+
+- Trang chủ nối từng khó khăn với một dự án. Hồ sơ đưa phần đã dùng và cách xem lên trước mốc thời gian và nhận diện.
+- Dịch vụ có mục chi phí, phạm vi theo loại công việc và ví dụ giao ca dẫn đến đúng chủ đề trong biểu mẫu.
+- Liên hệ giới thiệu vai trò Kiều Mạnh và Hương Thiền. Biểu mẫu thu gọn trường tùy chọn, hiện Zalo cạnh nút gửi và giữ nội dung khi xác minh chậm.
+- Thống kê tổng hợp theo ngày được bật khi người đọc chọn chia sẻ. Hướng dẫn truy vấn nằm trong tài liệu triển khai.
+
 ## 1.6.1 — Cập nhật ngày 30/11/2026
 
 - Viết lại nội dung website thành nhật ký thiết kế giải pháp của Kiều Mạnh.

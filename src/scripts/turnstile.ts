@@ -8,6 +8,9 @@ type TurnstileWidget = {
     callback: (token: string) => void;
     'expired-callback': () => void;
     'error-callback': () => void;
+    'timeout-callback'?: () => void;
+    'unsupported-callback'?: () => void;
+    'before-interactive-callback'?: () => void;
   }): string;
   reset(id: string): void;
 };

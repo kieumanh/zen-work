@@ -9,61 +9,33 @@ import MethodBoard from '../../components/MethodBoard.astro';
 import ProjectCards from '../../components/ProjectCards.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { site } from '../../data/site';
+import { kanbanBoard } from '../../data/projects';
+import { getStartingPoints } from '../../data/starting-points';
 import { getLanguage, translate } from '../../i18n/language';
-import { getPaths } from '../../i18n/paths';
+import { contactForm, getPaths } from '../../i18n/paths';
 
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
 
-const startingPoints = [
-  {
-    icon: 'compass',
-    title: t('Có nhiều ý tưởng, chưa biết làm gì trước', 'Lots of ideas, no clear first step'),
-    detail: t('Việc nào cũng có vẻ cần. Ngân sách và thời gian thì có hạn.', 'Everything feels worth doing. There\'s only so much time and money.'),
-  },
-  {
-    icon: 'layers',
-    title: t('Công việc hay bị chậm vì chờ nhau', 'Work gets stuck waiting for someone'),
-    detail: t('Việc đã giao nhưng mọi người vẫn phải nhắn hỏi ai đang làm, ai duyệt và khi nào xong.', 'A task is already assigned, yet people still have to message each other to find out who\'s doing it, who signs off and when it\'ll be done.'),
-  },
-  {
-    icon: 'eye',
-    title: t('Khách cứ hỏi đi hỏi lại', 'Customers keep asking the same questions'),
-    detail: t('Giá, lịch và cách đăng ký nằm rải rác. Khách muốn tìm nhanh vẫn phải nhắn hỏi.', 'Pricing, schedules and sign-up instructions are scattered. Customers still have to send a message for a quick answer.'),
-  },
-  {
-    icon: 'network',
-    title: t('Có nhiều công cụ, vẫn phải nhập tay', 'Plenty of tools, still typing things twice'),
-    detail: t('Một đơn hàng phải ghi ở vài nơi. Quên cập nhật một chỗ là số liệu lệch nhau.', 'You enter one order in several places. Miss one, and the numbers no longer match.'),
-  },
-  {
-    icon: 'spark',
-    title: t('Muốn làm website, chưa rõ cần những gì', 'You want a website and aren\'t sure what it needs'),
-    detail: t('Khó biết nên đưa gì lên trước, tốn bao nhiêu và ai sẽ cập nhật sau khi bàn giao.', 'It\'s hard to know what to publish first, what it will cost and who will update it after handover.'),
-  },
-  {
-    icon: 'leaf',
-    title: t('Đăng bài đều, khách vẫn ít quay lại', 'You post regularly, but few customers return'),
-    detail: t('Khách đọc xong chưa biết nên làm gì tiếp. Đội ngũ cũng khó theo dõi ai đã hỏi và ai cần được trả lời.', 'Readers finish a post and don\'t know what to do next. The team has trouble keeping track of who asked a question and who still needs a reply.'),
-  },
-] as const;
+const startingPoints = getStartingPoints(lang);
+const kanbanProfile = paths.projects + 'kanban-zen-studio/';
 ---
-<Base title={site.name} description={t('Nhật ký của Kiều Mạnh về những lần cùng khách hàng và đối tác tìm việc cần gỡ, thử cách làm và đưa giải pháp vào công việc hằng ngày.', 'Kiều Mạnh\'s journal about finding what gets in the way, trying changes with clients and partners, and putting solutions to work.')}>
+<Base title={site.name} description={t('Kiều Mạnh và Hương Thiền cùng đội ngũ nhỏ chọn việc cần làm trước, thiết kế giải pháp và đưa công cụ phù hợp vào công việc hằng ngày.', 'Kiều Mạnh and Hương Thiền help small teams choose what to tackle first, design a solution and put tools that fit to work.')}>
   <section class="container home-hero creative-hero">
     <div class="home-hero-copy">
-      <p class="eyebrow">Kiều Mạnh · Zenwork</p>
-      <h1>{t('Nhật ký thiết kế', 'Notes on')} <span>{t('giải pháp.', 'solution design.')}</span></h1>
-      <p class="lead">{t('Mình là Kiều Mạnh. Ở đây mình ghi lại chuyện cùng khách hàng và đối tác gỡ từng việc khó, từ chỗ chưa biết bắt đầu đâu đến lúc có cách làm dùng được.', 'I\'m Kiều Mạnh. I write about working through problems with clients and partners, from the first uncertain conversation to something people can use.')}</p>
+      <p class="eyebrow">{t('Nhật ký thiết kế giải pháp · Kiều Mạnh', 'Solution design journal · Kiều Mạnh')}</p>
+      <h1>{t('Cùng bạn gỡ việc', 'Make everyday work')} <span>{t('đang vướng.', 'easier for your team.')}</span></h1>
+      <p class="lead">{t('Cùng Hương Thiền, mình giúp đội ngũ nhỏ chọn việc cần làm trước, thử cách làm mới và đưa công cụ phù hợp vào dùng.', 'Hương Thiền and I help small teams decide what to tackle first, try a new way of working and choose tools that fit.')}</p>
       <div class="actions">
-        <a class="button button--primary" href={paths.contact}>{t('Kể mình nghe về dự án', 'Tell me about your project')}</a>
-        <a class="button button--outline" href={paths.projects}>{t('Xem những dự án đã làm', 'See past projects')}</a>
+        <a class="button button--primary" href={contactForm(lang)}>{t('Kể mình nghe việc đang vướng', 'Tell me where you’re stuck')}</a>
+        <a class="button button--outline" href="#du-an-tieu-bieu">{t('Xem một dự án đã làm', 'See a past project')}</a>
       </div>
     </div>
     <Scene photo="dam-chieu" pattern="flow" eager credit class="hero-landscape"/>
   </section>
 
-  <section class="container page-section" aria-labelledby="starting-points-title">
+  <section class="container page-section home-starting-points" aria-labelledby="starting-points-title">
     <div class="section-heading"><h2 id="starting-points-title">{t('Bạn đang vướng việc gì?', 'What are you getting stuck on?')}</h2></div>
     <div class="starting-points">
       {startingPoints.map(point => (
@@ -71,10 +43,28 @@ const startingPoints = [
           <span class="pillar-icon"><Icon name={point.icon}/></span>
           <h3>{point.title}</h3>
           <p>{point.detail}</p>
+          <a class="text-link starting-project" data-example={point.id} href={paths.projects + point.project + '/'}>{point.link} <Icon name="arrow" size={17}/></a>
         </article>
       ))}
     </div>
-    <p class="actions starting-contact"><a class="button button--outline" href={paths.contact}>{t('Kể mình nghe việc bạn đang vướng', 'Tell me what\'s getting stuck')}</a></p>
+  </section>
+
+  <section class="page-section section-tint" id="du-an-tieu-bieu" aria-labelledby="featured-title">
+    <div class="container featured-project">
+      <div class="split-copy">
+        <p class="eyebrow">{t('Dự án đã làm', 'A past project')}</p>
+        <h2 id="featured-title">{t('Theo dõi công việc với Kanban Zen Studio', 'See where work stands with Kanban Zen Studio')}</h2>
+        <p>{t('Khi việc nằm trong nhiều tin nhắn và sổ tay, mỗi lần hỏi tiến độ lại phải tìm lại từ đầu. Một thẻ trên bảng cho thấy việc đang ở bước nào và checklist đã xong đến đâu.', 'When tasks live in messages and notebooks, every progress check starts with looking things up. A board card shows where a task stands and how much of its checklist is complete.')}</p>
+        <div class="actions">
+          <a href={kanbanProfile} class="button button--outline">{t('Đọc hồ sơ dự án', 'Read the project story')}</a>
+          <a href={kanbanBoard.application} class="text-link">{t('Mở ứng dụng', 'Open the app')} ↗</a>
+        </div>
+      </div>
+      <figure>
+        <img src={kanbanBoard.src} width={kanbanBoard.width} height={kanbanBoard.height} loading="lazy" decoding="async" alt={t('Bảng Kanban có bốn cột từ ý tưởng đến hoàn thành, mỗi thẻ hiển thị tiến độ checklist.', 'A Kanban board with four columns from idea to done, showing checklist progress on each card.')}/>
+        <figcaption>{t('Ảnh giao diện Kanban Zen Studio với dữ liệu minh họa.', 'Kanban Zen Studio shown with sample data.')}</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="container premise">
@@ -118,7 +108,10 @@ const startingPoints = [
         <li><Icon name="check" size={21}/> {t('Chọn công cụ, thử trong công việc và xem kết quả.', 'Choose a tool, try it in real work and review the results.')}</li>
         <li><Icon name="check" size={21}/> {t('Hướng dẫn người tiếp quản và chỉnh tiếp khi cần.', 'Show the next person how it works and make further changes when needed.')}</li>
       </ul>
-      <a class="button button--outline" href={paths.services}>{t('Xem mình có thể giúp gì', 'See what I can help with')}</a>
+      <div class="actions">
+        <a class="button button--outline" href={paths.services}>{t('Xem mình có thể giúp gì', 'See what I can help with')}</a>
+        <a class="text-link" href={paths.services + '#chi-phi'}>{t('Chi phí & phạm vi', 'Costs & scope')}</a>
+      </div>
     </div>
   </section>
 
@@ -160,9 +153,22 @@ const startingPoints = [
 </Base>
 
 <style>
-  .starting-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .starting-points article { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; border: 1px solid var(--border); border-radius: 1.4rem; padding: clamp(1rem, 3vw, 1.75rem); background: #fffcf8; }
+  .creative-hero { padding-block: clamp(2rem, 4.8vw, 5rem); }
+  .creative-hero .home-hero-copy h1 { font-size: clamp(2.13rem, 4.55vw, 4.7rem); }
+  .creative-hero :global(.hero-landscape) { aspect-ratio: 1.52; }
+  .home-starting-points { padding-block-start: clamp(1.6rem, 3.5vw, 3.8rem); }
+  .starting-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .starting-points article { display: flex; flex-direction: column; align-items: flex-start; gap: .62rem; border: 1px solid var(--border); border-radius: 1.4rem; padding: clamp(1rem, 2.5vw, 1.55rem); background: #fffcf8; }
   .starting-points h3, .starting-points p { margin: 0; }
-  .starting-contact { margin-block-start: 1.25rem; }
-  @media (max-width: 48rem) { .starting-points { grid-template-columns: 1fr; } }
+  .starting-project { margin-top: auto; min-height: 2.75rem; align-content: center; overflow-wrap: anywhere; }
+  .featured-project { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.4rem, 4vw, 4rem); }
+  .featured-project figure { margin: 0; }
+  .featured-project img { width: 100%; border: 1px solid #dbcbe4; border-radius: 1.15rem; box-shadow: .4rem .55rem 0 #e3d1ee; }
+  .featured-project figcaption { margin-block-start: .85rem; color: var(--muted); font-size: .85rem; }
+  @media (min-width: 761px) { .creative-hero { grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); } }
+  @media (max-width: 60rem) { .starting-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) {
+    .starting-points, .featured-project { grid-template-columns: 1fr; }
+    .creative-hero :global(.hero-landscape) { aspect-ratio: 2; }
+  }
 </style>

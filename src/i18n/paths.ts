@@ -28,8 +28,10 @@ function makePaths(lang: Language): Paths {
 const pathsByLanguage = { vi: makePaths('vi'), en: makePaths('en') };
 export const getPaths = (lang: Language) => pathsByLanguage[lang];
 export const ecosystemLink = (lang: Language) => getPaths(lang).about + '#he-sinh-thai';
-export const serviceContact = (lang: Language, id: string) =>
-  getPaths(lang).contact + '?dich-vu=' + encodeURIComponent(id) + '#contact-form-section';
+export const contactForm = (lang: Language) => getPaths(lang).contact + '#contact-form-section';
+export const serviceContact = (lang: Language, id: string, example?: 'giao-ca') =>
+  getPaths(lang).contact + '?dich-vu=' + encodeURIComponent(id)
+    + (example ? '&tinh-huong=' + example : '') + '#contact-form-section';
 
 const guide = {
   vi: getPaths('vi').projects + 'huong-thien-nature/cam-nang-living-zen/',

@@ -12,7 +12,15 @@ const paths = getPaths(lang);
 
 const releases = [
   {
-    version: 'v' + site.version, title: t('Nhật ký song ngữ', 'Bilingual journal'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'spark',
+    version: 'v' + site.version, title: t('Từ tình huống đến trao đổi', 'From a problem to a conversation'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'message',
+    notes: [
+      t('Mình nối sáu tình huống ở trang chủ với hồ sơ, thêm ảnh bảng Kanban và đưa phạm vi hợp tác lên gần phần chi phí.', 'I linked six problems on the homepage to project profiles, added a Kanban screenshot and put an example scope beside the cost information.'),
+      t('Biểu mẫu hiện ba trường cần thiết, giữ lời nhắn khi xác minh cần thử lại và đặt Zalo bên cạnh nút gửi.', 'The form shows three required fields, keeps what you type when verification needs a retry, and places Zalo beside the send button.'),
+      t('Mình bổ sung lựa chọn chia sẻ thống kê tổng hợp để xem người đọc tìm dự án và liên hệ ra sao.', 'I added an option to share usage counts so we can see how readers find projects and get in touch.'),
+    ],
+  },
+  {
+    version: 'v1.6.1', title: t('Nhật ký song ngữ', 'Bilingual journal'), date: '2026-11-30', state: t('Nội dung song ngữ', 'Bilingual content'), icon: 'spark',
     notes: [t('Mình viết lại Zenwork theo giọng nhật ký và mở bản đọc tiếng Anh.', 'I rewrote Zenwork in a journal voice and published an English edition.'), t('Mình thêm ảnh Pixabay và sơ đồ động trong năm bài kể về các dự án.', 'I added Pixabay photos and animated diagrams inside five project stories.'), t('Mình viết về lúc nên xây thêm, lúc nên bỏ bớt và cách thử cả hai.', 'I wrote about when to build something new, when to take something away and how to try both.')],
   },
   {

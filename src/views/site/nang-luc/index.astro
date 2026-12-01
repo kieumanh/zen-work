@@ -22,7 +22,9 @@ const capabilities = [
 ] as const;
 ---
 <Base title={t('Cách mình làm', 'How I work')} description={t('Ba việc mình thường làm ở Zenwork là chọn hướng đi, vẽ cách giải quyết và chọn công cụ phù hợp.', 'Three things I often do at Zenwork are choose a direction, sketch a solution and find tools that fit.')}>
-  <PageHero title={t('Cách mình làm việc', 'How I work')} introduction={t('Mình cùng bạn chọn việc cần làm trước, phác một cách vừa sức để thử rồi mới chọn công cụ hỗ trợ.', 'We pick what needs to happen first, sketch a manageable way to try it, then choose tools that will help.')} photo="horizon" pattern="orbit"/>
+  <PageHero title={t('Cách mình làm việc', 'How I work')} introduction={t('Mình cùng bạn chọn việc cần làm trước, phác một cách vừa sức để thử rồi mới chọn công cụ hỗ trợ.', 'We pick what needs to happen first, sketch a manageable way to try it, then choose tools that will help.')} photo="horizon" pattern="orbit">
+    <div class="actions"><a class="button button--outline" href={paths.method}>{t('Xem sáu bước từ khảo sát đến bàn giao', 'See the six steps from discovery to handover')}</a></div>
+  </PageHero>
   <section id="ba-tru-cot" class="container page-section">
     <div class="section-heading"><h2>{t('Ba việc mình thường làm', 'Three parts of my work')}</h2><p>{t('Bạn có thể chọn từng hành tinh để xem mình làm gì ở mỗi phần.', 'Choose a planet to see what I do in each area.')}</p></div>
     <PillarOrbit/>
