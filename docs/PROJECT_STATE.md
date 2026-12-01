@@ -1,9 +1,9 @@
-# Zenwork v1.8.0
+# Zenwork v1.6.1
 
-Zenwork là studio chiến lược và công nghệ do Hương Thiền phụ trách đối nội và Kiều Mạnh phụ trách đối ngoại. Nhật ký thiết kế giải pháp giữ giọng kể của Kiều Mạnh. Hai bản dùng chung mẫu trang và tài sản Creative Zen.
+Zenwork là nhật ký thiết kế giải pháp của Kiều Mạnh. Trang chủ viết từ những việc khách hàng và đối tác thường gặp. Các trang khác ghi cách mình nghe, thử một thay đổi, xem kết quả và bàn giao. Trang tiếng Anh dùng cùng bố cục và tài sản Creative Zen với bản tiếng Việt.
 
-Nhật ký có 17 bài ở mỗi ngôn ngữ và bốn bản ghi quyết định có nguồn. Hai bản mỗi bài dùng chung định danh bình luận. Business Clarity, Project Fit, mô phỏng và chức năng đọc hoạt động trong trình duyệt. Ba mẫu tài liệu có bản tải .txt cho từng ngôn ngữ.
+Nhật ký có 14 bài ở mỗi ngôn ngữ, gồm năm bài kể về dự án. Mỗi bài dùng một định danh chung trong hai bản. `/vi/insights/` và `/en/journal/` có liên kết về đúng hồ sơ theo ngôn ngữ. Cẩm nang Living Zen có bản đọc tiếng Anh. Tài liệu tải về thuộc bộ nhận diện gốc.
 
-Astro xuất trang tĩnh cho Cloudflare Pages. Worker nhận Liên hệ, bình luận và lượt sử dụng tổng hợp nếu khách bật chia sẻ. Turnstile xác minh lượt gửi thư và bình luận. Resend gửi thư. D1 lưu bình luận và bộ đếm theo ngày, loại sự kiện. Biểu mẫu chỉ nhận bản nháp trong cùng tab khi chuyển ngôn ngữ hoặc nhận tóm tắt theo lựa chọn của khách.
+Astro xuất trang tĩnh cho Cloudflare Pages. Worker nhận Liên hệ và bình luận. Cloudflare Turnstile xác minh lượt gửi. Resend chuyển thư yêu cầu, thư xác nhận và thư kiểm duyệt. D1 lưu bình luận, thời điểm duyệt và mã tiếp nhận để giữ lượt gửi nhất quán khi thử lại.
 
 Tên miền production là `https://zenwork.io.vn`. Hướng dẫn phát hành và điểm kiểm tra nằm ở `docs/DEPLOYMENT.md` và `docs/TESTING.md`.

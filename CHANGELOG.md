@@ -1,14 +1,5 @@
 # Thay đổi Zenwork
 
-## 1.8.0 — Studio chiến lược và công nghệ
-
-- Giới thiệu Hương Thiền và Kiều Mạnh với hai phần việc bổ trợ. Giữ Nhật ký thiết kế giải pháp do Kiều Mạnh viết.
-- Thêm năm tầng giá trị, Trung tâm Giải pháp, chín nhu cầu, sáu mô phỏng và hai công cụ tự đánh giá trên thiết bị.
-- Nâng cấp hồ sơ dự án, phạm vi dịch vụ, chi phí sở hữu, điều kiện hợp tác, kiểm chứng, bàn giao và lộ trình tham khảo 2027–2029.
-- Đưa Nhật ký quyết định, sáu lộ trình đọc, tìm kiếm, bộ lọc, dấu trang, vị trí đọc và ba tài liệu mẫu lên cả hai bản.
-- Giữ chủ đề và bản nháp khi đổi ngôn ngữ trong cùng tab. Chỉ gửi nội dung tự đánh giá khi khách chủ động chuyển và gửi biểu mẫu.
-- Dùng lại bảng tổng hợp D1 cho thống kê tự nguyện. Giữ URL bài viết và chuyển hướng các URL công cụ cũ.
-
 ## 1.6.1 — Cập nhật ngày 30/11/2026
 
 - Viết lại nội dung website thành nhật ký thiết kế giải pháp của Kiều Mạnh.

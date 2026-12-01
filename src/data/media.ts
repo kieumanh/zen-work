@@ -116,21 +116,6 @@ export function getPhotos(lang: Language) {
       "width": 1280,
       "height": 854
     },
-    "costNotes": {
-      file: 'cost-notes', alt: t('Giấy, sổ và bút trên bàn tính chi phí', 'Paper, a notebook and a pen on a desk'),
-      source: 'https://pixabay.com/photos/pen-books-paper-document-office-4850075/',
-      width: 1280, height: 854,
-    },
-    "makerDesk": {
-      file: 'maker-desk', alt: t('Bàn tay ghi chú cạnh bản vẽ và máy tính', 'Hands making notes beside a plan and a computer'),
-      source: 'https://pixabay.com/photos/blueprints-entrepreneur-hands-1837238/',
-      width: 1280, height: 854,
-    },
-    "meetingNotes": {
-      file: 'meeting-notes', alt: t('Sổ, bút và cà phê trên bàn trao đổi', 'Notebooks, pens and coffee on a work table'),
-      source: 'https://pixabay.com/photos/startup-meeting-brainstorming-594090/',
-      width: 1280, height: 854,
-    },
     "growthPruning": {
       "file": "growth-pruning",
       "alt": t('Bàn tay cầm kéo tỉa một nhánh cây dưới bầu trời xanh', 'A hand pruning a branch against a blue sky'),

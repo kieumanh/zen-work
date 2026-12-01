@@ -10,26 +10,21 @@ const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
 
-interface Props { entries?: InsightEntry[]; related?: readonly string[]; limit?: number; headingLevel?: 2 | 3 | 4; library?: boolean; }
-const { entries, related, limit, headingLevel = 3, library = false } = Astro.props;
+interface Props { entries?: InsightEntry[]; related?: readonly string[]; limit?: number; headingLevel?: 2 | 3; }
+const { entries, related, limit, headingLevel = 3 } = Astro.props;
 const articles = entries ?? await getInsights(lang);
 const selection = related ? related.flatMap(id => articles.filter(article => article.id === id)) : articles;
-const CardHeading = headingLevel === 2 ? 'h2' : headingLevel === 4 ? 'h4' : 'h3';
+const CardHeading = headingLevel === 2 ? 'h2' : 'h3';
 ---
 <div class="editorial-grid">
   {selection.slice(0, limit ?? selection.length).map(article => (
-    <article class="editorial-card" data-article-category={article.data.category} data-journal-id={library ? article.id : undefined} data-journal-search={library ? [article.data.title, article.data.description, article.data.category].join(' ') : undefined}>
+    <article class="editorial-card" data-article-category={article.data.category}>
       <Scene photo={article.data.photo} pattern={article.data.pattern}/>
       <div class="editorial-card-content">
         <p class="eyebrow">{article.data.category} · {readingMinutes(article)} {t('phút đọc', 'min read')}</p>
         <CardHeading class="card-title"><a href={paths.insights + article.id + '/'}>{article.data.title}</a></CardHeading>
         <p>{article.data.description}</p>
-        {library && <button class="button button--outline journal-save" type="button" data-bookmark={article.id} aria-pressed="false" hidden>{t('Lưu bài', 'Bookmark')}</button>}
       </div>
     </article>
   ))}
 </div>
-<style>
-  .card-title a { display: block; }
-  .journal-save { position: relative; z-index: 1; min-block-size: 2.75rem; }
-</style>

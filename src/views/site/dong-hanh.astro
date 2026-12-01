@@ -2,67 +2,42 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ContactBand from '../../components/ContactBand.astro';
-import { getPartnership } from '../../data/partnership';
-import { getTemplates, templateHref } from '../../data/templates';
 import { getLanguage, translate } from '../../i18n/language';
 import { getPaths } from '../../i18n/paths';
 
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
-const { steps, conditions, principles, questions, roadmap } = getPartnership(lang);
-const templates = getTemplates(lang);
+
+const questions = [
+  [t('Khi nào nên nhắn cho mình?', 'When should I get in touch?'), t('Chỉ cần một ví dụ thật trong tuần này. Bạn có thể kể về một việc hay lặp lại, một nhóm người đang gặp khó hoặc một mục tiêu bạn muốn thử xem có làm được không.', 'One real example from this week is enough. Tell me about a task that keeps repeating, people who are having trouble, or a goal you\'re ready to test.')],
+  [t('Bạn có làm cùng nhóm của mình được không?', 'Can you work with my team?'), t('Có. Mình có thể ngồi cùng người phụ trách và đối tác của bạn để xem cách làm hiện tại, vẽ bản thử, góp ý phương án hoặc kiểm tra kết quả ở từng mốc.', 'Yes. I can work with your team lead and implementation partner to observe the current work, sketch a prototype, review options or check results at each milestone.')],
+  [t('Mất khoảng bao lâu?', 'How long does it take?'), t('Mình chốt thời gian khảo sát tùy từng việc. Với dự án cần đổi cách làm hoặc công cụ, hai bên có thể chia 3–6 tháng thành các đợt thử và triển khai, rồi hẹn ngày cùng xem kết quả.', 'We agree on the time needed for discovery based on the work. A change to a process or tool can be tested and rolled out in stages over three to six months, with dates set to review the results.')],
+  [t('Bạn tính chi phí thế nào?', 'How do you work out the price?'), t('Mình trao đổi về giá sau khi hiểu việc. Bản đề xuất ghi rõ mỗi bên làm gì, bạn nhận được gì, khi nào cùng kiểm tra và có phải trả thêm tiền công cụ nào không.', 'I discuss the price after understanding the work. The proposal sets out what each side does, what you receive, when we\'ll check it and what any tools cost.')],
+  [t('Ai giữ dữ liệu và các quyền?', 'Who keeps the data and access?'), t('Trước khi làm, mình cùng bạn chốt ai được xem gì, ai giữ quyền quản trị, cách lấy dữ liệu ra và ai sở hữu tài sản. Khi bàn giao, mình ghi người tiếp nhận và cách khôi phục khi cần.', 'Before we start, we agree on who can see what, who keeps admin access, how data can be exported and who owns the assets. The handover names the person taking over and explains how to recover the system if needed.')],
+];
 ---
-<Base title={t('Đồng hành', 'Working together')} description={t('Cách Zenwork thống nhất phạm vi, đầu mối, chi phí, quyền dữ liệu và bàn giao khi làm việc cùng bạn.', 'How Zenwork agrees on scope, ownership, cost, data rights and handover when we work with you.')}>
-  <PageHero title={t('Hai bên sẽ làm việc ra sao?', 'How would we work together?')} introduction={t('Bạn có thể bắt đầu bằng một việc nhỏ đủ để hiểu vấn đề và xem cách làm có ích đến đâu. Mỗi giai đoạn có kết quả, người phụ trách và một điểm để quyết định bước tiếp theo.', 'Start with a small task that helps us understand the problem and see whether the approach is useful. Each phase has an outcome, an owner and a point to decide what happens next.')} photo="forest" pattern="flow">
-    <div class="actions"><a class="button button--primary" href={paths.fit}>{t('Thử Project Fit', 'Try Project Fit')}</a><a class="text-link" href="#hoi-dap">{t('Xem câu hỏi thường gặp', 'Read the FAQs')}</a></div>
-  </PageHero>
-  <section class="container page-section editorial-split" id="quy-trinh">
-    <div><h2>{t('Từ cuộc nói chuyện đến bàn giao', 'From a first conversation to handover')}</h2><p><a class="text-link" href={paths.method}>{t('Xem phương pháp sáu bước', 'Explore the six-step method')}</a></p></div>
-    <ol class="partnership-steps">{steps.map(([title, description]) => <li><h3>{title}</h3><p>{description}</p></li>)}</ol>
-  </section>
-  <section class="page-section section-tint" id="phu-hop">
-    <div class="container editorial-split">
-      <h2>{t('Điều kiện để cùng bắt đầu', 'What makes a first step practical')}</h2>
-      <div><ul>{conditions.map(item => <li>{item}</li>)}</ul><a class="text-link" href={paths.fit}>{t('Xem những gì hai bên đã có', 'Check what both sides have in place')}</a></div>
+<Base title={t('Làm việc cùng nhau', 'Working together')} description={t('Mình ghi lại cách hai bên chốt phần việc, chi phí, quyền dữ liệu và việc bàn giao trước khi bắt đầu.', 'I explain how we agree on the work, costs, data access and handover before starting.')}>
+  <PageHero title={t('Mình và bạn sẽ làm việc ra sao?', 'How would we work together?')} introduction={t('Mình cùng bạn chọn một việc đủ nhỏ để thử, thống nhất kết quả mong muốn rồi xem nó có ích trong công việc thật đến đâu.', 'We pick a task small enough to try, agree on what we hope to see, then find out how useful it is in everyday work.')} photo="forest" pattern="flow"/>
+  <section class="container page-section">
+    <div class="section-heading"><h2>{t('Từ cuộc nói chuyện đầu tiên đến bàn giao', 'From the first conversation to handover')}</h2></div>
+    <ol class="detail-grid sequence-list">
+      <li><h3>{t('Nghe bạn kể', 'Listen to what happened')}</h3><p>{t('Bạn kể điều đang vướng, ai liên quan và nhóm đã thử cách nào. Mình cùng bạn xem có cần ngồi xem việc đó diễn ra một lần không.', 'Tell me what\'s stuck, who\'s involved and what the team tried. Together we decide whether it would help to watch it happen once.')}</p></li>
+      <li><h3>{t('Chốt phần việc', 'Agree on the work')}</h3><p>{t('Hai bên ghi phần sẽ làm, ai phụ trách, cách đo, chi phí và chỗ có thể điều chỉnh.', 'We write down what we\'ll do, who\'s responsible, how we\'ll measure it, what it costs and what\'s open to change.')}</p></li>
+      <li><h3>{t('Thử rồi cùng bàn giao', 'Try it and hand it over together')}</h3><p>{t('Mình cùng người trực tiếp làm xem kết quả ở từng mốc. Khi bàn giao, mình chuyển dữ liệu, quyền truy cập và hướng dẫn để họ tự làm tiếp.', 'I review the results with the people doing the work as we go. At handover, I pass on the data, access and instructions so they can carry on.')}</p></li>
+    </ol>
+    <div class="actions">
+      <a class="button button--outline" href={paths.scopeExample}>{t('Xem một mẫu phân công', 'See an example scope and roles')}</a>
+      <a class="text-link" href={paths.services}>{t('Xem mình có thể giúp gì', 'See what I can help with')}</a>
     </div>
   </section>
-  <section class="container page-section" id="minh-bach">
-    <div class="section-heading"><h2>{t('Những điều chúng mình nói rõ từ đầu', 'What we make clear from the start')}</h2><a class="text-link" href={paths.about + '#doi-ngu'}>{t('Ai trực tiếp phụ trách?', 'Who does the work?')}</a></div>
-    <div class="accordion">{principles.map(([title, description]) => <details><summary>{title}</summary><p>{description}</p></details>)}</div>
-  </section>
-  <section class="page-section section-tint" id="ban-giao">
+  <section class="page-section section-tint" id="hoi-dap">
     <div class="container editorial-split">
-      <h2>{t('Khi người khác cần tiếp quản', 'When someone else needs to take over')}</h2>
-      <div class="rich-text">
-        <p>{t('Người tiếp nhận thử việc chính bằng tài khoản của mình. Tài liệu ghi nơi xuất dữ liệu, cách khôi phục, các dịch vụ phụ thuộc và ai giữ quyền quản trị.', 'The receiving team tries the main task using its own account. The documentation covers data exports, recovery, dependencies and who has admin access.')}</p>
-        <p>{t('Các mốc kết thúc và quyền sử dụng mã nguồn được thống nhất bằng văn bản cùng phạm vi hỗ trợ sau bàn giao.', 'We agree on closure milestones, source-code rights and post-handover support in writing.')}</p>
-        <a class="text-link" href={paths.scopeExample}>{t('Xem mẫu phạm vi và phân công', 'See an example scope and responsibilities')}</a>
+      <h2>{t('Những câu bạn có thể muốn hỏi', 'Questions you might want to ask')}</h2>
+      <div class="accordion">
+        {questions.map(([title, answer]) => <details><summary>{title}</summary><p>{answer}</p></details>)}
       </div>
     </div>
   </section>
-  <section class="container page-section" id="tai-lieu-mau">
-    <div class="section-heading"><h2>{t('Mẫu tài liệu để dùng với nhóm', 'Templates to use with your team')}</h2></div>
-    <ul class="template-list">{templates.map(item => <li><div><h3>{item.title}</h3><p>{item.description}</p></div><a class="text-link" href={templateHref(lang, item.id)} download aria-label={t('Tải ', 'Download ') + item.title}>{t('Tải mẫu .txt', 'Download .txt')}</a></li>)}</ul>
-  </section>
-  <section class="page-section section-tint" id="hoi-dap">
-    <div class="container editorial-split"><h2>{t('Câu hỏi thường gặp', 'Frequently asked questions')}</h2><div class="accordion">{questions.map(([title, answer]) => <details><summary>{title}</summary><p>{answer}</p></details>)}</div></div>
-  </section>
-  <section class="container page-section" id="lo-trinh">
-    <div class="section-heading"><h2>{t('Định hướng 2027–2029', 'Direction for 2027–2029')}</h2><p>{t('Kế hoạch tham khảo. Mỗi năm xem việc cần giữ, sửa, dừng hoặc mở rộng.', 'A working plan. Each year we review what to keep, change, stop or extend.')}</p></div>
-    <ol class="partnership-roadmap">{roadmap.map(item => <li><time datetime={String(item.year)}>{item.year}</time><h3>{item.title}</h3><p>{item.detail}</p></li>)}</ol>
-  </section>
   <ContactBand/>
 </Base>
-<style>
-  .partnership-steps, .partnership-roadmap, .template-list { list-style: none; margin: 0; padding: 0; }
-  .partnership-steps > li, .template-list > li { padding-block: 1rem; border-block-start: 1px solid var(--border); }
-  .partnership-steps > li p, .partnership-roadmap > li p, .template-list > li p { color: var(--muted); }
-  .template-list > li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.5rem; }
-  .template-list h3 { margin-block-end: .25rem; }
-  .template-list .text-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
-  .partnership-roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; }
-  .partnership-roadmap > li { border-block-start: 2px solid #cbb2d7; padding-block-start: 1rem; }
-  .partnership-roadmap time { color: var(--plum); font-weight: 750; }
-  @media (max-width: 45rem) { .partnership-roadmap { grid-template-columns: 1fr; } }
-</style>

@@ -51,7 +51,7 @@ async function integrationJson(stage, url, options) {
   }
 }
 
-async function readRequest(request, byteLimit = 10_000) {
+async function readRequest(request) {
   const reader = request.body?.getReader();
   if (!reader) throw new Error('Body missing');
   const decoder = new TextDecoder('utf-8', { fatal: true });
@@ -61,7 +61,7 @@ async function readRequest(request, byteLimit = 10_000) {
     const { value, done } = await reader.read();
     if (done) break;
     size += value.byteLength;
-    if (size > byteLimit) {
+    if (size > 10_000) {
       await reader.cancel();
       throw new Error('Body too large');
     }
@@ -207,44 +207,9 @@ async function sendContact(contact, key, fingerprint, reference, language) {
   }
 }
 
-const metricEvents = new Set([
-  'solutions_view', 'case_view', 'services_view', 'partnership_view',
-  'clarity_start', 'clarity_complete', 'fit_start', 'fit_complete',
-  'simulator_view', 'journal_view', 'return_visit', 'template_download',
-  'contact_start', 'contact_sent',
-]);
-let metricMinute = -1;
-let metricCalls = 0;
-
-async function routeMetrics(request, env, url) {
-  if (url.origin !== origin || !env.COMMENTS_DB) return respond({ error: 'unavailable' }, 503);
-  if (request.method !== 'POST') return respond({ error: 'method' }, 405);
-  if (request.headers.get('Origin') !== origin || request.headers.get('Sec-Fetch-Site') !== 'same-origin') {
-    return respond({ error: 'origin' }, 403);
-  }
-  if (!jsonRequest(request)) return respond({ error: 'invalid' }, 415);
-  const payload = await readRequest(request, 160).catch(() => null);
-  if (!payload || typeof payload !== 'object' || Object.keys(payload).length !== 1 || !metricEvents.has(payload.event)) {
-    return respond({ error: 'invalid' }, 400);
-  }
-  const minute = Math.floor(Date.now() / 60000);
-  if (minute !== metricMinute) { metricMinute = minute; metricCalls = 0; }
-  if (++metricCalls > 60) return respond({ error: 'rate' }, 429);
-  const day = new Date().toISOString().slice(0, 10);
-  try {
-    await env.COMMENTS_DB.prepare('INSERT INTO website_metric_counts(day,event,tally) VALUES (?,?,1) ON CONFLICT(day,event) DO UPDATE SET tally = tally + 1')
-      .bind(day, payload.event).run();
-    return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
-  } catch {
-    logFailure('metrics', null, new IntegrationFailure('metric_store'));
-    return respond({ error: 'unavailable' }, 503);
-  }
-}
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/metrics') return routeMetrics(request, env, url);
     if (url.pathname === '/api/comments' || url.pathname === '/api/comments/moderate') return routeComments(request, env, url);
     if (url.pathname !== '/api/contact') return env.ASSETS.fetch(request);
     if (url.origin !== origin || !env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY || !env.SUPPORT_RESEND_API_KEY) {

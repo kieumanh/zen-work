@@ -3,7 +3,6 @@ import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import PillarOrbit from '../../../components/PillarOrbit.astro';
 import ContactBand from '../../../components/ContactBand.astro';
-import { getStudio } from '../../../data/studio';
 import Icon from '../../../components/Icon.astro';
 import { getLanguage, translate } from '../../../i18n/language';
 import { getPaths, ecosystemLink } from '../../../i18n/paths';
@@ -13,10 +12,17 @@ const t = translate(lang);
 const paths = getPaths(lang);
 const ecosystemHref = ecosystemLink(lang);
 
-const { capabilities } = getStudio(lang);
+const capabilities = [
+  ['compass', 'Strategy', t('Chọn hướng đi', 'Choose a direction'), t('Mình cùng bạn xem cần giúp ai, việc gì đáng làm trước và hiện có bao nhiêu thời gian, người và chi phí.', 'We look at whom the work needs to help, what to tackle first and how much time, help and money we have.')],
+  ['spark', 'Brand', t('Thiết kế thương hiệu', 'Brand design'), t('Mình cùng bạn làm rõ người khác cần nhớ gì về mình, rồi đưa điều ấy vào lời giới thiệu, hình ảnh và cách đón khách.', 'We work out what you want people to remember, then put it into the introduction, visuals and how you welcome them.')],
+  ['layers', 'Media', t('Nội dung & truyền thông', 'Content and communications'), t('Mình tìm xem người đọc cần gì, ở kênh nào, rồi cùng nhóm chuẩn bị cách viết và đăng đều đặn.', 'I find out what readers need and where they look for it, then help the team set up a routine for writing and publishing.')],
+  ['network', 'Technology', t('Nối các công cụ', 'Connect tools'), t('Mình xem dữ liệu đi qua những chỗ nào, có thể bớt nhập lại ở đâu và ai sẽ chăm công cụ về sau.', 'I trace where information goes, where people could stop typing it twice and who will maintain the tools later.')],
+  ['eye', 'Intelligence', t('AI & tự động hóa', 'AI and automation'), t('Mình chọn một việc lặp lại để thử, chuẩn bị nguồn và thống nhất ai sẽ đọc lại kết quả.', 'I pick one repetitive task to try, prepare the sources and agree who will review the result.')],
+  ['leaf', 'Validation', t('Thử rồi xem lại', 'Test and learn'), t('Mình thử ở phạm vi nhỏ, ghi điều đã thấy rồi cùng bạn chọn giữ, sửa hay dừng.', 'I run a small trial, write down what happened and decide with you whether to keep, change or stop it.')],
+] as const;
 ---
-<Base title={t('Năng lực', 'Capabilities')} description={t('Ba việc mình thường làm ở Zenwork là chọn hướng đi, vẽ cách giải quyết và chọn công cụ phù hợp.', 'Three things I often do at Zenwork are choose a direction, sketch a solution and find tools that fit.')}>
-  <PageHero title={t('Những phần việc Zenwork đảm nhiệm', 'What Zenwork can take on')} introduction={t('Mình cùng bạn chọn việc cần làm trước, phác một cách vừa sức để thử rồi mới chọn công cụ hỗ trợ.', 'We pick what needs to happen first, sketch a manageable way to try it, then choose tools that will help.')} photo="horizon" pattern="orbit"/>
+<Base title={t('Cách mình làm', 'How I work')} description={t('Ba việc mình thường làm ở Zenwork là chọn hướng đi, vẽ cách giải quyết và chọn công cụ phù hợp.', 'Three things I often do at Zenwork are choose a direction, sketch a solution and find tools that fit.')}>
+  <PageHero title={t('Cách mình làm việc', 'How I work')} introduction={t('Mình cùng bạn chọn việc cần làm trước, phác một cách vừa sức để thử rồi mới chọn công cụ hỗ trợ.', 'We pick what needs to happen first, sketch a manageable way to try it, then choose tools that will help.')} photo="horizon" pattern="orbit"/>
   <section id="ba-tru-cot" class="container page-section">
     <div class="section-heading"><h2>{t('Ba việc mình thường làm', 'Three parts of my work')}</h2><p>{t('Bạn có thể chọn từng hành tinh để xem mình làm gì ở mỗi phần.', 'Choose a planet to see what I do in each area.')}</p></div>
     <PillarOrbit/>
@@ -24,9 +30,12 @@ const { capabilities } = getStudio(lang);
   </section>
   <section class="page-section section-tint">
     <div class="container">
-      <div class="section-heading"><h2>{t('Bảy năng lực để chọn theo nhu cầu', 'Seven capabilities to draw on')}</h2><p>{t('Mình sẽ cùng bạn chọn phần việc nhóm đang cần nhất và làm rõ ai lo từng việc.', 'We can work out where your team needs the most help and who will look after each part.')}</p></div>
+      <div class="section-heading"><h2>{t('Mình có thể góp sức ở đâu?', 'Where can I help?')}</h2><p>{t('Mình sẽ cùng bạn chọn phần việc nhóm đang cần nhất và làm rõ ai lo từng việc.', 'We can work out where your team needs the most help and who will look after each part.')}</p></div>
       <dl class="capability-grid">
-        {capabilities.map(([name, text]) => <div class="capability-card"><dt><strong>{name}</strong></dt><dd>{text}</dd></div>)}
+        {capabilities.map(([icon, tag, name, text]) => <div class="capability-card">
+          <dt><span class="pillar-icon"><Icon name={icon} size={21}/></span><span class="eyebrow">{tag}</span><strong>{name}</strong></dt>
+          <dd>{text}</dd>
+        </div>)}
       </dl>
       <div class="actions"><a class="text-link" href={paths.services}>{t('Xem cách làm việc cùng nhau', 'See how we\'d work together')}</a></div>
     </div>

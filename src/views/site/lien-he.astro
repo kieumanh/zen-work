@@ -18,11 +18,11 @@ const channels = [
   { label: 'Zalo', value: t('Nhắn qua Zalo', 'Message me on Zalo'), href: site.zalo, icon: 'message' },
 ] as const;
 ---
-<Base title={t('Liên hệ', 'Contact')} description={t('Trao đổi với Kiều Mạnh về việc bạn cần qua biểu mẫu, email, điện thoại hoặc Zalo.', 'Talk to Kiều Mạnh about what you need using the form, email, phone or Zalo.')}>
-  <PageHero title={t('Trao đổi với Zenwork', 'Talk to Zenwork')} introduction={t('Kiều Mạnh là đầu mối liên hệ. Kể một việc vừa xảy ra, người đang làm và điều bạn muốn dễ hơn.', 'Kiều Mạnh is your point of contact. Start with something that happened, who does the work and what you want to make easier.')} photo="lake" pattern="flow"/>
+<Base title={t('Viết cho mình', 'Write to me')} description={t('Kể Kiều Mạnh nghe về việc bạn đang vướng qua biểu mẫu, support@zenwork.io.vn, điện thoại hoặc Zalo 0388000680.', 'Tell Kiều Mạnh what you\'re working through using the form, support@zenwork.io.vn, phone or Zalo at 0388000680.')}>
+  <PageHero title={t('Kể mình nghe về việc của bạn', 'Tell me about your work')} introduction={t('Bạn có thể kể từ một việc vừa xảy ra, ai đang làm và bạn muốn điều gì dễ hơn.', 'Start with something that happened recently, who\'s doing the work and what you\'d like to make easier.')} photo="lake" pattern="flow"/>
   <section class="container page-section contact-layout">
     <div>
-      <h2>{t('Chọn cách liên hệ', 'Choose how to reach us')}</h2>
+      <h2>{t('Chọn cách liên hệ', 'Choose how to reach me')}</h2>
       <div class="contact-channels">
         {channels.map(channel => (
           <a class="channel" href={channel.href}>
@@ -34,24 +34,21 @@ const channels = [
 
     </div>
     <div class="contact-form-wrap" id="contact-form-section">
-      <h2>{t('Gửi lời nhắn', 'Send a message')}</h2>
-      <p id="contact-help">{t('Website gửi xác nhận đến email bạn điền. Bạn có thể trả lời thư đó để nói thêm về việc cần làm.', 'The site sends a confirmation to the address you enter. Reply to it if you want to share more about the work.')}</p>
+      <h2>{t('Viết cho mình', 'Write to me')}</h2>
+      <p id="contact-help">{t('Mình sẽ gửi thư xác nhận tới email của bạn. Bạn có thể trả lời thư đó để kể thêm về việc đang làm.', 'I\'ll send a confirmation to your email. Reply to it if you\'d like to tell me more about the work.')}</p>
       <form id="project-form" aria-describedby="contact-help" hidden>
         <div class="form-row">
           <label>{t('Tên bạn', 'Your name')} <span>{t('(bắt buộc)', '(required)')}</span><input name="name" autocomplete="name" maxlength="80" required/></label>
           <label>Email <span>{t('(bắt buộc)', '(required)')}</span><input name="email" type="email" autocomplete="email" maxlength="120" required/></label>
         </div>
+        <label>{t('Tổ chức hoặc dự án của bạn', 'Your organization or project')}<input name="organization" autocomplete="organization" maxlength="100"/></label>
         <label>{t('Bạn muốn trao đổi về', 'What you\'d like to discuss')}<select name="topic">
           {services.map(service => <option data-service={service.id} value={service.topic}>{service.title}</option>)}
           <option data-service="other" value="Trao đổi khác">{t('Chuyện khác', 'Something else')}</option>
         </select></label>
-        <p id="contact-transfer-note" class="form-note" hidden>{t('Phần tóm tắt tự đánh giá đã được chèn bên dưới. Bạn có thể sửa hoặc xóa trước khi gửi.', 'Your assessment summary is in the message below. Edit or remove it before sending.')}</p>
         <label>{t('Việc đang vướng và điều bạn mong thay đổi', 'What\'s getting stuck and what you\'d like to change')} <span>{t('(bắt buộc)', '(required)')}</span><textarea name="description" rows="5" maxlength="1200" required></textarea></label>
-        <details class="contact-extra"><summary>{t('Bổ sung tổ chức, thời gian hoặc ngân sách', 'Add your organisation, timing or budget')}</summary>
-          <label>{t('Tổ chức hoặc dự án của bạn', 'Your organisation or project')}<input name="organization" autocomplete="organization" maxlength="100"/></label>
-          <label>{t('Thời gian hoặc ngân sách dự kiến', 'Expected timing or budget')}<input name="scope" maxlength="120"/></label>
-        </details>
-        <p class="form-note">{t('Chúng mình dùng thông tin để đọc và trả lời. Bản nháp chỉ chuyển trong tab này khi bạn đổi ngôn ngữ.', 'We use the details to read and respond. The draft only moves within this tab when you change language.')} <a href={paths.privacy}>{t('Xem quyền riêng tư', 'See the privacy notice')}</a>.</p>
+        <label>{t('Thời gian hoặc ngân sách dự kiến', 'Expected timing or budget')}<input name="scope" maxlength="120"/></label>
+        <p class="form-note">{t('Mình dùng thông tin bạn gửi để đọc và trả lời.', 'I use what you send to read and respond to your message.')} <a href={paths.privacy}>{t('Xem quyền riêng tư', 'See the privacy notice')}</a>.</p>
         <div id="contact-challenge"></div>
         <button class="button button--primary" type="submit" disabled><Icon name="mail" size={19}/> <span>{t('Gửi lời nhắn', 'Send message')}</span></button>
       </form>
@@ -62,8 +59,6 @@ const channels = [
 </Base>
 <style>
   #contact-form-section { scroll-margin-top: 7rem; }
-  .contact-extra summary { min-block-size: 2.75rem; padding-block: .55rem; color: var(--plum); font-weight: 700; }
-  .contact-extra label { margin-block-end: .7rem; }
 </style>
 <script>
   import '../../scripts/contact';

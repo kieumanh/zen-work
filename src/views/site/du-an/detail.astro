@@ -32,29 +32,17 @@ const journal = (await getInsights(lang)).find(entry => entry.data.project === p
   <section class="container page-section article-layout">
     <aside class="article-aside">
       <nav aria-label={t('Mục lục dự án', 'Project contents')} class="anchor-nav anchor-nav--vertical">
-        {profile && <a href="#gia-tri-su-dung">{t('Giá trị hướng tới', 'Intended value')}</a>}
-        <a href="#bang-chung">{t('Bằng chứng và điều cần đo', 'Evidence and what to measure')}</a>
         {profile && <a href="#thoi-gian">{t('Mốc thực hiện', 'Project dates')}</a>}
         <a href="#boi-canh">{t('Chuyện lúc bắt đầu', 'Where it started')}</a>
         <a href="#giai-phap">{t('Cách mình giải quyết', 'What I tried')}</a>
         <a href="#vai-tro">{t('Phần mình phụ trách', 'My part')}</a>
         {decisions && <a href="#quyet-dinh">{t('Điều mình chọn và việc đã làm', 'What I chose and built')}</a>}
+        {profile && <a href="#gia-tri-su-dung">{t('Khi đưa vào dùng', 'In everyday use')}</a>}
         {profile && <a href="#nhan-dien">{t('Hồ sơ nhận diện', 'Visual identity')}</a>}
+        <a href="#bang-chung">{t('Xem phần công khai', 'What\'s public')}</a>
       </nav>
     </aside>
     <div class="article-body rich-text">
-      {profile && <section id="gia-tri-su-dung" class="project-value">
-        <h2>{t('Giá trị hướng tới', 'Intended value')}</h2>
-        <p>{profile.impact.value}</p>
-      </section>}
-      <section id="bang-chung">
-        <h2>{t('Bằng chứng đang có', 'Evidence available today')}</h2>
-        <dl class="project-decisions">
-          <div><dt>{t('Đã xây dựng', 'What was built')}</dt><dd>{project.evidence} <a href={project.href}>{t('Mở phần công khai', 'Open the public resource')}</a>.</dd></div>
-          <div><dt>{t('Cách kiểm tra việc sử dụng', 'How to check use')}</dt><dd>{profile?.impact.check ?? t('Xem phần công khai để xác định tác vụ có thể thử. Kết quả thử cần được ghi với người sử dụng.', 'Use the public resource to identify a task to test. Record any results with the people using it.')}</dd></div>
-          <div><dt>{t('Giá trị trong công việc thật', 'Value in real work')}</dt><dd>{t('Hồ sơ này chưa có số liệu đối chiếu trước và sau. Khi thử, hãy ghi một tác vụ, điều kiện và mốc đo để xem thời gian, sai sót hoặc khả năng tự làm thay đổi ra sao.', 'This record has no before-and-after measurements. In a trial, record one task, the conditions and the review date to see how time, errors or independence change.')}</dd></div>
-        </dl>
-      </section>
       {profile && (
         <section id="thoi-gian">
           <h2>{t('Mốc thực hiện', 'Project dates')}</h2>
@@ -73,6 +61,16 @@ const journal = (await getInsights(lang)).find(entry => entry.data.project === p
             <div><dt>{t('Phần đã làm', 'What I built')}</dt><dd>{decisions.deliverable}</dd></div>
             <div><dt>{t('Cách bạn có thể kiểm tra', 'How you can check')}</dt><dd>{decisions.verify}</dd></div>
           </dl>
+        </section>
+      )}
+      {profile && (
+        <section id="gia-tri-su-dung" class="project-value">
+          <h2>{t('Khi đưa vào dùng', 'In everyday use')}</h2>
+          <p>{profile.impact.value}</p>
+          <div class="accordion"><details>
+            <summary>{t('Tự thử một lượt', 'Try it yourself')}</summary>
+            <p>{profile.impact.check}</p>
+          </details></div>
         </section>
       )}
       {profile && (
@@ -105,6 +103,7 @@ const journal = (await getInsights(lang)).find(entry => entry.data.project === p
           </div>}
         </section>
       )}
+      <section id="bang-chung"><h2>{t('Phần bạn có thể xem', 'What you can see')}</h2><p>{project.evidence}</p></section>
       {journal && <p><a class="text-link" href={paths.insights + journal.id + '/'}>{t('Đọc nhật ký', 'Read the journal entry on')} {project.name}</a></p>}
       <div class="actions">
         <a class="button button--primary" href={project.href}>{project.slug === 'zenwork' ? t('Xem bộ nhận diện', 'See the brand guide') : t('Mở website dự án ↗', 'Open project website ↗')}</a>

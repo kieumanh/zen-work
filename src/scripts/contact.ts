@@ -1,8 +1,6 @@
 import { getLanguage, translate } from '../i18n/language';
 import { getPaths, serviceContact } from '../i18n/paths';
 import { loadTurnstile } from './turnstile';
-import { assessmentTransferKey } from '../data/assessment-rules';
-import { readStored, removeStored, storeValue } from './browser-storage';
 
 const lang = getLanguage(document.documentElement.lang);
 const t = translate(lang);
@@ -13,9 +11,6 @@ const challenge = document.querySelector<HTMLElement>('#contact-challenge');
 const retry = document.querySelector<HTMLButtonElement>('#contact-verify-again');
 const submit = form?.querySelector<HTMLButtonElement>('button[type=submit]');
 const caption = submit?.querySelector('span');
-const draftKey = 'zenwork:contact-language:v1';
-const fields = ['name', 'email', 'organization', 'topic', 'description', 'scope'] as const;
-type Draft = Partial<Record<typeof fields[number], string>>;
 
 if (form && status && challenge && retry && submit && caption) {
   const topic = form.querySelector<HTMLSelectElement>('select[name="topic"]');
@@ -46,49 +41,10 @@ if (form && status && challenge && retry && submit && caption) {
     status.textContent = message;
     status.dataset.kind = kind;
   };
-  const transferNote = document.querySelector<HTMLElement>('#contact-transfer-note');
-  const text = form.querySelector<HTMLTextAreaElement>('[name="description"]');
-  const draft = readStored('sessionStorage', draftKey) as { at?: number; lang?: string; values?: Draft } | null;
-  let hadSummary = false;
-  if (draft?.lang === lang) {
-    removeStored('sessionStorage', draftKey);
-    if (typeof draft.at === 'number' && Date.now() - draft.at < 120000) {
-      for (const name of fields) {
-        const input = form.elements.namedItem(name);
-        const value = draft.values?.[name];
-        if (typeof value !== 'string') continue;
-        if (input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) input.value = value.slice(0, input.maxLength);
-        if (input instanceof HTMLSelectElement && Array.from(input.options).some(option => option.value === value)) input.value = value;
-      }
-      const extra = form.querySelector<HTMLDetailsElement>('.contact-extra');
-      if (extra && (draft.values?.scope || draft.values?.organization)) extra.open = true;
-      updateLanguageLinks(topic?.selectedOptions[0]?.dataset.service);
-    }
-  }
-  const assessment = readStored('sessionStorage', assessmentTransferKey) as { at?: number; text?: string } | null;
-  if (assessment) {
-    removeStored('sessionStorage', assessmentTransferKey);
-    if (text && !text.value && typeof assessment.at === 'number' && Date.now() - assessment.at < 120000 && typeof assessment.text === 'string') {
-      text.value = assessment.text.slice(0, 1000);
-      hadSummary = true;
-    }
-  }
-  if (transferNote) transferNote.hidden = !hadSummary;
-  for (const link of languageLinks) link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (pending) {
-      event.preventDefault();
-      notice(t('Chờ website xác nhận lượt gửi trước khi đổi ngôn ngữ.', 'Wait for the send result before changing language.'));
-      return;
-    }
-    const data = new FormData(form);
-    const values = Object.fromEntries(fields.map(name => [name, String(data.get(name) ?? '')]));
-    if (fields.some(field => field !== 'topic' && values[field])) storeValue('sessionStorage', draftKey, { at: Date.now(), lang: link.hreflang, values });
-  });
 
   const prepareVerification = async () => {
     retry.hidden = true;
-    notice(t('Đang chuẩn bị xác minh lượt gửi.', 'Getting the verification ready.'), 'verify');
+    notice(t('Mình đang chuẩn bị xác minh lượt gửi.', 'Getting the verification ready.'), 'verify');
     try {
       if (resetChallenge) {
         resetChallenge();
@@ -143,9 +99,10 @@ if (form && status && challenge && retry && submit && caption) {
     pending = true;
     submit.disabled = true;
     caption.textContent = t('Đang gửi…', 'Sending…');
-    notice(t('Đang gửi lời nhắn cho Zenwork.', 'Sending your message.'));
+    notice(t('Đang gửi lời nhắn cho mình.', 'Sending your message.'));
     const submittedId = requestId;
     const data = new FormData(form);
+    const fields = ['name', 'email', 'organization', 'topic', 'description', 'scope'];
     const contact = Object.fromEntries(fields.map(name => [name, String(data.get(name) ?? '')]));
     try {
       const response = await fetch('/api/contact', {
@@ -164,12 +121,10 @@ if (form && status && challenge && retry && submit && caption) {
       }
       if (requestId === submittedId) {
         form.reset();
-        if (transferNote) transferNote.hidden = true;
         updateLanguageLinks(matchingOption?.dataset.service);
         requestId = crypto.randomUUID();
       }
-      notice(t('Zenwork đã nhận lời nhắn ', 'Zenwork received your message ') + result.reference + t('. Bạn xem thư xác nhận trong email nhé.', '. Look for a confirmation in your inbox.'), 'success');
-      form.dispatchEvent(new Event('zenwork:contact-sent', { bubbles: true }));
+      notice(t('Mình đã nhận lời nhắn ', 'I received your message ') + result.reference + t('. Bạn xem thư xác nhận trong email nhé.', '. Look for a confirmation in your inbox.'), 'success');
     } catch {
       notice(t('Kết nối vừa gián đoạn. Lời nhắn vẫn ở đây để bạn gửi lại.', 'The connection dropped. Your message is still here so you can try again.'), 'error');
     } finally {
@@ -180,5 +135,5 @@ if (form && status && challenge && retry && submit && caption) {
     }
   });
   form.hidden = false;
-  form.addEventListener('focusin', () => void prepareVerification(), { once: true });
+  void prepareVerification();
 }

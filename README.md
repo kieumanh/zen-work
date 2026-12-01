@@ -1,6 +1,6 @@
 # Zenwork.io.vn
 
-Zenwork là studio chiến lược và công nghệ do Hương Thiền và Kiều Mạnh cùng vận hành. Nhật ký của Kiều Mạnh ghi lại cách tìm giải pháp cùng khách hàng, đối tác và cộng đồng. Bản tiếng Việt ở `/vi/` và bản tiếng Anh ở `/en/` dùng chung Creative Zen và Flow Arc.
+Zenwork là nhật ký của Kiều Mạnh về cách cùng khách hàng và đối tác tìm giải pháp cho công việc. Bản tiếng Việt ở `/vi/` và bản tiếng Anh ở `/en/` cùng dùng giao diện Creative Zen và biểu tượng Flow Arc.
 
 ## Chạy trong môi trường phát triển
 
@@ -24,9 +24,6 @@ Astro xuất trang tĩnh vào `dist/`. `npm run preview` phục vụ bản đã 
 | Tên, thông điệp, liên hệ và điều hướng | `src/data/site.ts` |
 | Phương pháp và dịch vụ | `src/data/method.ts` |
 | Hồ sơ dự án | `src/data/projects.ts` |
-| Vai trò và năm tầng giá trị | `src/data/studio.ts` |
-| Giải pháp, mô phỏng, tự đánh giá | `src/data/solutions.ts`, `src/data/simulations.ts`, `src/data/assessments.ts` |
-| Cách hợp tác, tài liệu và quyết định | `src/data/partnership.ts`, `src/data/templates.ts`, `src/data/decisions.ts` |
 | Nhật ký | `src/content/insights/` và `src/content/insights/en/` |
 | Cẩm nang Living Zen | `src/content/brand/living-zen.md` và `living-zen.en.md` cùng thư mục |
 | Logo, màu, kiểu chữ, họa tiết | `src/data/brand.ts`, `src/styles/global.css`, `public/brand/` |

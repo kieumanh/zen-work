@@ -1,22 +1,20 @@
 ---
+import ValueExplorer from '../../components/ValueExplorer.astro';
 import ArticleCards from '../../components/ArticleCards.astro';
 import Base from '../../layouts/Base.astro';
 import Scene from '../../components/Scene.astro';
 import Icon from '../../components/Icon.astro';
+import PillarCards from '../../components/PillarCards.astro';
 import MethodBoard from '../../components/MethodBoard.astro';
 import ProjectCards from '../../components/ProjectCards.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { site } from '../../data/site';
 import { getLanguage, translate } from '../../i18n/language';
 import { getPaths } from '../../i18n/paths';
-import StudioTeam from '../../components/StudioTeam.astro';
-import StudioValues from '../../components/StudioValues.astro';
-import { getStudio } from '../../data/studio';
 
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
-const studio = getStudio(lang);
 
 const startingPoints = [
   {
@@ -51,16 +49,15 @@ const startingPoints = [
   },
 ] as const;
 ---
-<Base title={site.name} description={studio.introduction}>
+<Base title={site.name} description={t('Nhật ký của Kiều Mạnh về những lần cùng khách hàng và đối tác tìm việc cần gỡ, thử cách làm và đưa giải pháp vào công việc hằng ngày.', 'Kiều Mạnh\'s journal about finding what gets in the way, trying changes with clients and partners, and putting solutions to work.')}>
   <section class="container home-hero creative-hero">
     <div class="home-hero-copy">
-      <p class="eyebrow">Zenwork · Hương Thiền &amp; Kiều Mạnh</p>
-      <h1>{t('Hiểu điều cần đổi.', 'See what needs to change.')} <span>{t('Xây điều đáng làm.', 'Build what’s worth doing.')}</span></h1>
-      <p class="studio-position">{studio.positioning}</p>
-      <p class="lead">{studio.introduction}</p>
+      <p class="eyebrow">Kiều Mạnh · Zenwork</p>
+      <h1>{t('Nhật ký thiết kế', 'Notes on')} <span>{t('giải pháp.', 'solution design.')}</span></h1>
+      <p class="lead">{t('Mình là Kiều Mạnh. Ở đây mình ghi lại chuyện cùng khách hàng và đối tác gỡ từng việc khó, từ chỗ chưa biết bắt đầu đâu đến lúc có cách làm dùng được.', 'I\'m Kiều Mạnh. I write about working through problems with clients and partners, from the first uncertain conversation to something people can use.')}</p>
       <div class="actions">
-        <a class="button button--primary" href={paths.solutions}>{t('Khám phá giải pháp', 'Explore solutions')}</a>
-        <a class="button button--outline" href={paths.projects}>{t('Xem dự án đã thực hiện', 'See past projects')}</a>
+        <a class="button button--primary" href={paths.contact}>{t('Kể mình nghe về dự án', 'Tell me about your project')}</a>
+        <a class="button button--outline" href={paths.projects}>{t('Xem những dự án đã làm', 'See past projects')}</a>
       </div>
     </div>
     <Scene photo="dam-chieu" pattern="flow" eager credit class="hero-landscape"/>
@@ -77,63 +74,88 @@ const startingPoints = [
         </article>
       ))}
     </div>
-    <p class="actions starting-contact"><a class="text-link" href={paths.solutions + '#nhu-cau'}>{t('Xem câu hỏi giúp tìm nguyên nhân', 'Find questions that help uncover the cause')}</a></p>
+    <p class="actions starting-contact"><a class="button button--outline" href={paths.contact}>{t('Kể mình nghe việc bạn đang vướng', 'Tell me what\'s getting stuck')}</a></p>
   </section>
 
   <section class="container premise">
     <p class="eyebrow">Creative Zen</p>
-    <h2>{t('Trước khi chọn công cụ, hãy nhìn lại công việc', 'Look at the work before choosing a tool')}</h2>
-    <p>{t('Nếu lễ tân phải nhập lại thông tin mỗi lần giao ca, hãy tìm chỗ thông tin bị đứt trước. Có khi một mẫu ghi chung đã đủ để thử.', 'If reception retypes information at each handover, find where it gets lost. A shared template may be enough for a first trial.')}</p>
+    <h2>{t('Mình bắt đầu bằng cách xem một ngày làm việc', 'I start by watching a day at work')}</h2>
+    <p>{t('Lễ tân hay phải hỏi lại thông tin gì? Khi hai bảng số liệu lệch nhau, ai phải ngồi dò? Những chuyện nhỏ như vậy giúp mình biết nên thử sửa chỗ nào trước.', 'What details does reception keep asking for? When two spreadsheets disagree, who has to go looking for the mistake? Small things like these show me where to try a change first.')}</p>
   </section>
-
-  <StudioValues/>
-
-  <section class="container page-section">
-    <div class="section-heading">
-      <h2>{t('Dự án và kết quả', 'Projects and evidence')}</h2>
-      <a class="text-link" href={paths.projects}>{t('Xem các hồ sơ dự án', 'Explore the project records')}</a>
-    </div>
-    <ProjectCards/>
-    <p class="ecosystem-note"><a href={paths.solutions + '#linh-vuc'}>{t('Tìm giải pháp theo lĩnh vực của bạn', 'Find approaches for your field')}</a></p>
-  </section>
-
-  <StudioTeam compact/>
 
   <section class="page-section section-tint">
     <div class="container">
       <div class="section-heading">
-        <h2>{t('Nghe, thử rồi cùng xem kết quả', 'Listen, try and review what happened')}</h2>
-        <a class="text-link" href={paths.method}>{t('Xem phương pháp sáu bước', 'See the six-step method')}</a>
+        <div>
+          <p class="eyebrow">{t('Cách mình làm', 'How I work')}</p>
+          <h2>{t('Từ câu hỏi đầu tiên', 'From the first question')}<br/>{t('đến việc có thể thử.', 'to something we can try.')}</h2>
+        </div>
+        <a class="text-link" href={paths.capabilities}>{t('Xem cách mình làm', 'Explore my approach')}</a>
       </div>
-      <MethodBoard/>
+      <PillarCards/>
     </div>
-  </section>
-
-  <section class="container page-section editorial-split">
-    <div>
-      <h2>{t('Bắt đầu từ việc bạn đang cần', 'Start where you need help')}</h2>
-      <p class="lead">{t('Có thể chỉ là một buổi khảo sát, một bản thử hoặc một giai đoạn triển khai có bàn giao.', 'Start with a discovery session, a prototype or a defined phase that ends in handover.')}</p>
-      <div class="actions"><a class="button button--outline" href={paths.services}>{t('Dịch vụ và cách tính chi phí', 'Services and how we price')}</a><a class="text-link" href={paths.partnership}>{t('Cách hai bên đồng hành', 'How we work together')}</a></div>
-    </div>
-    <dl class="home-tools">
-      <div><dt><a href={paths.clarity}>Business Clarity</a></dt><dd>{t('Tự xem lại bảy mặt của doanh nghiệp để biết việc nào cần làm rõ.', 'Review seven areas of your business to see what needs a closer look.')}</dd></div>
-      <div><dt><a href={paths.fit}>Project Fit</a></dt><dd>{t('Xem hai bên đã có những điều kiện nào để cùng bắt đầu.', 'Check what each side has in place for a useful first step.')}</dd></div>
-    </dl>
   </section>
 
   <section class="container page-section">
     <div class="section-heading">
-      <h2>{t('Nhật ký thiết kế giải pháp', 'The solution design journal')}</h2>
-      <a href={paths.insights} class="text-link">{t('Đọc ghi chép của Kiều Mạnh', 'Read Kiều Mạnh’s notes')}</a>
+      <div>
+        <p class="eyebrow">Zenwork Method</p>
+        <h2>{t('Mình nghe, thử', 'Observe, try')}<br/>{t('rồi xem lại.', 'and look back.')}</h2>
+      </div>
+      <p>{t('Mình ghi lại sáu bước đã dùng trong dự án. Sau mỗi lượt thử, mình cùng đội ngũ xem điều gì đã dễ hơn và việc gì còn vướng.', 'I\'ve written down the six steps I use. After each trial, I sit with the team to see what got easier and what still gets in their way.')}</p>
+    </div>
+    <MethodBoard/>
+  </section>
+
+  <section class="container page-section home-service">
+    <Scene photo="studio" pattern="grid"/>
+    <div class="split-copy">
+      <p class="eyebrow">{t('Dịch vụ', 'Services')}</p>
+      <h2>{t('Tìm một cách làm.', 'Find a way forward.')}<br/>{t('Cùng đưa vào dùng.', 'Put it to work together.')}</h2>
+      <p>{t('Mình nghe bạn kể, vẽ một cách làm, rồi cùng người trực tiếp làm thử. Đến lúc bàn giao, họ có thể tự cập nhật và biết hỏi ai khi cần.', 'I listen, sketch a way forward and try it with the people who will use it. By handover, they can make updates and know whom to ask for help.')}</p>
+      <ul class="check-list">
+        <li><Icon name="check" size={21}/> {t('Xem việc đang vướng và làm bản thử.', 'Look at what\'s stuck and make a prototype.')}</li>
+        <li><Icon name="check" size={21}/> {t('Chọn công cụ, thử trong công việc và xem kết quả.', 'Choose a tool, try it in real work and review the results.')}</li>
+        <li><Icon name="check" size={21}/> {t('Hướng dẫn người tiếp quản và chỉnh tiếp khi cần.', 'Show the next person how it works and make further changes when needed.')}</li>
+      </ul>
+      <a class="button button--outline" href={paths.services}>{t('Xem mình có thể giúp gì', 'See what I can help with')}</a>
+    </div>
+  </section>
+
+  <section class="page-section section-tint">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">{t('Hệ sinh thái', 'Ecosystem')}</p>
+          <h2>{t('Những việc mình đã làm', 'What I\'ve built with others')}</h2>
+        </div>
+        <a class="text-link" href={paths.projects}>{t('Xem các dự án', 'See the projects')}</a>
+      </div>
+      <ProjectCards/>
+      <p class="ecosystem-note">{t('Mình phụ trách truyền thông và công nghệ cho', 'I look after communications and technology for')} <a href={site.parent}>Hương Thiền Nature</a>{t(' qua Zenwork.', ' through Zenwork.')}</p>
+    </div>
+  </section>
+
+  <section class="container page-section home-philosophy">
+    <Scene photo="stillness" pattern="orbit"/>
+    <div class="split-copy">
+      <p class="eyebrow">{t('Cách mình nhìn công việc', 'How I think about the work')}</p>
+      <h2>{t('Dừng lại để nghe.', 'Pause to listen.')}<br/>{t('Rồi chọn cách làm.', 'Then choose a way forward.')}</h2>
+      <p>{t('Mình dành thời gian nghe người trực tiếp làm kể hết chuyện và quan sát họ dùng công cụ. Một đoạn vướng rất nhỏ cũng có thể đổi phần mình quyết định xây.', 'I give people time to tell me what happens in their own words and watch how they use their tools. One small snag can change what I decide to build.')}</p>
+      <a href={paths.about} class="text-link">{t('Đọc về Creative Zen', 'Read about Creative Zen')}</a><p><a class="text-link" href={paths.about + '#kieu-manh'}>{t('Gặp Kiều Mạnh, người viết nhật ký →', 'Meet Kiều Mạnh, the journal\'s author →')}</a></p>
+    </div>
+  </section>
+
+  <ValueExplorer preview/>
+
+  <section class="container page-section">
+    <div class="section-heading">
+      <h2>{t('Nhật ký Zenwork', 'The Zenwork journal')}</h2>
+      <a href={paths.insights} class="text-link">{t('Xem tất cả bài nhật ký', 'See all entries')} <Icon name="arrow" size={17}/></a>
     </div>
     <ArticleCards limit={3}/>
   </section>
 
-  <div class="container premise">
-    <p class="eyebrow">{t('Đồng hành', 'Working together')}</p>
-    <h2>{t('Rõ người phụ trách, chi phí và quyền dữ liệu', 'Know who owns the work, costs and data')}</h2>
-    <p><a class="text-link" href={paths.partnership + '#minh-bach'}>{t('Đọc nguyên tắc minh bạch', 'Read our transparency principles')}</a><br/><a class="text-link" href={paths.partnership + '#hoi-dap'}>{t('Câu hỏi thường gặp', 'Frequently asked questions')}</a></p>
-  </div>
   <ContactBand/>
 </Base>
 
@@ -142,10 +164,5 @@ const startingPoints = [
   .starting-points article { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; border: 1px solid var(--border); border-radius: 1.4rem; padding: clamp(1rem, 3vw, 1.75rem); background: #fffcf8; }
   .starting-points h3, .starting-points p { margin: 0; }
   .starting-contact { margin-block-start: 1.25rem; }
-  .studio-position { font-weight: 700; color: var(--plum); margin-bottom: .5rem; }
-  .home-tools { margin: 0; }
-  .home-tools > div { padding-block: 1rem; border-block-start: 1px solid var(--border); }
-  .home-tools dt { font-weight: 700; }
-  .home-tools dd { margin: .25rem 0 0; color: var(--muted); }
   @media (max-width: 48rem) { .starting-points { grid-template-columns: 1fr; } }
 </style>

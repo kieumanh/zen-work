@@ -4,7 +4,6 @@ import Scene from './Scene.astro';
 import type { PhotoKey } from '../data/media';
 import { languageOfPath, translate } from '../i18n/language';
 import { getPaths } from '../i18n/paths';
-import { site } from '../data/site';
 
 const lang = languageOfPath(Astro.url.pathname);
 const t = translate(lang);
@@ -20,17 +19,8 @@ interface Props {
 }
 
 const { title, introduction, photo, pattern, parent, eyebrow } = Astro.props;
-const crumbs = [{title: t('Trang chủ', 'Home'), href: paths.home}, ...(parent ? [parent] : []), {title, href: Astro.url.pathname}];
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: crumbs.map((entry, index) => ({
-    '@type': 'ListItem', position: index + 1, name: entry.title, item: new URL(entry.href, site.origin).href,
-  })),
-};
 ---
 <section class="container inner-hero">
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)}/>
   <nav class="breadcrumbs" aria-label={t('Đường dẫn', 'Breadcrumbs')}>
     <ol>
       <li><a href={paths.home}>{t('Trang chủ', 'Home')}</a></li>

@@ -3,8 +3,7 @@
   "include": [
     "/api/contact",
     "/api/comments",
-    "/api/comments/moderate",
-    "/api/metrics"
+    "/api/comments/moderate"
   ],
   "exclude": []
 }
