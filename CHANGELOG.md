@@ -1,5 +1,10 @@
 # Thay đổi Zenwork
 
+## 1.6.4 — 02/12/2026
+
+- Làm nổi bật giá và nút trao đổi trong thẻ dịch vụ. Khách có thể mở phạm vi chi tiết và khoản cần dự trù ngay trong thẻ.
+- Trình bày mỗi combo thành một hàng với giá 3 và 6 tháng cạnh nhau. Đặt ưu đãi ngay trước phần so sánh.
+
 ## 1.6.3 — 02/12/2026
 
 - Công bố mức tham khảo cho website, ứng dụng và gói đồng hành truyền thông, nội dung, chăm sóc khách hàng và cộng đồng.

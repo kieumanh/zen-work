@@ -6,8 +6,9 @@ import { getPaths, serviceContact } from '../i18n/paths';
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
-const { services, combos, format, sixMonthStandard, sixMonthSaving } = getPricing(lang);
+const { services, combos, formatAmount, sixMonthStandard, sixMonthSaving } = getPricing(lang);
 const duration = (months: number) => t(months + ' tháng', months + ' months');
+const currency = t('triệu ₫', 'million VND');
 const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
 ---
 <section class="page-section section-tint" id="chi-phi" aria-labelledby="costs-heading">
@@ -15,59 +16,68 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
     <div class="section-heading pricing-heading">
       <div>
         <h2 id="costs-heading">{t('Chi phí & phạm vi', 'Costs & scope')}</h2>
-        <p>{t('Website và ứng dụng tính theo dự án. Gói đồng hành có kỳ 3 hoặc 6 tháng.', 'Websites and apps are priced per project. Ongoing support runs for 3 or 6 months.')}</p>
+        <p>{t('Giá tham khảo theo dự án cho website và ứng dụng. Gói đồng hành có kỳ 3 hoặc 6 tháng.', 'Indicative prices for website and app projects. Ongoing support runs for 3 or 6 months.')}</p>
       </div>
-      <a class="text-link" href="#goi-combo">{t('Xem 3 gói combo', 'See all 3 bundles')}</a>
+      <a class="button button--outline" href="#goi-combo">{t('So sánh gói combo', 'Compare bundles')} <span aria-hidden="true">↓</span></a>
     </div>
 
     <div class="price-grid">
       {services.map(item => (
-        <article class="price-card" id={'gia-' + item.id} aria-labelledby={'ten-' + item.id}>
+        <article class:list={['price-card', { 'price-card--partnership': 'plans' in item }]} id={'gia-' + item.id} aria-labelledby={'ten-' + item.id}>
           <h3 id={'ten-' + item.id}>{item.title}</h3>
-          <p class="price"><strong>{format(item.price)}</strong> <span>{item.unit}</span></p>
+          <p class="price"><strong>{formatAmount(item.price)}</strong> <span>{currency}</span> <span class="billing-unit">{item.unit}</span></p>
+          <p class="price-summary">{item.summary}</p>
           {'plans' in item && (
-            <dl class="price-plans">
+            <dl class="price-terms">
               {item.plans.map(plan => (
-                <div><dt>{duration(plan.months)}</dt><dd>{format(plan.total)}</dd></div>
+                <div class:list={[{ 'term-discount': plan.months === 6 }]}>
+                  <dt>{duration(plan.months)}</dt>
+                  <dd><strong>{formatAmount(plan.total)}</strong> <span>{currency}</span></dd>
+                </div>
               ))}
             </dl>
           )}
-          <p>{item.included}</p>
-          <p class="price-scope">{item.scope}</p>
           <a class="button button--outline price-contact" href={serviceContact(lang, item.service, { offer: item.id })}>{item.link}</a>
+          <details class="price-details">
+            <summary>{t('Phạm vi và chi phí cần dự trù', 'Scope and costs to plan for')}</summary>
+            <p>{item.included}</p>
+            <p>{item.scope}</p>
+          </details>
         </article>
       ))}
     </div>
 
-    <div id="goi-combo" class="pricing-bundles" aria-labelledby="bundles-heading">
-      <h3 id="bundles-heading">{t('Gói combo', 'Service bundles')}</h3>
+    <section id="goi-combo" class="pricing-bundles" aria-labelledby="bundles-heading">
+      <h3 id="bundles-heading">{t('So sánh các gói combo', 'Compare service bundles')}</h3>
       <p>{t('Tổng giá gồm chi phí xây dựng và gói đồng hành theo kỳ bạn chọn.', 'Bundle totals include development and ongoing support for the term you select.')}</p>
-      <div class="price-grid">
+      <div class="bundle-saving">
+        <p><strong>{t('Tiết kiệm', 'Save')} {formatAmount(sixMonthSaving)} {currency} {t('khi chọn 6 tháng', 'with six months of support')}</strong></p>
+        <p>{t('Sáu tháng tính theo đơn giá tháng là', 'Six months at the monthly rate would cost')} {formatAmount(sixMonthStandard)} {currency}{t('. Tổng giá combo 6 tháng đã gồm khoản giảm này.', '. Six-month bundle totals already include the saving.')}</p>
+      </div>
+      <div class="bundle-list">
         {combos.map(combo => (
-          <article class="price-card bundle-card" id={'gia-' + combo.id} aria-labelledby={'ten-' + combo.id}>
-            <h4 id={'ten-' + combo.id}>{combo.title}</h4>
-            <p>{combo.description}</p>
-            <dl class="price-plans">
+          <article class="bundle-row" id={'gia-' + combo.id} aria-labelledby={'ten-' + combo.id}>
+            <div class="bundle-description">
+              <h4 id={'ten-' + combo.id}>{combo.title}</h4>
+              <p>{combo.description}</p>
+            </div>
+            <dl class="price-terms">
               {combo.totals.map(total => (
-                <div><dt>{duration(total.months)}</dt><dd>{format(total.price)}</dd></div>
+                <div class:list={[{ 'term-discount': total.months === 6 }]}>
+                  <dt>{duration(total.months)}</dt>
+                  <dd><strong>{formatAmount(total.price)}</strong> <span>{currency}</span></dd>
+                </div>
               ))}
             </dl>
-            <a class="button button--outline price-contact" href={serviceContact(lang, combo.service, { offer: combo.id })} aria-label={bundleLabel + ' · ' + combo.title}>{bundleLabel}</a>
+            <a class="button button--primary price-contact" href={serviceContact(lang, combo.service, { offer: combo.id })} aria-label={bundleLabel + ' · ' + combo.title}>{bundleLabel}</a>
           </article>
         ))}
       </div>
-    </div>
-
-    <div class="pricing-benefits">
-      <div>
-        <h3>{t('Ưu đãi đồng hành 6 tháng', 'Six-month support offer')}</h3>
-        <p>{t('Tiết kiệm', 'Save')} <strong>{format(sixMonthSaving)}</strong> {t('so với', 'compared with')} {format(sixMonthStandard)} {t('khi tính theo tháng. Khoản giảm đã nằm trong giá gói 6 tháng và các combo tương ứng.', 'at the monthly rate. The six-month plan and bundles already include these savings.')}</p>
-      </div>
-      <div>
-        <h3>{t('Quyền lợi khi chọn combo', 'Bundle benefits')}</h3>
+      <div class="bundle-benefits">
+        <h4>{t('Quyền lợi khi chọn combo', 'Bundle benefits')}</h4>
         <p>{t('Ưu tiên hỗ trợ trong thời gian đồng hành. Khi có cơ hội phù hợp, mình hỗ trợ kết nối với cộng đồng và đối tác trong hệ sinh thái Hương Thiền Nature.', 'Get priority support during the engagement. When there’s a good fit, we can help connect you with the Hương Thiền Nature community and its partners.')}</p>
       </div>
-    </div>
+    </section>
 
     <p class="pricing-notes">{t('Các mức trên tính theo phạm vi tham khảo. Báo giá cụ thể ghi rõ đầu ra, khoản chi định kỳ nếu có, mốc thanh toán và cách nghiệm thu trước khi bắt đầu.', 'These prices reflect a typical scope. Before we begin, your quote will specify deliverables, any recurring costs, payment milestones and acceptance criteria.')}</p>
     <div class="actions pricing-actions">
@@ -78,66 +88,107 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
 </section>
 
 <style>
-  .pricing-heading h2 { color: var(--plum-deep); margin-bottom: .36em; }
-  .pricing-heading p, .pricing-bundles > p, .price-scope, .pricing-notes { color: var(--muted); }
+  #chi-phi { padding-block: clamp(2rem, 4.5vw, 4.8rem); }
+  .pricing-heading { margin-bottom: clamp(1.25rem, 2.8vw, 2rem); }
+  .pricing-heading h2 { color: var(--plum-deep); margin-bottom: .32em; }
+  .pricing-heading p, .pricing-bundles > p, .bundle-description p, .pricing-notes { color: var(--muted); }
   .pricing-heading p { margin: 0; }
+  .pricing-heading .button { flex: none; }
   .pricing :is(h3, h4) { color: var(--plum-deep); text-wrap: wrap; }
-  .price-grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .price-card {
-    display: flex;
-    flex-direction: column;
-    gap: .75rem;
+  .price-grid, .bundle-list { display: grid; gap: .85rem; }
+  .price-grid { align-items: start; }
+  .price-card, .bundle-row {
     min-inline-size: 0;
-    padding: clamp(1rem, 2.2vw, 1.6rem);
+    padding: clamp(1rem, 2vw, 1.45rem);
     border: 1px solid var(--border);
-    border-radius: 1.1rem;
+    border-radius: 1.2rem;
     background: var(--paper);
   }
-  .price-card :is(h3, h4) { font-size: 1.16rem; margin: 0; }
-  .price-card p { margin: 0; }
+  .price-card {
+    --card-accent: var(--plum);
+    --card-edge: #aa81b4;
+    display: grid;
+    gap: .72rem;
+    border-block-start: .23rem solid var(--card-edge);
+  }
+  #gia-ung-dung { --card-accent: #27556a; --card-edge: #80a7b6; }
+  .price-card--partnership { --card-accent: #7b462b; --card-edge: #c79559; }
+  .price-card h3, .bundle-description h4, .bundle-benefits h4 { margin: 0; font-size: 1.13rem; line-height: 1.36; }
   .price {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    column-gap: .5rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--plum);
-  }
-  .price strong { font: 700 clamp(1.28rem, 2.2vw, 1.82rem)/1.35 var(--heading); letter-spacing: -.025em; }
-  .price span, .price-scope { font-size: .9rem; }
-  .price-plans {
+    gap: .15rem .36rem;
     margin: 0;
-    padding: .6rem .75rem;
-    border-radius: .65rem;
-    background: #f6edf8;
-    font-size: .92rem;
-    color: var(--plum-deep);
+    color: var(--card-accent);
+    font-variant-numeric: tabular-nums;
   }
-  .price-plans > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .55rem; }
-  .price-plans > div + div { margin-top: .35rem; padding-top: .35rem; border-top: 1px solid #dfcde4; }
-  .price-plans dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .price-contact { align-self: start; margin-top: auto; }
-  .pricing-bundles { margin-top: clamp(2rem, 4.2vw, 3.5rem); }
-  .pricing-bundles > h3, .pricing-benefits h3 { font-size: clamp(1.23rem, 2.1vw, 1.53rem); }
-  .bundle-card .price-plans { margin-block-start: auto; }
-  .bundle-card .price-contact { margin-block-start: 0; }
-  .pricing-benefits {
+  .price strong { font: 750 clamp(1.9rem, 3.2vw, 2.45rem)/1.1 var(--heading); letter-spacing: -.025em; }
+  .price > span { font-size: .93rem; }
+  .price .billing-unit { color: var(--muted); font-size: .81rem; }
+  .price-summary, .bundle-description p, .price-details p, .bundle-benefits p, .bundle-saving p { margin: 0; }
+  .price-summary { line-height: 1.55; }
+  .price-contact { justify-self: start; min-block-size: 2.85rem; padding: .55rem .9rem; }
+  .price-details { border-block-start: 1px solid var(--border); }
+  .price-details summary {
+    padding-block: .65rem;
+    color: var(--plum);
+    font-size: .9rem;
+    font-weight: 650;
+    line-height: 1.5;
+    min-block-size: 2.75rem;
+  }
+  .price-details p { margin-block: 0 .5rem; font-size: .9rem; color: var(--muted); }
+
+  .price-terms {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem clamp(1.25rem, 4vw, 3rem);
-    margin-block: 1.35rem;
-    padding: clamp(1.1rem, 2.4vw, 1.7rem);
-    border: 1px solid #ead0ac;
-    border-radius: 1.1rem;
-    background: #fff7e8;
+    gap: .5rem;
+    margin: 0;
     color: var(--plum-deep);
   }
+  .price-terms > div { padding: .65rem .7rem; border-radius: .65rem; background: #f4edf7; }
+  .price-terms .term-discount { background: #fbecd8; }
+  .price-terms dt { margin-bottom: .2rem; font-size: .82rem; font-weight: 600; }
+  .price-terms dd { margin: 0; line-height: 1.28; font-variant-numeric: tabular-nums; }
+  .price-terms strong { display: block; font-size: clamp(1.06rem, 1.7vw, 1.35rem); white-space: nowrap; }
+  .price-terms dd span { font-size: .8rem; }
+
+  .pricing-bundles { margin-top: clamp(2rem, 4.5vw, 3.5rem); }
+  .pricing-bundles > h3 { font-size: clamp(1.35rem, 2.8vw, 1.95rem); margin-block-end: .35em; }
+  .bundle-saving {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .18rem 1rem;
+    margin-block: 1.1rem .85rem;
+    padding: .75rem 1rem;
+    border: 1px solid #ead0ac;
+    border-radius: .85rem;
+    background: #fff6e7;
+    color: var(--plum-deep);
+  }
+  .bundle-saving p + p { font-size: .91rem; }
+  .bundle-row { display: grid; gap: .85rem; }
+  .bundle-description p, .bundle-benefits p { margin-block-start: .35rem; font-size: .94rem; line-height: 1.55; }
+  .bundle-benefits { margin-block: 1rem 1.15rem; padding: .95rem 1rem; border-inline-start: .22rem solid #b79bc4; background: #f5edf8; border-radius: .55rem; }
   .pricing-notes { max-width: 75ch; }
   .pricing-actions { margin-top: .85rem; }
-  @media (max-width: 58rem) {
+
+  @media (min-width: 43rem) {
     .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .price-card--partnership { grid-column: 1 / -1; }
+    .price-card--partnership .price-terms { max-width: 26rem; }
+    .bundle-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+    .bundle-row .price-contact { grid-column: 2; }
   }
-  @media (max-width: 40rem) {
-    .price-grid, .pricing-benefits { grid-template-columns: 1fr; }
+  @media (min-width: 64rem) {
+    .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .price-card--partnership { grid-column: auto; }
+    .bundle-row { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; gap: 1rem; }
+    .bundle-row .price-contact { grid-column: auto; }
+  }
+  @media (max-width: 42.99rem) {
+    .price-contact { justify-self: stretch; }
   }
 </style>

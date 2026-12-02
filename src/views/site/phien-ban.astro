@@ -12,7 +12,13 @@ const paths = getPaths(lang);
 
 const releases = [
   {
-    version: 'v' + site.version, title: t('Chi phí xây dựng và gói combo', 'Development costs and service bundles'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'layers',
+    version: 'v' + site.version, title: t('Dễ so sánh các gói dịch vụ', 'Easier package comparisons'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'layers',
+    notes: [
+      t('Làm nổi bật giá từng dịch vụ, cho mở chi tiết khi cần và đặt tổng giá combo 3 tháng và 6 tháng cạnh nhau.', 'Made service prices easier to find, added expandable descriptions and placed 3- and 6-month bundle totals side by side.'),
+    ],
+  },
+  {
+    version: 'v1.6.3', title: t('Chi phí xây dựng và gói combo', 'Development costs and service bundles'), date: '2026-12-02', state: t('Thông tin dịch vụ', 'Service information'), icon: 'layers',
     notes: [
       t('Thêm giá website, ứng dụng và đồng hành cùng ba combo theo kỳ 3 hoặc 6 tháng.', 'Added website, app and ongoing support prices, plus three bundles with 3- or 6-month terms.'),
       t('Nêu rõ quyền lợi và khoản tiết kiệm khi chọn 6 tháng. Biểu mẫu ghi sẵn gói khách quan tâm.', 'Explained the benefits and savings on six-month plans. The contact form carries through the package each visitor selects.'),
