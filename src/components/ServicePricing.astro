@@ -2,6 +2,7 @@
 import { getPricing } from '../data/pricing';
 import { getLanguage, translate } from '../i18n/language';
 import { getPaths, serviceContact } from '../i18n/paths';
+import Icon from './Icon.astro';
 
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
@@ -16,9 +17,9 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
     <div class="section-heading pricing-heading">
       <div>
         <h2 id="costs-heading">{t('Chi phí & phạm vi', 'Costs & scope')}</h2>
-        <p>{t('Giá tham khảo theo dự án cho website và ứng dụng. Gói đồng hành có kỳ 3 hoặc 6 tháng.', 'Indicative prices for website and app projects. Ongoing support runs for 3 or 6 months.')}</p>
+        <p>{t('Website và ứng dụng tính theo dự án. Đồng hành theo kỳ 3 hoặc 6 tháng.', 'Websites and apps are priced by project. Ongoing support runs for 3 or 6 months.')}</p>
       </div>
-      <a class="button button--outline" href="#goi-combo">{t('So sánh gói combo', 'Compare bundles')} <span aria-hidden="true">↓</span></a>
+      <a class="text-link" href="#goi-combo">{t('So sánh gói combo', 'Compare bundles')} <span aria-hidden="true">↓</span></a>
     </div>
 
     <div class="price-grid">
@@ -51,8 +52,11 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
       <h3 id="bundles-heading">{t('So sánh các gói combo', 'Compare service bundles')}</h3>
       <p>{t('Tổng giá gồm chi phí xây dựng và gói đồng hành theo kỳ bạn chọn.', 'Bundle totals include development and ongoing support for the term you select.')}</p>
       <div class="bundle-saving">
-        <p><strong>{t('Tiết kiệm', 'Save')} {formatAmount(sixMonthSaving)} {currency} {t('khi chọn 6 tháng', 'with six months of support')}</strong></p>
-        <p>{t('Sáu tháng tính theo đơn giá tháng là', 'Six months at the monthly rate would cost')} {formatAmount(sixMonthStandard)} {currency}{t('. Tổng giá combo 6 tháng đã gồm khoản giảm này.', '. Six-month bundle totals already include the saving.')}</p>
+        <span class="saving-icon"><Icon name="check" size={21}/></span>
+        <div>
+          <p><strong>{t('Tiết kiệm', 'Save')} {formatAmount(sixMonthSaving)} {currency} {t('khi chọn 6 tháng', 'with six months of support')}</strong></p>
+          <p>{t('Sáu tháng tính theo đơn giá tháng là', 'Six months at the monthly rate would cost')} {formatAmount(sixMonthStandard)} {currency}{t('. Tổng giá combo 6 tháng đã gồm khoản giảm này.', '. Six-month bundle totals already include the saving.')}</p>
+        </div>
       </div>
       <div class="bundle-list">
         {combos.map(combo => (
@@ -88,31 +92,34 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
 </section>
 
 <style>
-  #chi-phi { padding-block: clamp(2rem, 4.5vw, 4.8rem); }
-  .pricing-heading { margin-bottom: clamp(1.25rem, 2.8vw, 2rem); }
+  #chi-phi { padding-block: clamp(1.8rem, 3.8vw, 4.2rem); }
+  .pricing-heading { margin-bottom: clamp(1.1rem, 2.5vw, 1.9rem); }
   .pricing-heading h2 { color: var(--plum-deep); margin-bottom: .32em; }
   .pricing-heading p, .pricing-bundles > p, .bundle-description p, .pricing-notes { color: var(--muted); }
   .pricing-heading p { margin: 0; }
-  .pricing-heading .button { flex: none; }
+  .pricing-heading .text-link { display: inline-flex; align-items: center; gap: .4em; min-block-size: 2.75rem; margin: 0; }
   .pricing :is(h3, h4) { color: var(--plum-deep); text-wrap: wrap; }
   .price-grid, .bundle-list { display: grid; gap: .85rem; }
   .price-grid { align-items: start; }
   .price-card, .bundle-row {
     min-inline-size: 0;
     padding: clamp(1rem, 2vw, 1.45rem);
-    border: 1px solid var(--border);
-    border-radius: 1.2rem;
-    background: var(--paper);
+    border: 1px solid var(--glass-edge);
+    border-radius: 1.35rem;
+    background: var(--glass-panel);
+    box-shadow: var(--glass-shadow);
   }
   .price-card {
     --card-accent: var(--plum);
-    --card-edge: #aa81b4;
-    display: grid;
-    gap: .72rem;
-    border-block-start: .23rem solid var(--card-edge);
+    --card-edge: #bd97c7;
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    border-block-start: 2px solid var(--card-edge);
   }
   #gia-ung-dung { --card-accent: #27556a; --card-edge: #80a7b6; }
-  .price-card--partnership { --card-accent: #7b462b; --card-edge: #c79559; }
+  .price-card--partnership { --card-accent: #7b462b; --card-edge: #c79559; background: var(--glass-panel-warm); }
+  .price-card:target, .bundle-row:target { border-color: var(--plum); }
   .price-card h3, .bundle-description h4, .bundle-benefits h4 { margin: 0; font-size: 1.13rem; line-height: 1.36; }
   .price {
     display: flex;
@@ -125,10 +132,11 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
   }
   .price strong { font: 750 clamp(1.9rem, 3.2vw, 2.45rem)/1.1 var(--heading); letter-spacing: -.025em; }
   .price > span { font-size: .93rem; }
-  .price .billing-unit { color: var(--muted); font-size: .81rem; }
+  .price .billing-unit { color: var(--muted); font-size: .84rem; }
   .price-summary, .bundle-description p, .price-details p, .bundle-benefits p, .bundle-saving p { margin: 0; }
-  .price-summary { line-height: 1.55; }
+  .price-summary { line-height: 1.55; margin-block-end: .15rem; }
   .price-contact { justify-self: start; min-block-size: 2.85rem; padding: .55rem .9rem; }
+  .price-card .price-contact { align-self: start; }
   .price-details { border-block-start: 1px solid var(--border); }
   .price-details summary {
     padding-block: .65rem;
@@ -147,8 +155,14 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
     margin: 0;
     color: var(--plum-deep);
   }
-  .price-terms > div { padding: .65rem .7rem; border-radius: .65rem; background: #f4edf7; }
-  .price-terms .term-discount { background: #fbecd8; }
+  .price-terms > div {
+    padding: .55rem .7rem;
+    border: 1px solid #e0cde6;
+    border-radius: .85rem;
+    background: var(--glass-control);
+    box-shadow: var(--glass-rim);
+  }
+  .price-terms .term-discount { border-color: #e8cbab; background: var(--glass-panel-warm); }
   .price-terms dt { margin-bottom: .2rem; font-size: .82rem; font-weight: 600; }
   .price-terms dd { margin: 0; line-height: 1.28; font-variant-numeric: tabular-nums; }
   .price-terms strong { display: block; font-size: clamp(1.06rem, 1.7vw, 1.35rem); white-space: nowrap; }
@@ -157,21 +171,39 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
   .pricing-bundles { margin-top: clamp(2rem, 4.5vw, 3.5rem); }
   .pricing-bundles > h3 { font-size: clamp(1.35rem, 2.8vw, 1.95rem); margin-block-end: .35em; }
   .bundle-saving {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: .18rem 1rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: .7rem;
     margin-block: 1.1rem .85rem;
     padding: .75rem 1rem;
     border: 1px solid #ead0ac;
-    border-radius: .85rem;
-    background: #fff6e7;
+    border-radius: 1.15rem;
+    background: var(--glass-panel-warm);
+    box-shadow: var(--glass-rim);
     color: var(--plum-deep);
+  }
+  .saving-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    color: #754527;
+    background: #f9e6cf;
   }
   .bundle-saving p + p { font-size: .91rem; }
   .bundle-row { display: grid; gap: .85rem; }
   .bundle-description p, .bundle-benefits p { margin-block-start: .35rem; font-size: .94rem; line-height: 1.55; }
-  .bundle-benefits { margin-block: 1rem 1.15rem; padding: .95rem 1rem; border-inline-start: .22rem solid #b79bc4; background: #f5edf8; border-radius: .55rem; }
+  .bundle-benefits {
+    margin-block: 1rem 1.15rem;
+    padding: .95rem 1rem;
+    border: 1px solid var(--glass-edge);
+    border-inline-start: .22rem solid #b79bc4;
+    background: var(--glass-control);
+    border-radius: .95rem;
+    box-shadow: var(--glass-rim);
+  }
   .pricing-notes { max-width: 75ch; }
   .pricing-actions { margin-top: .85rem; }
 
@@ -183,12 +215,18 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
     .bundle-row .price-contact { grid-column: 2; }
   }
   @media (min-width: 64rem) {
-    .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr); }
     .price-card--partnership { grid-column: auto; }
+    .price-card--partnership .price-terms strong { display: inline; }
     .bundle-row { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; gap: 1rem; }
     .bundle-row .price-contact { grid-column: auto; }
   }
   @media (max-width: 42.99rem) {
     .price-contact { justify-self: stretch; }
+    .price-card .price-contact { align-self: stretch; }
+  }
+  @media (max-width: 23rem) {
+    .price-terms > div { padding-inline: .52rem; }
+    .price-terms strong { font-size: 1rem; }
   }
 </style>

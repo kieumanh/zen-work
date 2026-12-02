@@ -10,9 +10,10 @@
   padding: 1.1rem;
   max-height: min(76vh, 45rem);
   overflow: auto;
-  background: #fffdf9;
-  border: 1px solid var(--border);
+  background: var(--glass-panel);
+  border: 1px solid var(--glass-edge);
   border-radius: 1.2rem;
+  box-shadow: var(--glass-shadow);
 }
 .guide-index h2 { font-size: 1.2rem; }
 .guide-index details { border-top: 1px solid var(--border); }

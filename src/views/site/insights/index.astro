@@ -37,8 +37,8 @@ const articles = await getInsights(lang);
 
 <style>
   .reading-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
-  .reading-paths a { display: grid; gap: .32rem; padding: clamp(.9rem, 2.1vw, 1.5rem); background: #f8f1f7; border-radius: 1.1rem; border: 1px solid #e8dbe8; color: #5b3568; text-decoration: none; }
-  .reading-paths a:hover { background: #f3e8f6; text-decoration: underline; text-underline-offset: .22em; }
+  .reading-paths a { display: grid; gap: .32rem; padding: clamp(.9rem, 2.1vw, 1.5rem); background: var(--glass-panel); border-radius: 1.1rem; border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); color: #5b3568; text-decoration: none; }
+  .reading-paths a:hover { background: var(--glass-control-active); text-decoration: underline; text-underline-offset: .22em; }
   .reading-paths span { font-size: .9rem; line-height: 1.5; color: var(--muted); }
   .reading-group { margin-block-start: clamp(2.45rem, 6vw, 5rem); scroll-margin-top: 7rem; }
   @media (max-width: 48rem) { .reading-paths { grid-template-columns: 1fr; gap: .55rem; } }

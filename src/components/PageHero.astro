@@ -16,11 +16,12 @@ interface Props {
   pattern?: 'flow' | 'orbit' | 'grid' | 'layers';
   parent?: {title: string; href: string};
   eyebrow?: string;
+  class?: string;
 }
 
-const { title, introduction, photo, pattern, parent, eyebrow } = Astro.props;
+const { title, introduction, photo, pattern, parent, eyebrow, class: className } = Astro.props;
 ---
-<section class="container inner-hero">
+<section class:list={['container inner-hero', className]}>
   <nav class="breadcrumbs" aria-label={t('Đường dẫn', 'Breadcrumbs')}>
     <ol>
       <li><a href={paths.home}>{t('Trang chủ', 'Home')}</a></li>

@@ -12,7 +12,14 @@ const paths = getPaths(lang);
 
 const releases = [
   {
-    version: 'v' + site.version, title: t('Dễ so sánh các gói dịch vụ', 'Easier package comparisons'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'layers',
+    version: 'v' + site.version, title: t('Trang Dịch vụ và giao diện kính lỏng', 'Services and Liquid Glass styling'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'layers',
+    notes: [
+      t('Đưa bảng giá lên đầu trang Dịch vụ, thêm lối tắt đến combo và phạm vi hỗ trợ.', 'Moved pricing higher on the services page and added shortcuts to bundles and scope.'),
+      t('Đồng bộ lớp kính ở điều hướng, thẻ và biểu mẫu, có nền đặc cho chế độ giảm trong suốt.', 'Unified glass styling for navigation, cards and forms, with opaque surfaces for reduced transparency.'),
+    ],
+  },
+  {
+    version: 'v1.6.4', title: t('Dễ so sánh các gói dịch vụ', 'Easier package comparisons'), date: '2026-12-02', state: t('Thông tin dịch vụ', 'Service information'), icon: 'layers',
     notes: [
       t('Làm nổi bật giá từng dịch vụ, cho mở chi tiết khi cần và đặt tổng giá combo 3 tháng và 6 tháng cạnh nhau.', 'Made service prices easier to find, added expandable descriptions and placed 3- and 6-month bundle totals side by side.'),
     ],

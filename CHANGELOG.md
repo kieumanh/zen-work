@@ -1,5 +1,10 @@
 # Thay đổi Zenwork
 
+## 1.6.5 — 02/12/2026
+
+- Đưa bảng giá lên gần đầu trang Dịch vụ và thêm lối tắt đến giá, combo và phạm vi hỗ trợ. Tinh gọn thẻ giá và ví dụ giao ca trên màn hình nhỏ.
+- Áp dụng kính mờ cho điều hướng, đồng bộ viền bắt sáng của các nút, thẻ và mục lục. Chế độ giảm trong suốt dùng bề mặt nền đặc.
+
 ## 1.6.4 — 02/12/2026
 
 - Làm nổi bật giá và nút trao đổi trong thẻ dịch vụ. Khách có thể mở phạm vi chi tiết và khoản cần dự trù ngay trong thẻ.

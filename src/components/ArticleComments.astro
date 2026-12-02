@@ -61,8 +61,8 @@ const { article } = Astro.props as { article: string };
   .comments-heading p, .comment-note, [role="status"] { color: var(--muted); font-size: .95rem; }
   [role="status"]:empty { display: none; }
   [role="status"] { margin: .75rem 0 0; }
-  .comment-panel { border: 1px solid #e4d2e8; border-radius: 1.25rem; background: #fffdfb; padding: clamp(1rem, 3.5vw, 1.65rem); margin-top: 1rem; }
-  #comment-admin { background: #f9eff9; }
+  .comment-panel { border: 1px solid var(--glass-edge); border-radius: 1.25rem; background: var(--glass-panel); box-shadow: var(--glass-shadow); padding: clamp(1rem, 3.5vw, 1.65rem); margin-top: 1rem; }
+  #comment-admin { background: var(--glass-control); }
   summary { cursor: pointer; color: var(--plum); font-weight: 700; padding-block: .32rem; }
   details[open] summary { margin-bottom: .8rem; }
   form:not([hidden]) { display: grid; justify-items: start; gap: .9rem; }
@@ -74,7 +74,7 @@ const { article } = Astro.props as { article: string };
   #comment-verify { width: 100%; }
   .comment-list { display: grid; gap: .7rem; }
   #comments-more { margin-block: .75rem .25rem; }
-  .article-comments :global(.published-comment) { background: var(--paper); border: 1px solid #e8d9ea; padding: .95rem 1rem; border-radius: .95rem; overflow-wrap: anywhere; }
+  .article-comments :global(.published-comment) { background: var(--glass-panel); border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); padding: .95rem 1rem; border-radius: .95rem; overflow-wrap: anywhere; }
   .article-comments :global(.published-comment strong) { color: var(--plum-deep); }
   .article-comments :global(.published-comment time) { display: block; color: var(--muted); font-size: .84rem; }
   .article-comments :global(.published-comment p) { white-space: pre-wrap; margin: .4rem 0 0; }

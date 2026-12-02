@@ -6,7 +6,7 @@ import ContactBand from '../../components/ContactBand.astro';
 import ServicePricing from '../../components/ServicePricing.astro';
 import { getMethodContent } from '../../data/method';
 import { getLanguage, translate } from '../../i18n/language';
-import { contactForm, getPaths, serviceContact } from '../../i18n/paths';
+import { getPaths, serviceContact } from '../../i18n/paths';
 
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
@@ -15,13 +15,21 @@ const paths = getPaths(lang);
 const talkLabel = t('Trao đổi với mình', 'Talk to me');
 ---
 <Base title={t('Dịch vụ', 'Services')} description={t('Xem phạm vi và chi phí xây website, ứng dụng và gói đồng hành truyền thông, chăm sóc khách hàng của Zenwork.', 'See the scope and pricing for Zenwork’s websites, business apps, communications and customer care support.')}>
-  <PageHero title={t('Mình có thể giúp bạn việc gì?', 'What can I help you with?')} introduction={t('Mình bắt đầu bằng cách nghe bạn kể về một ngày làm việc thật. Rồi mình cùng bạn chọn việc cần gỡ và thử một cách vừa sức.', 'I start by listening to what a real day at work looks like for you. Then we pick one problem and try a change you can manage.')} photo="studio" pattern="grid">
-    <div class="actions"><a href={contactForm(lang)} class="button button--primary">{t('Kể mình nghe việc đang vướng', 'Tell me where you’re stuck')}</a><a href="#chi-phi" class="text-link">{t('Xem giá và gói combo', 'See pricing and bundles')}</a></div>
+  <PageHero class="services-hero" title={t('Website, ứng dụng và đồng hành', 'Websites, apps and ongoing support')} introduction={t('Bạn có thể bắt đầu với một website, một ứng dụng cho đội ngũ hoặc cùng mình xây cách truyền thông và chăm sóc khách hàng.', 'Start with a website, an app for your team, or work with me on communications and customer care.')} photo="studio" pattern="grid">
+    <nav class="service-jump" aria-label={t('Các mục trên trang Dịch vụ', 'On this services page')}>
+      <a href="#chi-phi" class="button button--primary">{t('Xem bảng giá', 'See pricing')} <span aria-hidden="true">↓</span></a>
+      <a href="#goi-combo" class="button button--outline">{t('Gói combo', 'Bundles')} <span aria-hidden="true">↓</span></a>
+      <a href="#pham-vi" class="button button--outline">{t('Phạm vi hỗ trợ', 'Scope of support')} <span aria-hidden="true">↓</span></a>
+    </nav>
   </PageHero>
+  <ServicePricing/>
   <section class="container page-section service-catalog" id="pham-vi" aria-labelledby="services-heading">
     <div class="service-heading">
-      <h2 id="services-heading">{t('Bạn cần mình giúp phần nào?', 'Where do you need a hand?')}</h2>
-      <p>{t('Bạn có thể bắt đầu ở bất kỳ bước nào, tùy vào việc đội ngũ đang cần.', 'Start with the kind of help your team needs right now.')}</p>
+      <div>
+        <h2 id="services-heading">{t('Bạn cần mình giúp phần nào?', 'Where do you need a hand?')}</h2>
+        <p>{t('Nếu bạn đang tìm cách bắt đầu, cứ chọn phần việc đội ngũ cần hỗ trợ trước.', 'If you’re deciding where to start, choose the work your team needs help with first.')}</p>
+      </div>
+      <a class="text-link" href="#giao-ca">{t('Xem ví dụ giao ca', 'See a handover example')}</a>
     </div>
     <div class="service-grid">
       {services.map(service => (
@@ -50,34 +58,81 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
       ))}
     </div>
   </section>
-  <ServicePricing/>
-  <section class="container page-section">
-    <div class="section-heading">
-      <h2>{t('Nếu lễ tân cứ phải hỏi lại thì sao?', 'What if reception keeps asking the same questions?')}</h2>
-      <p>{t('Ví dụ minh họa ở một cơ sở lưu trú nhận đặt phòng từ nhiều kênh.', 'An example from an accommodation property taking bookings through several channels.')}</p>
+  <section class="container handover-section" id="giao-ca" aria-labelledby="handover-title">
+    <div class="handover-panel">
+      <div>
+        <h2 id="handover-title">{t('Nếu lễ tân cứ phải hỏi lại thì sao?', 'What if reception keeps asking the same questions?')}</h2>
+        <p>{t('Với nơi lưu trú nhận đặt phòng từ nhiều kênh, mình có thể bắt đầu bằng sơ đồ giao ca hiện tại và một mẫu để thử trong một ca.', 'For a property taking bookings from several channels, we can start by mapping the current handover and making a template to try on one shift.')}</p>
+      </div>
+      <div>
+        <div class="accordion">
+          <details><summary>{t('Xem một ca làm việc', 'Watch one shift')}</summary><p>{t('Mình đi cùng lễ tân qua một lượt nhận đặt phòng và giao ca. Mình ghi lại thông tin nào phải hỏi lại và ai sẽ cần nó. Cuối lượt, hai bên có một ghi chép để cùng kiểm tra ngay trong ca.', 'I follow one booking through reception and handover. I note which details people ask for again and who needs them. By the end, we have a note both sides can check during the shift.')}</p></details>
+          <details><summary>{t('Thử một thay đổi nhỏ', 'Try one small change')}</summary><p>{t('Mình cùng lễ tân làm một mẫu giao ca và thử với một loại phòng. Sau ca, mình hỏi người trực thấy có dễ hơn không và đếm số lần họ phải tìm lại tin nhắn. Từ đó mình biết nên giữ mẫu, sửa cách ghi hay nối thêm công cụ.', 'We make one handover template and try it with one room type. After the shift, I ask the person on duty what got easier and count how often they had to dig through messages. That tells us whether to keep the template, change how we record things or connect another tool.')}</p></details>
+          <details><summary>{t('Để người nhận ca tự thử', 'Let the next shift try it')}</summary><p>{t('Người tiếp quản tự xác nhận thông tin, sửa một lượt bị sai và tìm chỗ xem hướng dẫn. Hai bên hẹn ngày xem lại những gì đã ghi trước khi quyết định mở rộng.', 'The next person confirms a booking, corrects a mistake and finds the instructions on their own. We set a date to review what happened before deciding whether to expand the trial.')}</p></details>
+        </div>
+        <div class="actions"><a class="button button--primary" href={serviceContact(lang, 'kham-pha', { example: 'giao-ca' })}>{t('Trao đổi về việc giao ca bên bạn', 'Talk about your shift handovers')}</a><a class="text-link" href={paths.scopeExample + '#scope-output'}>{t('Xem mẫu đầu ra', 'See the example deliverables')}</a></div>
+      </div>
     </div>
-    <p class="handover-example">{t('Bạn có thể bắt đầu bằng một lần giao ca gần đây. Đầu ra đầu tiên gồm sơ đồ giao ca hiện tại và một mẫu để thử trong một ca.', 'Start with a recent handover. The first deliverables would be a map of the current handover and a template to try on one shift.')}</p>
-    <div class="accordion">
-      <details><summary>{t('Xem một ca làm việc', 'Watch one shift')}</summary><p>{t('Mình đi cùng lễ tân qua một lượt nhận đặt phòng và giao ca. Mình ghi lại thông tin nào phải hỏi lại và ai sẽ cần nó. Cuối lượt, hai bên có một ghi chép để cùng kiểm tra ngay trong ca.', 'I follow one booking through reception and handover. I note which details people ask for again and who needs them. By the end, we have a note both sides can check during the shift.')}</p></details>
-      <details><summary>{t('Thử một thay đổi nhỏ', 'Try one small change')}</summary><p>{t('Mình cùng lễ tân làm một mẫu giao ca và thử với một loại phòng. Sau ca, mình hỏi người trực thấy có dễ hơn không và đếm số lần họ phải tìm lại tin nhắn. Từ đó mình biết nên giữ mẫu, sửa cách ghi hay nối thêm công cụ.', 'We make one handover template and try it with one room type. After the shift, I ask the person on duty what got easier and count how often they had to dig through messages. That tells us whether to keep the template, change how we record things or connect another tool.')}</p></details>
-      <details><summary>{t('Để người nhận ca tự thử', 'Let the next shift try it')}</summary><p>{t('Người tiếp quản tự xác nhận thông tin, sửa một lượt bị sai và tìm chỗ xem hướng dẫn. Hai bên hẹn ngày xem lại những gì đã ghi trước khi quyết định mở rộng.', 'The next person confirms a booking, corrects a mistake and finds the instructions on their own. We set a date to review what happened before deciding whether to expand the trial.')}</p></details>
-    </div>
-    <p class="actions"><a class="button button--primary" href={serviceContact(lang, 'kham-pha', { example: 'giao-ca' })}>{t('Trao đổi về việc giao ca bên bạn', 'Talk about your shift handovers')}</a><a class="text-link" href={paths.scopeExample + '#scope-output'}>{t('Xem mẫu đầu ra', 'See the example deliverables')}</a></p>
   </section>
   <ContactBand title={t('Mình và bạn có thể bắt đầu từ một việc', 'We can start with one task')} text={t('Kể mình nghe việc gì đang vướng, ai liên quan và khi nào bạn cần thấy điều đầu tiên thay đổi.', 'Tell me what\'s getting stuck, who\'s involved and when you need to see the first change.')}/>
 </Base>
 
 <style>
+  :global(.services-hero) { padding-block-start: clamp(1rem, 2.7vw, 2.15rem); }
+  :global(.services-hero .breadcrumbs) { margin-block-end: clamp(.8rem, 2vw, 1.6rem); }
+  :global(.services-hero .inner-hero-grid) {
+    gap: clamp(1rem, 4vw, 4.1rem);
+    padding-block: 0 clamp(1.5rem, 4vw, 3rem);
+    border-block-end: 0;
+  }
+  :global(.services-hero .inner-hero-copy h1) {
+    margin-block-end: .35em;
+    font-size: clamp(2.15rem, 4.4vw, 4.25rem);
+    color: var(--plum-deep);
+    background: none;
+  }
+  :global(.services-hero .lead) { margin-block-end: 1.15rem; }
+  :global(.services-hero .scene) {
+    min-height: 0;
+    aspect-ratio: 1.75;
+  }
+  .service-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+  }
+  .service-jump .button {
+    min-block-size: 2.8rem;
+    padding: .5rem .8rem;
+    font-size: .875rem;
+  }
+  .service-jump .button span { font-size: 1rem; }
   .service-catalog {
-    padding-block-start: clamp(2rem, 4vw, 4.25rem);
+    padding-block: clamp(2.3rem, 5vw, 4.6rem);
   }
   .service-heading {
-    max-inline-size: 42rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: .6rem 1.5rem;
     margin-block-end: clamp(1.2rem, 2.8vw, 2.2rem);
   }
   .service-heading h2 { margin-block-end: .36em; color: var(--plum-deep); text-wrap: wrap; }
   .service-heading p { margin: 0; color: var(--muted); }
-  .handover-example { max-width: 68ch; }
+  .handover-section { padding-block-end: clamp(2.3rem, 4.5vw, 4.4rem); }
+  .handover-panel {
+    display: grid;
+    gap: .4rem 2rem;
+    padding: clamp(1.05rem, 3.4vw, 2.65rem);
+    border-radius: var(--round);
+    background: var(--glass-tint);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shadow);
+  }
+  .handover-panel h2 { font-size: clamp(1.45rem, 2.9vw, 2.5rem); color: var(--plum-deep); }
+  .handover-panel p { max-inline-size: 46ch; color: var(--muted); }
+  .handover-panel .actions { margin-block-start: 1rem; }
 
   .service-grid {
     display: grid;
@@ -88,13 +143,13 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
     --service-tint: #edf6f2;
     display: flex;
     flex-direction: column;
-    gap: .9rem;
+    gap: .75rem;
     min-inline-size: 0;
     padding: clamp(1rem, 2.8vw, 1.9rem);
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-edge);
     border-radius: var(--round);
-    background: var(--paper);
-    box-shadow: 0 .35rem 1.25rem #4c2d500b;
+    background: var(--glass-panel);
+    box-shadow: var(--glass-shadow);
   }
   #thiet-ke { --service-accent: #63406f; --service-tint: #f5edf8; }
   #co-van { --service-accent: #2c5771; --service-tint: #edf5fa; }
@@ -130,7 +185,7 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
   .service-fit { margin: 0; color: var(--muted); line-height: 1.6; }
   .service-outcome {
     margin: auto 0 0;
-    padding: .85rem 1rem;
+    padding: .7rem .9rem;
     border-radius: .85rem;
     background: var(--service-tint);
     line-height: 1.58;
@@ -143,11 +198,8 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
     align-self: flex-start;
     min-block-size: 2.75rem;
     padding: .55rem 1rem;
-    border-color: #d2b8d5;
-    background: #f7edf8;
     color: var(--plum-deep);
   }
-  .service-cta:hover { background: #efdef2; }
   .service-process {
     margin-block-start: -.05rem;
     border-block-start: 1px solid var(--border);
@@ -184,8 +236,17 @@ const talkLabel = t('Trao đổi với mình', 'Talk to me');
   @media (min-width: 48rem) {
     .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .service-grid:has(.service-process[open]) { align-items: start; }
+    .handover-panel { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; }
+    .handover-panel .accordion > details:first-child { margin-block-start: 0; }
+  }
+  @media (max-width: 700px) {
+    :global(.services-hero .scene) { max-height: 8.75rem; aspect-ratio: 3.25; }
   }
   @media (max-width: 40rem) {
     .service-cta { align-self: stretch; }
+  }
+  @media (max-width: 26rem) {
+    .service-jump .button:first-child { flex-basis: 100%; }
+    .service-jump .button:not(:first-child) { flex: 1 1 auto; }
   }
 </style>
