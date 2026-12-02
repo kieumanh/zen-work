@@ -12,7 +12,11 @@ const paths = getPaths(lang);
 
 const releases = [
   {
-    version: 'v' + site.version, title: t('Nhạc nền và nút về đầu trang', 'Background music and back to top'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'waves',
+    version: 'v' + site.version, title: t('Về đầu trang sớm hơn', 'Earlier access to back to top'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'arrowUp',
+    notes: [t('Nút về đầu trang xuất hiện khi cuộn qua 20% quãng cuộn.', 'The back-to-top button appears once you scroll past 20% of the scrollable distance.')],
+  },
+  {
+    version: 'v1.6.7', title: t('Nhạc nền và nút về đầu trang', 'Background music and back to top'), date: '2026-12-02', state: t('Giao diện', 'Design'), icon: 'waves',
     notes: [
       t('Phát hành bản nhạc không lời “Mặt hồ lắng”, có phát, tạm dừng và chỉnh âm lượng.', 'Released the instrumental “When the Lake Settles” with play, pause and volume controls.'),
       t('Nút về đầu trang xuất hiện khi đã cuộn 30%. Hai cụm điều khiển nằm ở hai góc dưới trên các kích thước màn hình.', 'The back-to-top button appears after scrolling 30%. The controls sit in opposite bottom corners across screen sizes.'),

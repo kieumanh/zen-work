@@ -214,7 +214,7 @@ function setupBackToTop() {
   const update = () => {
     frame = 0;
     const distance = root.scrollHeight - window.innerHeight;
-    const hidden = distance <= 0 || window.scrollY / distance < .3;
+    const hidden = distance <= 0 || window.scrollY <= distance * .2;
     if (hidden && document.activeElement === button) main?.focus({ preventScroll: true });
     button.hidden = hidden;
   };
