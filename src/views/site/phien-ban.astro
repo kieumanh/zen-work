@@ -12,7 +12,14 @@ const paths = getPaths(lang);
 
 const releases = [
   {
-    version: 'v' + site.version, title: t('Trang Dịch vụ và giao diện kính lỏng', 'Services and Liquid Glass styling'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'layers',
+    version: 'v' + site.version, title: t('Logo và chuyển động trên website', 'Logo and site motion'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'spark',
+    notes: [
+      t('Bỏ đường viền tím dưới logo trên trang chủ và giữ vòng focus khi dùng bàn phím.', 'Removed the purple line under the homepage logo and kept its visible keyboard focus.'),
+      t('Phần giới thiệu, ảnh minh họa và thẻ tính năng chuyển động nhẹ một lần khi vào màn hình. Nút bấm có phản hồi khi chạm hoặc rê chuột.', 'Introductions, illustrations and feature cards animate gently once as they enter view. Buttons respond to touch and hover.'),
+    ],
+  },
+  {
+    version: 'v1.6.5', title: t('Trang Dịch vụ và giao diện kính lỏng', 'Services and Liquid Glass styling'), date: '2026-12-02', state: t('Giao diện', 'Design'), icon: 'layers',
     notes: [
       t('Đưa bảng giá lên đầu trang Dịch vụ, thêm lối tắt đến combo và phạm vi hỗ trợ.', 'Moved pricing higher on the services page and added shortcuts to bundles and scope.'),
       t('Đồng bộ lớp kính ở điều hướng, thẻ và biểu mẫu, có nền đặc cho chế độ giảm trong suốt.', 'Unified glass styling for navigation, cards and forms, with opaque surfaces for reduced transparency.'),

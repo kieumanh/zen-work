@@ -1,0 +1,67 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-motion="active"] [data-entering]:not(:focus-within) {
+    animation: zen-enter 420ms var(--ease-out) backwards;
+  }
+  html[data-motion="active"] [data-entering="intro"]:not(:focus-within) {
+    --enter-rise: .72rem;
+    animation-duration: 500ms;
+  }
+  html[data-motion="active"] [data-entering="media"]:not(:focus-within) {
+    --enter-rise: .5rem;
+    animation-duration: 650ms;
+  }
+  html[data-motion="active"] [data-entering="feature"]:nth-child(3n + 2) { animation-delay: 30ms; }
+  html[data-motion="active"] [data-entering="feature"]:nth-child(3n + 3) { animation-delay: 60ms; }
+  html[data-motion="active"] :where(.scene, .contact-band)[data-entering="media"]::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 26%, #fff8ed48 49%, #ffe4cb36 54%, transparent 73%);
+    animation: zen-glint 610ms var(--ease-out) both;
+  }
+  html[data-motion="active"] .contact-band[data-entering="media"]::before { z-index: -1; }
+  @keyframes zen-enter {
+    from { opacity: .88; translate: 0 var(--enter-rise, .55rem); }
+    to { opacity: 1; translate: none; }
+  }
+  @keyframes zen-glint {
+    0% { transform: translateX(-100%); opacity: 0; }
+    26% { opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+  }
+
+  html[data-motion="active"] :is(.button, .menu-toggle, .language-link, .quiet-button, .footer-cta, .method-tabs button) {
+    transition: translate 180ms var(--ease-out), scale 150ms var(--ease-out),
+      background-color var(--quick), border-color var(--quick), color var(--quick);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-motion="active"] :is(.button, .menu-toggle, .language-link, .quiet-button, .footer-cta, .method-tabs button):hover:not(:disabled, [aria-disabled="true"]) { translate: 0 -2px; }
+  }
+  html[data-motion="active"] :is(.button, .menu-toggle, .language-link, .quiet-button, .footer-cta, .method-tabs button):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
+    translate: 0 1px;
+    scale: .98;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-motion="active"] :is(.button--primary, .button--light) { position: relative; }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-motion="active"] :is(.button--primary, .button--light):hover:not(:disabled, [aria-disabled="true"])::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent, #fff8ed40, transparent) no-repeat;
+      background-size: 62% 100%;
+      animation: zen-button-glint 520ms ease-out both;
+    }
+    @keyframes zen-button-glint {
+      0% { background-position: -170% center; opacity: 0; }
+      30% { opacity: .95; }
+      100% { background-position: 270% center; opacity: 0; }
+    }
+  }
+}

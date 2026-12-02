@@ -1,4 +1,5 @@
 import { getLanguage, translate } from '../i18n/language';
+import { setupPageMotion } from './site-motion';
 
 const lang = getLanguage(document.documentElement.lang);
 const t = translate(lang);
@@ -52,6 +53,8 @@ if (motionButton && motionLabel) {
   });
   reduceMotion.addEventListener('change', updateMotion);
 }
+
+setupPageMotion(document.documentElement);
 
 for (const board of document.querySelectorAll<HTMLElement>('[data-method]')) {
   const tabs = board.querySelector<HTMLElement>('[data-method-tabs]');

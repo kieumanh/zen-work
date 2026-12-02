@@ -1,5 +1,10 @@
 # Thay đổi Zenwork
 
+## 1.6.6 — 02/12/2026
+
+- Bỏ đường viền tím dưới logo ở trang chủ và giữ chỉ báo focus khi điều hướng bằng bàn phím.
+- Thêm chuyển động một lượt cho phần giới thiệu, minh họa, thẻ tính năng và khối liên hệ. Nút phản hồi khi rê chuột hoặc nhấn. Các hiệu ứng tôn trọng tùy chọn giảm chuyển động.
+
 ## 1.6.5 — 02/12/2026
 
 - Đưa bảng giá lên gần đầu trang Dịch vụ và thêm lối tắt đến giá, combo và phạm vi hỗ trợ. Tinh gọn thẻ giá và ví dụ giao ca trên màn hình nhỏ.
