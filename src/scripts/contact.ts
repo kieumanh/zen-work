@@ -1,3 +1,4 @@
+import { getPricingOffers } from '../data/pricing';
 import { getLanguage, translate } from '../i18n/language';
 import { getPaths, serviceContact } from '../i18n/paths';
 import { loadTurnstile } from './turnstile';
@@ -18,23 +19,33 @@ if (form && status && verification && challenge && retry && submit && caption) {
   const params = new URLSearchParams(location.search);
   const service = params.get('dich-vu');
   const example = service === 'kham-pha' && params.get('tinh-huong') === 'giao-ca' ? 'giao-ca' : undefined;
+  const requestedOffer = params.get('goi');
+  const offer = Object.values(getPricingOffers(lang)).find(item => item.id === requestedOffer && item.service === service);
+  const offerFor = (option?: HTMLOptionElement) => option?.dataset.service === offer?.service ? offer : undefined;
   const matchingOption = Array.from(topic?.options ?? []).find(option => option.dataset.service === service);
   const languageLinks = document.querySelectorAll<HTMLAnchorElement>('.language-link');
   const selectedTopic = document.querySelector<HTMLElement>('#contact-topic');
   const selectedTopicLabel = selectedTopic?.querySelector('strong');
+  const selectedOffer = document.querySelector<HTMLElement>('#contact-offer');
+  const selectedOfferLabel = selectedOffer?.querySelector('strong');
   const exampleHint = document.querySelector<HTMLElement>('#contact-context');
   const updateSelection = (option?: HTMLOptionElement) => {
     const selectedService = option?.dataset.service;
     const selectedExample = selectedService === service ? example : undefined;
+    const currentOffer = offerFor(option);
     for (const link of languageLinks) {
       const destinationLanguage = getLanguage(link.hreflang);
       link.href = selectedService
-        ? serviceContact(destinationLanguage, selectedService, selectedExample)
+        ? serviceContact(destinationLanguage, selectedService, { example: selectedExample, offer: currentOffer?.id })
         : getPaths(destinationLanguage).contact;
     }
     if (selectedTopic && selectedTopicLabel) {
       selectedTopicLabel.textContent = option?.text ?? '';
-      selectedTopic.hidden = !option;
+      selectedTopic.hidden = !option || !!currentOffer;
+    }
+    if (selectedOffer && selectedOfferLabel) {
+      selectedOfferLabel.textContent = currentOffer?.title ?? '';
+      selectedOffer.hidden = !currentOffer;
     }
     if (exampleHint) exampleHint.hidden = !selectedExample;
   };
@@ -143,11 +154,12 @@ if (form && status && verification && challenge && retry && submit && caption) {
     const data = new FormData(form);
     const fields = ['name', 'email', 'organization', 'topic', 'description', 'scope'];
     const contact = Object.fromEntries(fields.map(name => [name, String(data.get(name) ?? '')]));
+    const currentOffer = offerFor(topic?.selectedOptions[0]);
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...contact, language: lang, token, requestId: submittedId }),
+        body: JSON.stringify({ ...contact, offer: currentOffer?.title, language: lang, token, requestId: submittedId }),
         signal: AbortSignal.timeout(20000),
       });
       const result = await response.json();

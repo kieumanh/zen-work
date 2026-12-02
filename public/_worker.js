@@ -79,14 +79,16 @@ function contactFields(data) {
   const topic = get('topic');
   const organization = get('organization');
   const scope = get('scope');
+  const offer = get('offer');
   const token = get('token');
   const requestId = get('requestId');
   const language = get('language') === 'en' ? 'en' : 'vi';
   if (!name || name.length > 80 || /[\r\n]/.test(name) || !description || description.length > 1200
     || email.length > 120 || !/^[^\s<>,;:"@]+@[^\s<>,;:"@]+\.[^\s<>,;:"@]+$/.test(email)
     || organization.length > 100 || scope.length > 120 || !topics.includes(topic)
+    || offer.length > 100 || /[\r\n]/.test(offer)
     || !token || token.length > 2048 || !/^[0-9a-f-]{36}$/.test(requestId)) return null;
-  return { name, email, description, topic, organization, scope, token, requestId, language };
+  return { name, email, description, topic, organization, scope, token, requestId, language, ...(offer ? { offer } : {}) };
 }
 
 async function challengePassed(token, secret, ip, action = 'contact') {
@@ -135,6 +137,7 @@ async function sendContact(contact, key, fingerprint, reference, language) {
     'Tên: ' + contact.name,
     'Email: ' + contact.email,
     'Nhu cầu: ' + contact.topic,
+    ...(contact.offer ? ['Gói quan tâm · ' + contact.offer] : []),
     ...(contact.organization ? ['Tổ chức hoặc dự án: ' + contact.organization] : []),
     ...(contact.scope ? ['Mốc thời gian hoặc ngân sách: ' + contact.scope] : []),
     '',
@@ -145,6 +148,7 @@ async function sendContact(contact, key, fingerprint, reference, language) {
     contactRow('Tên người liên hệ', contact.name),
     contactRow('Email', contact.email),
     contactRow('Nhu cầu trao đổi', contact.topic),
+    ...(contact.offer ? [contactRow('Gói quan tâm', contact.offer)] : []),
     ...(contact.organization ? [contactRow('Tổ chức hoặc dự án', contact.organization)] : []),
     ...(contact.scope ? [contactRow('Thời gian hoặc ngân sách', contact.scope)] : []),
   ].join('');

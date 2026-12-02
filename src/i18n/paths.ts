@@ -29,9 +29,12 @@ const pathsByLanguage = { vi: makePaths('vi'), en: makePaths('en') };
 export const getPaths = (lang: Language) => pathsByLanguage[lang];
 export const ecosystemLink = (lang: Language) => getPaths(lang).about + '#he-sinh-thai';
 export const contactForm = (lang: Language) => getPaths(lang).contact + '#contact-form-section';
-export const serviceContact = (lang: Language, id: string, example?: 'giao-ca') =>
-  getPaths(lang).contact + '?dich-vu=' + encodeURIComponent(id)
-    + (example ? '&tinh-huong=' + example : '') + '#contact-form-section';
+export function serviceContact(lang: Language, id: string, context?: { example?: 'giao-ca'; offer?: string }) {
+  const params = new URLSearchParams({ 'dich-vu': id });
+  if (context?.example) params.set('tinh-huong', context.example);
+  if (context?.offer) params.set('goi', context.offer);
+  return getPaths(lang).contact + '?' + params + '#contact-form-section';
+}
 
 const guide = {
   vi: getPaths('vi').projects + 'huong-thien-nature/cam-nang-living-zen/',

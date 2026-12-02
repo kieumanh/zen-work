@@ -1,5 +1,11 @@
 # Thay đổi Zenwork
 
+## 1.6.3 — 02/12/2026
+
+- Công bố mức tham khảo cho website, ứng dụng và gói đồng hành truyền thông, nội dung, chăm sóc khách hàng và cộng đồng.
+- Thêm tổng giá cho ba combo theo kỳ 3 hoặc 6 tháng và làm rõ ưu đãi đồng hành 6 tháng.
+- Liên kết từ mỗi gói điền sẵn lựa chọn trong biểu mẫu và gửi tên gói vào email của Zenwork.
+
 ## 1.6.2 — 02/12/2026
 
 - Trang chủ nối từng khó khăn với một dự án. Hồ sơ đưa phần đã dùng và cách xem lên trước mốc thời gian và nhận diện.

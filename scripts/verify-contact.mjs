@@ -15,6 +15,7 @@ const config = await worker.fetch(new Request(endpoint), env);
 assert.deepEqual(await config.json(), { siteKey: 'site-test' });
 assert.equal((await post(form, 'https://example.org')).status, 403);
 assert.equal((await post({ ...form, email: 'a@b.test,c@d.test' })).status, 400);
+assert.equal((await post({ ...form, offer: 'a'.repeat(101) })).status, 400);
 
 const sends = [];
 let language = 'vi';
@@ -22,6 +23,7 @@ let passed = false;
 let turnstileStatus = 200;
 let resentStatus = 200;
 let deliveryData = { data: [{ id: 'inquiry' }, { id: 'receipt' }] };
+let offer = '';
 globalThis.fetch = async (url, request) => {
   if (url.includes('/siteverify')) {
     assert.equal(request.body.get('secret'), env.TURNSTILE_SECRET_KEY);
@@ -35,6 +37,12 @@ globalThis.fetch = async (url, request) => {
   assert(inquiry.html.includes('&lt;script&gt;alert(1)&lt;/script&gt; &amp;'));
   assert(!inquiry.html.includes('<script>'));
   assert(inquiry.html.includes('Mã trao đổi'));
+  if (offer) {
+    assert(inquiry.text.includes('Gói quan tâm · ' + offer));
+    assert(inquiry.html.includes('Website &amp; App + Ongoing support'));
+  } else {
+    assert(!inquiry.text.includes('Gói quan tâm'));
+  }
   assert(receipt.html.includes('<html lang="' + language + '">'));
   assert(receipt.html.includes(language === 'en' ? 'Thank you for writing to me' : 'Cảm ơn bạn đã liên hệ'));
   assert(!receipt.html.includes(form.description));
@@ -85,7 +93,8 @@ language = 'en';
 turnstileStatus = 200;
 resentStatus = 200;
 deliveryData = { data: [{ id: 'inquiry' }, { id: 'receipt' }] };
-const english = { ...form, language, requestId: crypto.randomUUID() };
+offer = 'Website & App + Ongoing support';
+const english = { ...form, offer, language, requestId: crypto.randomUUID() };
 const received = await post(english);
 assert.equal(received.status, 200);
 assert.deepEqual(await (await post({ ...english, token: 'en-retry-token' })).json(), await received.json());

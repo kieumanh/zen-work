@@ -3,7 +3,7 @@ import { getPaths, ecosystemLink } from '../i18n/paths';
 export const site = {
   name: 'Zenwork',
   origin: 'https://zenwork.io.vn',
-  version: '1.6.2',
+  version: '1.6.3',
   releaseDate: '2026-12-02',
   email: 'support@zenwork.io.vn',
   phone: '0388000680',

@@ -12,7 +12,14 @@ const paths = getPaths(lang);
 
 const releases = [
   {
-    version: 'v' + site.version, title: t('Từ tình huống đến trao đổi', 'From a problem to a conversation'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'message',
+    version: 'v' + site.version, title: t('Chi phí xây dựng và gói combo', 'Development costs and service bundles'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'layers',
+    notes: [
+      t('Thêm giá website, ứng dụng và đồng hành cùng ba combo theo kỳ 3 hoặc 6 tháng.', 'Added website, app and ongoing support prices, plus three bundles with 3- or 6-month terms.'),
+      t('Nêu rõ quyền lợi và khoản tiết kiệm khi chọn 6 tháng. Biểu mẫu ghi sẵn gói khách quan tâm.', 'Explained the benefits and savings on six-month plans. The contact form carries through the package each visitor selects.'),
+    ],
+  },
+  {
+    version: 'v1.6.2', title: t('Từ tình huống đến trao đổi', 'From a problem to a conversation'), date: '2026-12-02', state: t('Cải thiện trải nghiệm', 'Experience update'), icon: 'message',
     notes: [
       t('Mình nối sáu tình huống ở trang chủ với hồ sơ, thêm ảnh bảng Kanban và đưa phạm vi hợp tác lên gần phần chi phí.', 'I linked six problems on the homepage to project profiles, added a Kanban screenshot and put an example scope beside the cost information.'),
       t('Biểu mẫu hiện ba trường cần thiết, giữ lời nhắn khi xác minh cần thử lại và đặt Zalo bên cạnh nút gửi.', 'The form shows three required fields, keeps what you type when verification needs a retry, and places Zalo beside the send button.'),
