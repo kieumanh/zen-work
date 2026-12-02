@@ -12,7 +12,14 @@ const paths = getPaths(lang);
 
 const releases = [
   {
-    version: 'v' + site.version, title: t('Logo và chuyển động trên website', 'Logo and site motion'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'spark',
+    version: 'v' + site.version, title: t('Nhạc nền và nút về đầu trang', 'Background music and back to top'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'waves',
+    notes: [
+      t('Phát hành bản nhạc không lời “Mặt hồ lắng”, có phát, tạm dừng và chỉnh âm lượng.', 'Released the instrumental “When the Lake Settles” with play, pause and volume controls.'),
+      t('Nút về đầu trang xuất hiện khi đã cuộn 30%. Hai cụm điều khiển nằm ở hai góc dưới trên các kích thước màn hình.', 'The back-to-top button appears after scrolling 30%. The controls sit in opposite bottom corners across screen sizes.'),
+    ],
+  },
+  {
+    version: 'v1.6.6', title: t('Logo và chuyển động trên website', 'Logo and site motion'), date: '2026-12-02', state: t('Giao diện', 'Design'), icon: 'spark',
     notes: [
       t('Bỏ đường viền tím dưới logo trên trang chủ và giữ vòng focus khi dùng bàn phím.', 'Removed the purple line under the homepage logo and kept its visible keyboard focus.'),
       t('Phần giới thiệu, ảnh minh họa và thẻ tính năng chuyển động nhẹ một lần khi vào màn hình. Nút bấm có phản hồi khi chạm hoặc rê chuột.', 'Introductions, illustrations and feature cards animate gently once as they enter view. Buttons respond to touch and hover.'),

@@ -1,5 +1,10 @@
 # Thay đổi Zenwork
 
+## 1.6.7 — 02/12/2026
+
+- Đưa nút phát, tạm dừng và chỉnh âm lượng từ trải nghiệm Hương Thiền Nature sang Zenwork. Phát hành bản nhạc không lời “Mặt hồ lắng”.
+- Hiện nút về đầu trang sau khi cuộn 30%. Hai cụm điều khiển dùng chung mặt kính Zenwork và có vùng chạm phù hợp với màn hình nhỏ.
+
 ## 1.6.6 — 02/12/2026
 
 - Bỏ đường viền tím dưới logo ở trang chủ và giữ chỉ báo focus khi điều hướng bằng bàn phím.

@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import FloatingTools from '../components/FloatingTools.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
 import '../styles/creative-zen.css';
@@ -72,6 +73,7 @@ const schema = {
   <body>
     <a class="skip-link" href="#main">{t('Đến nội dung chính', 'Skip to main content')}</a>
     <Header/>
+    <FloatingTools/>
     <main id="main" tabindex="-1"><slot/></main>
     <Footer/>
     <script>

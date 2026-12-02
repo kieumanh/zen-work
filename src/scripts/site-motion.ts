@@ -54,7 +54,7 @@ function setupTouchFeedback(root: HTMLElement) {
       event.pointerType === 'mouse' || !event.isPrimary || event.button !== 0 ||
       root.dataset.motion !== 'active' || !(event.target instanceof Element)
     ) return;
-    const action = event.target.closest('button, a[href]');
+    const action = event.target.closest('button, a[href], .tool-action');
     if (!action || action.matches(':disabled, [aria-disabled="true"]')) return;
 
     clearPress();

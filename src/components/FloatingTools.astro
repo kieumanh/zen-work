@@ -1,0 +1,121 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { languageOfPath, translate } from '../i18n/language';
+
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const track = site.backgroundTrack;
+const title = t(track.title, track.englishTitle);
+const music = t('Nhạc nền', 'Background music');
+const volume = t('Chỉnh âm lượng', 'Adjust volume');
+const top = t('Về đầu trang', 'Back to top');
+---
+<aside class="music-dock" aria-label={music} hidden>
+  <audio id="background-music" data-src={track.src} loop preload="none" aria-label={title}></audio>
+  <button class="tool-action music-toggle" type="button" aria-label={music} aria-controls="background-music" aria-pressed="false">
+    <span class="music-play"><Icon name="play" size={22}/></span>
+    <span class="music-pause"><Icon name="pause" size={22}/></span>
+    <span class="music-label">{music}</span>
+  </button>
+  <details class="music-options">
+    <summary class="tool-action" aria-label={volume} title={volume}><Icon name="volume" size={20}/></summary>
+    <div class="music-panel">
+      <p class="music-track">{title}</p>
+      <div class="music-volume-field">
+        <label for="music-volume">{t('Âm lượng', 'Volume')} <span class="music-volume-value" aria-hidden="true">35%</span></label>
+        <input id="music-volume" type="range" min="0" max="100" value="35" aria-valuetext="35%"/>
+      </div>
+      <p class="music-device-volume" hidden>{t('Dùng nút âm lượng trên thiết bị để điều chỉnh.', 'Use your device’s volume buttons to adjust the sound.')}</p>
+      <p class="music-status" role="status">{t('Nhấn phát để nghe.', 'Press play to listen.')}</p>
+    </div>
+  </details>
+</aside>
+<button class="tool-action back-to-top" type="button" aria-label={top} title={top} hidden><Icon name="arrowUp" size={23}/></button>
+<noscript>
+  <div class="container music-native">
+    <a href={track.src}>{t('Nghe', 'Listen to')} {title}</a>
+  </div>
+</noscript>
+
+<script>
+  import '../scripts/floating-tools';
+</script>
+
+<style>
+  :global(:root) {
+    --tools-size: 3.1rem;
+    --tools-edge: clamp(.7rem, 2vw, 1.3rem);
+    --tools-bottom: calc(var(--tools-edge) + env(safe-area-inset-bottom, 0px));
+    --tools-clearance: calc(var(--tools-size) + var(--tools-bottom) + .7rem);
+  }
+  :global(html.tools-ready) { scroll-padding-block-end: var(--tools-clearance); }
+  :global(.tools-ready .site-footer) { padding-block-end: var(--tools-clearance); }
+  .music-dock, .back-to-top {
+    position: fixed;
+    z-index: 3;
+    inset-block-end: var(--tools-bottom);
+    border: 1px solid var(--glass-edge);
+    border-radius: 3rem;
+    background: var(--glass-chrome);
+    color: var(--plum-deep);
+    box-shadow: var(--glass-float);
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .music-dock, .back-to-top {
+      background: var(--glass-chrome-frost);
+      -webkit-backdrop-filter: var(--glass-filter);
+      backdrop-filter: var(--glass-filter);
+    }
+  }
+  .music-dock {
+    display: flex;
+    align-items: center;
+    inset-inline-start: max(var(--tools-edge), env(safe-area-inset-left, 0px));
+  }
+  .back-to-top { inset-inline-end: max(var(--tools-edge), env(safe-area-inset-right, 0px)); }
+  .tool-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-inline-size: var(--tools-size);
+    min-block-size: var(--tools-size);
+    color: inherit;
+  }
+  .music-dock .tool-action { padding: .4rem .7rem; border: 0; background: transparent; }
+  .music-toggle { border-radius: 3rem 0 0 3rem; }
+  .music-options > summary.tool-action { list-style: none; border-inline-start: 1px solid var(--glass-edge); border-radius: 0 3rem 3rem 0; }
+  .music-options > summary::-webkit-details-marker { display: none; }
+  .music-options[open] > summary, .music-dock .tool-action:hover, .music-dock .music-toggle[aria-pressed="true"], .back-to-top:hover { background: var(--glass-control-active); }
+  .tool-action:focus-visible { outline-offset: -4px; }
+  .music-label { font-size: .85rem; font-weight: 700; white-space: nowrap; }
+  .music-pause, .music-toggle[aria-pressed="true"] .music-play { display: none; }
+  .music-toggle[aria-pressed="true"] .music-pause { display: inline-flex; }
+  .music-panel {
+    position: absolute;
+    inset: auto auto calc(100% + .65rem) 0;
+    inline-size: min(17rem, calc(100vw - 2 * var(--tools-edge)));
+    max-block-size: calc(100dvh - var(--tools-clearance) - 1rem);
+    overflow: auto;
+    padding: .9rem 1rem;
+    border: 1px solid var(--glass-edge);
+    border-radius: 1.15rem;
+    background: var(--glass-chrome);
+    box-shadow: var(--glass-float);
+  }
+  .music-track { margin: 0 0 .65rem; font: 650 1.04rem/1.4 var(--heading); }
+  .music-volume-field label { display: flex; justify-content: space-between; gap: .5rem; font-size: .88rem; }
+  .music-volume-value { font-variant-numeric: tabular-nums; }
+  .music-volume-field input { display: block; inline-size: 100%; block-size: 2rem; margin: .12rem 0; accent-color: var(--plum); cursor: pointer; }
+  .music-device-volume, .music-status { color: var(--muted); font-size: .79rem; line-height: 1.52; margin: .35rem 0 0; }
+  .music-native { padding-block: .85rem; }
+  @media (max-width: 40rem) {
+    :global(:root) { --tools-size: 2.75rem; }
+    .music-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .music-dock .tool-action { padding-inline: .5rem; }
+  }
+  @media print {
+    .music-dock, .back-to-top, .music-native { display: none; }
+  }
+</style>

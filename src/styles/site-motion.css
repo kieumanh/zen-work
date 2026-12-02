@@ -32,14 +32,14 @@
     100% { transform: translateX(100%); opacity: 0; }
   }
 
-  html[data-motion="active"] :is(.button, .menu-toggle, .language-link, .quiet-button, .footer-cta, .method-tabs button) {
+  html[data-motion="active"] :is(.button, .menu-toggle, .language-link, .quiet-button, .footer-cta, .tool-action, .method-tabs button) {
     transition: translate 180ms var(--ease-out), scale 150ms var(--ease-out),
       background-color var(--quick), border-color var(--quick), color var(--quick);
   }
   @media (hover: hover) and (pointer: fine) {
-    html[data-motion="active"] :is(.button, .menu-toggle, .language-link, .quiet-button, .footer-cta, .method-tabs button):hover:not(:disabled, [aria-disabled="true"]) { translate: 0 -2px; }
+    html[data-motion="active"] :is(.button, .menu-toggle, .language-link, .quiet-button, .footer-cta, .tool-action, .method-tabs button):hover:not(:disabled, [aria-disabled="true"]) { translate: 0 -2px; }
   }
-  html[data-motion="active"] :is(.button, .menu-toggle, .language-link, .quiet-button, .footer-cta, .method-tabs button):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
+  html[data-motion="active"] :is(.button, .menu-toggle, .language-link, .quiet-button, .footer-cta, .tool-action, .method-tabs button):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
     translate: 0 1px;
     scale: .98;
   }

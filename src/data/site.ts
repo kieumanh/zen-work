@@ -3,13 +3,18 @@ import { getPaths, ecosystemLink } from '../i18n/paths';
 export const site = {
   name: 'Zenwork',
   origin: 'https://zenwork.io.vn',
-  version: '1.6.6',
+  version: '1.6.7',
   releaseDate: '2026-12-02',
   email: 'support@zenwork.io.vn',
   phone: '0388000680',
   phoneLink: 'tel:+84388000680',
   zalo: 'https://zalo.me/0388000680',
   parent: 'https://huongthiennature.com/vi/',
+  backgroundTrack: {
+    src: '/audio/mat-ho-lang.mp3',
+    title: 'Mặt hồ lắng',
+    englishTitle: 'When the Lake Settles',
+  },
 } as const;
 
 export function getSiteContent(lang: Language) {
