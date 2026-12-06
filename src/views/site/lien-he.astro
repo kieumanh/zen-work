@@ -35,16 +35,29 @@ const channels = [
         </div>
         <label><span class="contact-field-title">{t('Việc đang vướng và điều bạn mong thay đổi', 'What\'s getting stuck and what you\'d like to change')} <small>{requiredLabel}</small></span><textarea name="description" rows="4" maxlength="1200" required></textarea></label>
         <details class="contact-options">
-          <summary>{t('Thêm chủ đề, tổ chức hoặc ngân sách', 'Add a topic, organization or budget')}</summary>
+          <summary>{t('Thêm thông tin về dự án', 'Add project details')}</summary>
           <div>
             <label>{t('Bạn muốn trao đổi về', 'What you\'d like to discuss')}<select name="topic">
               {services.map(service => <option data-service={service.id} value={service.topic}>{service.title}</option>)}
               <option data-service="other" value="Trao đổi khác">{t('Chuyện khác', 'Something else')}</option>
             </select></label>
             <label>{t('Tổ chức hoặc dự án của bạn', 'Your organization or project')}<input name="organization" autocomplete="organization" maxlength="100"/></label>
-            <label>{t('Thời gian hoặc ngân sách dự kiến', 'Expected timing or budget')}<input name="scope" maxlength="120"/></label>
+            <label>{t('Lĩnh vực', 'Industry or field')}<input name="industry" maxlength="80"/></label>
+            <label>{t('Kết quả mong muốn', 'Outcome you would like to see')}<textarea name="desired" rows="2" maxlength="350"></textarea></label>
+            <label>{t('Nguồn lực hiện có', 'Resources you already have')}<textarea name="resources" rows="2" maxlength="200"></textarea></label>
+            <div class="form-row">
+              <label>{t('Thời gian dự kiến', 'Approximate timing')}<input name="timeline" maxlength="100"/></label>
+              <label>{t('Khoảng ngân sách', 'Budget range')}<input name="budget" maxlength="100"/></label>
+            </div>
           </div>
         </details>
+        <fieldset id="contact-assessment" hidden class="customer-card">
+          <legend id="contact-assessment-name"></legend>
+          <p id="contact-assessment-summary"></p>
+          <label class="contact-consent"><input name="includeAssessment" type="checkbox" aria-describedby="contact-assessment-summary"/>
+            {t('Đính kèm tóm tắt kết quả vào lời nhắn', 'Attach the results summary to this message')}
+          </label>
+        </fieldset>
         <p class="form-note">{t('Mình dùng thông tin bạn gửi để đọc và trả lời.', 'I use what you send to read and respond to your message.')} <a href={paths.privacy}>{t('Xem quyền riêng tư', 'See the privacy notice')}</a>.</p>
         <div id="contact-challenge"></div>
         <p role="status" id="contact-verification" class="contact-status"></p>
@@ -81,6 +94,9 @@ const channels = [
   .contact-options { border-block: 1px solid var(--border); }
   .contact-options summary { padding-block: .65rem; color: var(--plum); font-weight: 600; }
   .contact-options > div { display: grid; gap: .9rem; padding: .35rem 0 1rem; }
+  #contact-assessment { min-inline-size: 0; }
+  .contact-form-wrap .contact-consent { display: flex; align-items: start; gap: .6rem; }
+  .contact-form-wrap .contact-consent input { width: 1.1rem; height: 1.1rem; min-height: 0; margin: .2rem 0 0; accent-color: var(--plum); }
   .contact-actions { margin: 0; }
   .contact-actions .text-link { min-height: 2.75rem; align-content: center; }
   .contact-status, .contact-context { margin: 0; font-size: .9rem; color: var(--muted); }

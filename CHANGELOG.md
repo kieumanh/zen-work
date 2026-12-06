@@ -1,5 +1,23 @@
 # Thay đổi Zenwork
 
+## 2.0.0
+
+- Chốt phiên bản Studio chiến lược và Nhật ký từ `2.0.0-rc.1`.
+
+## 2.0.0-rc.1 — Bản nghiệm thu ngày 06/12/2026
+
+- Kết hợp Studio chiến lược và Nhật ký Creative Zen. Giới thiệu Kiều Mạnh phụ trách đối ngoại và Hương Thiền phụ trách đối nội, cùng chịu trách nhiệm về giá trị bàn giao.
+- Khôi phục Business Clarity, hai công cụ tính, tám hướng giải pháp, năm trang lĩnh vực, 36 FAQ, thư viện tài liệu và 20 bài Nhật ký ở mỗi ngôn ngữ.
+- Giữ bảng giá, ưu đãi đã có và ba combo. Thêm phạm vi cam kết, quyền lợi có thể thỏa thuận, các mốc đồng hành và Zenwork Value Framework.
+- Cập nhật điều hướng song ngữ, tìm kiếm có dấu và không dấu, hồ sơ dự án, mục lục và tiến trình đọc, chia sẻ bài và nền đọc Living Editorial.
+- Chuyển các công cụ khỏi Labs và giữ chuyển hướng 301. Giữ Flow Arc, nhạc “Mặt hồ lắng”, nút về đầu trang sau 20% và luồng bình luận qua email.
+- Mở rộng phần liên hệ tùy chọn, kiểm tra riêng sự đồng ý gửi tóm tắt đánh giá, bổ sung cấu trúc SEO và khôi phục kiểm thử trải nghiệm.
+
+## 1.8.0 — Mốc mã nguồn ngày 01/12/2026
+
+- Giới thiệu hai vai trò bổ trợ trong studio chiến lược song ngữ, Trung tâm Giải pháp, sáu mô phỏng, công cụ tự đánh giá và thư viện học tập.
+- Bổ sung hồ sơ theo bằng chứng, phạm vi hợp tác, Nhật ký quyết định, lộ trình đọc, dấu trang và vị trí đọc. Giữ URL bài viết, lựa chọn thống kê và chủ đề biểu mẫu khi đổi ngôn ngữ.
+
 ## 1.6.8 — 02/12/2026
 
 - Nút về đầu trang xuất hiện khi cuộn qua 20% quãng cuộn.
@@ -42,6 +60,12 @@
 - Viết lại nội dung website thành nhật ký thiết kế giải pháp của Kiều Mạnh.
 - Thêm bản tiếng Anh cho các trang, bài nhật ký, cẩm nang Living Zen trên web và thư xác nhận liên hệ. Hai ngôn ngữ dùng chung bình luận theo bài.
 - Giữ giao diện Creative Zen và đường dẫn tiếng Việt. Nút EN/VI mở bản dịch của trang đang đọc.
+
+## 1.7.0 — Mốc mã nguồn ngày 29/11/2026
+
+- Đưa nhu cầu khách hàng vào điều hướng. Thêm giá, tám hướng giải pháp, năm lĩnh vực, bảy hồ sơ dự án, lộ trình hợp tác và mười tài liệu mẫu.
+- Mở Business Clarity với hai cách tự đánh giá, lưu, so sánh, in, chia sẻ có chủ đích và hai công cụ tính miễn phí.
+- Thêm sáu bài có ảnh và minh họa, mở rộng bộ FAQ, tìm kiếm tiếng Việt, thống kê theo lựa chọn và mẫu liên hệ.
 
 ## 1.6.1 — 29/11/2026
 

@@ -12,8 +12,24 @@ const paths = getPaths(lang);
 
 const releases = [
   {
-    version: 'v' + site.version, title: t('Về đầu trang sớm hơn', 'Earlier access to back to top'), date: site.releaseDate, state: t('Phiên bản hiện tại', 'Current release'), icon: 'arrowUp',
-    notes: [t('Nút về đầu trang xuất hiện khi cuộn qua 20% quãng cuộn.', 'The back-to-top button appears once you scroll past 20% of the scrollable distance.')],
+    version: 'v' + site.version, title: t('Studio chiến lược và Nhật ký', 'Strategic Studio and Creative Journal'), date: '2026-12-06', state: t('Mốc chốt bản phát hành', 'Release build'), icon: 'spark',
+    notes: [t('Khôi phục Business Clarity, bảng giá, tìm kiếm, tài liệu, FAQ và 20 bài Nhật ký song ngữ.', 'Restored Business Clarity, pricing, search, templates, FAQs and 20 bilingual journal entries.')],
+  },
+  {
+    version: 'v2.0.0-rc.1', title: t('Nghiệm thu Zenwork 2.0', 'Zenwork 2.0 review'), date: '2026-12-06', state: t('Bản ứng viên', 'Release candidate'), icon: 'layers',
+    notes: [t('Đối chiếu URL cũ và kiểm tra hai ngôn ngữ, bộ công cụ cùng luồng liên hệ.', 'Checked legacy URLs, both languages, the tools and the contact flow.')],
+  },
+  {
+    version: 'v1.8.0', title: t('Studio song ngữ', 'Bilingual studio'), date: '2026-12-01', state: t('Mốc mã nguồn', 'Source milestone'), icon: 'layers',
+    notes: [t('Thêm công cụ đánh giá, thư viện học tập và hồ sơ theo bằng chứng.', 'Added assessments, a learning library and evidence-led project records.')],
+  },
+  {
+    version: 'v1.7.0', title: t('Bắt đầu từ việc của khách', 'Start with the customer’s work'), date: '2026-11-29', state: t('Mốc mã nguồn', 'Source milestone'), icon: 'compass',
+    notes: [t('Bổ sung giải pháp, Business Clarity, FAQ và tài liệu.', 'Added solution guides, Business Clarity, FAQs and templates.')],
+  },
+  {
+    version: 'v1.6.8', title: t('Về đầu trang sớm hơn', 'Earlier access to back to top'), date: '2026-12-02', state: t('Production đã xác nhận', 'Verified production release'), icon: 'arrowUp',
+    notes: [t('Nút về đầu trang xuất hiện sau 20% quãng cuộn.', 'Back to top appears after 20% of the scrollable distance.')],
   },
   {
     version: 'v1.6.7', title: t('Nhạc nền và nút về đầu trang', 'Background music and back to top'), date: '2026-12-02', state: t('Giao diện', 'Design'), icon: 'waves',

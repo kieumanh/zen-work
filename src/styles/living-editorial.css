@@ -1,0 +1,22 @@
+:root {
+  --editorial-paper: #f6f4e9;
+  --editorial-ink: #354b35;
+  --editorial-edge: #d6ddce;
+}
+
+body:has(.reading-layout) { background: var(--editorial-paper); }
+
+.reading-layout :is(.reading-index, .reading-takeaway) {
+  border-color: var(--editorial-edge);
+  background: #fbfaf2;
+  color: var(--editorial-ink);
+}
+
+.reading-layout .journal-content { overflow-wrap: anywhere; }
+
+@media print {
+  body:has(#clarity-report:not([hidden])) :is(.site-header, .site-footer, .inner-hero, .music-dock, .back-to-top, .clarity-section > .section-heading, #clarity-app > :not(#clarity-report), .clarity-report-actions) {
+    display: none;
+  }
+  #clarity-report { margin: 0; border: 0; padding: 0; color: #222; }
+}

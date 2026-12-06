@@ -6,18 +6,20 @@ import { contactForm, getPaths, localPath } from '../i18n/paths';
 
 const lang = languageOfPath(Astro.url.pathname);
 const t = translate(lang);
-const { navigation } = getSiteContent(lang);
+const { navigation, studioNavigation } = getSiteContent(lang);
 const paths = getPaths(lang);
 
 const path = Astro.url.pathname;
 const otherLanguage = lang === 'vi' ? 'en' : 'vi';
+const searchLabel = t('Tìm kiếm', 'Search');
 const languageHref = localPath(path, otherLanguage);
-const languageLabel = lang === 'vi' ? 'English' : 'Tiếng Việt';
+const languageCode = otherLanguage.toUpperCase();
+const languageLabel = `${languageCode} · ${t('English', 'Tiếng Việt')}`;
 const current = (href: string) => {
   if (path === href) return 'page';
   if (path.startsWith(href) || (href === paths.capabilities && path === paths.method)) return 'location';
 };
-const section = path === paths.contact ? t('Liên hệ', 'Contact') : navigation.find(item => current(item.href))?.title;
+const section = path === paths.contact ? t('Liên hệ', 'Contact') : [...navigation, ...studioNavigation].find(item => current(item.href))?.title;
 ---
 <header class="site-header">
   <div class="container header-inner">
@@ -25,22 +27,28 @@ const section = path === paths.contact ? t('Liên hệ', 'Contact') : navigation
       <img src="/brand/zenwork-horizontal.svg" width="151" height="48" alt="Zenwork" decoding="async"/>
     </a>
     <a class="language-link language-link--compact" href={languageHref} hreflang={otherLanguage}
-      lang={otherLanguage} aria-label={languageLabel}>{otherLanguage.toUpperCase()}</a>
+      lang={otherLanguage} aria-label={languageLabel}>{languageCode}</a>
+    <a class="header-search header-search--compact" href={paths.search} aria-label={searchLabel}><Icon name="search" size={20}/></a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={section ? t('Menu điều hướng, mục hiện tại là ', 'Navigation menu, current section: ') + section : t('Menu điều hướng', 'Navigation menu')}>
-      <span class="show-menu"><Icon name="menu" size={22}/><span>{section || 'Menu'}</span></span>
+      <span class="show-menu"><Icon name="menu" size={22}/><span>Menu</span></span>
       <span class="hide-menu"><Icon name="close" size={22}/><span>{t('Đóng', 'Close')}</span></span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label={t('Điều hướng chính', 'Main navigation')}>
       {navigation.map(item => <a href={item.href} aria-current={current(item.href)}>{item.title}</a>)}
-      <a class="button button--primary header-contact" href={contactForm(lang)} aria-current={path === paths.contact ? 'page' : undefined}>{t('Kể mình nghe', 'Let\'s talk')}</a>
+      <details class="studio-menu">
+        <summary class:list={[{ 'is-current': studioNavigation.some(item => current(item.href)) }]}>{t('Khám phá', 'Explore')}</summary>
+        <div class="studio-links">{studioNavigation.map(item => <a href={item.href} aria-current={current(item.href)}>{item.title}</a>)}</div>
+      </details>
+      <a class="button button--primary header-contact" href={contactForm(lang)} aria-current={path === paths.contact ? 'page' : undefined}>{t('Liên hệ', 'Contact')}</a>
+      <a class="header-search header-search--wide" href={paths.search} aria-label={searchLabel}><Icon name="search" size={20}/></a>
       <a class="language-link language-link--wide" href={languageHref} hreflang={otherLanguage}
-        lang={otherLanguage} aria-label={languageLabel}>{otherLanguage.toUpperCase()}</a>
+        lang={otherLanguage} aria-label={languageLabel}>{languageCode}</a>
     </nav>
   </div>
 </header>
 
 <style>
-  .header-inner .language-link {
+  .header-inner :is(.language-link, .header-search) {
     flex: none;
     min-width: 2.75rem;
     min-height: 2.75rem;
@@ -54,11 +62,22 @@ const section = path === paths.contact ? t('Liên hệ', 'Contact') : navigation
     font-weight: 700;
     text-decoration: none;
   }
-  .header-inner .language-link--compact { display: none; }
+  .header-inner :is(.language-link--compact, .header-search--compact) { display: none; }
+  .header-inner .header-search { padding: .25rem; }
+  .studio-menu { position: relative; }
+  .studio-menu > summary { min-block-size: 2.75rem; padding: .6rem .65rem; border-radius: 2rem; cursor: pointer; white-space: nowrap; color: var(--plum-deep); font-weight: 700; font-size: .875rem; }
+  .studio-menu > summary:is(:hover, .is-current), .studio-menu[open] > summary { background: var(--glass-control-active); }
+  .studio-links { display: grid; padding: .5rem; border: 1px solid var(--glass-edge); border-radius: 1rem; background: var(--glass-chrome); }
+  .studio-links a { display: block; min-block-size: 2.75rem; padding: .55rem .75rem; border-radius: .6rem; color: var(--plum-deep); text-decoration: none; font-weight: 650; font-size: .9rem; }
+  .studio-links a:is(:hover,[aria-current]) { background: var(--glass-control-active); }
+  @media (min-width: 961px) {
+    .studio-links { position: absolute; inset: calc(100% + .7rem) 0 auto auto; min-inline-size: 13rem; box-shadow: var(--glass-float); }
+  }
 
   @media (max-width: 960px) {
     :global(.js) .header-inner { flex-wrap: nowrap; gap: clamp(.35rem, 1.5vw, 1rem); }
-    .header-inner .language-link--wide { display: none; }
+    .header-inner :is(.language-link--wide, .header-search--wide) { display: none; }
+    .header-inner .header-search--compact { display: inline-grid; }
     .header-inner .language-link--compact { display: inline-grid; margin-inline-start: auto; }
     .header-inner .menu-toggle { min-width: 0; max-width: min(9rem, 37%); }
   }

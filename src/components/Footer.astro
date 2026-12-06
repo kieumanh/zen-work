@@ -7,7 +7,7 @@ import { getPaths } from '../i18n/paths';
 
 const lang = languageOfPath(Astro.url.pathname);
 const t = translate(lang);
-const { navigation, footerResources, slogan } = getSiteContent(lang);
+const { navigation, studioNavigation, footerResources, slogan } = getSiteContent(lang);
 const paths = getPaths(lang);
 ---
 <footer class="site-footer">
@@ -17,12 +17,12 @@ const paths = getPaths(lang);
       <div class="footer-brand">
         <a class="wordmark footer-mark" href={paths.home} aria-label={t('Zenwork — Trang chủ', 'Zenwork home')}><img src="/brand/zenwork-horizontal-inverse.svg" width="151" height="48" alt="Zenwork" loading="lazy"/></a>
         <p class="footer-line">{slogan}</p>
-        <p class="footer-description">{t('Mình là Kiều Mạnh. Đây là cuốn nhật ký về những lần mình cùng khách hàng và đối tác tìm cách giải quyết việc họ đang vướng.', 'I\'m Kiều Mạnh. This is my journal about the times I\'ve worked with clients and partners on problems they\'ve run into.')}</p>
+        <p class="footer-description">{t('Studio chiến lược và thiết kế giải pháp do Kiều Mạnh và Hương Thiền cùng vận hành.', 'A strategy and solution design studio run by Kiều Mạnh and Hương Thiền.')}</p>
         <a class="footer-parent" href={site.parent}>Hương Thiền Nature</a>
       </div>
       <nav aria-label={t('Khám phá Zenwork', 'Explore Zenwork')}>
         <h2>{t('Khám phá', 'Explore')}</h2>
-        {navigation.map(item => <a href={item.href}>{item.title}</a>)}
+        {[...navigation, ...studioNavigation.slice(0, 3)].map(item => <a href={item.href}>{item.title}</a>)}
       </nav>
       <nav aria-label={t('Tài nguyên Zenwork', 'Zenwork resources')}>
         <h2>{t('Tài nguyên', 'Resources')}</h2>

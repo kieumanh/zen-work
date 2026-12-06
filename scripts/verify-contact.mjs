@@ -24,6 +24,7 @@ let turnstileStatus = 200;
 let resentStatus = 200;
 let deliveryData = { data: [{ id: 'inquiry' }, { id: 'receipt' }] };
 let offer = '';
+let attachment = false;
 globalThis.fetch = async (url, request) => {
   if (url.includes('/siteverify')) {
     assert.equal(request.body.get('secret'), env.TURNSTILE_SECRET_KEY);
@@ -48,6 +49,10 @@ globalThis.fetch = async (url, request) => {
   assert(!receipt.html.includes(form.description));
   assert.deepEqual(receipt.to, [form.email]);
   assert(!receipt.text.includes(form.description));
+  assert.equal(inquiry.text.includes('Business Clarity'), attachment);
+  assert.equal(inquiry.html.includes('Hướng đi 67/100'), attachment);
+  assert(!receipt.text.includes('Business Clarity'));
+  if (attachment) assert(inquiry.text.includes('Lĩnh vực: Lưu trú'));
   sends.push(request.headers['Idempotency-Key']);
   return Response.json(deliveryData, { status: resentStatus });
 };
@@ -98,5 +103,17 @@ const english = { ...form, offer, language, requestId: crypto.randomUUID() };
 const received = await post(english);
 assert.equal(received.status, 200);
 assert.deepEqual(await (await post({ ...english, token: 'en-retry-token' })).json(), await received.json());
+assert.equal(sends.at(-1), sends.at(-2));
+const clarity = { mode: 'quick', goal: 'work', scores: [67, null, null, null, 50, null, 33] };
+assert.equal((await post({ ...english, clarity, includeAssessment: false })).status, 200);
+assert.equal((await post({ ...english, clarity: { ...clarity, scores: [101, ...clarity.scores.slice(1)] }, includeAssessment: true })).status, 400);
+assert.equal((await post({ ...english, clarity, includeAssessment: 'true' })).status, 200);
+assert.equal((await post({ ...english, budget: 'a'.repeat(101) })).status, 400);
+assert.equal((await post({ ...english, unwanted: 'a'.repeat(15_000) })).status, 400);
+attachment = true;
+const withSummary = { ...english, requestId: crypto.randomUUID(), clarity, includeAssessment: true, industry: 'Lưu trú' };
+const shared = await post(withSummary);
+assert.equal(shared.status, 200);
+assert.deepEqual(await (await post({ ...withSummary, token: 'new-token' })).json(), await shared.json());
 assert.equal(sends.at(-1), sends.at(-2));
 console.log('Liên hệ: đạt xác minh, nội dung email, gửi lại và ghi mã đối chiếu khi dịch vụ gặp lỗi.');

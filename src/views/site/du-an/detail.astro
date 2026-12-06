@@ -6,9 +6,10 @@ import Scene from '../../../components/Scene.astro';
 import ContactBand from '../../../components/ContactBand.astro';
 import { kanbanBoard, livingZenGuide, type ProjectEntry } from '../../../data/projects';
 
+import { getCaseNotes } from '../../../data/cases';
 import { getInsights } from '../../../data/insights';
 import { getLanguage, translate } from '../../../i18n/language';
-import { getPaths, serviceContact } from '../../../i18n/paths';
+import { getPaths, guideHref, serviceContact } from '../../../i18n/paths';
 
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
@@ -20,6 +21,7 @@ const { project } = Astro.props;
 const profile = 'brand' in project ? project : undefined;
 const decisions = profile && 'decisions' in profile ? profile.decisions : undefined;
 const relatedContact = contactForService(decisions?.service ?? (project.slug === 'so-no-an-tam' ? 'thiet-ke' : 'kham-pha'));
+const notes = getCaseNotes(lang, project.slug);
 const journal = (await getInsights(lang)).find(entry => entry.data.project === project.slug);
 ---
 <Base title={project.name} description={project.introduction}>
@@ -40,6 +42,7 @@ const journal = (await getInsights(lang)).find(entry => entry.data.project === p
         <a href="#giai-phap">{t('Cách mình giải quyết', 'What I tried')}</a>
         {profile && <a href="#gia-tri-su-dung">{t('Khi đưa vào dùng', 'In everyday use')}</a>}
         {decisions && <a href="#quyet-dinh">{t('Điều mình chọn và việc đã làm', 'What I chose and built')}</a>}
+        {notes && <a href="#doi-chieu">{t('Phương án và giới hạn', 'Options and limits')}</a>}
         <a href="#vai-tro">{t('Phần mình phụ trách', 'My part')}</a>
         {profile && <a href="#thoi-gian">{t('Mốc thực hiện', 'Project dates')}</a>}
         {profile && <a href="#nhan-dien">{t('Hồ sơ nhận diện', 'Visual identity')}</a>}
@@ -74,6 +77,17 @@ const journal = (await getInsights(lang)).find(entry => entry.data.project === p
           </dl>
         </section>
       )}
+      {notes && <section id="doi-chieu">
+        <h2>{t('Phương án và cách kiểm chứng', 'Options and how to verify them')}</h2>
+        <p>{notes.problem}</p>
+        <dl class="project-decisions">
+          <div><dt>{t('Các phương án được cân nhắc', 'Options considered')}</dt><dd>{notes.options}</dd></div>
+          <div><dt>{t('Cách kiểm chứng', 'How to verify it')}</dt><dd>{notes.measurement}</dd></div>
+          <div><dt>{t('Giới hạn và điều còn cần đo', 'Limits and open measurements')}</dt><dd>{notes.limit}</dd></div>
+          <div><dt>{t('Kinh nghiệm rút ra', 'Lesson')}</dt><dd>{notes.lesson}</dd></div>
+        </dl>
+        <a href={guideHref(lang, notes.guide)} class="text-link">{t('Xem hướng giải quyết liên quan', 'Explore a related solution')}</a>
+      </section>}
       <section id="vai-tro"><h2>{t('Phần mình phụ trách', 'My part')}</h2><p>{project.role}</p></section>
       {profile && (
         <section id="thoi-gian">

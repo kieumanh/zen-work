@@ -3,8 +3,7 @@ import { getPaths, ecosystemLink } from '../i18n/paths';
 export const site = {
   name: 'Zenwork',
   origin: 'https://zenwork.io.vn',
-  version: '1.6.8',
-  releaseDate: '2026-12-02',
+  version: '2.0.0',
   email: 'support@zenwork.io.vn',
   phone: '0388000680',
   phoneLink: 'tel:+84388000680',
@@ -21,14 +20,21 @@ export function getSiteContent(lang: Language) {
   const t = translate(lang);
   const paths = getPaths(lang);
   const ecosystemHref = ecosystemLink(lang);
-  const slogan = t('Ghi lại từng cách làm đã thử.', 'Notes from the work, one thing at a time.');
+  const slogan = t('Sáng trong tư duy. Tạo giá trị thực.', 'Think Clearly. Create Meaningfully.');
   const navigation = [
-    { title: t('Cách làm việc', 'How we work'), href: paths.capabilities },
-    { title: t('Dự án', 'Projects'), href: paths.projects },
+    { title: t('Giải pháp', 'Solutions'), href: paths.solutions },
+    { title: t('Dự án & kết quả', 'Projects & results'), href: paths.projects },
     { title: t('Dịch vụ', 'Services'), href: paths.services },
-    { title: t('Chi phí & phạm vi', 'Costs & scope'), href: paths.services + '#chi-phi' },
     { title: t('Nhật ký', 'Journal'), href: paths.insights },
-    { title: t('Về mình', 'About'), href: paths.about },
+  ] as const;
+  const studioNavigation = [
+    { title: t('Về Zenwork', 'About Zenwork'), href: paths.about },
+    { title: t('Năng lực', 'Capabilities'), href: paths.capabilities },
+    { title: t('Đồng hành', 'Working together'), href: paths.partnership },
+    { title: t('Phương pháp', 'Method'), href: paths.method },
+    { title: t('Công cụ', 'Tools'), href: paths.tools },
+    { title: t('Tài liệu mẫu', 'Templates'), href: paths.templates },
+    { title: t('Câu hỏi thường gặp', 'FAQ'), href: paths.faq },
   ] as const;
 
   const footerResources = [
@@ -95,7 +101,7 @@ export function getSiteContent(lang: Language) {
     t('Mình tìm hiểu công cụ mới để biết khi nào dùng.', 'I learn how new tools work so I know when to use them.'),
     t('Mình học thêm để giúp người khác tự làm được nhiều hơn.', 'I keep learning so I can help people do more on their own.'),
   ] as const;
-  return { navigation, footerResources, pillars, manifesto, slogan };
+  return { navigation, studioNavigation, footerResources, pillars, manifesto, slogan };
 }
 
 export type Pillar = ReturnType<typeof getSiteContent>['pillars'][number];

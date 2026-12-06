@@ -15,17 +15,30 @@ import Project from '../../views/site/du-an/detail.astro';
 import Projects from '../../views/site/du-an/index.astro';
 import ScopeExample from '../../views/site/pham-vi-hop-tac-mau.astro';
 import Services from '../../views/site/dich-vu.astro';
+import Solutions from '../../views/site/giai-phap.astro';
+import Clarity from '../../views/site/clarity.astro';
+import Guide from '../../views/site/guide.astro';
+import FAQ from '../../views/site/faq.astro';
+import Sectors from '../../views/site/sectors.astro';
+import Search from '../../views/site/search.astro';
+import Templates from '../../views/site/templates.astro';
+import Tools from '../../views/site/tools.astro';
+import { getGuides } from '../../data/guides';
+import Assessment from '../../views/site/assessment.astro';
+import Simulator from '../../views/site/simulator.astro';
+import Decisions from '../../views/site/decisions.astro';
 import Versions from '../../views/site/phien-ban.astro';
 import { getInsights } from '../../data/insights';
 import { getProjects } from '../../data/projects';
 import { getSiteContent } from '../../data/site';
 import { languages } from '../../i18n/language';
-import { getPaths, guidePath } from '../../i18n/paths';
+import { getPaths, guidePath, guideHref } from '../../i18n/paths';
 
 const pages = {
   about: About, capabilities: Approach, brand: Brand, contact: Contact, home: Home, insights: Journal,
   method: Method, partnership: Partnership, privacy: Privacy, projects: Projects, scopeExample: ScopeExample,
   services: Services, versions: Versions,
+  solutions: Solutions, simulator: Simulator, decisions: Decisions, clarity: Clarity, faq: FAQ, sectors: Sectors, search: Search, templates: Templates, tools: Tools,
 };
 
 export async function getStaticPaths() {
@@ -34,12 +47,15 @@ export async function getStaticPaths() {
     const params = (url: string) => ({ lang, path: url.slice(4, -1) || undefined });
     const { pillars } = getSiteContent(lang);
     const { projects } = getProjects(lang);
+    const guides = getGuides(lang);
     return [
       ...Object.entries(paths).map(([name, url]) => ({
         params: params(url),
-        props: { page: name as keyof typeof pages },
+        props: { page: name as keyof typeof pages | 'fit' },
       })),
       { params: params(guidePath(lang)), props: { page: 'guide' as const } },
+      ...guides.solutions.map(guide => ({ params: params(guideHref(lang, guide.id)), props: { page: 'solution' as const, guide, sector: false } })),
+      ...guides.sectors.map(guide => ({ params: params(guideHref(lang, guide.id, true)), props: { page: 'solution' as const, guide, sector: true } })),
       ...pillars.map(pillar => ({
         params: params(paths.capabilities + pillar.slug + '/'),
         props: { page: 'pillar' as const, pillar },
@@ -63,4 +79,6 @@ const Page = props.page in pages ? pages[props.page as keyof typeof pages] : und
 {props.page === 'pillar' && <Pillar pillar={props.pillar}/>}
 {props.page === 'project' && <Project project={props.project}/>}
 {props.page === 'guide' && <LivingZen/>}
+ {props.page === 'solution' && <Guide guide={props.guide} sector={props.sector}/>}
+{props.page === 'fit' && <Assessment kind="fit"/>}
 {Page && <Page/>}

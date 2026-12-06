@@ -37,6 +37,8 @@ function count(event: string) {
   try { sessionStorage.setItem(visitKey, JSON.stringify(visit)); } catch {}
 }
 
+export { count as recordMetric };
+
 function countPage() {
   const path = location.pathname;
   if (path === paths.contact) count('contact_view');

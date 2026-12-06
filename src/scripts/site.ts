@@ -6,22 +6,32 @@ const t = translate(lang);
 
 const menuButton = document.querySelector<HTMLButtonElement>('#menu-toggle');
 const navigation = document.querySelector<HTMLElement>('#site-nav');
+const explore = navigation?.querySelector<HTMLDetailsElement>('.studio-menu');
 const mobileNavigation = matchMedia('(max-width: 960px)');
 
 if (menuButton && navigation) {
   const closeMenu = (restoreFocus = false) => {
     menuButton.setAttribute('aria-expanded', 'false');
     navigation.classList.remove('is-open');
+    if (explore) explore.open = false;
     if (restoreFocus) menuButton.focus();
   };
-  document.documentElement.classList.add('js');
   menuButton.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
+    if (!open) return closeMenu();
+    menuButton.setAttribute('aria-expanded', 'true');
     navigation.classList.toggle('is-open', open);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true);
+    if (event.key !== 'Escape') return;
+    if (explore?.open && explore.contains(document.activeElement)) {
+      explore.open = false;
+      explore.querySelector('summary')?.focus();
+    } else if (menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true);
+    else if (explore?.open) explore.open = false;
+  });
+  document.addEventListener('click', event => {
+    if (explore?.open && event.target instanceof Node && !explore.contains(event.target)) explore.open = false;
   });
   navigation.addEventListener('click', event => {
     if (event.target instanceof Element && event.target.closest('a')) closeMenu();

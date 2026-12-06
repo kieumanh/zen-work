@@ -16,6 +16,7 @@ const article = z.object({
     project: z.string().refine(slug => portfolioProjects.some(project => project.slug === slug)).optional(),
     takeaway: z.string(),
     date: z.iso.date(),
+    updated: z.iso.date().optional(),
     order: z.number().int().positive(),
     photo: z.string().refine((key): key is keyof typeof photos => Object.hasOwn(photos, key))
       .refine(key => 'source' in photos[key], 'Ảnh bài viết cần có nguồn Pixabay'),

@@ -1,4 +1,6 @@
 import { getPricingOffers } from '../data/pricing';
+import type { ClarityShare } from '../data/clarity';
+import { assessmentTransferKey } from '../data/assessment-rules';
 import { getLanguage, translate } from '../i18n/language';
 import { getPaths, serviceContact } from '../i18n/paths';
 import { loadTurnstile } from './turnstile';
@@ -17,6 +19,40 @@ const caption = submit?.querySelector('span');
 if (form && status && verification && challenge && retry && submit && caption) {
   const topic = form.querySelector<HTMLSelectElement>('select[name="topic"]');
   const params = new URLSearchParams(location.search);
+  const attachmentParam = params.get('tu-danh-gia') === '1' ? 'tu-danh-gia' : params.get('project-fit') === '1' ? 'project-fit' : undefined;
+  const attachment = form.querySelector<HTMLFieldSetElement>('#contact-assessment');
+  let summary: ClarityShare | string | undefined;
+  let storageKey: string | undefined;
+  const showAttachment = (name: string, details: string) => {
+    const title = form.querySelector('#contact-assessment-name');
+    const text = form.querySelector('#contact-assessment-summary');
+    if (!attachment || !title || !text) return;
+    title.textContent = name;
+    text.textContent = details;
+    attachment.hidden = false;
+  };
+  if (attachmentParam === 'tu-danh-gia') {
+    void import('../data/clarity').then(({ clarityShareStorage, getClarityContent, readClarityShare }) => {
+      const stored = readClarityShare(JSON.parse(sessionStorage.getItem(clarityShareStorage) ?? 'null'));
+      if (!stored) return;
+      summary = stored;
+      storageKey = clarityShareStorage;
+      const copy = getClarityContent(lang);
+      const mode = copy.modes.find(item => item.id === stored.mode)?.label;
+      showAttachment('Business Clarity', [mode, ...stored.scores.flatMap((score, index) =>
+        score === null ? [] : [copy.areas[index].title + ' ' + score + '/100'])].join(' · '));
+    }).catch(() => {});
+  } else if (attachmentParam === 'project-fit') {
+    try {
+      const stored = JSON.parse(sessionStorage.getItem(assessmentTransferKey) ?? 'null');
+      if (typeof stored?.text === 'string' && stored.text.trim() && Date.now() - stored.at < 3600000) {
+        const text = String(stored.text).slice(0, 1000);
+        summary = text;
+        storageKey = assessmentTransferKey;
+        showAttachment('Project Fit', text);
+      }
+    } catch { /* The rest of the form remains available. */ }
+  }
   const service = params.get('dich-vu');
   const example = service === 'kham-pha' && params.get('tinh-huong') === 'giao-ca' ? 'giao-ca' : undefined;
   const requestedOffer = params.get('goi');
@@ -35,9 +71,15 @@ if (form && status && verification && challenge && retry && submit && caption) {
     const currentOffer = offerFor(option);
     for (const link of languageLinks) {
       const destinationLanguage = getLanguage(link.hreflang);
-      link.href = selectedService
+      const href = selectedService
         ? serviceContact(destinationLanguage, selectedService, { example: selectedExample, offer: currentOffer?.id })
         : getPaths(destinationLanguage).contact;
+      const destination = new URL(href, location.origin);
+      if (attachmentParam) {
+        destination.searchParams.set(attachmentParam, '1');
+        destination.hash = 'contact-form-section';
+      }
+      link.href = destination.pathname + destination.search + destination.hash;
     }
     if (selectedTopic && selectedTopicLabel) {
       selectedTopicLabel.textContent = option?.text ?? '';
@@ -53,6 +95,8 @@ if (form && status && verification && challenge && retry && submit && caption) {
     matchingOption.defaultSelected = true;
     matchingOption.selected = true;
     updateSelection(matchingOption);
+  } else if (attachmentParam) {
+    updateSelection();
   }
   topic?.addEventListener('change', () => updateSelection(topic.selectedOptions[0]));
 
@@ -152,14 +196,17 @@ if (form && status && verification && challenge && retry && submit && caption) {
     const submittedId = requestId;
     let sent = false;
     const data = new FormData(form);
-    const fields = ['name', 'email', 'organization', 'topic', 'description', 'scope'];
+    const fields = ['name', 'email', 'organization', 'topic', 'description', 'industry', 'desired', 'resources', 'timeline', 'budget'];
     const contact = Object.fromEntries(fields.map(name => [name, String(data.get(name) ?? '')]));
     const currentOffer = offerFor(topic?.selectedOptions[0]);
+    const included = data.has('includeAssessment') ? summary : undefined;
+    const evidence = typeof included === 'string' ? { projectFit: included } : included ? { clarity: included } : {};
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...contact, offer: currentOffer?.title, language: lang, token, requestId: submittedId }),
+        body: JSON.stringify({ ...contact, offer: currentOffer?.title, language: lang, token, requestId: submittedId,
+          ...(included ? { includeAssessment: true, ...evidence } : {}) }),
         signal: AbortSignal.timeout(20000),
       });
       const result = await response.json();
@@ -177,6 +224,11 @@ if (form && status && verification && challenge && retry && submit && caption) {
         form.reset();
         updateSelection(matchingOption);
         requestId = crypto.randomUUID();
+        if (included && storageKey) {
+          try { sessionStorage.removeItem(storageKey); } catch { /* The attachment was delivered. */ }
+          summary = undefined;
+          if (attachment) attachment.hidden = true;
+        }
       }
       sent = true;
       form.dispatchEvent(new Event('zenwork:contact-sent'));

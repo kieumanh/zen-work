@@ -2,6 +2,16 @@ import type { Language } from './language';
 
 const names = {
   home: ['', ''],
+  sectors: ['linh-vuc', 'industries'],
+  tools: ['cong-cu', 'tools'],
+  search: ['tim-kiem', 'search'],
+  faq: ['cau-hoi', 'faq'],
+  templates: ['tai-lieu-mau', 'templates'],
+  solutions: ['giai-phap', 'solutions'],
+  clarity: ['tu-danh-gia', 'business-clarity'],
+  fit: ['muc-do-phu-hop', 'project-fit'],
+  simulator: ['mo-phong-giai-phap', 'solution-simulator'],
+  decisions: ['insights/quyet-dinh', 'journal/decisions'],
   about: ['ve-zenwork', 'about'],
   capabilities: ['nang-luc', 'approach'],
   services: ['dich-vu', 'services'],
@@ -49,10 +59,14 @@ export function localPath(path: string, lang: Language): string {
 
   if (path.startsWith(guide[from])) return guide[lang] + path.slice(guide[from].length);
   const routes = getPaths(from);
-  for (const key of Object.keys(routes) as (keyof Paths)[]) {
+  const keys = (Object.keys(routes) as (keyof Paths)[]).sort((first, second) => routes[second].length - routes[first].length);
+  for (const key of keys) {
     if (key !== 'home' && path.startsWith(routes[key])) {
       return getPaths(lang)[key] + path.slice(routes[key].length);
     }
   }
   return getPaths(lang).home;
 }
+
+export const guideHref = (lang: Language, id: string, sector = false) =>
+  getPaths(lang)[sector ? 'sectors' : 'solutions'] + id + '/';

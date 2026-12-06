@@ -8,27 +8,33 @@ import PillarCards from '../../components/PillarCards.astro';
 import MethodBoard from '../../components/MethodBoard.astro';
 import ProjectCards from '../../components/ProjectCards.astro';
 import ContactBand from '../../components/ContactBand.astro';
+import StudioTeam from '../../components/StudioTeam.astro';
+import { getFaq } from '../../data/faq';
+import { getStudio } from '../../data/studio';
 import { site } from '../../data/site';
 import { kanbanBoard } from '../../data/projects';
 import { getStartingPoints } from '../../data/starting-points';
 import { getLanguage, translate } from '../../i18n/language';
-import { contactForm, getPaths } from '../../i18n/paths';
+import { getPaths } from '../../i18n/paths';
 
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
 
+const studio = getStudio(lang);
+const faq = getFaq(lang);
+const featuredQuestions = [faq[1].items[0], faq[2].items[0], faq[5].items[4]];
 const startingPoints = getStartingPoints(lang);
 const kanbanProfile = paths.projects + 'kanban-zen-studio/';
 ---
 <Base title={site.name} description={t('Kiều Mạnh và Hương Thiền cùng đội ngũ nhỏ chọn việc cần làm trước, thiết kế giải pháp và đưa công cụ phù hợp vào công việc hằng ngày.', 'Kiều Mạnh and Hương Thiền help small teams choose what to tackle first, design a solution and put tools that fit to work.')}>
   <section class="container home-hero creative-hero">
     <div class="home-hero-copy">
-      <p class="eyebrow">{t('Nhật ký thiết kế giải pháp · Kiều Mạnh', 'Solution design journal · Kiều Mạnh')}</p>
+      <p class="eyebrow">{studio.positioning}</p>
       <h1>{t('Cùng bạn gỡ việc', 'Make everyday work')} <span>{t('đang vướng.', 'easier for your team.')}</span></h1>
       <p class="lead">{t('Cùng Hương Thiền, mình giúp đội ngũ nhỏ chọn việc cần làm trước, thử cách làm mới và đưa công cụ phù hợp vào dùng.', 'Hương Thiền and I help small teams decide what to tackle first, try a new way of working and choose tools that fit.')}</p>
       <div class="actions">
-        <a class="button button--primary" href={contactForm(lang)}>{t('Kể mình nghe việc đang vướng', 'Tell me where you’re stuck')}</a>
+        <a class="button button--primary" href={paths.solutions}>{t('Khám phá giải pháp', 'Explore solutions')}</a>
         <a class="button button--outline" href="#du-an-tieu-bieu">{t('Xem một dự án đã làm', 'See a past project')}</a>
       </div>
     </div>
@@ -36,7 +42,8 @@ const kanbanProfile = paths.projects + 'kanban-zen-studio/';
   </section>
 
   <section class="container page-section home-starting-points" aria-labelledby="starting-points-title">
-    <div class="section-heading"><h2 id="starting-points-title">{t('Bạn đang vướng việc gì?', 'What are you getting stuck on?')}</h2></div>
+    <div class="section-heading"><h2 id="starting-points-title">{t('Bạn đang vướng việc gì?', 'What is getting in your way?')}</h2>
+      <a href={paths.solutions + '#cac-huong-giai-quyet'} class="text-link">{t('Xem tám hướng giải quyết', 'Explore eight solution guides')}</a></div>
     <div class="starting-points">
       {startingPoints.map(point => (
         <article>
@@ -97,6 +104,7 @@ const kanbanProfile = paths.projects + 'kanban-zen-studio/';
     <MethodBoard/>
   </section>
 
+  <StudioTeam compact/>
   <section class="container page-section home-service">
     <Scene photo="studio" pattern="grid"/>
     <div class="split-copy">
@@ -149,6 +157,16 @@ const kanbanProfile = paths.projects + 'kanban-zen-studio/';
     <ArticleCards limit={3}/>
   </section>
 
+  <section class="container page-section customer-split">
+    <div><h2>{t('Đồng hành theo từng chặng', 'Work together in stages')}</h2>
+      <p>{t('Dành 3–6 tháng để hiểu, xây và thử. Hai bên có thể hẹn xem lại hiệu quả năm đầu và chọn hướng cải tiến trong năm thứ hai hoặc thứ ba.', 'Allow three to six months to understand, build and test. We can agree to review outcomes after a year and consider improvements in years two and three.')}</p>
+      <a href={paths.partnership + '#lo-trinh'} class="text-link">{t('Xem các mốc đồng hành', 'See the partnership milestones')}</a>
+    </div>
+    <div class="accordion"><h2>{t('Câu hỏi thường gặp', 'Frequently asked questions')}</h2>
+      {featuredQuestions.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      <a href={paths.faq} class="text-link">{t('Xem đủ 36 câu', 'See all 36 questions')}</a>
+    </div>
+  </section>
   <ContactBand/>
 </Base>
 

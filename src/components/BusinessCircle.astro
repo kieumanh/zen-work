@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import { getBusinessCircle } from '../data/business-circle';
+import { languageOfPath, translate } from '../i18n/language';
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const businessCircle = getBusinessCircle(lang);
+const center = { x: 320, y: 285 };
+const nodes = businessCircle.map((item, index) => {
+  const angle = (index / businessCircle.length - .25) * 2 * Math.PI;
+  return { ...item, x: center.x + 206 * Math.cos(angle), y: center.y + 206 * Math.sin(angle) };
+});
+---
+<section class="container page-section" id="vong-tron" aria-labelledby="circle-title">
+  <div class="section-heading"><div><p class="eyebrow">{t('Xây hệ sinh thái', 'Business ecosystem')}</p><h2 id="circle-title">{t('Bảy việc cùng chăm một mối quan hệ.', 'Seven ways to support one relationship')}</h2></div>
+    <p>{t('Khách có thể biết đến bạn qua một bài viết, ghé website để tìm hiểu rồi quay lại vì được chăm sóc tử tế. Chọn những phần cần nối với nhau trong chặng đầu.', 'A customer can discover you through a story, learn more on your website and come back after a good experience. Choose the parts to connect first.')}</p></div>
+  <div class="business-circle-grid">
+    <figure class="business-circle">
+      <svg viewBox="0 0 640 570" width="640" height="570" aria-hidden="true" focusable="false">
+        <circle cx={center.x} cy={center.y} r="206" fill="none" stroke="#edc5ff" stroke-opacity=".28"/>
+        {nodes.map(node => <line class="company-spoke" x1={center.x} y1={center.y} x2={node.x} y2={node.y} stroke="#f3ccad" stroke-width="2"/>)}
+        <circle cx={center.x} cy={center.y} r="92" fill="#764a80" stroke="#cb9dd0"/>
+        <text x={center.x} y="276" class="circle-hub">{t('Doanh nghiệp', 'Your')}</text><text x={center.x} y="309" class="circle-hub">{t('của bạn', 'business')}</text>
+        {nodes.map((node,index) => <g><circle cx={node.x} cy={node.y} r="56" fill={index % 2 ? '#f6dfc9' : '#eee2f1'}/><text x={node.x} y={node.y + 7}>{node.short}</text></g>)}
+      </svg>
+      <figcaption>{t('Bắt đầu từ những phần doanh nghiệp có thể chăm được.', 'Start with the parts your team can look after.')}</figcaption>
+    </figure>
+    <div class="accordion company-circle-list">
+      {businessCircle.map((item, index) => <details name="business-circle" open={index === 0}><summary><Icon name={item.icon === 'heart' ? 'message' : item.icon} size={18}/> {item.title}</summary><p>{item.text}</p></details>)}
+    </div>
+  </div>
+</section>
+<style>
+.business-circle-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2.5rem); }
+.business-circle { display: grid; margin: 0; background: radial-gradient(at 18% 8%, #593966, #2d203c 72%); color: #fff8fa; border-radius: clamp(1rem,3vw,2rem); padding: .4rem .35rem 1.2rem; }
+.business-circle svg { width: 100%; height: auto; }
+.business-circle text { font: 700 20px var(--body); text-anchor: middle; fill: #36213d; }
+.business-circle .circle-hub { fill: #fff8fa; font-size: 25px; }
+.business-circle figcaption { padding: .3rem 1rem 0; text-align: center; font-size: .88rem; }
+.company-circle-list summary svg { margin-inline-end: .38rem; vertical-align: middle; color: var(--plum); }
+.company-spoke { stroke-dasharray: 5 8; }
+@media (max-width: 49rem) { .business-circle-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-motion="paused"])) .company-spoke { animation: signal 5s linear 3; }
+  @keyframes signal { to { stroke-dashoffset: -65; } }
+}
+</style>
