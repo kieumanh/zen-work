@@ -60,7 +60,7 @@ Ví dụ luồng đầu tiên chỉ cần nhận đơn, đổi hẹn, giao cho m
 
 Mình sẽ đặt ngày nhìn lại. Trước ngày đó, theo dõi việc bằng hai cách ở một phạm vi đủ nhỏ, có quy định bản nào dùng khi có lệch. Nếu bản thử giúp ích, chuyển dần thêm người dùng cùng phần hướng dẫn dễ mở. Nếu còn vướng, thử sửa đúng một điều hoặc quay lại cách trước. Mỗi quyết định cần nghe cả người ít thoải mái với công cụ. Người trực ca bận thường thấy lỗi mà bài trình diễn không gặp.
 
-Một điều nữa là đường ra. Ai giữ tài khoản, dữ liệu rút được dưới dạng nào, cách khôi phục có thể thử ở đâu? Chủ doanh nghiệp cần hiểu phần nào tự sửa được và việc nào nên gọi người hỗ trợ. Ngày bàn giao, hãy cho người tiếp quản dùng tài khoản của họ để thử một việc thường ngày và một lỗi nhỏ. [Xem các nguyên tắc bàn giao](/vi/dong-hanh/#ban-giao).
+Một điều nữa là đường ra. Ai giữ tài khoản, dữ liệu rút được dưới dạng nào, cách khôi phục có thể thử ở đâu? Chủ doanh nghiệp cần hiểu phần nào tự sửa được và việc nào nên gọi người hỗ trợ. Ngày bàn giao, hãy cho người tiếp quản dùng tài khoản của họ để thử một việc thường ngày và một lỗi nhỏ. [Xem các nguyên tắc bàn giao](/vi/dong-hanh/#quyen-loi).
 
 ## Xem liệu bước cũ còn bảo vệ điều gì
 
@@ -76,4 +76,4 @@ Mình thích chọn ba dấu hiệu dễ ghi. Số lần phải hỏi lại, s�
 
 Có khi nhóm cần một quy ước và một bàn giao rõ hơn. Có khi phần còn vướng thật sự cần một ứng dụng. Bạn có thể tự làm một bài thử nhỏ: chọn một việc hay hỏi lại, ghi hai lần gần nhất rồi thống nhất bản nào là đúng từ ngày mai. Hẹn người làm cùng nhìn vào cuối tuần. Nếu bước thay đổi dễ duy trì, hãy tìm cách phổ biến. Nếu vẫn vướng, câu hỏi sẽ rõ hơn cho người thiết kế.
 
-Bạn đang giữ công cụ nào chỉ vì từng có ích? Ai đang âm thầm gánh công nối các bản thông tin? Lần tới khi muốn thêm một nút, hãy thử hỏi người sẽ dùng nút ấy họ đang làm gì ngay trước đó. [Tìm hướng bớt việc lặp](/vi/giai-phap/#so-hoa) và [xem cách một việc được giữ qua bảng và lịch](/vi/du-an/kanban-zen-studio/).
+Bạn đang giữ công cụ nào chỉ vì từng có ích? Ai đang âm thầm gánh công nối các bản thông tin? Lần tới khi muốn thêm một nút, hãy thử hỏi người sẽ dùng nút ấy họ đang làm gì ngay trước đó. [Tìm hướng bớt việc lặp](/vi/giai-phap/don-gian-cong-viec/) và [xem cách một việc được giữ qua bảng và lịch](/vi/du-an/kanban-zen-studio/).

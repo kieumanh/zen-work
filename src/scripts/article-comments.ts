@@ -13,9 +13,9 @@ interface Comment {
   reply: string | null;
 }
 
-const slug = document.querySelector<HTMLElement>('#binh-luan')?.dataset.article;
-if (slug) {
-  const article = slug;
+const section = document.querySelector<HTMLElement>('#binh-luan');
+if (section?.dataset.article) {
+  const article = section.dataset.article;
   const list = document.querySelector<HTMLElement>('#public-comments')!;
   const listStatus = document.querySelector<HTMLElement>('#comment-list-status')!;
   const more = document.querySelector<HTMLButtonElement>('#comments-more')!;
@@ -94,7 +94,6 @@ if (slug) {
   }
 
   more.addEventListener('click', () => { if (next !== null) void refreshComments(next); });
-  void refreshComments();
 
   let widgetStarted = false;
   compose.addEventListener('toggle', async () => {
@@ -171,6 +170,16 @@ if (slug) {
   const hash = new URLSearchParams(location.hash.slice(1));
   const credential = hash.get('kiem-duyet')?.match(/^([a-f0-9-]{36})\.([a-f0-9]{64})$/);
   const action = hash.get('viec');
+  if (credential || location.hash.startsWith('#binh-luan') || typeof IntersectionObserver === 'undefined') {
+    void refreshComments();
+  } else {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      void refreshComments();
+    }, { rootMargin: '640px 0px' });
+    observer.observe(section);
+  }
   if (credential && (action === 'approve' || action === 'delete' || action === 'reply')) {
     history.replaceState(null, '', location.pathname + location.search + '#binh-luan');
     const [, id, token] = credential;

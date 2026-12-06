@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 const dist = resolve('dist');
 const origin = 'https://zenwork.io.vn';
+const headers = await readFile(join(dist, '_headers'), 'utf8');
+const scriptPolicy = headers.match(/\bscript-src ([^;]+)/)?.[1] ?? '';
+assert(!scriptPolicy.includes("'unsafe-inline'"), 'CSP cần giới hạn JavaScript nội tuyến bằng hàm băm');
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
 assert.equal(new Set(listed).size, listed.length, 'Sitemap có đường dẫn trùng');
@@ -56,8 +60,10 @@ for (const [path, html] of documents) {
     const hasIllustration = html.includes('class="scene') || html.includes('class="project-cover');
     assert(hasIllustration && html.includes('class="flow-art'), 'Thiếu ảnh hoặc họa tiết tại ' + path);
   }
-  for (const [, attributes] of html.matchAll(/<script\b([^>]*)>/g)) {
-    assert(/\bsrc=/.test(attributes) || /\btype="application\/ld\+json"/.test(attributes), 'CSP sản xuất yêu cầu mã JavaScript ở tệp riêng tại ' + path);
+  for (const [, attributes, content] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (/\bsrc=/.test(attributes) || /\btype="application\/ld\+json"/.test(attributes)) continue;
+    const hash = createHash('sha256').update(content).digest('base64');
+    assert(scriptPolicy.includes("'sha256-" + hash + "'"), 'CSP cần hàm băm cho mã JavaScript nội tuyến tại ' + path);
   }
   for (const [, attr, raw] of html.matchAll(/\b(href|src|srcset)="([^"]+)"/g)) {
     if (raw.startsWith('data:') || raw.startsWith('mailto:') || raw.startsWith('tel:')) continue;
@@ -85,7 +91,9 @@ const growthPath = '/vi/insights/doanh-nghiep-phat-trien-that-su-can-gi/';
 assert(documents.get('/vi/insights/')?.includes('href="' + growthPath + '"'), 'Thiếu bài mới trong Góc nhìn');
 const englishFiles = (await readdir('src/content/insights/en')).filter(name => name.endsWith('.md'));
 assert.deepEqual(englishFiles.sort(), editorialFiles.sort(), 'Mỗi bài viết cần một bản dịch cùng định danh.');
-assert.equal(editorialFiles.length, 20, 'Cần đủ 20 bài ở mỗi ngôn ngữ');
+assert(editorialFiles.length >= 20, 'Cần ít nhất 20 bài ở mỗi ngôn ngữ');
+const restoredEntries = ['so-hoa-bot-viec', 'tu-huong-di-den-viec-lam', 'chi-phi-sau-ban-giao', 'giu-ban-sac-khi-phat-trien', 'hai-nguoi-cung-mot-cong-viec', 'phat-trien-nhu-mot-he-sinh-thai'];
+for (const id of restoredEntries) assert(editorialFiles.includes(id + '.md'), 'Thiếu Nhật ký đã khôi phục: ' + id);
 const usedSharePhotos = new Set();
 const projectStories = new Set();
 for (const file of editorialFiles) {

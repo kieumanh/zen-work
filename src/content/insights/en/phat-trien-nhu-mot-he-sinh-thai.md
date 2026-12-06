@@ -5,6 +5,7 @@ takeaway: "Start where customers repeat a question or the team misses an update.
 category: "Business ecosystems"
 journey: "thu-giai-phap"
 date: "2026-11-29"
+updated: "2026-12-06"
 order: 12
 photo: "businessTable"
 pattern: "orbit"

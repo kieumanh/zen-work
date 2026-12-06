@@ -19,11 +19,11 @@ const { team } = getStudio(lang);
   <div class="team-orbit" aria-hidden="true">
     <div class="team-ring team-ring--inner"><span></span></div>
     <div class="team-ring team-ring--outer"><span></span></div>
-    <strong>{t('Giá trị thực', 'Real value')}</strong>
+    <strong>{t('Khách hàng và giá trị thực', 'Clients and real outcomes')}</strong>
   </div>
   <div class="team-roles">
     {team.map(person => (
-      <article class="team-role">
+      <article class="team-role" id={!compact && person.id === 'huong-thien' ? person.id : undefined}>
         <p class="eyebrow">{person.role}</p>
         <h3>{person.name}</h3>
         <p class="team-scope">{person.scope}</p>
@@ -36,6 +36,14 @@ const { team } = getStudio(lang);
     : t('Xem chúng mình cùng bạn làm việc ra sao', 'See how we work with you')}</a>
 </section>
 
+<script>
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) target.toggleAttribute('data-in-view', isIntersecting);
+    });
+    document.querySelectorAll('.team-orbit').forEach(orbit => observer.observe(orbit));
+  }
+</script>
 <style>
   .studio-team { max-inline-size: 70rem; }
   .studio-team-intro { max-inline-size: 52rem; }
@@ -54,11 +62,12 @@ const { team } = getStudio(lang);
   .team-ring { position: relative; width: 126%; aspect-ratio: 1.5; border: 1px solid; border-radius: 50%; }
   .team-ring--inner { color: #247468; background: #a6d8c53e; transform: rotate(-15deg); }
   .team-ring--outer { color: #885495; background: #c9afdd42; transform: rotate(15deg); }
-  .team-ring span { position: absolute; inset: 10%; border: 1px dashed currentColor; border-radius: inherit; animation: team-flow 8s ease-in-out infinite; }
-  .team-ring--outer span { animation-delay: -4s; }
+  .team-ring span { position: absolute; inset: 10%; border: 1px dashed currentColor; border-radius: inherit; animation: team-flow 4s ease-in-out 2; animation-play-state: paused; }
+  .team-ring--outer span { animation-delay: -.8s; }
   .team-orbit strong { position: absolute; z-index: 1; padding: .46rem .8rem; border-radius: 99px; background: var(--paper); color: var(--plum-deep); font-size: .88rem; }
   @keyframes team-flow { 50% { opacity: .5; transform: scale(.88); } }
-  :global(html[data-motion="paused"]) .team-ring span { animation: none; }
+    :global(html[data-motion="active"]) .team-orbit[data-in-view] .team-ring span { animation-play-state: running; }
+  @media (prefers-reduced-motion: reduce) { .team-ring span { animation: none; } }
   .team-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 2.6rem); margin-block-end: 1.45rem; }
   .team-role { padding-block: 1rem; border-block-start: 2px solid #9dc8b9; }
   .team-role:last-child { border-color: #caacd3; }

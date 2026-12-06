@@ -5,6 +5,7 @@ takeaway: "Find the promise customers remember, see how the team keeps it and ch
 category: "Brand and growth"
 journey: "hieu-van-de"
 date: "2026-11-29"
+updated: "2026-12-06"
 order: 10
 photo: "shopSign"
 pattern: "flow"

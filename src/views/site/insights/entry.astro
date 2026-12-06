@@ -5,6 +5,7 @@ import PageHero from '../../../components/PageHero.astro';
 import ArticleCards from '../../../components/ArticleCards.astro';
 import InsightFigure from '../../../components/InsightFigure.astro';
 import ArticleComments from '../../../components/ArticleComments.astro';
+import { site } from '../../../data/site';
 import { getAuthor } from '../../../data/author';
 import InsightMotion from '../../../components/InsightMotion.astro';
 import ProjectStoryMotion from '../../../components/ProjectStoryMotion.astro';
@@ -40,31 +41,33 @@ const previous = readingEntries.find(item => item.id === readingPath?.entries[en
 const next = readingEntries.find(item => item.id === readingPath?.entries[entryIndex + 1]);
 const { Content, headings } = await render(entry);
 const toc = [...headings.filter(heading => heading.depth === 2).map(heading => [heading.slug, heading.text]), ['binh-luan', t('Bình luận', 'Comments')]];
-const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'long' }).format(new Date(article.date));
+const dateFormat = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'long' });
+const url = new URL(Astro.url.pathname, site.origin).href;
+const schema = {
+  '@type': 'Article', headline: article.title, description: article.description, inLanguage: lang,
+  mainEntityOfPage: url, image: new URL(sharePhoto.src, site.origin).href,
+  datePublished: article.date, dateModified: article.updated ?? article.date,
+  author: { '@type': 'Person', name: insightAuthor.name, url: new URL(paths.about + '#kieu-manh', site.origin).href },
+  publisher: { '@type': 'Organization', name: site.name, url: site.origin },
+};
 ---
-<Base title={article.title} description={article.description} socialType="article" socialImage={sharePhoto}>
+<Base title={article.title} description={article.description} socialType="article" socialImage={sharePhoto} structuredData={schema}>
   <PageHero title={article.title} introduction={article.description} photo={article.photo} pattern={article.pattern} eyebrow={article.category} parent={{ title: t('Nhật ký', 'Journal'), href: paths.insights }}>
-    <p class="article-meta"><a href="#tac-gia" rel="author">{insightAuthor.name}</a> <span aria-hidden="true">·</span> <time datetime={article.date}>{date}</time> <span aria-hidden="true">·</span> {readingMinutes(entry)} {t('phút đọc', 'min read')}</p>
+    <p class="article-meta"><a href="#tac-gia" rel="author">{insightAuthor.name}</a> <span aria-hidden="true">·</span> <time datetime={article.date}>{dateFormat.format(new Date(article.date))}</time>{article.updated && <> · {t('Cập nhật', 'Updated')} <time datetime={article.updated}>{dateFormat.format(new Date(article.updated))}</time></>} <span aria-hidden="true">·</span> {readingMinutes(entry)} {t('phút đọc', 'min read')}</p>
   </PageHero>
   <article class="container page-section article-layout reading-layout" data-journal-reader={entry.id}>
-    <aside class="article-aside">
-      <nav class="anchor-nav anchor-nav--vertical reading-index reading-index--wide" aria-label={t('Mục lục bài viết', 'Article contents')}>
-        <b>{t('Trong bài viết', 'In this entry')}</b>
-        {toc.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
-      </nav>
-      <details class="reading-index reading-index--compact">
-        <summary>{t('Mục lục bài viết', 'Article contents')}</summary>
-        <nav class="anchor-nav anchor-nav--vertical" aria-label={t('Mục lục bài viết', 'Article contents')}>
-          {toc.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
-        </nav>
-      </details>
-    </aside>
     <div class="article-body rich-text reading-body">
+      <details class="reading-index">
+        <summary>{t('Mục lục bài viết', 'Article contents')}</summary>
+        <nav class="anchor-nav anchor-nav--vertical" aria-label={t('Mục lục bài viết', 'Article contents')}>{toc.map(([id, label]) => <a href={'#' + id}>{label}</a>)}</nav>
+      </details>
+      <progress data-reader-progress hidden max="100" value="0" aria-label={t('Tiến trình đọc', 'Reading progress')}></progress>
       <div class="reader-controls" hidden data-reader-controls>
         <button class="button button--outline" type="button" aria-pressed="false" data-bookmark={entry.id}>{t('Lưu bài', 'Bookmark')}</button>
         <button class="button button--outline" type="button" aria-pressed="false" data-reader-read>{t('Đánh dấu đã đọc', 'Mark as read')}</button>
         <button class="button button--outline" type="button" aria-pressed="false" data-reader-track>{t('Ghi nhớ chỗ đọc', 'Remember reading position')}</button>
         <button class="button button--outline" type="button" hidden data-reader-resume>{t('Đọc tiếp', 'Resume reading')}</button>
+        <button class="button button--outline" type="button" data-reader-share data-share-url={url}>{t('Chia sẻ', 'Share')}</button>
         <p role="status" data-reader-status></p>
       </div>
       <div class="reading-takeaway">
@@ -116,14 +119,13 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZo
 </script>
 
 <style>
-  .reading-layout { grid-template-columns: minmax(13rem, .33fr) minmax(0, 1fr); }
+  .reading-layout { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .reading-index { padding: 1.05rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--paper); }
-  .reading-index b { display: block; padding-bottom: .44rem; color: var(--plum-deep); }
-  .reading-index { max-height: calc(100dvh - 9rem); overflow-y: auto; }
+  .reading-index { margin-bottom: .9rem; color: var(--editorial-ink); }
+  .reading-index summary { font-weight: 700; cursor: pointer; }
+  .reading-index nav { margin-block-start: .65rem; }
   .reading-index a { white-space: normal; }
-  .reading-index--compact { display: none; }
-  .reading-index--compact summary { color: var(--plum-deep); font-weight: 700; cursor: pointer; }
-  .reading-index--compact nav { margin-block-start: .65rem; }
+  [data-reader-progress] { display: block; width: 100%; height: .34rem; margin-block: 1rem; accent-color: var(--editorial-ink); }
   .article-meta a { color: var(--plum); font-weight: 700; }
   .reading-takeaway { padding: clamp(1rem, 3vw, 1.55rem); margin-bottom: 1.25rem; border-inline-start: 4px solid #966299; border-radius: 0 1rem 1rem 0; background: #f5e9f4; color: #492b54; }
   .reading-takeaway p { margin: .35rem 0 0; line-height: 1.65; }
@@ -140,7 +142,7 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZo
   @media (max-width: 32rem) {
     .article-author { grid-template-columns: 1fr; }
   }
-  .reading-body { max-width: min(100%, 47rem); min-width: 0; }
+  .reading-body { width: min(100%, 49rem); min-width: 0; }
   .reading-body :global(p), .reading-body :global(li) { max-width: 71ch; }
   .journal-content :global(h2) { margin-top: clamp(2rem, 5vw, 3.65rem); color: var(--plum-deep); line-height: 1.25; }
   .journal-content :global(p) { line-height: 1.83; }
@@ -153,8 +155,5 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZo
   .reading-next { display: grid; padding-block: 1rem; border-block: 1px solid var(--border); }
   @media (max-width: 52rem) {
     .reading-layout { grid-template-columns: 1fr; }
-    .reading-layout .article-aside { position: static; }
-    .reading-index--wide { display: none; }
-    .reading-index--compact { display: block; max-height: none; }
   }
 </style>

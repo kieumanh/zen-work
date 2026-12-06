@@ -1,3 +1,4 @@
+import { normalizeSearch } from '../data/search';
 import { getLanguage, translate } from '../i18n/language';
 import { readStored, removeStored, storeValue } from './browser-storage';
 
@@ -17,10 +18,9 @@ const query = library?.querySelector<HTMLInputElement>('[data-library-query]');
 const pathFilter = library?.querySelector<HTMLSelectElement>('[data-library-path]');
 const stateFilter = library?.querySelector<HTMLSelectElement>('[data-library-state]');
 const groups = [...(library?.querySelectorAll<HTMLElement>('[data-reading-group]') ?? [])];
-const fold = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').trim();
 
 function filter() {
-  const terms = fold(query?.value ?? '').split(/\s+/).filter(Boolean);
+  const terms = normalizeSearch(query?.value ?? '').split(/\s+/).filter(Boolean);
   const path = pathFilter?.value || '';
   const state = stateFilter?.value || '';
   let count = 0;
@@ -28,7 +28,7 @@ function filter() {
     let visible = false;
     for (const entry of group.querySelectorAll<HTMLElement>('[data-journal-id]')) {
       const info = stateOf(entry.dataset.journalId ?? '');
-      const label = fold(entry.dataset.journalSearch ?? '');
+      const label = normalizeSearch(entry.dataset.journalSearch ?? '');
       entry.hidden = Boolean(path && group.dataset.readingGroup !== path) ||
         !terms.every(term => label.includes(term)) ||
         (state === 'saved' && !info.saved) || (state === 'read' && !info.read) ||
@@ -79,6 +79,36 @@ if (reader && readerId) {
   const read = reader.querySelector<HTMLButtonElement>('[data-reader-read]');
   const track = reader.querySelector<HTMLButtonElement>('[data-reader-track]');
   const resume = reader.querySelector<HTMLButtonElement>('[data-reader-resume]');
+  const progress = reader.querySelector<HTMLProgressElement>('[data-reader-progress]');
+  const share = reader.querySelector<HTMLButtonElement>('[data-reader-share]');
+  let frame = 0;
+  const scheduleProgress = () => {
+    if (frame || !progress || !content) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const { top, height } = content.getBoundingClientRect();
+      progress.value = Math.round(100 * Math.min(1, Math.max(0, (innerHeight - top) / Math.max(1, height))));
+      progress.hidden = false;
+    });
+  };
+  addEventListener('scroll', scheduleProgress, { passive: true });
+  addEventListener('resize', scheduleProgress);
+  scheduleProgress();
+  share?.addEventListener('click', async () => {
+    const url = share.dataset.shareUrl;
+    if (!url) return;
+    try {
+      if (navigator.share) {
+        await navigator.share({ url, title: document.title });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      if (readerStatus) readerStatus.textContent = t('Đã sao chép liên kết.', 'Link copied.');
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      if (readerStatus) readerStatus.textContent = t('Liên kết bài viết ', 'Article link ') + url;
+    }
+  });
   let timer: ReturnType<typeof setTimeout> | undefined;
   const refresh = () => {
     const current = stateOf(id);

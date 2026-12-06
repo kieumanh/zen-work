@@ -5,6 +5,7 @@ takeaway: "Name the people who choose what to test, bring it to the agreed date 
 category: "Working together"
 journey: "hieu-van-de"
 date: "2026-11-29"
+updated: "2026-12-06"
 order: 8
 photo: "draftingPlan"
 pattern: "layers"

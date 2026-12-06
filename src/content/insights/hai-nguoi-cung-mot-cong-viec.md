@@ -18,7 +18,7 @@ figure:
       text: "Thấy yêu cầu, quản lý chỗ và gửi xác nhận."
     - heading: "Cùng thử"
       text: "Khách sửa giờ, người trực nhận đúng một thay đổi."
-related: ["so-hoa-bot-viec", "ban-giao-de-doi-ngu-tu-van-hanh", "nghe-truoc-khi-thiet-ke"]
+related: ["tu-huong-di-den-viec-lam", "ban-giao-de-doi-ngu-tu-van-hanh", "nghe-truoc-khi-thiet-ke"]
 ---
 
 Khi bạn dùng một website để tìm giờ mở cửa, phần nhìn thấy có thể chỉ là một dòng chữ. Để dòng đó luôn đúng, có người nhận thay đổi, có chỗ ghi bản mới và có người biết cách sửa nếu nhầm. Người chăm phía ngoài phải hiểu khách cần thông tin lúc nào. Người giữ phần bên trong phải để đội ngũ cập nhật được đúng lúc. Khi hai phần gặp nhau, khách có thể tự quyết và người trực ít nhận cuộc gọi hỏi lại.
@@ -76,4 +76,4 @@ Mình thấy một bản ghi ngắn lưu lại được khá nhiều. Ghi ngày 
 
 Bạn có thể chọn một câu mà khách thường hỏi, rồi viết hai cột. Cột ngoài ghi họ cần thấy điều gì để quyết định. Cột trong ghi ai biết thông tin đó, đặt nó ở đâu và làm gì khi nó đổi. Ở giữa, viết một câu kiểm tra được bằng việc thật. Ví dụ khách hỏi lịch, người trực mở đúng một chỗ và trả lời trong cùng cuộc gọi. Sau vài lượt, cùng xem có bớt công và ít nhầm hơn không.
 
-Nếu ý tưởng làm phần mềm xuất hiện từ hai cột, bạn đã có một chỗ rõ để thử. Nếu một quy ước chung đủ giải quyết, có thể dùng ngay trong tuần. Mình thấy cuộc trao đổi thường dễ chịu hơn khi mọi người cùng chọn được một ví dụ và biết ai sẽ làm bước tiếp. [Gặp hai người ở Zenwork](/vi/ve-zenwork/#doi-ngu), [xem chặng làm việc và bàn giao](/vi/dong-hanh/) hoặc mở [mẫu nghiệm thu và bàn giao](/materials/vi/handover.txt) để viết theo nhóm của bạn.
+Nếu ý tưởng làm phần mềm xuất hiện từ hai cột, bạn đã có một chỗ rõ để thử. Nếu một quy ước chung đủ giải quyết, có thể dùng ngay trong tuần. Mình thấy cuộc trao đổi thường dễ chịu hơn khi mọi người cùng chọn được một ví dụ và biết ai sẽ làm bước tiếp. [Gặp hai người ở Zenwork](/vi/ve-zenwork/#doi-ngu), [xem chặng làm việc và bàn giao](/vi/dong-hanh/) hoặc mở [mẫu bảng ai làm việc gì](/vi/tai-lieu-mau/#phan-cong) để viết theo nhóm của bạn.

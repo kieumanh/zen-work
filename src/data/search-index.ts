@@ -27,7 +27,7 @@ export async function buildSearchIndex(lang: Language): Promise<SearchEntry[]> {
     ...services.map(item => ({ title: item.title, summary: item.summary, href: paths.services + '#gia-' + item.id, kind: t('Chi phí', 'Pricing'), keywords: item.included + ' ' + item.scope })),
     ...combos.map(item => ({ title: item.title, summary: item.description, href: paths.services + '#gia-' + item.id, kind: t('Combo', 'Bundle') })),
     ...getProjects(lang).projects.map(item => ({ title: item.name, summary: item.introduction, href: paths.projects + item.slug + '/', kind: t('Dự án', 'Projects'), keywords: item.field })),
-    ...(await getInsights(lang)).map(item => ({ title: item.data.title, summary: item.data.description, href: paths.insights + item.id + '/', kind: t('Nhật ký', 'Journal'), keywords: item.data.category + ' ' + item.data.takeaway })),
+    ...(await getInsights(lang)).map(item => ({ title: item.data.title, summary: item.data.description, href: paths.insights + item.id + '/', kind: t('Nhật ký', 'Journal'), keywords: [item.data.category, item.data.takeaway, item.id.replaceAll('-', ' ')].join(' ') })),
     ...getFaq(lang).flatMap(group => group.items.map(([title, summary], index) => ({ title, summary, href: paths.faq + '#' + group.id + '-' + (index + 1), kind: 'FAQ' }))),
     ...getTemplates(lang).map(item => ({ title: item.title, summary: item.description, href: paths.templates + '#' + item.id, kind: t('Tài liệu mẫu', 'Templates') })),
   ];

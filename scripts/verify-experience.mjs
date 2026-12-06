@@ -27,13 +27,17 @@ assert.equal(normalizeSearch('ĐỒNG HÀNH & bàn giao'), 'dong hanh ban giao')
 const index = JSON.parse(await readFile('dist/tim-kiem.json','utf8'));
 assert(index.length > 70 && index.every(entry=>entry.href.startsWith('/vi/')));
 assert(findMatches(index,'ten mien').some(entry=>entry.href.startsWith('/vi/dich-vu/')));
+assert(findMatches(index, 'số hóa bớt việc').some(entry => entry.href === '/vi/insights/so-hoa-bot-viec/'));
+assert(findMatches(index, 'so hoa bot viec').some(entry => entry.href === '/vi/insights/so-hoa-bot-viec/'));
 assert(findMatches(index,'huong thien kieu manh').some(entry=>entry.href === '/vi/ve-zenwork/#doi-ngu'));
 const html = await readFile('dist/vi/dich-vu/index.html','utf8');
 for (const price of ['6.600.000 ₫','6.000.000–10.000.000 ₫','18.000.000 ₫','33.000.000 ₫','Tiết kiệm 3.000.000 ₫']) assert(html.includes(price));
 assert(html.includes('Doanh nghiệp tự chi trả phí gia hạn tên miền mỗi năm'));
 assert(html.includes('Các quyền lợi dưới đây là đề xuất'));
+assert(html.includes('id="bang-gia"') && html.includes('id="hang-muc"'));
 const partnership = await readFile('dist/vi/dong-hanh/index.html', 'utf8');
 assert(partnership.includes('3–6 tháng') && partnership.includes('Zenwork Value Framework'));
+assert(partnership.includes('id="quyen-loi"') && partnership.includes('id="do-gia-tri"'));
 const pricing = getPricing('vi');
 assert.equal(pricing.services.length, 3);
 assert.equal(pricing.combos.length, 3);

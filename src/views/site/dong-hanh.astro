@@ -28,7 +28,7 @@ const templates = getTemplates(lang).slice(0, 3);
     </div>
   </section>
   <section class="container page-section" id="minh-bach">
-    <div class="section-heading"><h2>{t('Những điều chúng mình nói rõ từ đầu', 'What we make clear from the start')}</h2><a class="text-link" href={paths.about + '#doi-ngu'}>{t('Ai trực tiếp phụ trách?', 'Who does the work?')}</a></div>
+    <div class="section-heading" id="quyen-loi"><h2>{t('Những điều chúng mình nói rõ từ đầu', 'What we make clear from the start')}</h2><a class="text-link" href={paths.about + '#doi-ngu'}>{t('Ai trực tiếp phụ trách?', 'Who does the work?')}</a></div>
     <div class="accordion">{principles.map(([title, description]) => <details><summary>{title}</summary><p>{description}</p></details>)}</div>
   </section>
   <section class="page-section section-tint" id="ban-giao">
@@ -58,7 +58,7 @@ const templates = getTemplates(lang).slice(0, 3);
     <p>{t('Hai bên thống nhất phạm vi và chi phí từng mốc. Quyền lợi có thể gồm ưu tiên hỗ trợ và kết nối với Hương Thiền Nature. Việc giới thiệu khách cần sự đồng thuận.', 'Agree on scope and cost for each stage. Benefits may include priority support and Hương Thiền Nature introductions with the people’s consent.')}</p>
   </section>
   <section class="container page-section" id="gia-tri">
-    <h2>Zenwork Value Framework</h2>
+    <h2 id="do-gia-tri">Zenwork Value Framework</h2>
     <p>{t('Chọn chỉ số theo việc đang thử và ghi mốc trước khi thay đổi.', 'Choose measures that fit the trial and set a baseline before changing anything.')}</p>
     <div class="customer-grid">
       <article class="customer-card"><h3>{t('Thời gian và chi phí', 'Time and cost')}</h3><p>{t('Giờ tiết kiệm, chi phí vận hành và số thao tác lặp.', 'Time saved, upkeep cost and repeat steps.')}</p></article>

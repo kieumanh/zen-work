@@ -2,13 +2,14 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingTools from '../components/FloatingTools.astro';
-import { site } from '../data/site';
+import { getSiteContent, site } from '../data/site';
 import '../styles/global.css';
 import '../styles/creative-zen.css';
 import '../styles/site-motion.css';
 import '../styles/customer.css';
+import '../styles/living-editorial.css';
 import { languageOfPath, translate } from '../i18n/language';
-import { localPath } from '../i18n/paths';
+import { getPaths, localPath } from '../i18n/paths';
 
 const lang = languageOfPath(Astro.url.pathname);
 const t = translate(lang);
@@ -18,30 +19,51 @@ interface Props {
   description: string;
   noindex?: boolean;
   socialType?: 'website' | 'article';
+  structuredData?: Record<string, unknown>;
   socialImage?: { src: string; width: number; height: number; alt: string };
 }
 
-const { title, description, noindex = false, socialType = 'website',
-  socialImage = { src: '/brand/zenwork-og.jpg', width: 1200, height: 630, alt: t('Zenwork · Nhật ký thiết kế giải pháp của Kiều Mạnh', 'Zenwork · Kiều Mạnh\'s solution design journal') } } = Astro.props;
-const pageTitle = title === site.name ? title + ' — ' + t('Nhật ký thiết kế giải pháp của Kiều Mạnh', 'Kiều Mạnh’s solution design journal') : title + ' | ' + site.name;
+const { title, description, noindex = false, socialType = 'website', structuredData,
+  socialImage = { src: '/brand/zenwork-og.jpg', width: 1200, height: 630, alt: t('Zenwork · Studio chiến lược và thiết kế giải pháp', 'Zenwork · Strategy and solution design studio') } } = Astro.props;
+const pageTitle = title === site.name ? title + ' — ' + t('Studio chiến lược và thiết kế giải pháp', 'Strategy and solution design studio') : title + ' | ' + site.name;
 const otherLanguage = lang === 'vi' ? 'en' : 'vi';
 const locale = lang === 'vi' ? 'vi_VN' : 'en_GB';
 const altLocale = lang === 'vi' ? 'en_GB' : 'vi_VN';
 const alternate = new URL(localPath(Astro.url.pathname, otherLanguage), site.origin).href;
 const canonical = new URL(Astro.url.pathname, site.origin).href;
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Blog',
-  name: site.name,
-  url: canonical,
-  inLanguage: lang,
-  author: { '@type': 'Person', name: 'Kiều Mạnh', url: new URL(localPath('/vi/ve-zenwork/#kieu-manh', lang), site.origin).href },
+const paths = getPaths(lang);
+const pathname = Astro.url.pathname;
+const { navigation, studioNavigation, slogan } = getSiteContent(lang);
+const absolute = (path: string) => new URL(path, site.origin).href;
+const organization = {
+  '@type': 'Organization', '@id': site.origin + '/#zenwork', name: site.name, url: site.origin,
+  logo: absolute('/brand/zenwork-horizontal.svg'), slogan,
+  contactPoint: { '@type': 'ContactPoint', email: site.email, contactType: 'customer support', availableLanguage: ['vi', 'en'] },
 };
+const people = [
+  { '@type': 'Person', name: 'Kiều Mạnh', url: absolute(paths.about + '#kieu-manh'), jobTitle: t('Chiến lược, frontend và khách hàng', 'Strategy, frontend and client relationships'), worksFor: { '@id': organization['@id'] } },
+  { '@type': 'Person', name: 'Hương Thiền', url: absolute(paths.about + '#huong-thien'), jobTitle: t('Backend, dữ liệu và vận hành', 'Backend, data and operations'), worksFor: { '@id': organization['@id'] } },
+];
+const parent = [...navigation, ...studioNavigation, { href: paths.sectors, title: t('Lĩnh vực', 'Industries') }]
+  .find(item => item.href !== pathname && pathname.startsWith(item.href));
+const trail = [{ title: t('Trang chủ', 'Home'), href: paths.home }, ...(parent ? [parent] : []), { title, href: pathname }];
+const graph: Record<string, unknown>[] = [];
+if (pathname === paths.home || pathname === paths.about) graph.push(organization);
+if (pathname === paths.about) graph.push(...people);
+if (pathname === paths.services) graph.push({ '@type': 'Service', name: title, description, url: canonical, provider: organization });
+if (pathname === paths.insights) graph.push({ '@type': 'Blog', name: title, url: canonical, inLanguage: lang, author: people[0] });
+if (pathname !== paths.home) graph.push({
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, item: absolute(item.href) })),
+});
+if (structuredData) graph.push(structuredData);
+const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8"/>
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="theme-color" content="#FFFAF6"/>
     <meta name="description" content={description}/>
@@ -69,7 +91,7 @@ const schema = {
     <meta property="og:image:alt" content={socialImage.alt}/>
     <meta name="twitter:card" content="summary_large_image"/>
     <title>{pageTitle}</title>
-    {Astro.url.pathname === '/' + lang + '/' && <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline/>}
+    {!noindex && <script type="application/ld+json" set:html={schema} is:inline/>}
   </head>
   <body>
     <a class="skip-link" href="#main">{t('Đến nội dung chính', 'Skip to main content')}</a>
