@@ -59,7 +59,7 @@ const radarRing = (score: number) => data.items.map((_, index) => radarPoint(ind
         <button type="button" class="button button--outline" data-assess-save>{t('Lưu trên thiết bị', 'Save on this device')}</button>
         <button type="button" class="button button--outline" data-assess-export>{t('Tải báo cáo .txt', 'Download .txt report')}</button>
         <button type="button" class="button button--outline" data-assess-print>{t('In hoặc lưu PDF', 'Print or save as PDF')}</button>
-        <button type="button" class="button button--outline" data-assess-share data-contact={paths.contact + '#contact-form-section'}>{t('Chuyển tóm tắt sang Liên hệ', 'Move summary to the contact form')}</button>
+        <button type="button" class="button button--outline" data-assess-share data-contact={paths.contact + '?project-fit=1#contact-form-section'}>{t('Chuyển tóm tắt sang Liên hệ', 'Move summary to the contact form')}</button>
       </div>
       <p class="assessment-note">{t('Xem và sửa tóm tắt trong biểu mẫu. Nội dung chỉ được gửi khi bạn bấm gửi ở đó.', 'Review and edit the summary in the contact form. It is sent only when you submit that form.')}</p>
     </div>

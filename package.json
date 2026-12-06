@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node scripts/verify-build.mjs && node scripts/verify-contact.mjs && node scripts/verify-comments.mjs && node scripts/verify-metrics.mjs"
+    "test": "node scripts/verify-build.mjs && node scripts/verify-contact.mjs && node scripts/verify-comments.mjs && node scripts/verify-metrics.mjs && node scripts/verify-experience.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.8",

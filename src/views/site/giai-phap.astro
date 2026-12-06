@@ -1,14 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import { getGuides } from '../../data/guides';
 import { getSolutions } from '../../data/solutions';
 import { getLanguage, translate } from '../../i18n/language';
-import { getPaths } from '../../i18n/paths';
+import { getPaths, guideHref } from '../../i18n/paths';
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
-const { needs, sectors } = getSolutions(lang);
+const { needs } = getSolutions(lang);
+const guides = getGuides(lang);
 const tools = [
+  [paths.tools, t('Tính mức ưu tiên và chi phí', 'Priority and cost calculators'), t('So công sức, rủi ro hoặc chi phí vận hành.', 'Compare effort, risk or upkeep cost.')],
   [paths.clarity, 'Business Clarity', t('Cần nhìn lại doanh nghiệp và chọn việc ưu tiên.', 'Review the business and choose a priority.')],
   [paths.fit, 'Project Fit', t('Muốn xem hai bên đã sẵn sàng hợp tác ở mức nào.', 'See whether both sides have enough in place to work together.')],
   [paths.simulator, 'Solution Simulator', t('Muốn xem một cách làm vận hành ra sao trước khi đầu tư.', 'See what an approach would look like before investing.')],
@@ -24,11 +27,17 @@ const tools = [
       {needs.map(need => <details id={need.id}><summary>{need.request}</summary><div><p>{need.hypothesis}</p><ul>{need.questions.map(question => <li>{question}</li>)}</ul><a class="text-link" href={need.destination}>{t('Xem một bước có thể thử', 'See a possible next step')}</a></div></details>)}
     </div>
   </section>
+  <section class="container page-section" id="cac-huong-giai-quyet">
+    <h2>{t('Tám hướng giải quyết', 'Eight ways to approach a problem')}</h2>
+    <div class="customer-grid">{guides.solutions.map(guide => <article class="customer-card">
+      <h3><a href={guideHref(lang, guide.id)}>{guide.short}</a></h3><p>{guide.intro}</p>
+    </article>)}</div>
+  </section>
   <section class="page-section section-tint" id="linh-vuc">
     <div class="container">
       <div class="section-heading"><h2>{t('Tìm theo lĩnh vực', 'Explore by field')}</h2><p>{t('Hồ sơ cho thấy việc đã làm và phần còn cần kiểm chứng. Tình huống lưu trú là ví dụ.', 'The records show what was built and what needs further evidence. The hospitality scenario is illustrative.')}</p></div>
-      <ul class="solution-sectors">{sectors.map(([title, detail, href]) => <li><h3>{title}</h3><p>{detail}</p><a class="text-link" href={href}>{t('Xem hồ sơ liên quan', 'See the related record')}</a></li>)}</ul>
-      <p class="lead">{t('Hệ thống lớn, tài chính và hạ tầng có yêu cầu an toàn đặc biệt cần đánh giá chuyên môn, nguồn lực và trách nhiệm riêng trước khi bàn phạm vi.', 'Large systems, finance and safety-critical infrastructure need a separate review of expertise, resources and responsibilities before we discuss scope.')}</p>
+      <ul class="solution-sectors">{guides.sectors.map(guide => <li><h3><a href={guideHref(lang, guide.id, true)}>{guide.title}</a></h3><p>{guide.intro}</p></li>)}</ul>
+      <a class="text-link" href={paths.sectors}>{t('Xem danh mục lĩnh vực', 'See all industries')}</a>
     </div>
   </section>
   <section class="container page-section" id="cong-cu">

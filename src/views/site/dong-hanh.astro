@@ -11,7 +11,7 @@ const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
 const { steps, conditions, principles, questions, roadmap } = getPartnership(lang);
-const templates = getTemplates(lang);
+const templates = getTemplates(lang).slice(0, 3);
 ---
 <Base title={t('Đồng hành', 'Working together')} description={t('Cách Zenwork thống nhất phạm vi, đầu mối, chi phí, quyền dữ liệu và bàn giao khi làm việc cùng bạn.', 'How Zenwork agrees on scope, ownership, cost, data rights and handover when we work with you.')}>
   <PageHero title={t('Hai bên sẽ làm việc ra sao?', 'How would we work together?')} introduction={t('Bạn có thể bắt đầu bằng một việc nhỏ đủ để hiểu vấn đề và xem cách làm có ích đến đâu. Mỗi giai đoạn có kết quả, người phụ trách và một điểm để quyết định bước tiếp theo.', 'Start with a small task that helps us understand the problem and see whether the approach is useful. Each phase has an outcome, an owner and a point to decide what happens next.')} photo="forest" pattern="flow">
@@ -42,13 +42,31 @@ const templates = getTemplates(lang);
     </div>
   </section>
   <section class="container page-section" id="tai-lieu-mau">
-    <div class="section-heading"><h2>{t('Mẫu tài liệu để dùng với nhóm', 'Templates to use with your team')}</h2></div>
+    <div class="section-heading"><h2>{t('Mẫu tài liệu để dùng với nhóm', 'Templates to use with your team')}</h2><a class="text-link" href={paths.templates}>{t('Mở thư viện tài liệu', 'Open the template library')}</a></div>
     <ul class="template-list">{templates.map(item => <li><div><h3>{item.title}</h3><p>{item.description}</p></div><a class="text-link" href={templateHref(lang, item.id)} download aria-label={t('Tải ', 'Download ') + item.title}>{t('Tải mẫu .txt', 'Download .txt')}</a></li>)}</ul>
   </section>
   <section class="page-section section-tint" id="hoi-dap">
     <div class="container editorial-split"><h2>{t('Câu hỏi thường gặp', 'Frequently asked questions')}</h2><div class="accordion">{questions.map(([title, answer]) => <details><summary>{title}</summary><p>{answer}</p></details>)}</div></div>
   </section>
   <section class="container page-section" id="lo-trinh">
+    <h2>{t('Đồng hành theo từng chặng', 'Work together in stages')}</h2>
+    <div class="customer-grid">
+      <article class="customer-card"><h3>{t('3–6 tháng · Hiểu và xây', '3–6 months · Understand and build')}</h3><p>{t('Khảo sát, thống nhất đầu ra, thiết kế, thử, nghiệm thu và bàn giao.', 'Observe the work, agree on outcomes, design, test and hand over.')}</p></article>
+      <article class="customer-card"><h3>{t('Năm 1 · Kiểm chứng', 'Year 1 · Verify')}</h3><p>{t('Xem hiệu quả vận hành, trải nghiệm, chi phí và khả năng tự tiếp quản.', 'Review operations, customer experience, upkeep and independent ownership.')}</p></article>
+      <article class="customer-card"><h3>{t('Năm 2–3 · Tiến hóa', 'Years 2–3 · Improve and adapt')}</h3><p>{t('Chọn phần đáng cải tiến, cơ hội kết nối và năng lực đội ngũ có thể nhận thêm.', 'Choose improvements, opportunities to collaborate and tasks the team can take over.')}</p></article>
+    </div>
+    <p>{t('Hai bên thống nhất phạm vi và chi phí từng mốc. Quyền lợi có thể gồm ưu tiên hỗ trợ và kết nối với Hương Thiền Nature. Việc giới thiệu khách cần sự đồng thuận.', 'Agree on scope and cost for each stage. Benefits may include priority support and Hương Thiền Nature introductions with the people’s consent.')}</p>
+  </section>
+  <section class="container page-section" id="gia-tri">
+    <h2>Zenwork Value Framework</h2>
+    <p>{t('Chọn chỉ số theo việc đang thử và ghi mốc trước khi thay đổi.', 'Choose measures that fit the trial and set a baseline before changing anything.')}</p>
+    <div class="customer-grid">
+      <article class="customer-card"><h3>{t('Thời gian và chi phí', 'Time and cost')}</h3><p>{t('Giờ tiết kiệm, chi phí vận hành và số thao tác lặp.', 'Time saved, upkeep cost and repeat steps.')}</p></article>
+      <article class="customer-card"><h3>{t('Trải nghiệm và yêu cầu', 'Experience and enquiries')}</h3><p>{t('Chất lượng yêu cầu, tỷ lệ hoàn thành và chỗ khách cần thêm trợ giúp.', 'Enquiry quality, completion and where people need help.')}</p></article>
+      <article class="customer-card"><h3>{t('Tự chủ và thích nghi', 'Ownership and adaptability')}</h3><p>{t('Khả năng tự tiếp quản, xử lý gián đoạn và thử cải tiến.', 'Independent operations, recovery and ability to test improvements.')}</p></article>
+    </div>
+  </section>
+  <section class="container page-section" id="dinh-huong-studio">
     <div class="section-heading"><h2>{t('Định hướng 2027–2029', 'Direction for 2027–2029')}</h2><p>{t('Kế hoạch tham khảo. Mỗi năm xem việc cần giữ, sửa, dừng hoặc mở rộng.', 'A working plan. Each year we review what to keep, change, stop or extend.')}</p></div>
     <ol class="partnership-roadmap">{roadmap.map(item => <li><time datetime={String(item.year)}>{item.year}</time><h3>{item.title}</h3><p>{item.detail}</p></li>)}</ol>
   </section>

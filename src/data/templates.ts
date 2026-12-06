@@ -1,3 +1,4 @@
+import { getLibraryTemplates } from './template-library';
 import { translate, type Language } from '../i18n/language';
 
 export const templateHref = (language: Language, id: string) => '/materials/' + language + '/' + id + '.txt';
@@ -38,5 +39,6 @@ export function getTemplates(language: Language) {
         t('Mốc kết thúc và phạm vi hỗ trợ sau bàn giao theo thỏa thuận.', 'Closure date and agreed support after handover.'),
       ],
     },
+    ...getLibraryTemplates(language),
   ];
 }

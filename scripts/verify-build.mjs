@@ -77,7 +77,7 @@ for (const mandatory of ['_headers', '_redirects', 'robots.txt', 'favicon.ico'])
 }
 const redirects = (await readFile(join(dist, '_redirects'), 'utf8')).split(/\r?\n/);
 for (const oldPath of ['/vi/labs', '/vi/labs/']) {
-  assert(redirects.includes(oldPath + ' /vi/insights/ 302'), 'Thiếu chuyển hướng từ ' + oldPath + ' về Nhật ký');
+  assert(redirects.includes(oldPath + ' /vi/cong-cu/ 301'), 'Thiếu chuyển hướng từ ' + oldPath + ' về Công cụ');
 }
 
 const editorialFiles = (await readdir('src/content/insights')).filter(name => name.endsWith('.md'));
@@ -85,6 +85,7 @@ const growthPath = '/vi/insights/doanh-nghiep-phat-trien-that-su-can-gi/';
 assert(documents.get('/vi/insights/')?.includes('href="' + growthPath + '"'), 'Thiếu bài mới trong Góc nhìn');
 const englishFiles = (await readdir('src/content/insights/en')).filter(name => name.endsWith('.md'));
 assert.deepEqual(englishFiles.sort(), editorialFiles.sort(), 'Mỗi bài viết cần một bản dịch cùng định danh.');
+assert.equal(editorialFiles.length, 20, 'Cần đủ 20 bài ở mỗi ngôn ngữ');
 const usedSharePhotos = new Set();
 const projectStories = new Set();
 for (const file of editorialFiles) {

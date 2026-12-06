@@ -8,6 +8,15 @@ const topics = [
   'Đồng hành vận hành & cải tiến',
   'Trao đổi khác',
 ];
+const contactExtras = [
+  ['industry', 'Lĩnh vực', 80], ['desired', 'Kết quả mong muốn', 350],
+  ['resources', 'Nguồn lực hiện có', 200], ['timeline', 'Thời gian dự kiến', 100],
+  ['budget', 'Khoảng ngân sách', 100],
+];
+const clarityLabels = ['Hướng đi', 'Thương hiệu', 'Trải nghiệm khách', 'Công việc', 'Công cụ và AI', 'Dữ liệu và cách đo', 'Học hỏi và cải tiến'];
+const clarityGoals = new Map([
+  ['overview', 'Nhìn tổng thể'], ['customer', 'Trải nghiệm khách'], ['work', 'Giảm việc lặp'], ['growth', 'Chọn hướng đi'],
+]);
 
 function respond(body, status = 200) {
   return Response.json(body, {
@@ -70,6 +79,14 @@ async function readRequest(request, maxBytes = 10_000) {
   return JSON.parse(text + decoder.decode());
 }
 
+function parseClarity(data) {
+  if (!data || typeof data !== 'object' || !['quick', 'deep'].includes(data.mode) || !clarityGoals.has(data.goal)
+    || !Array.isArray(data.scores) || data.scores.length !== clarityLabels.length
+    || data.scores.every(score => score === null)
+    || !data.scores.every(score => score === null || (Number.isInteger(score) && score >= 0 && score <= 100))) return null;
+  return { mode: data.mode, goal: data.goal, scores: data.scores };
+}
+
 function contactFields(data) {
   if (!data || typeof data !== 'object') return null;
   const get = key => typeof data[key] === 'string' ? data[key].trim() : '';
@@ -87,8 +104,25 @@ function contactFields(data) {
     || email.length > 120 || !/^[^\s<>,;:"@]+@[^\s<>,;:"@]+\.[^\s<>,;:"@]+$/.test(email)
     || organization.length > 100 || scope.length > 120 || !topics.includes(topic)
     || offer.length > 100 || /[\r\n]/.test(offer)
-    || !token || token.length > 2048 || !/^[0-9a-f-]{36}$/.test(requestId)) return null;
-  return { name, email, description, topic, organization, scope, token, requestId, language, ...(offer ? { offer } : {}) };
+    || !token || token.length > 2048 || !commentRequestId.test(requestId)) return null;
+  const extras = {};
+  for (const [field, , limit] of contactExtras) {
+    const value = get(field);
+    if (value.length > limit) return null;
+    if (value) extras[field] = value;
+  }
+  if (data.includeAssessment === true) {
+    if (Object.hasOwn(data, 'clarity')) {
+      const clarity = parseClarity(data.clarity);
+      if (!clarity) return null;
+      extras.clarity = clarity;
+    } else {
+      const fit = get('projectFit');
+      if (!fit || fit.length > 1000) return null;
+      extras.projectFit = fit;
+    }
+  }
+  return { name, email, description, topic, organization, scope, token, requestId, language, ...(offer ? { offer } : {}), ...extras };
 }
 
 async function challengePassed(token, secret, ip, action = 'contact') {
@@ -108,7 +142,7 @@ function escapeHtml(value) {
 }
 
 function emailLayout(eyebrow, title, content, language = 'vi') {
-  const tagline = language === 'en' ? 'Kiều Mạnh’s solution design journal' : 'Nhật ký thiết kế giải pháp của Kiều Mạnh';
+  const tagline = language === 'en' ? 'Think Clearly. Create Meaningfully.' : 'Sáng trong tư duy. Tạo giá trị thực.';
   return `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head>
   <body style="margin:0;padding:0;background:#f6f0f5;color:#251a33;font-family:Arial,Helvetica,sans-serif">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f6f0f5"><tr><td align="center" style="padding:24px 12px">
@@ -132,6 +166,13 @@ function contactRow(label, value) {
 }
 
 async function sendContact(contact, key, fingerprint, reference, language) {
+  const extras = contactExtras.filter(([field]) => contact[field]).map(([field, label]) => [label, contact[field]]);
+  if (contact.clarity) {
+    const { mode, goal, scores } = contact.clarity;
+    const details = scores.flatMap((score, index) => score === null ? [] : [clarityLabels[index] + ' ' + score + '/100']);
+    extras.push(['Business Clarity', [mode === 'quick' ? 'Xem nhanh' : 'Xem kỹ', clarityGoals.get(goal), ...details].join(' · ')]);
+  }
+  if (contact.projectFit) extras.push(['Project Fit', contact.projectFit]);
   const subject = 'Zenwork · Yêu cầu dự án ' + reference;
   const text = [
     'Tên: ' + contact.name,
@@ -140,6 +181,7 @@ async function sendContact(contact, key, fingerprint, reference, language) {
     ...(contact.offer ? ['Gói quan tâm · ' + contact.offer] : []),
     ...(contact.organization ? ['Tổ chức hoặc dự án: ' + contact.organization] : []),
     ...(contact.scope ? ['Mốc thời gian hoặc ngân sách: ' + contact.scope] : []),
+    ...extras.map(([label, value]) => label + ': ' + value),
     '',
     'Vấn đề và kết quả mong muốn',
     contact.description,
@@ -151,6 +193,7 @@ async function sendContact(contact, key, fingerprint, reference, language) {
     ...(contact.offer ? [contactRow('Gói quan tâm', contact.offer)] : []),
     ...(contact.organization ? [contactRow('Tổ chức hoặc dự án', contact.organization)] : []),
     ...(contact.scope ? [contactRow('Thời gian hoặc ngân sách', contact.scope)] : []),
+    ...extras.map(([label, value]) => contactRow(label, value)),
   ].join('');
   const inquiryHtml = emailLayout('YÊU CẦU MỚI', 'Có một dự án cần trao đổi',
     `<p style="margin:0 0 18px">Một khách hàng vừa gửi thông tin qua website Zenwork.</p>
@@ -214,7 +257,7 @@ async function sendContact(contact, key, fingerprint, reference, language) {
 const metricEvents = new Set([
   'visit', 'case_view', 'scope_view', 'contact_view', 'contact_start', 'contact_sent',
   'contact_verification_error', 'zalo_click', 'example_priorities', 'example_waiting',
-  'example_questions', 'example_manual-entry', 'example_website', 'example_content',
+  'example_questions', 'example_manual-entry', 'example_website', 'example_content', 'clarity_complete',
 ]);
 let metricMinute = -1;
 let metricCalls = 0;
@@ -261,7 +304,7 @@ export default {
 
     let fields;
     try {
-      fields = contactFields(await readRequest(request));
+      fields = contactFields(await readRequest(request, 14_000));
     } catch {
       return respond({ error: 'invalid' }, 400);
     }

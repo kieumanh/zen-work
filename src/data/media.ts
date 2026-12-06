@@ -137,6 +137,27 @@ export function getPhotos(lang: Language) {
       file: 'maker-desk', alt: t('Bàn tay ghi chú cạnh bản vẽ và máy tính', 'Hands making notes beside a plan and a computer'),
       source: 'https://pixabay.com/photos/blueprints-entrepreneur-hands-1837238/',
       width: 1280, height: 854,
+    },
+    "businessTable": {
+      "file": "business-table",
+      "alt": t('Một nhóm người ghi chép quanh bàn gỗ có máy tính và cà phê.', 'People taking notes around a table'),
+      "source": "https://pixabay.com/photos/startup-start-up-people-593344/",
+      "width": 1280,
+      "height": 854
+    },
+    "shopSign": {
+      "file": "shop-sign",
+      "alt": t('Tấm biển giờ đóng cửa trên cửa kính của một cửa hàng.', 'A closed sign on a shop window'),
+      "source": "https://pixabay.com/photos/sign-close-symbol-signing-1549650/",
+      "width": 1280,
+      "height": 854
+    },
+    "draftingPlan": {
+      "file": "drafting-plan",
+      "alt": t('Một bản vẽ giấy, thước thẳng và bút chì trên bàn.', 'A ruler and pencil next to a plan'),
+      "source": "https://pixabay.com/photos/plan-drawing-architecture-planning-5370032/",
+      "width": 1280,
+      "height": 854
     }
   } as const;
   return photos;

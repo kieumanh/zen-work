@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
-const { services, combos, formatAmount, sixMonthStandard, sixMonthSaving } = getPricing(lang);
+const { services, combos, advice, formatVnd, formatAmount, sixMonthStandard, sixMonthSaving } = getPricing(lang);
 const duration = (months: number) => t(months + ' tháng', months + ' months');
 const currency = t('triệu ₫', 'million VND');
 const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
@@ -25,15 +25,15 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
     <div class="price-grid">
       {services.map(item => (
         <article class:list={['price-card', { 'price-card--partnership': 'plans' in item }]} id={'gia-' + item.id} aria-labelledby={'ten-' + item.id}>
-          <h3 id={'ten-' + item.id}>{item.title}</h3>
-          <p class="price"><strong>{formatAmount(item.price)}</strong> <span>{currency}</span> <span class="billing-unit">{item.unit}</span></p>
+          <h3 id={'ten-' + item.id}><span id={item.id === 'dong-hanh' ? 'he-sinh-thai' : item.id}>{item.title}</span></h3>
+          <p class="price"><strong>{formatVnd(item.price)}</strong> <span class="billing-unit">{item.unit}</span></p>
           <p class="price-summary">{item.summary}</p>
           {'plans' in item && (
             <dl class="price-terms">
               {item.plans.map(plan => (
                 <div class:list={[{ 'term-discount': plan.months === 6 }]}>
                   <dt>{duration(plan.months)}</dt>
-                  <dd><strong>{formatAmount(plan.total)}</strong> <span>{currency}</span></dd>
+                  <dd><strong>{formatVnd(plan.total)}</strong></dd>
                 </div>
               ))}
             </dl>
@@ -48,13 +48,17 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
       ))}
     </div>
 
+    <aside class="customer-card pricing-advice">
+      <div><h3>{advice.title}</h3><p>{t('Làm rõ vấn đề và so phương án công nghệ trước khi đầu tư.', 'Clarify the problem and compare technology options before investing.')}</p></div>
+      <a class="button button--outline" href={serviceContact(lang, advice.service, { offer: advice.id })}>{t('Liên hệ báo giá', 'Ask for a quote')}</a>
+    </aside>
     <section id="goi-combo" class="pricing-bundles" aria-labelledby="bundles-heading">
-      <h3 id="bundles-heading">{t('So sánh các gói combo', 'Compare service bundles')}</h3>
-      <p>{t('Tổng giá gồm chi phí xây dựng và gói đồng hành theo kỳ bạn chọn.', 'Bundle totals include development and ongoing support for the term you select.')}</p>
+      <h3 id="bundles-heading"><span id="goi-ket-hop">{t('So sánh các gói combo', 'Compare service bundles')}</span></h3>
+      <p>{t('Tổng giá bằng chi phí xây dựng cộng gói hệ sinh thái theo kỳ. Ưu đãi combo được thỏa thuận riêng nếu có.', 'Totals combine development and ecosystem work for the selected term. Additional bundle benefits are agreed separately.')}</p>
       <div class="bundle-saving">
         <span class="saving-icon"><Icon name="check" size={21}/></span>
         <div>
-          <p><strong>{t('Tiết kiệm', 'Save')} {formatAmount(sixMonthSaving)} {currency} {t('khi chọn 6 tháng', 'with six months of support')}</strong></p>
+          <p><strong>{t('Tiết kiệm', 'Save')} {formatVnd(sixMonthSaving)} {t('khi chọn 6 tháng', 'with six months of support')}</strong></p>
           <p>{t('Sáu tháng tính theo đơn giá tháng là', 'Six months at the monthly rate would cost')} {formatAmount(sixMonthStandard)} {currency}{t('. Tổng giá combo 6 tháng đã gồm khoản giảm này.', '. Six-month bundle totals already include the saving.')}</p>
         </div>
       </div>
@@ -78,8 +82,8 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
         ))}
       </div>
       <div class="bundle-benefits">
-        <h4>{t('Quyền lợi khi chọn combo', 'Bundle benefits')}</h4>
-        <p>{t('Ưu tiên hỗ trợ trong thời gian đồng hành. Khi có cơ hội phù hợp, mình hỗ trợ kết nối với cộng đồng và đối tác trong hệ sinh thái Hương Thiền Nature.', 'Get priority support during the engagement. When there’s a good fit, we can help connect you with the Hương Thiền Nature community and its partners.')}</p>
+        <h4>{t('Quyền lợi có thể đề xuất', 'Benefits we may propose')}</h4>
+        <p>{t('Các quyền lợi dưới đây là đề xuất. Hai bên có thể thống nhất ưu tiên hỗ trợ, dùng chung hạ tầng, chuẩn bị nội dung, tích hợp hoặc kết nối với Hương Thiền Nature.', 'We can propose priority support, shared infrastructure, initial content, integration or introductions within Hương Thiền Nature. The agreement sets the actual scope.')}</p>
       </div>
     </section>
 
@@ -92,6 +96,8 @@ const bundleLabel = t('Trao đổi về combo', 'Ask about this bundle');
 </section>
 
 <style>
+  .pricing-advice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-block: 1.1rem; }
+  .pricing-advice p { margin: 0; }
   #chi-phi { padding-block: clamp(1.8rem, 3.8vw, 4.2rem); }
   .pricing-heading { margin-bottom: clamp(1.1rem, 2.5vw, 1.9rem); }
   .pricing-heading h2 { color: var(--plum-deep); margin-bottom: .32em; }

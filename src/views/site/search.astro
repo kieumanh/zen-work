@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { languageOfPath, translate } from '../../i18n/language';
+import { getPaths } from '../../i18n/paths';
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const paths = getPaths(lang);
+const title = t('Tìm kiếm', 'Search');
+const description = t('Tìm giải pháp, giá, dự án, bài viết và tài liệu bằng từ có dấu hoặc không dấu.', 'Search for solutions, prices, projects, journal entries and templates.');
+const links = [[paths.solutions, t('Giải pháp', 'Solutions')], [paths.services, t('Dịch vụ', 'Services')], [paths.insights, t('Nhật ký', 'Journal')], [paths.faq, 'FAQ'], [paths.templates, t('Tài liệu', 'Templates')]];
+---
+<Base title={title} description={description}>
+  <PageHero title={title} introduction={description} photo="notebook" pattern="grid"/>
+  <section class="container page-section search-panel">
+    <h2>{t('Tìm trên Zenwork', 'Search Zenwork')}</h2>
+    <div id="site-search-ui" hidden>
+      <label class="customer-input">{t('Từ khóa', 'Search terms')}<input type="search" id="site-search" maxlength="100" autocomplete="off" placeholder={t('Ví dụ chi phí website', 'Example website costs')}/></label>
+      <p id="search-status" role="status">{t('Nhập vài từ để bắt đầu.', 'Enter a few words to get started.')}</p>
+      <ul id="search-results"></ul>
+    </div>
+    <nav class="customer-nav" aria-label={t('Đọc theo mục', 'Browse by section')}>{links.map(([href,label]) => <a href={href}>{label}</a>)}</nav>
+  </section>
+</Base>
+<script src="../../scripts/search.ts"></script>
+<style>
+  .search-panel { max-width: 58rem; }
+  .customer-nav { margin-block-start: 1.2rem; }
+  #search-results { list-style: none; padding: 0; }
+  #search-results :global(li) { padding: .8rem 0; border-bottom: 1px solid var(--border); }
+  #search-results :global(small) { display: block; color: var(--plum-deep); font-weight: 700; }
+  #search-results :global(p) { margin: .2rem 0 0; color: var(--muted); }
+</style>

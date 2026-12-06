@@ -2,6 +2,11 @@ import type { Language } from './language';
 
 const names = {
   home: ['', ''],
+  sectors: ['linh-vuc', 'industries'],
+  tools: ['cong-cu', 'tools'],
+  search: ['tim-kiem', 'search'],
+  faq: ['cau-hoi', 'faq'],
+  templates: ['tai-lieu-mau', 'templates'],
   solutions: ['giai-phap', 'solutions'],
   clarity: ['tu-danh-gia', 'business-clarity'],
   fit: ['muc-do-phu-hop', 'project-fit'],
@@ -62,3 +67,6 @@ export function localPath(path: string, lang: Language): string {
   }
   return getPaths(lang).home;
 }
+
+export const guideHref = (lang: Language, id: string, sector = false) =>
+  getPaths(lang)[sector ? 'sectors' : 'solutions'] + id + '/';

@@ -3,5 +3,10 @@
 /vi/so-phien-ban/ /vi/phien-ban/ 301
 /vi/bo-nhan-dien-thuong-hieu /vi/nhan-dien-thuong-hieu/ 301
 /vi/bo-nhan-dien-thuong-hieu/ /vi/nhan-dien-thuong-hieu/ 301
-/vi/labs /vi/insights/ 302
-/vi/labs/ /vi/insights/ 302
+/vi/labs /vi/cong-cu/ 301
+/vi/labs/ /vi/cong-cu/ 301
+/vi/labs/* /vi/cong-cu/ 301
+/en/labs /en/tools/ 301
+/en/labs/ /en/tools/ 301
+/en/labs/* /en/tools/ 301
+/tai-lieu/* /materials/vi/:splat 301

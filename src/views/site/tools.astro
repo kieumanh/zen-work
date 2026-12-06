@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { languageOfPath, translate } from '../../i18n/language';
+import { getPaths } from '../../i18n/paths';
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const paths = getPaths(lang);
+const title = t('Công cụ', 'Tools');
+const priority = [
+  ['impact', t('Tác động đến mục tiêu', 'Impact on the goal'), 3],
+  ['effort', t('Công sức để thử', 'Effort to try it'), 2],
+  ['risk', t('Rủi ro khi thử', 'Risk of the trial'), 2],
+] as const;
+const cost = [
+  ['setup', t('Phí ban đầu (₫)', 'Setup cost (VND)'), 0, 1e10, 0, 1],
+  ['monthly', t('Phí mỗi tháng (₫)', 'Monthly fee (VND)'), 0, 1e10, 0, 1],
+  ['months', t('Số tháng sử dụng', 'Months of use'), 1, 120, 12, 1],
+  ['hours', t('Giờ vận hành mỗi tháng', 'Upkeep hours per month'), 0, 744, 0, .25],
+  ['perHour', t('Chi phí mỗi giờ (₫)', 'Cost per hour (VND)'), 0, 1e7, 0, 1],
+] as const;
+---
+<Base title={title} description={t('So công việc ưu tiên và chi phí công nghệ trong trình duyệt.', 'Compare work priorities and technology costs in your browser.')}>
+  <PageHero title={title} introduction={t('So hai cách làm bằng cùng giả định. Các phép tính diễn ra trên thiết bị.', 'Compare options using the same assumptions. Calculations stay on your device.')} photo="fern" pattern="grid">
+    <div class="actions"><a class="text-link" href={paths.clarity}>Business Clarity</a><a class="text-link" href={paths.fit}>Project Fit</a><a class="text-link" href={paths.simulator}>Solution Simulator</a></div>
+  </PageHero>
+  <section class="container page-section">
+    <h2>{t('Tính trước khi quyết định', 'Run the numbers before deciding')}</h2>
+    <div class="customer-split">
+      <article class="customer-card" id="uu-tien">
+        <h3>{t('Việc nào đáng thử trước?', 'What should you try first?')}</h3>
+        <p>{t('Chấm mỗi việc từ 1 (thấp) đến 5 (cao) và so điểm.', 'Rate each task from 1 (low) to 5 (high) and compare the scores.')}</p>
+        <form id="priority-tool" hidden>
+          {priority.map(([name,label,value]) => <label class="customer-input">{label}<input name={name} type="number" min="1" max="5" step="1" value={value} required/></label>)}
+          <button type="submit" class="button button--outline">{t('Tính điểm', 'Calculate score')}</button><output role="status"></output>
+        </form>
+        <p>{t('Điểm bằng tác động chia cho tổng công sức và rủi ro. Xem thêm hạn chót và các việc bắt buộc khi quyết định.', 'Divide impact by the sum of effort and risk. Consider deadlines and required work before deciding.')}</p>
+      </article>
+      <article class="customer-card" id="chi-phi-cong-cu">
+        <h3>{t('Ước tính chi phí vận hành công nghệ', 'Estimate technology ownership costs')}</h3>
+        <form id="cost-tool" hidden>
+          {cost.map(([name,label,min,max,value,step]) => <label class="customer-input">{label}<input name={name} type="number" min={min} max={max} value={value} step={step} required/></label>)}
+          <button type="submit" class="button button--outline">{t('Tính tổng', 'Calculate total')}</button><output role="status"></output>
+        </form>
+        <p>{t('Tổng bằng phí ban đầu + số tháng × (phí tháng + giờ mỗi tháng × chi phí một giờ). Cộng thuế, phí theo lượt hoặc chi phí chuyển đổi nếu có.', 'Total = setup + months × (monthly fee + monthly hours × hourly cost). Add taxes, usage charges or migration costs where applicable.')}</p>
+      </article>
+    </div>
+  </section>
+</Base>
+<script>
+  import { languageOfPath, translate } from '../../i18n/language';
+  const lang = languageOfPath(location.pathname);
+  const t = translate(lang);
+  const format = new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-GB', {maximumFractionDigits:2});
+  for (const id of ['priority-tool', 'cost-tool']) {
+    const form = document.querySelector<HTMLFormElement>('#' + id);
+    const output = form?.querySelector('output');
+    if (!form || !output) continue;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const n = (name: string) => Number(data.get(name));
+      output.textContent = id === 'priority-tool'
+        ? t('Điểm để so ', 'Priority score ') + format.format(n('impact') / (n('effort') + n('risk')))
+        : t('Tổng dự kiến ', 'Estimated total ') + format.format(n('setup') + n('months') * (n('monthly') + n('hours') * n('perHour'))) + t(' ₫', ' VND');
+    });
+    form.hidden = false;
+  }
+</script>
+<style>
+  form:not([hidden]) { display: grid; gap: .64rem; margin-block: .75rem; }
+  button { justify-self: start; }
+  output { color: var(--plum-deep); font-weight: 700; }
+</style>

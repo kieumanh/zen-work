@@ -1,0 +1,51 @@
+export const clarityEnglish = {
+  direction: {
+    title: 'Direction',
+    questions: ['Can the team describe the same priority for the next three months?', 'Do you know which customers most need what you do?', 'Can you choose between ideas that compete for time?', 'Do you revisit your direction when an important assumption changes?'],
+    first: 'Write one three-month goal and name one thing to put on hold.',
+    trial: 'Try it with one customer group and decide what to measure.',
+    next: 'Use feedback and available capacity to decide what to keep, change or stop.',
+  },
+  brand: {
+    title: 'Brand',
+    questions: ['Can a new customer say whom you help and what you help them do?', 'Do your channels describe the same offer?', 'Can you show evidence that makes the promise clear?', 'Can a new writer update material in the same voice?'],
+    first: 'Ask three people to explain your introduction in their own words.',
+    trial: 'Test a shorter introduction where customers usually encounter you.',
+    next: 'Work with your editor to update other channels that still describe it differently.',
+  },
+  experience: {
+    title: 'Customer experience',
+    questions: ['Can a new customer find information and see the next step?', 'Do you record questions people ask again?', 'Does someone know how to follow up after a signup or purchase?', 'Can people see what happens when a time changes, stock runs out or a step fails?'],
+    first: 'Follow a real enquiry and note where a customer has to ask again.',
+    trial: 'Change one step and invite a small group to try it.',
+    next: 'Keep the change if people complete the task more easily and staff can maintain it.',
+  },
+  operations: {
+    title: 'Everyday work',
+    questions: ['Does the next person know where to find the current record?', 'Do you know which jobs involve copying or asking again?', 'Can someone else carry on when one person is away?', 'Does the team know how to handle an exception and who can decide?'],
+    first: 'Follow a real task and mark where someone copies or asks again.',
+    trial: 'Use one shared record with one shift or team.',
+    next: 'Train the new owner and remove the duplicate step if the trial works.',
+  },
+  tools: {
+    title: 'Tools and AI',
+    questions: ['Do you know what each tool does, who owns it and what it costs?', 'Have you tried a simpler approach before buying or building a tool?', 'If you use AI, does a person check outputs and decide what data goes in?', 'Can your team export and recover data if a tool fails?'],
+    first: 'List paid tools, who can access them and which task each tool helps with.',
+    trial: 'Test one small task with permitted data and an assigned reviewer.',
+    next: 'Hand over upkeep, costs to track and how to retrieve your data.',
+  },
+  data: {
+    title: 'Data and measurement',
+    questions: ['Do you have a baseline to compare with after a change?', 'Do two people interpret the measure in the same way?', 'Do you know who may view, edit or export your data?', 'Can you check what else might affect the results?'],
+    first: 'Pick a useful measure and record how to collect it before the trial.',
+    trial: 'Measure again the same way and note changes in context.',
+    next: 'Give the owner a tracking sheet and a date to review it.',
+  },
+  evolve: {
+    title: 'Learning and adapting',
+    questions: ['Does the team regularly review what to change or stop?', 'Can staff give feedback and see what follows?', 'Does the team keep lessons when someone moves on?', 'Can the team try a small change and decide whether to stop?'],
+    first: 'Schedule a short task review and name an approver and an owner.',
+    trial: 'Record the change, open questions and a review date.',
+    next: 'Let someone on the team lead a review and the next improvement.',
+  },
+} as const;

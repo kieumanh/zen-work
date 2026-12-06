@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getTemplates, templateHref } from '../../data/templates';
+import { languageOfPath, translate } from '../../i18n/language';
+import { getPaths } from '../../i18n/paths';
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const paths = getPaths(lang);
+const title = t('Tài liệu mẫu', 'Working templates');
+const description = t('Đọc và tải mười biểu mẫu theo quy trình và ba mẫu trao đổi ngắn. Tình huống bàn giao đặt phòng dùng để minh họa.', 'Read and download ten workflow templates and three short team exercises. The booking handoff is an illustrative example.');
+---
+<Base title={title} description={description}>
+  <PageHero title={title} introduction={description} photo="draftingPlan" pattern="grid">
+    <a href={paths.scopeExample} class="text-link">{t('Xem tình huống bàn giao mẫu', 'See the sample handover')}</a>
+  </PageHero>
+  <section class="container page-section">
+    <h2>{t('Từ khảo sát đến bàn giao', 'From discovery to handover')}</h2>
+    <div class="customer-grid">{getTemplates(lang).map(item => <article class="customer-card" id={item.id}>
+      <h3>{item.title}</h3><p>{item.description}</p>
+      <details><summary>{t('Đọc mẫu', 'Read template')}</summary><ul>{item.lines.map(line => <li>{line}</li>)}</ul></details>
+      <a class="text-link" href={templateHref(lang, item.id)} download aria-label={t('Tải ', 'Download ') + item.title}>{t('Tải bản chữ', 'Download text file')}</a>
+    </article>)}</div>
+  </section>
+</Base>
+<style>
+  details { margin-block: .5rem .85rem; }
+  summary { cursor: pointer; font-weight: 700; color: var(--plum-deep); padding-block: .35rem; }
+  ul { padding-inline-start: 1.2rem; }
+</style>

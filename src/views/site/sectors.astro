@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getGuides } from '../../data/guides';
+import { languageOfPath, translate } from '../../i18n/language';
+import { getPaths, guideHref } from '../../i18n/paths';
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const title = t('Giải pháp theo lĩnh vực', 'Solutions by industry');
+const description = t('Xem các cách thử trong doanh nghiệp, lưu trú, giáo dục, nông trại và cộng đồng.', 'Approaches to try in small business, hospitality, education, farming and community projects.');
+---
+<Base title={title} description={description}>
+  <PageHero title={title} introduction={description} photo="field" pattern="flow" parent={{ title: t('Giải pháp', 'Solutions'), href: getPaths(lang).solutions }}/>
+  <section class="container page-section">
+    <h2>{t('Nhóm dự án và đội ngũ', 'Types of teams and projects')}</h2>
+    <div class="customer-grid">{getGuides(lang).sectors.map(item => <article class="customer-card"><h3><a href={guideHref(lang, item.id, true)}>{item.title}</a></h3><p>{item.intro}</p></article>)}</div>
+  </section>
+</Base>

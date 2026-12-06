@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getFaq } from '../../data/faq';
+import { languageOfPath, translate } from '../../i18n/language';
+const lang = languageOfPath(Astro.url.pathname);
+const t = translate(lang);
+const faq = getFaq(lang);
+const title = t('Câu hỏi thường gặp', 'Frequently asked questions');
+const description = t('Tìm hiểu về chi phí, tiến độ, dữ liệu, mã nguồn và bàn giao.', 'Find out about cost, timing, data, source code and handover.');
+---
+<Base title={title} description={description}>
+  <PageHero title={title} introduction={description} photo="notebook" pattern="grid"/>
+  <section class="container page-section faq-content">
+    <h2>{t('Nhóm câu hỏi', 'Question topics')}</h2>
+    <nav class="customer-nav" aria-label={t('Nhóm câu hỏi', 'Question topics')}>{faq.map(group => <a href={'#' + group.id}>{group.title}</a>)}</nav>
+    {faq.map(group => <section class="accordion faq-group" id={group.id}>
+      <h3>{group.title}</h3>
+      {group.items.map(([question, answer], index) => <details id={group.id + '-' + (index + 1)}><summary>{question}</summary><p>{answer}</p></details>)}
+    </section>)}
+  </section>
+</Base>
+<script>
+  function openQuestion() {
+    const item = document.getElementById(location.hash.slice(1));
+    if (item instanceof HTMLDetailsElement && item.closest('.faq-content')) item.open = true;
+  }
+  openQuestion();
+  addEventListener('hashchange', openQuestion);
+</script>
+<style>
+  .faq-content { max-width: 62rem; }
+  .faq-group { margin-block: 1.65rem 2rem; }
+  details:target { border-color: var(--plum); }
+</style>
