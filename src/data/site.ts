@@ -21,12 +21,12 @@ export function getSiteContent(lang: Language) {
   const t = translate(lang);
   const paths = getPaths(lang);
   const ecosystemHref = ecosystemLink(lang);
-  const slogan = t('Ghi lại từng cách làm đã thử.', 'Notes from the work, one thing at a time.');
+  const slogan = t('Sáng trong tư duy. Tạo giá trị thực.', 'Think Clearly. Create Meaningfully.');
   const navigation = [
+    { title: t('Giải pháp', 'Solutions'), href: paths.solutions },
     { title: t('Cách làm việc', 'How we work'), href: paths.capabilities },
     { title: t('Dự án', 'Projects'), href: paths.projects },
     { title: t('Dịch vụ', 'Services'), href: paths.services },
-    { title: t('Chi phí & phạm vi', 'Costs & scope'), href: paths.services + '#chi-phi' },
     { title: t('Nhật ký', 'Journal'), href: paths.insights },
     { title: t('Về mình', 'About'), href: paths.about },
   ] as const;

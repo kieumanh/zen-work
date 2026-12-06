@@ -9,7 +9,8 @@ import { getAuthor } from '../../../data/author';
 import InsightMotion from '../../../components/InsightMotion.astro';
 import ProjectStoryMotion from '../../../components/ProjectStoryMotion.astro';
 import { getInsightMedia } from '../../../data/insight-media';
-import { readingMinutes, type InsightEntry } from '../../../data/insights';
+import { getInsights, readingMinutes, type InsightEntry } from '../../../data/insights';
+import { getLearningPaths } from '../../../data/reading-paths';
 
 import { getPhotos } from '../../../data/media';
 import { getProjects } from '../../../data/projects';
@@ -32,6 +33,11 @@ const motionArt = insightMotion[entry.id];
 const portrait = photos[article.photo];
 const sharePhoto = insightSharePhotos[entry.id] ?? { src: '/images/' + portrait.file + '-1280.webp', width: portrait.width, height: portrait.height, alt: portrait.alt };
 const project = portfolioProjects.find(item => item.slug === article.project);
+const readingPath = getLearningPaths(lang).find(path => path.entries.includes(entry.id));
+const readingEntries = (await getInsights(lang)).filter(item => readingPath?.entries.includes(item.id));
+const entryIndex = readingPath?.entries.indexOf(entry.id) ?? -1;
+const previous = readingEntries.find(item => item.id === readingPath?.entries[entryIndex - 1]);
+const next = readingEntries.find(item => item.id === readingPath?.entries[entryIndex + 1]);
 const { Content, headings } = await render(entry);
 const toc = [...headings.filter(heading => heading.depth === 2).map(heading => [heading.slug, heading.text]), ['binh-luan', t('Bình luận', 'Comments')]];
 const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'long' }).format(new Date(article.date));
@@ -40,7 +46,7 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZo
   <PageHero title={article.title} introduction={article.description} photo={article.photo} pattern={article.pattern} eyebrow={article.category} parent={{ title: t('Nhật ký', 'Journal'), href: paths.insights }}>
     <p class="article-meta"><a href="#tac-gia" rel="author">{insightAuthor.name}</a> <span aria-hidden="true">·</span> <time datetime={article.date}>{date}</time> <span aria-hidden="true">·</span> {readingMinutes(entry)} {t('phút đọc', 'min read')}</p>
   </PageHero>
-  <article class="container page-section article-layout reading-layout">
+  <article class="container page-section article-layout reading-layout" data-journal-reader={entry.id}>
     <aside class="article-aside">
       <nav class="anchor-nav anchor-nav--vertical reading-index reading-index--wide" aria-label={t('Mục lục bài viết', 'Article contents')}>
         <b>{t('Trong bài viết', 'In this entry')}</b>
@@ -54,14 +60,26 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZo
       </details>
     </aside>
     <div class="article-body rich-text reading-body">
+      <div class="reader-controls" hidden data-reader-controls>
+        <button class="button button--outline" type="button" aria-pressed="false" data-bookmark={entry.id}>{t('Lưu bài', 'Bookmark')}</button>
+        <button class="button button--outline" type="button" aria-pressed="false" data-reader-read>{t('Đánh dấu đã đọc', 'Mark as read')}</button>
+        <button class="button button--outline" type="button" aria-pressed="false" data-reader-track>{t('Ghi nhớ chỗ đọc', 'Remember reading position')}</button>
+        <button class="button button--outline" type="button" hidden data-reader-resume>{t('Đọc tiếp', 'Resume reading')}</button>
+        <p role="status" data-reader-status></p>
+      </div>
       <div class="reading-takeaway">
         <b>{t('Điều mình rút ra', 'What I took away')}</b>
         <p>{article.takeaway}</p>
       </div>
       {project ? <ProjectStoryMotion title={article.figure.title} steps={article.figure.items} project={project.slug}/>
         : <InsightFigure figure={article.figure} pattern={article.pattern}/>}
-      <Content/>
+      <div class="journal-content" data-reading-text><Content/></div>
       {motionArt && <InsightMotion art={motionArt}/>}
+      {readingPath && <nav class="reading-next" aria-label={t('Đọc tiếp theo lộ trình', 'Continue along this reading path')}>
+        <a href={paths.insights + '#' + readingPath.id}>{readingPath.title}</a>
+        {previous && <a href={paths.insights + previous.id + '/'}>{t('Bài trước · ', 'Previous · ')}{previous.data.title}</a>}
+        {next && <a href={paths.insights + next.id + '/'}>{t('Bài sau · ', 'Next · ')}{next.data.title}</a>}
+      </nav>}
       {project && (
         <aside class="reading-takeaway" aria-label={t('Hồ sơ dự án', 'Project profile')}>
           <b>{t('Xem dự án và tài liệu', 'See the project and its sources')}</b>
@@ -93,10 +111,13 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZo
 </Base>
 
 <script src="../../../scripts/insight-motion.ts"></script>
+<script>
+  import '../../../scripts/journal';
+</script>
 
 <style>
   .reading-layout { grid-template-columns: minmax(13rem, .33fr) minmax(0, 1fr); }
-  .reading-index { padding: 1.05rem; border: 1px solid var(--glass-edge); border-radius: 1rem; background: var(--glass-panel); box-shadow: var(--glass-shadow); }
+  .reading-index { padding: 1.05rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--paper); }
   .reading-index b { display: block; padding-bottom: .44rem; color: var(--plum-deep); }
   .reading-index { max-height: calc(100dvh - 9rem); overflow-y: auto; }
   .reading-index a { white-space: normal; }
@@ -106,7 +127,7 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZo
   .article-meta a { color: var(--plum); font-weight: 700; }
   .reading-takeaway { padding: clamp(1rem, 3vw, 1.55rem); margin-bottom: 1.25rem; border-inline-start: 4px solid #966299; border-radius: 0 1rem 1rem 0; background: #f5e9f4; color: #492b54; }
   .reading-takeaway p { margin: .35rem 0 0; line-height: 1.65; }
-  .article-author { margin-top: 2.75rem; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: clamp(.95rem, 3vw, 1.55rem); border: 1px solid var(--glass-edge); border-radius: 1.35rem; padding: clamp(1rem, 3vw, 1.6rem); background: var(--glass-panel); box-shadow: var(--glass-shadow); }
+  .article-author { margin-top: 2.75rem; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: clamp(.95rem, 3vw, 1.55rem); border: 1px solid #e3d5e6; border-radius: 1.35rem; padding: clamp(1rem, 3vw, 1.6rem); background: #fffbf7; }
   .article-author img { width: clamp(4.7rem, 12vw, 7rem); height: auto; border-radius: 1.2rem; }
   .reading-body :global(.insight-inline-photo) { margin: clamp(1.4rem, 4vw, 2.5rem) 0; }
   .reading-body :global(.insight-inline-photo img) { width: 100%; height: auto; border-radius: 1rem; }
@@ -121,10 +142,15 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZo
   }
   .reading-body { max-width: min(100%, 47rem); min-width: 0; }
   .reading-body :global(p), .reading-body :global(li) { max-width: 71ch; }
-  .reading-body :global(> h2) { margin-top: clamp(2rem, 5vw, 3.65rem); color: var(--plum-deep); line-height: 1.25; }
-  .reading-body :global(> p) { line-height: 1.83; }
+  .journal-content :global(h2) { margin-top: clamp(2rem, 5vw, 3.65rem); color: var(--plum-deep); line-height: 1.25; }
+  .journal-content :global(p) { line-height: 1.83; }
   .reading-body :global(> blockquote) { margin: 1.2rem 0; padding: .85rem 1rem; border-left: .2rem solid #b679a2; background: #f6eaf5; border-radius: 0 .85rem .85rem 0; }
   .reading-body :global(> ul), .reading-body :global(> ol) { padding-left: 1.35rem; }
+  .reader-controls, .reading-next { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-end: 1rem; }
+  .reader-controls button { min-block-size: 2.75rem; }
+  .reader-controls p { flex-basis: 100%; margin: 0; font-size: .9rem; color: var(--muted); }
+  .reader-controls p:empty { display: none; }
+  .reading-next { display: grid; padding-block: 1rem; border-block: 1px solid var(--border); }
   @media (max-width: 52rem) {
     .reading-layout { grid-template-columns: 1fr; }
     .reading-layout .article-aside { position: static; }

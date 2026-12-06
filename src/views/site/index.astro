@@ -8,27 +8,30 @@ import PillarCards from '../../components/PillarCards.astro';
 import MethodBoard from '../../components/MethodBoard.astro';
 import ProjectCards from '../../components/ProjectCards.astro';
 import ContactBand from '../../components/ContactBand.astro';
+import StudioTeam from '../../components/StudioTeam.astro';
+import { getStudio } from '../../data/studio';
 import { site } from '../../data/site';
 import { kanbanBoard } from '../../data/projects';
 import { getStartingPoints } from '../../data/starting-points';
 import { getLanguage, translate } from '../../i18n/language';
-import { contactForm, getPaths } from '../../i18n/paths';
+import { getPaths } from '../../i18n/paths';
 
 const lang = getLanguage(Astro.params.lang);
 const t = translate(lang);
 const paths = getPaths(lang);
 
+const studio = getStudio(lang);
 const startingPoints = getStartingPoints(lang);
 const kanbanProfile = paths.projects + 'kanban-zen-studio/';
 ---
 <Base title={site.name} description={t('Kiều Mạnh và Hương Thiền cùng đội ngũ nhỏ chọn việc cần làm trước, thiết kế giải pháp và đưa công cụ phù hợp vào công việc hằng ngày.', 'Kiều Mạnh and Hương Thiền help small teams choose what to tackle first, design a solution and put tools that fit to work.')}>
   <section class="container home-hero creative-hero">
     <div class="home-hero-copy">
-      <p class="eyebrow">{t('Nhật ký thiết kế giải pháp · Kiều Mạnh', 'Solution design journal · Kiều Mạnh')}</p>
+      <p class="eyebrow">{studio.positioning}</p>
       <h1>{t('Cùng bạn gỡ việc', 'Make everyday work')} <span>{t('đang vướng.', 'easier for your team.')}</span></h1>
       <p class="lead">{t('Cùng Hương Thiền, mình giúp đội ngũ nhỏ chọn việc cần làm trước, thử cách làm mới và đưa công cụ phù hợp vào dùng.', 'Hương Thiền and I help small teams decide what to tackle first, try a new way of working and choose tools that fit.')}</p>
       <div class="actions">
-        <a class="button button--primary" href={contactForm(lang)}>{t('Kể mình nghe việc đang vướng', 'Tell me where you’re stuck')}</a>
+        <a class="button button--primary" href={paths.solutions}>{t('Khám phá giải pháp', 'Explore solutions')}</a>
         <a class="button button--outline" href="#du-an-tieu-bieu">{t('Xem một dự án đã làm', 'See a past project')}</a>
       </div>
     </div>
@@ -97,6 +100,7 @@ const kanbanProfile = paths.projects + 'kanban-zen-studio/';
     <MethodBoard/>
   </section>
 
+  <StudioTeam compact/>
   <section class="container page-section home-service">
     <Scene photo="studio" pattern="grid"/>
     <div class="split-copy">
