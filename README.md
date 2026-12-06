@@ -2,7 +2,7 @@
 
 Zenwork là studio chiến lược và công nghệ do Kiều Mạnh và Hương Thiền cùng vận hành. Nhật ký của Kiều Mạnh ghi lại cách đội ngũ tìm vấn đề, chọn giải pháp và kiểm chứng khi đưa vào dùng. Bản tiếng Việt ở `/vi/` và bản tiếng Anh ở `/en/` cùng dùng nhận diện Creative Zen và biểu tượng Flow Arc.
 
-`v2.0.0-rc.1` là bản chờ nghiệm thu trong [PR #5](https://github.com/kieumanh/zen-work/pull/5). Tình trạng triển khai, quy trình kiểm thử và phương án quay lại bản ổn định nằm trong [báo cáo nghiệm thu](docs/RELEASE-2.0.0.md).
+`v2.0.0` kế thừa nội dung và chức năng đã nghiệm thu trong [PR #5](https://github.com/kieumanh/zen-work/pull/5). Kết quả kiểm thử và phương án quay lại bản ổn định nằm trong [báo cáo nghiệm thu](docs/RELEASE-2.0.0.md). Xem [lịch sử phiên bản](CHANGELOG.md) để đối chiếu mã nguồn và ngày production.
 
 ## Chạy trong môi trường phát triển
 

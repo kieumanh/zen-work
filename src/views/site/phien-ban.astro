@@ -12,8 +12,12 @@ const paths = getPaths(lang);
 
 const releases = [
   {
-    version: 'v' + site.version, title: t('Studio chiến lược và Nhật ký', 'Strategic Studio and Creative Journal'), date: '2026-12-06', state: t('Bản chờ nghiệm thu', 'Release candidate'), icon: 'spark',
+    version: 'v' + site.version, title: t('Studio chiến lược và Nhật ký', 'Strategic Studio and Creative Journal'), date: '2026-12-06', state: t('Mốc chốt bản phát hành', 'Release build'), icon: 'spark',
     notes: [t('Khôi phục Business Clarity, bảng giá, tìm kiếm, tài liệu, FAQ và 20 bài Nhật ký song ngữ.', 'Restored Business Clarity, pricing, search, templates, FAQs and 20 bilingual journal entries.')],
+  },
+  {
+    version: 'v2.0.0-rc.1', title: t('Nghiệm thu Zenwork 2.0', 'Zenwork 2.0 review'), date: '2026-12-06', state: t('Bản ứng viên', 'Release candidate'), icon: 'layers',
+    notes: [t('Đối chiếu URL cũ và kiểm tra hai ngôn ngữ, bộ công cụ cùng luồng liên hệ.', 'Checked legacy URLs, both languages, the tools and the contact flow.')],
   },
   {
     version: 'v1.8.0', title: t('Studio song ngữ', 'Bilingual studio'), date: '2026-12-01', state: t('Mốc mã nguồn', 'Source milestone'), icon: 'layers',

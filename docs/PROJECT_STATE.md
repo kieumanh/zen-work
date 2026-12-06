@@ -1,4 +1,4 @@
-# Zenwork v2.0.0-rc.1
+# Zenwork v2.0.0
 
 Zenwork là studio chiến lược và công nghệ do Kiều Mạnh và Hương Thiền cùng vận hành. Trang chủ nối những vướng mắc hằng ngày đến giải pháp, hồ sơ, bảng giá và buổi trao đổi. Nhật ký ghi lại cách lắng nghe, thử thay đổi, xem kết quả và bàn giao. Tiếng Việt là ngôn ngữ mặc định. Tiếng Anh dùng cùng cấu trúc với cặp URL tương ứng.
 
@@ -10,4 +10,4 @@ Astro xuất trang tĩnh cho Cloudflare Pages. Worker phục vụ Liên hệ, b�
 
 “Mặt hồ lắng” là bản nhạc không lời phối riêng cho Zenwork, dùng âm chuông, hợp âm nền và tiếng nước tổng hợp. Tệp stereo MP3 nằm ở `public/audio/mat-ho-lang.mp3`. Cả hai ngôn ngữ dùng chung bản thu.
 
-Nhánh nghiệm thu `codex/journal-2-0` nằm trong [PR #5](https://github.com/kieumanh/zen-work/pull/5). Production được xác minh ngày 06/12/2026 đang dùng v1.6.8. Các mốc mã nguồn v1.6.1, v1.7.0 và v1.8.0 được giữ trong `CHANGELOG.md`. Xem [báo cáo nghiệm thu](RELEASE-2.0.0.md), [triển khai](DEPLOYMENT.md) và [kiểm thử](TESTING.md).
+Nhánh nghiệm thu `codex/journal-2-0` nằm trong [PR #5](https://github.com/kieumanh/zen-work/pull/5). v1.6.8 là điểm quay lại đã xác minh trước khi phát hành v2.0.0. Xem [báo cáo nghiệm thu](RELEASE-2.0.0.md), [triển khai](DEPLOYMENT.md), [kiểm thử](TESTING.md) và [lịch sử phiên bản](../CHANGELOG.md).

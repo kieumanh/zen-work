@@ -1,5 +1,9 @@
 # Thay đổi Zenwork
 
+## 2.0.0
+
+- Chốt phiên bản Studio chiến lược và Nhật ký từ `2.0.0-rc.1`.
+
 ## 2.0.0-rc.1 — Bản nghiệm thu ngày 06/12/2026
 
 - Kết hợp Studio chiến lược và Nhật ký Creative Zen. Giới thiệu Kiều Mạnh phụ trách đối ngoại và Hương Thiền phụ trách đối nội, cùng chịu trách nhiệm về giá trị bàn giao.
